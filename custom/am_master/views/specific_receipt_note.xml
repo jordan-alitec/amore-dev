@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_specific_receipt_note_tree" model="ir.ui.view">
+        <field name="name">specific.receipt.note.tree</field>
+        <field name="model">specific.receipt.note</field>
+        <field name="arch" type="xml">
+            <tree string="Specific Receipt Notes">
+                <field name="sequence" widget="handle"/>
+                <field name="company_id"/>
+                <field name="division"/>
+                <field name="note"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_specific_receipt_note_form" model="ir.ui.view">
+        <field name="name">specific.receipt.note.form</field>
+        <field name="model">specific.receipt.note</field>
+        <field name="arch" type="xml">
+            <form string="Specific Receipt Note">
+                <sheet>
+                    <group>
+                        <field name="sequence"/>
+                        <field name="company_id"/>
+                        <field name="division"/>
+                    </group>
+                    <field name="note" placeholder="Note..."/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_specific_receipt_note" model="ir.actions.act_window">
+        <field name="name">Specific Receipt Notes</field>
+        <field name="res_model">specific.receipt.note</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_specific_receipt_note"
+              name="Receipt Notes"
+              parent="am_master.menu_pricing_branch"
+              action="action_specific_receipt_note"
+              sequence="20"/>
+</odoo>

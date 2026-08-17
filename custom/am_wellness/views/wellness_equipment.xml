@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="wellness_equipment_view_tree" model="ir.ui.view">
+            <field name="name">wellness_equipment_view_tree</field>
+            <field name="model">wellness.equipment</field>
+            <field name="arch" type="xml">
+                <tree string="Wellness Equipment" editable="bottom">
+                    <field name="name"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="wellness_equipment_view_form" model="ir.ui.view">
+            <field name="name">wellness_equipment_view_form</field>
+            <field name="model">wellness.equipment</field>
+            <field name="arch" type="xml">
+                <form string="Wellness Equipment">
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" placeholder="Name"/>
+                            </h1>
+                        </div>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="wellness_equipment_action" model="ir.actions.act_window">
+            <field name="name">Wellness Equipment</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">wellness.equipment</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <record id="menu_wellness_equipment" model="ir.ui.menu">
+            <field name="name">Wellness Equipment</field>
+            <field name="parent_id" ref="am_master.menu_config_wellness"/>
+            <field name="action" ref="wellness_equipment_action"/>
+            <field name="sequence">90</field>
+        </record>
+
+
+    </data>
+</odoo>

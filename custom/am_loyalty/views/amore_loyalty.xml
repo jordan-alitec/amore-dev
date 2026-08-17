@@ -1,0 +1,76 @@
+<odoo>
+
+    <record id="amore_loyalty_view_tree" model="ir.ui.view">
+        <field name="name">amore_loyalty_view_tree</field>
+        <field name="model">amore.loyalty</field>
+        <field name="arch" type="xml">
+            <tree string="Amore Loyalty">
+                <field name="id"/>
+                <field name="date"/>
+                <field name="partner_id"/>
+                <field name="point"/>
+                <field name="balance"/>
+                <field name="expiry_date"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="amore_loyalty_view_form" model="ir.ui.view">
+        <field name="name">amore_loyalty_view_form</field>
+        <field name="model">amore.loyalty</field>
+        <field name="arch" type="xml">
+            <form string="Loyalty">
+                <header>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,active,expired"/>
+                </header>
+                <sheet>
+<!--                    <div class="oe_title">-->
+<!--                        <h1>-->
+<!--                            <field name="name"/>-->
+<!--                        </h1>-->
+<!--                    </div>-->
+                    <group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="date"/>
+                            <field name="expiry_date"/>
+                            <field name="payment_id"/>
+                        </group>
+                        <group>
+                            <field name="point"/>
+                            <field name="balance"/>
+                            <field name="reset_point"/>
+                        </group>
+                    </group>
+                    <field name="note"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="amore_loyalty_view_search" model="ir.ui.view">
+        <field name="name">amore_loyalty_view_search</field>
+        <field name="model">amore.loyalty</field>
+        <field name="arch" type="xml">
+            <search string="Loyalty Search">
+                <field name="id"/>
+                <field name="partner_id"/>
+                <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="active" string="Active" domain="[('state', '=', 'active')]"/>
+                <filter name="expired" string="Expired" domain="[('state', '=', 'expired')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="amore_loyalty_action" model="ir.actions.act_window">
+        <field name="name">Loyalty</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">amore.loyalty</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+
+    <menuitem id="manu_amore_loyalty" parent="am_master.menu_members_loyalty_sub" action="amore_loyalty_action" sequence="10"/>
+
+</odoo>

@@ -1,0 +1,101 @@
+<odoo>
+    <data>
+        <!-- Form View -->
+        <record id="view_amore_sale_session_form" model="ir.ui.view">
+            <field name="name">amore.sale.session.form</field>
+            <field name="model">amore.sale.session</field>
+            <field name="arch" type="xml">
+                <form string="Sale Session">
+                    <header>
+                        <button name="button_close" string="Close Session" type="object" class="oe_highlight"
+                                attrs="{'invisible': [('closed', '=', True)]}"/>
+                        <button name="button_reopen" string="Reopen Session" type="object" class="oe_highlight"
+                                attrs="{'invisible': [('closed', '=', False)]}"/>
+                        <button name="compute_payment_summary" string="Compute Payment Summary" type="object"
+                                attrs="{'invisible': [('closed', '=', True)]}"/>
+                        <button name="show_payment" string="Show Payments" type="object"/>
+                        <button name="button_free_item" string="Free Item" type="object"/>
+                        <button name="button_discount_voucher" string="Discount Vouchers" type="object"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="session_date" attrs="{'readonly': [('closed', '=', True)]}"/>
+                                <field name="company_id" readonly="1"/>
+                                <field name="open_datetime" readonly="1"/>
+                                <field name="open_by" readonly="1"/>
+                            </group>
+                            <group>
+                                <field name="close_datetime" readonly="1"/>
+                                <field name="closed_by" readonly="1"/>
+                                <field name="closed" readonly="1"/>
+                            </group>
+                        </group>
+                        <field name="note" attrs="{'readonly': [('closed', '=', True)]}" placeholder="Notes..."/>
+                        <notebook>
+                            <page string="Journal Summary">
+                                <field name="journal_summary_ids" readonly="1">
+                                    <tree>
+                                        <field name="journal_id"/>
+                                        <field name="amount"/>
+                                        <button name="show_payment" type="object" icon="fa-eye" title="Show Payments"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Journal Breakdown">
+                                <field name="journal_terminal_summary_ids" readonly="1">
+                                    <tree>
+                                        <field name="journal_id"/>
+                                        <field name="terminal_name"/>
+                                        <field name="amount"/>
+                                        <button name="show_payment" type="object" icon="fa-eye" title="Show Payments"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <!-- Tree View -->
+        <record id="view_amore_sale_session_tree" model="ir.ui.view">
+            <field name="name">amore.sale.session.tree</field>
+            <field name="model">amore.sale.session</field>
+            <field name="arch" type="xml">
+                <tree string="Sale Sessions" default_order="session_date desc, id desc">
+                    <field name="session_date"/>
+                    <field name="open_datetime"/>
+                    <field name="close_datetime"/>
+                    <field name="open_by"/>
+                    <field name="closed_by"/>
+                    <field name="company_id" invisible="1"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Action -->
+        <record id="action_amore_sale_session" model="ir.actions.act_window">
+            <field name="name">Sale Sessions</field>
+            <field name="res_model">amore.sale.session</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create a new Sale Session
+                </p>
+            </field>
+        </record>
+
+        <!-- Menu -->
+        <menuitem id="menu_amore_sale_session"
+                  name="Sale Sessions"
+                  parent="sale.sale_order_menu"
+                  action="action_amore_sale_session"
+                  sequence="25"/>
+    </data>
+</odoo>

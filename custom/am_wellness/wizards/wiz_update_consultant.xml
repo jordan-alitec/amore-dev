@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_update_consultant_form" model="ir.ui.view">
+       <field name="name">wiz.update.consultant.form</field>
+       <field name="model">wiz.update.consultant</field>
+       <field name="arch" type="xml">
+           <form string="Update Consultant/Follow up">
+               <group>
+                   <field name="consultant_id" options="{'no_create': True}" domain="[('job_id.is_consultant', '=', True)]"/>
+                   <field name="follow_up_id" options="{'no_create': True}" domain="[('job_id.is_consultant', '=', True)]"/>
+               </group>
+               <footer>
+                   <button string="Confirm" name="confirm" type="object" class="btn-primary"/>
+                   <button string="Discard" class="btn-secondary" special="cancel"/>
+               </footer>
+           </form>
+       </field>
+    </record>
+</odoo>

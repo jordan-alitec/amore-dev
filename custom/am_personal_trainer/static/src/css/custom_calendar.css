@@ -1,0 +1,29 @@
+
+
+.calendar-color-box .o_calendar_color_pt_cancelled.color-box {
+    background: #dea520;
+}
+
+.calendar-color-box .o_calendar_color_pt_confirmed.color-box {
+    background: #9E9E9E;
+}
+
+.calendar-color-box .o_calendar_color_pt_waiting_list.color-box {
+    background: #e6db17;
+}
+
+.calendar-color-box .o_calendar_color_pt_absent.color-box {
+    background: #f98f90;
+}
+
+.calendar-color-box .o_calendar_color_pt_checked_in.color-box {
+    background: #95abf0;
+}
+
+.calendar-color-box .o_calendar_color_pt_checked_out.color-box {
+    background: #e07ecd;
+}
+
+.calendar-color-box .o_calendar_color_pt_pending.color-box {
+    background: #bddab3;
+}

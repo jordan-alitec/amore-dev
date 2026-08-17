@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_wiz_member_update_form" model="ir.ui.view">
+        <field name="name">wiz.member.update.form</field>
+        <field name="model">wiz.member.update</field>
+        <field name="arch" type="xml">
+            <form string="Update Member Information">
+                <sheet>
+                    <group>
+                        <field name="partner_id" readonly="1"/>
+                    </group>
+                    <group>
+                        <group string="Personal Information">
+                            <field name="name"/>
+                            <field name="card_name"/>
+                            <field name="birthdate"/>
+                            <field name="gender"/>
+                            <field name="home_branch_code" string="Branch"/>
+                            <field name="has_spa_insurance"/>
+                            <field name="introducer_id"/>
+                            <field name="shared_partner_ids" string="Friends &amp; Family" widget="many2many_tags"
+                                   options="{'no_create': True, 'no_quick_create': True}"/>
+                        </group>
+                        <group string="Address">
+                            <label for="street" string="Address"/>
+                            <div class="o_address_format">
+                                <field name="street" placeholder="Street..." class="o_address_street"/>
+                                <field name="street2" placeholder="Street 2..." class="o_address_street"/>
+                                <field name="city" placeholder="City" class="o_address_city"/>
+                                <field name="state_id" class="o_address_state" placeholder="State" options="{'no_open': True, 'no_quick_create': True}"/>
+                                <field name="zip" placeholder="ZIP" class="o_address_zip"/>
+                                <field name="country_id" placeholder="Country" class="o_address_country" options="{'no_open': True, 'no_quick_create': True}"/>
+                            </div>
+                            <field name="is_singaporean"/>
+                            <field name="citizenship_country_id" attrs="{'invisible': [('is_singaporean', '=', True)]}"/>
+                        </group>
+                    </group>
+                    <group string="Contact Details">
+                        <group>
+                            <field name="mobile"/>
+                            <field name="phone"/>
+                            <field name="office_phone"/>
+                            <field name="sms_only"/>
+                        </group>
+                        <group>
+                            <field name="email"/>
+                            <field name="alt_email"/>
+                            <field name="emergency_contact"/>
+                            <field name="emergency_contact_no"/>
+                        </group>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_confirm" string="Confirm" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_wiz_member_update" model="ir.actions.act_window">
+        <field name="name">Update Member Information</field>
+        <field name="res_model">wiz.member.update</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

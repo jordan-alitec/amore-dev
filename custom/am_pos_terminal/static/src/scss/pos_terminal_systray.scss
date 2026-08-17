@@ -1,0 +1,23 @@
+.o_am_pos_terminal_menu {
+    .o_am_pos_terminal_toggler {
+        max-width: 14rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        background-color: transparent !important;
+        color: #fff !important;
+
+        &:hover,
+        &:focus,
+        &:active,
+        &.show {
+            background-color: transparent !important;
+            color: #fff !important;
+        }
+
+        .fa,
+        .oe_topbar_name {
+            color: inherit;
+        }
+    }
+}

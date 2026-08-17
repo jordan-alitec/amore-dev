@@ -1,0 +1,240 @@
+.o_form_view {
+    .o_wellness_ui_section_title {
+        margin: 18px 0 10px;
+        padding: 12px 14px;
+        border: 1px solid #dee2e6;
+        border-radius: 4px 4px 0 0;
+        background: #f8f9fa;
+
+        span {
+            color: #212529;
+            font-size: 16px;
+            font-weight: 700;
+            text-transform: uppercase;
+
+            .fa {
+                margin-right: 8px;
+                color: #8a9b0f;
+            }
+        }
+    }
+
+    .o_wellness_ui_action_button {
+        margin: 0 0 10px;
+        padding: 8px 14px;
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+
+    .o_wellness_ui_toggle_group {
+        margin: 0 0 10px;
+        padding: 8px 14px;
+        border-right: 1px solid #dee2e6;
+        border-left: 1px solid #dee2e6;
+        background: #fff;
+    }
+
+    .o_wellness_ui_lines {
+        display: block;
+        margin: 0 0 18px;
+        padding: 12px;
+        border: 1px solid #dee2e6;
+        border-radius: 0 0 4px 4px;
+        background: #fff;
+
+        .o_list_view {
+            overflow: hidden;
+            border: 1px solid #e9ecef;
+            border-radius: 4px;
+            background: #fff;
+        }
+
+        .o_list_table {
+            margin-bottom: 0;
+        }
+
+        .o_list_table thead th {
+            padding: 10px 12px;
+            border-bottom: 1px solid #dee2e6;
+            background: #e9ecef;
+            color: #212529;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            vertical-align: middle;
+        }
+
+        .o_list_table tbody td {
+            padding: 10px 12px;
+            border-top: 1px solid #f1f3f5;
+            color: #212529;
+            vertical-align: middle;
+        }
+
+        .o_list_table tbody tr:hover td {
+            background: #f8f9fa;
+        }
+
+        .o_list_button {
+            margin: 0 2px;
+        }
+
+        button.btn-sm {
+            min-width: 30px;
+            padding: 4px 7px;
+        }
+
+        .o_kanban_renderer {
+            display: block;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            background: transparent;
+        }
+
+        .o_kanban_record {
+            width: 100%;
+            margin: 0 0 10px;
+            padding: 0;
+            border: 0;
+            box-shadow: none;
+        }
+
+        .o_wellness_ui_kanban {
+            display: block;
+            margin: 0;
+            padding: 0;
+            background: transparent;
+        }
+
+        .o_wellness_ui_card {
+            display: flex;
+            gap: 14px;
+            justify-content: space-between;
+            padding: 12px 14px;
+            border: 1px solid #e9ecef;
+            border-radius: 4px;
+            background: #f8f9fa;
+        }
+
+        .o_wellness_ui_card_main {
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+
+        .o_wellness_ui_card_title {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 8px;
+            margin-bottom: 14px;
+            color: #212529;
+            font-size: 14px;
+            font-weight: 700;
+
+            > .fa {
+                flex: 0 0 auto;
+                color: #8a9b0f;
+            }
+
+            > .o_field_widget {
+                flex: 1 1 auto;
+            }
+
+            span .fa {
+                margin-right: 6px;
+                color: #8a9b0f;
+            }
+
+            small {
+                margin-left: 8px;
+                padding: 3px 8px;
+                border-radius: 999px;
+                background: #e9ecef;
+                color: #495057;
+                font-size: 11px;
+                font-weight: 700;
+                text-transform: uppercase;
+            }
+        }
+
+        .o_wellness_ui_card_subtitle {
+            margin: -6px 0 16px;
+            color: #495057;
+            font-size: 13px;
+            font-weight: 600;
+
+            .fa {
+                margin-right: 6px;
+                color: #8a9b0f;
+            }
+        }
+
+        .o_wellness_ui_card_grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(120px, 1fr));
+            gap: 16px 22px;
+
+            span {
+                display: block;
+                margin-bottom: 7px;
+                color: #6c757d;
+                font-size: 11px;
+                font-weight: 700;
+                text-transform: uppercase;
+
+                .fa {
+                    width: 14px;
+                    margin-right: 5px;
+                    color: #8a9b0f;
+                    text-align: center;
+                }
+            }
+
+            strong {
+                display: block;
+                color: #212529;
+                font-size: 13px;
+                font-weight: 600;
+                word-break: break-word;
+            }
+        }
+
+        .o_wellness_ui_card_actions {
+            display: flex;
+            flex: 0 0 auto;
+            flex-direction: column;
+            gap: 8px;
+            align-items: stretch;
+            min-width: 130px;
+
+            .btn {
+                width: 100%;
+                font-weight: 700;
+                text-transform: uppercase;
+            }
+        }
+    }
+
+    .o_wellness_ui_service_lines {
+        margin-top: -10px;
+
+        .o_wellness_ui_card_grid {
+            grid-template-columns: repeat(4, minmax(120px, 1fr));
+        }
+    }
+
+    .o_wellness_ui_package_lines {
+        .o_wellness_ui_card_grid {
+            grid-template-columns: repeat(5, minmax(120px, 1fr));
+        }
+
+        .o_list_table tbody td[data-name="amount"],
+        .o_list_table tbody td[data-name="base_amount"],
+        .o_list_table tbody td[data-name="remaining"],
+        .o_list_table tbody td[data-name="remaining_estimate"] {
+            font-weight: 600;
+            text-align: right;
+        }
+    }
+}

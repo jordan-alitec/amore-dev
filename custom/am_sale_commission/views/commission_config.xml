@@ -1,0 +1,26 @@
+<odoo>
+
+    <record id="commission_configuration_view_tree" model="ir.ui.view">
+        <field name="name">commission_configuration_view_tree</field>
+        <field name="model">commission.config</field>
+        <field name="arch" type="xml">
+            <tree string="Commission Config" editable="bottom">
+                <field name="name"/>
+                <field name="range_minimum"/>
+                <field name="range_maximum"/>
+                <field name="value_percent"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="table_commission_config_action" model="ir.actions.act_window">
+        <field name="name">Commission Config Table</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">commission.config</field>
+        <field name="view_mode">tree</field>
+    </record>
+
+    <menuitem id="menu_table_commission_config"  parent="base.menu_ir_property" action="table_commission_config_action" sequence="999"/>
+
+
+</odoo>

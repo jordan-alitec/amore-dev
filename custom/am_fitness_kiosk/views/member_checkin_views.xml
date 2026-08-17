@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tree View -->
+    <record id="view_member_checkin_tree" model="ir.ui.view">
+        <field name="name">member.checkin.tree</field>
+        <field name="model">member.checkin</field>
+        <field name="arch" type="xml">
+            <tree string="Member Check-ins">
+                <field name="partner_id"/>
+                <field name="membership"/>
+                <field name="checkin_time"/>
+                <field name="checkin_type" invisible="1"/>
+                <field name="service_booking_id" invisible="1"/>
+                <field name="company_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_member_checkin_form" model="ir.ui.view">
+        <field name="name">member.checkin.form</field>
+        <field name="model">member.checkin</field>
+        <field name="arch" type="xml">
+            <form string="Member Check-in" create="false" edit="false">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_class_booking" type="object" class="oe_stat_button" icon="fa-calendar">
+                            <field name="class_booking_count" widget="statinfo" string="Class Booking"/>
+                        </button>
+                        <button name="action_view_pt_booking" type="object" class="oe_stat_button" icon="fa-user-md">
+                            <field name="trainer_booking_count" widget="statinfo" string="Trainer Booking"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="checkin_time" readonly="1"/>
+                        </h1>
+<!--                        <div class="alert alert-info" role="alert">-->
+<!--                            <strong>Note:</strong> This is a read-only record created through the kiosk system. Data cannot be modified manually.-->
+<!--                        </div>-->
+                    </div>
+                    <group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="membership"/>
+
+                            <field name="checkin_type" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="company_id"/>
+                         </group>
+                    </group>
+                    <group>
+                        <group>
+
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_member_checkin_search" model="ir.ui.view">
+        <field name="name">member.checkin.search</field>
+        <field name="model">member.checkin</field>
+        <field name="arch" type="xml">
+            <search string="Member Check-ins">
+                <field name="partner_id"/>
+                <field name="membership"/>
+                <field name="class_booking_id"/>
+                <field name="service_booking_id"/>
+                <separator/>
+                <filter string="Class Check-ins" name="class_checkins" domain="[('checkin_type', '=', 'class')]"/>
+                <filter string="Wellness Check-ins" name="wellness_checkins" domain="[('checkin_type', 'in', ['wellness', 'service'])]"/>
+                <filter string="Gym Check-ins" name="gym_checkins" domain="[('checkin_type', 'in', ['gym', 'general'])]"/>
+                <separator/>
+                <filter string="Today" name="today" domain="[('checkin_time', '>=', datetime.datetime.combine(context_today(), datetime.time(0,0,0))), ('checkin_time', '&lt;=', datetime.datetime.combine(context_today(), datetime.time(23,59,59)))]"/>
+                <filter string="This Week" name="this_week" domain="[('checkin_time', '>=', (context_today() - datetime.timedelta(days=context_today().weekday())).strftime('%Y-%m-%d')), ('checkin_time', '&lt;=', (context_today() + datetime.timedelta(days=6-context_today().weekday())).strftime('%Y-%m-%d'))]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Member" name="group_partner" context="{'group_by': 'partner_id'}"/>
+                    <filter string="Check-in Type" name="group_type" context="{'group_by': 'checkin_type'}"/>
+                    <filter string="Branch" name="group_company" context="{'group_by': 'company_id'}"/>
+                    <filter string="Check-in Date" name="group_date" context="{'group_by': 'checkin_time:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Kanban View -->
+    <record id="view_member_checkin_kanban" model="ir.ui.view">
+        <field name="name">member.checkin.kanban</field>
+        <field name="model">member.checkin</field>
+        <field name="arch" type="xml">
+            <kanban string="Member Check-ins" class="o_kanban_small_column">
+                <field name="partner_id"/>
+                <field name="checkin_time"/>
+                <field name="checkin_type" invisible="1"/>
+                <field name="class_booking_id"/>
+                <field name="service_booking_id"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_card oe_kanban_global_click">
+                            <div class="oe_kanban_content">
+                                <div class="o_kanban_record_top">
+                                    <div class="o_kanban_record_headings">
+                                        <strong class="o_kanban_record_title">
+                                            <field name="partner_id"/>
+                                        </strong>
+                                        <div class="o_kanban_record_subtitle">
+                                            <field name="membership"/>
+                                        </div>
+                                    </div>
+                                    <div class="o_kanban_record_body">
+                                        <div class="o_kanban_record_top">
+                                            <span class="badge badge-info" t-if="record.checkin_type.raw_value == 'class'">Class</span>
+                                            <span class="badge badge-success" t-if="record.checkin_type.raw_value == 'wellness' || record.checkin_type.raw_value == 'service'">Wellness</span>
+                                            <span class="badge badge-secondary" t-if="record.checkin_type.raw_value == 'gym' || record.checkin_type.raw_value == 'general'">Gym</span>
+                                        </div>
+                                        <div class="o_kanban_record_bottom">
+                                            <field name="checkin_time"/>
+                                        </div>
+                                        <div t-if="record.class_booking_id.raw_value">
+                                            <strong>Class:</strong> <field name="class_booking_id"/>
+                                        </div>
+                                        <div t-if="record.service_booking_id.raw_value">
+                                            <strong>Service:</strong> <field name="service_booking_id"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_member_checkin" model="ir.actions.act_window">
+        <field name="name">Member Check-ins</field>
+        <field name="res_model">member.checkin</field>
+        <field name="view_mode">tree,form,kanban</field>
+        <field name="context">{'create': False, 'edit': False}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Track member check-ins
+            </p>
+            <p>
+                This view allows you to monitor all member check-ins, whether they are attending
+                scheduled classes/services or using general gym facilities. Use the smart buttons
+                to view related booking details. Records are created automatically through the kiosk system.
+            </p>
+        </field>
+    </record>
+
+<!--    &lt;!&ndash; Menu Item &ndash;&gt;-->
+
+   <menuitem id="menu_member_checkin" 
+             name="Member Check In"
+             parent="am_fitness.menu_fitness_package_root"
+             action="action_member_checkin" sequence="60"/>
+</odoo>

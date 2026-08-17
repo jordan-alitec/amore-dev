@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_wiz_trainer_attendance_registration" model="ir.ui.view">
+        <field name="name">wiz.trainer.attendance.registration.form</field>
+        <field name="model">wiz.trainer.attendance.registration</field>
+        <field name="arch" type="xml">
+            <form string="Trainer Attendance Registration">
+                <group>
+                    <field name="trainer_booking_id" invisible="1"/>
+                    <field name="expected_trainer_id" readonly="1"/>
+                    <field name="badge" required="1"/>
+                    <field name="password" password="True" required="1"/>
+                </group>
+                <footer>
+                    <button name="action_authenticate_and_complete" string="Register" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

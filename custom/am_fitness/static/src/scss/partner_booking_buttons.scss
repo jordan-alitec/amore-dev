@@ -1,0 +1,5 @@
+/* Hide the legacy mixed booking smart button on the member form.
+   The new wellness/fitness stat buttons are injected separately in am_fitness. */
+form.o_form_view div[name='button_box'] > button[name='show_service_booking'] {
+    display: none !important;
+}

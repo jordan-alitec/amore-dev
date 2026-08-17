@@ -1,0 +1,4 @@
+/* Section rows in the POS order lines tree */
+.o_sale_ui_lines tr.o_data_row.fw-bold td {
+    background-color: #DDDDDD;
+}

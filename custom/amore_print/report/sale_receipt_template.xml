@@ -1,0 +1,425 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_amore_sale_receipt">
+        <t t-call="web.html_container">
+            <meta charset="utf-8"/>
+            <meta name="viewport" content="initial-scale=1"/>
+            <style type="text/css">
+                .amore-receipt {
+                    width: 72mm;
+                    margin: 0 auto;
+                    padding: 18mm 2mm 0;
+                    color: #000;
+                    font-family: "Courier New", Courier, monospace;
+                    font-size: 12px;
+                    line-height: 1.15;
+                }
+                .amore-receipt * {
+                    box-sizing: border-box;
+                }
+                .amore-receipt .company {
+                    margin-bottom: 7mm;
+                    line-height: 1.1;
+                    text-transform: uppercase;
+                }
+                .amore-receipt .meta {
+                    margin-bottom: 4mm;
+                    line-height: 1.25;
+                }
+                .amore-receipt .row,
+                .amore-receipt .meta-row {
+                    display: table;
+                    width: 100%;
+                    table-layout: fixed;
+                }
+                .amore-receipt .label,
+                .amore-receipt .value,
+                .amore-receipt .amount {
+                    display: table-cell;
+                    vertical-align: top;
+                }
+                .amore-receipt .label {
+                    width: 27mm;
+                    white-space: nowrap;
+                }
+                .amore-receipt .receipt-ref-block {
+                    margin-top: 1mm;
+                    line-height: 1.15;
+                    word-break: break-word;
+                }
+                .amore-receipt .value {
+                    width: auto;
+                    overflow: hidden;
+                    text-transform: uppercase;
+                    white-space: nowrap;
+                }
+                .amore-receipt .full-value-row .label {
+                    width: 27mm;
+                    display: inline-block;
+                    vertical-align: top;
+                }
+                .amore-receipt .full-value-row .value {
+                    display: inline-block;
+                    width: 41mm;
+                    overflow: visible;
+                    white-space: normal;
+                    word-break: break-word;
+                }
+                .amore-receipt .amount {
+                    width: 24mm;
+                    text-align: right;
+                    white-space: nowrap;
+                }
+                .amore-receipt .dash {
+                    margin: 2mm 0;
+                    border-top: 1px dashed #000;
+                    height: 0;
+                }
+                .amore-receipt table {
+                    width: 100%;
+                    border-collapse: collapse;
+                    table-layout: fixed;
+                    font-family: inherit;
+                    font-size: inherit;
+                }
+                .amore-receipt td {
+                    padding: 0.4mm 0;
+                    vertical-align: top;
+                    font-family: inherit;
+                    font-size: inherit;
+                }
+                .amore-receipt .line-table td,
+                .amore-receipt .line-table .qty,
+                .amore-receipt .line-table .desc,
+                .amore-receipt .line-table .amount,
+                .amore-receipt .line-table .subline {
+                    line-height: 1.2;
+                    padding-top: 1.5mm;
+                    padding-bottom: 1.5mm;
+                }
+                .amore-receipt .qty {
+                    width: 7mm;
+                    text-align: right;
+                    padding-right: 2mm;
+                }
+                .amore-receipt .desc {
+                    width: auto;
+                    text-transform: uppercase;
+                    word-break: break-word;
+                }
+                .amore-receipt .subline {
+                    font-weight: bold;
+                    text-align: right;
+                    white-space: nowrap;
+                }
+                .amore-receipt .totals {
+                    margin-top: 2mm;
+                }
+                .amore-receipt .tendered-title {
+                    font-weight: bold;
+                    text-transform: uppercase;
+                    margin-bottom: 1mm;
+                }
+                .amore-receipt .free-lines {
+                    margin: 7mm 0 3mm;
+                    line-height: 1.35;
+                    text-transform: uppercase;
+                }
+                .amore-receipt .receipt-footer {
+                    margin-top: 2mm;
+                    line-height: 1.18;
+                    text-transform: none;
+                }
+                .amore-receipt .tagline {
+                    margin-top: 4mm;
+                    text-transform: uppercase;
+                }
+            </style>
+
+            <t t-foreach="docs" t-as="doc">
+                <t t-set="doc" t-value="doc.sudo()"/>
+                <t t-set="order" t-value="doc.invoice_origin and doc.env['sale.order'].sudo().search([('name', '=', doc.invoice_origin)], limit=1) or False"/>
+                <t t-set="is_in_house" t-value="order and order.in_house_payment"/>
+                <t t-set="currency" t-value="order.currency_id if is_in_house else doc.currency_id"/>
+                <t t-set="all_payments" t-value="doc.sudo()._get_reconciled_payments()"/>
+                <t t-set="deposit_payments" t-value="all_payments.filtered(lambda p: p.am_source == 'deposit')"/>
+                <t t-set="conversion_payments" t-value="all_payments.filtered(lambda p: p.am_source == 'package_conversion')"/>
+                <t t-set="normal_payments" t-value="all_payments.filtered(lambda p: p.am_source == 'normal')"/>
+                <t t-set="discount_lines" t-value="doc.sudo()._get_discount_lines()"/>
+                <t t-set="free_lines" t-value="doc.sudo().invoice_line_ids.filtered(lambda l: l.product_id and l.price_unit == 0)"/>
+                <t t-set="lines_subtotal" t-value="sum(order.order_line.filtered(lambda l: not l.display_type and 'downpayment' not in (l.name or '').lower() and l.price_subtotal &gt; 0).mapped('price_subtotal')) if is_in_house else sum(doc.sudo().invoice_line_ids.filtered(lambda r: r.product_id and r.price_unit &gt; 0 and r.price_subtotal &gt;= 0).mapped('price_subtotal'))"/>
+                <t t-set="fmt" t-value="lambda v: ('-$' + '{:,.2f}'.format(-v) if v &lt; 0 else '${:,.2f}'.format(v))"/>
+
+                <div class="page amore-receipt">
+                    <div class="company">
+                        <div>AMORE FITNESS PTE LTD</div>
+                        <div>
+                            <t t-if="doc.company_id.street"><t t-esc="doc.company_id.street"/></t>
+                            <t t-if="doc.company_id.street2"> <t t-esc="doc.company_id.street2"/></t>
+                        </div>
+                        <div t-if="doc.company_id.phone">TEL NO: <t t-esc="doc.company_id.phone"/></div>
+                        <div t-if="doc.company_id.vat">GST No. <t t-esc="doc.company_id.vat"/></div>
+                    </div>
+
+                    <div class="meta">
+                        <div class="meta-row">
+                            <span class="label">Membership ID:</span>
+                            <span class="value">
+                                <t t-esc="doc.partner_id.membership or ''"/>
+                                <t t-if="doc.partner_id.name">  <t t-esc="doc.partner_id.name"/></t>
+                            </span>
+                        </div>
+                        <div class="meta-row">
+                            <span class="label">Cashier ID:</span>
+                            <span class="value"><t t-esc="doc.create_uid.name or ''"/></span>
+                        </div>
+                        <div class="receipt-ref-block">
+                            <div>
+                                <t t-esc="doc.invoice_origin and '-'.join([doc.invoice_origin, doc.name]) or doc.name"/>
+                            </div>
+                            <div>
+                                <t t-esc="doc.invoice_date and doc.invoice_date.strftime('%A, %d %B %Y') or ''"/>
+                                <t t-esc="context_timestamp(datetime.datetime.now()).strftime('%H:%M:%S')"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dash"/>
+
+                    <table class="line-table" name="am_invoice_line_table">
+                        <tbody>
+                            <t t-if="is_in_house">
+                                <t t-foreach="order.order_line.filtered(lambda l: not l.display_type and 'downpayment' not in (l.name or '').lower() and l.price_subtotal &gt; 0)" t-as="line">
+                                    <tr>
+                                        <td class="qty">
+                                            <t t-esc="'%g' % line.product_uom_qty"/>
+                                        </td>
+                                        <td class="desc">
+                                            <div><t t-esc="line.name"/></div>
+                                            <div>Price : <t t-esc="fmt(line.price_unit)"/></div>
+                                        </td>
+                                        <td class="subline">
+                                            <span t-esc="fmt(line.price_subtotal)"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </t>
+                            <t t-else="">
+                                <t t-foreach="doc.sudo().invoice_line_ids.filtered(lambda r: r.product_id and r.price_unit &gt; 0 and r.price_subtotal &gt;= 0)" t-as="line">
+                                    <tr>
+                                        <td class="qty">
+                                            <t t-esc="'%g' % line.quantity"/>
+                                        </td>
+                                        <td class="desc">
+                                            <div><t t-esc="line.name"/></div>
+                                            <div>Price : <t t-esc="fmt(line.price_unit)"/></div>
+                                        </td>
+                                        <td class="subline">
+                                            <span t-esc="fmt(line.price_subtotal)"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </t>
+                        </tbody>
+                    </table>
+
+                    <div class="dash"/>
+
+                    <div class="totals">
+                        <div class="row">
+                            <span class="label">SubTotal:</span>
+                            <span class="value"/>
+                            <span class="amount">
+                                <span t-esc="fmt(lines_subtotal)"/>
+                            </span>
+                        </div>
+                        
+                        <div class="row">
+                            <span class="label">Bill Discount:</span>
+                            <span class="value"/>
+                            <span class="amount">
+                                <t t-if="discount_lines"><t t-esc="fmt(sum(discount_lines.mapped('price_subtotal')))"/></t>
+                            </span>
+                        </div>
+
+                        <div class="row">
+                            <span class="label">Nett Value:</span>
+                            <span class="value"/>
+                            <span class="amount">
+                                <span t-esc="fmt(order.amount_untaxed if is_in_house else doc.amount_untaxed)"/>
+                            </span>
+                        </div>
+                        <div class="row">
+                            <span class="label">9 % GST:</span>
+                            <span class="value"/>
+                            <span class="amount">
+                                <span t-esc="fmt(order.amount_tax if is_in_house else doc.amount_tax)"/>
+                            </span>
+                        </div>
+                        <div class="row">
+                            <span class="label">Total:</span>
+                            <span class="value"/>
+                            <span class="amount">
+                                <span t-esc="fmt(order.amount_total if is_in_house else doc.amount_total)"/>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="dash"/>
+
+                    <t t-if="conversion_payments">
+                        <div class="row">Conversion:
+                            <t t-foreach="conversion_payments" t-as="payment">
+                                    <span class="label">-</span>
+                                    <span class="value"/>
+                                    <span class="amount"><t t-esc="fmt(payment.amount)"/></span>
+                            </t>
+                        </div>
+                        <t t-if="is_in_house">
+                            <div class="row">
+                                <span class="label">Nett after conversion:</span>
+                                <span class="value"/>
+                                <span class="amount">
+                                    <t t-esc="fmt(order.amount_total - sum(conversion_payments.mapped('amount')))"/>
+                                </span>
+                            </div>
+                            <div class="dash"/>
+                        </t>
+                    </t>
+
+                    <t t-if="is_in_house">
+                        <div>In-house payment plan</div>
+                    </t>
+
+                    <div class="row">
+                        <span class="label">Amount payable for this invoice:</span>
+                        <span class="value"/>
+                        <span class="amount">
+                            <t t-esc="fmt(doc.amount_payable_this_invoice)"/>
+                        </span>
+                    </div>
+                    <div class="dash"/>
+
+                    <div>Deposit:</div>
+                    <t t-foreach="deposit_payments" t-as="payment">
+                        <div class="row">
+                            <span class="label">-</span>
+                            <span class="value"/>
+                            <span class="amount"><t t-esc="fmt(payment.amount)"/></span>
+                        </div>
+                    </t>
+
+                    <div>Tendered:</div>
+                    <t t-if="normal_payments">
+                        <t t-foreach="normal_payments" t-as="payment">
+                            <div class="row">
+                                <span class="label"><t t-esc="payment.journal_id.name"/></span>
+                                <span class="value"/>
+                                <span class="amount"><t t-esc="fmt(payment.amount)"/></span>
+                            </div>
+                        </t>
+                    </t>
+                    <div style="margin-top: 3mm;"/>
+                    <div class="row">
+                        <span class="label">GST Collected For this Bill:</span>
+                        <span class="value"/>
+                        <span class="amount">
+                            <span t-esc="fmt(doc.tax_collected_this_invoice)"/>
+                        </span>
+                    </div>
+                    <t t-set="remaining_amount" t-value="order.invoice_remaining_amount if order else 0.0"/>
+                    <div t-if="remaining_amount" class="row">
+                        <span class="label">Remaining Amount:</span>
+                        <span class="value"/>
+                        <span class="amount">
+                            <span t-esc="fmt(remaining_amount)"/>
+                        </span>
+                    </div>
+                    <t t-if="free_lines">
+                        <div class="free-lines">
+                            <t t-foreach="free_lines" t-as="line">
+                                <div>
+                                    <t t-if="line.product_id.detailed_type == 'service'">FREEBIES :</t>
+                                    <t t-else="">FREEBIES :</t>
+                                    <t t-esc="line.product_id.name"/>
+                                </div>
+                            </t>
+                        </div>
+                    </t>
+
+<!--                    <t t-set="sale_orders" t-value="doc.invoice_line_ids.sale_line_ids.order_id"/>-->
+<!--                    <t t-if="sale_orders">-->
+<!--                        <div class="receipt-footer" style="margin-top: 3mm;">-->
+<!--                            <div class="tendered-title">Terms &amp; Conditions :</div>-->
+<!--                            <t t-foreach="sale_orders" t-as="so">-->
+<!--                                <div t-if="so.note" style="margin-top: 1mm;">-->
+<!--                                    <t t-esc="so.note"/>-->
+<!--                                </div>-->
+<!--                            </t>-->
+<!--                        </div>-->
+<!--                    </t>-->
+
+                    <div class="dash"/>
+
+                    <div class="receipt-footer">
+                        <div class="row">
+                            <span class="label">BALANCE REWARDS POINTS:</span>
+                            <span class="value"/>
+                            <span class="amount"><t t-esc="doc.partner_id.loyalty_point or 0"/></span>
+                        </div>
+                        <t t-set="receipt_terms" t-value="(env['ir.config_parameter'].sudo().get_param('amore_print.receipt_terms') or '').strip()"/>
+                        <div t-if="doc.sudo().narration" style="margin-top: 2mm;">
+                            <t t-esc="doc.sudo().narration"/>
+                        </div>
+                        <div t-elif="receipt_terms" style="margin-top: 2mm; white-space: pre-line;">
+                            <t t-esc="receipt_terms"/>
+                        </div>
+                        <div t-else="" style="margin-top: 2mm;">
+                            All Products Once Sold Are Not Refundable or Exchangeable.
+                            All Fees Paid Are Non-Refundable And Memberships Are Non-Transferable.
+                        </div>
+                        <t t-set="specific_notes" t-value="env['specific.receipt.note'].sudo().search([('company_id', '=', doc.company_id.id), ('division', '=', False)], order='sequence, id')"/>
+                        <t t-if="specific_notes">
+                            <div style="margin-top: 2mm; white-space: pre-line;">
+                                <t t-foreach="specific_notes" t-as="sn">
+                                    <div><t t-esc="(sn.note or '').strip()"/></div>
+                                </t>
+                            </div>
+                        </t>
+                        <t t-if="doc.has_wellness">
+                            <t t-set="wellness_notes" t-value="env['specific.receipt.note'].sudo().search([('company_id', '=', doc.company_id.id), ('division', '=', 'wellness')], order='sequence, id')"/>
+                            <t t-if="wellness_notes">
+                                <div style="margin-top: 2mm; white-space: pre-line;">
+                                    <t t-foreach="wellness_notes" t-as="sn">
+                                        <div><t t-esc="(sn.note or '').strip()"/></div>
+                                    </t>
+                                </div>
+                            </t>
+                        </t>
+                        <t t-if="doc.has_fitness">
+                            <t t-set="fitness_notes" t-value="env['specific.receipt.note'].sudo().search([('company_id', '=', doc.company_id.id), ('division', '=', 'fitness')], order='sequence, id')"/>
+                            <t t-if="fitness_notes">
+                                <div style="margin-top: 2mm; white-space: pre-line;">
+                                    <t t-foreach="fitness_notes" t-as="sn">
+                                        <div><t t-esc="(sn.note or '').strip()"/></div>
+                                    </t>
+                                </div>
+                            </t>
+                        </t>
+                        <t t-if="doc.has_pt">
+                            <t t-set="pt_notes" t-value="env['specific.receipt.note'].sudo().search([('company_id', '=', doc.company_id.id), ('division', '=', 'pt')], order='sequence, id')"/>
+                            <t t-if="pt_notes">
+                                <div style="margin-top: 2mm; white-space: pre-line;">
+                                    <t t-foreach="pt_notes" t-as="sn">
+                                        <div><t t-esc="(sn.note or '').strip()"/></div>
+                                    </t>
+                                </div>
+                            </t>
+                        </t>
+                        <div class="tagline">I AM AMORE, I AM MORE</div>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

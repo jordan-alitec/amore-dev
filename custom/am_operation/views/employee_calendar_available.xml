@@ -1,0 +1,65 @@
+<odoo>
+
+    <record id="employee_calendar_available_view_form" model="ir.ui.view">
+        <field name="name">employee_calendar_available_view_form</field>
+        <field name="model">employee.calendar.available</field>
+        <field name="arch" type="xml">
+            <form string="Employee Availability Calendar">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="employee_id"/>
+                        </group>
+
+                        <group>
+                            <field name="available_datetime_start"/>
+                            <field name="available_datetime_end"/>
+                        </group>
+
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="employee_calendar_available_view_tree" model="ir.ui.view">
+        <field name="name">employee_calendar_available_view_tree</field>
+        <field name="model">employee.calendar.available</field>
+        <field name="arch" type="xml">
+            <tree string="Employee Availability Calendar">
+            <header>
+                <button name="action_deduplicate_all_availability" string="Deduplicate All" type="object" class="btn-primary"/>
+            </header>
+                <field name="employee_id"/>
+                <field name="available_datetime_start"/>
+                <field name="available_datetime_end"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="employee_calendar_available_view_calendar" model="ir.ui.view">
+        <field name="name">employee_calendar_available_view_calendar</field>
+        <field name="model">employee.calendar.available</field>
+        <field name="arch" type="xml">
+            <calendar string="Employee Availability Calendar"
+                      date_start="available_datetime_start"
+                      date_stop="available_datetime_end"
+                      color="employee_id"
+                      mode="week">
+                <field name="employee_id"/>
+                <field name="off_day"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="employee_calendar_available_action" model="ir.actions.act_window">
+        <field name="name">Availability Calendar</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">employee.calendar.available</field>
+        <field name="view_mode">calendar,tree,form</field>
+    </record>
+
+    <menuitem id="menu_employee_calendar_available" parent="hr.menu_hr_root"
+              action="employee_calendar_available_action" sequence="5"/>
+
+</odoo>

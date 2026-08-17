@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="am_fitness.menu_extension" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [
+            ref('am_master.group_branch_manager'),
+            ref('am_master.group_area_manager'),
+            ref('am_master.group_admin'),
+        ])]"/>
+    </record>
+</odoo>

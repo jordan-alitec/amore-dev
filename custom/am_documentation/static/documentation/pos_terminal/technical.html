@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Technical</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 900px; margin: 40px auto; padding: 0 24px; color: #1a1a1a; line-height: 1.6; }
+  h1 { border-bottom: 2px solid #e5e7eb; padding-bottom: 12px; }
+  h2 { border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; margin-top: 2em; }
+  h3 { margin-top: 1.5em; }
+  code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+  pre { background: #f3f4f6; padding: 16px; border-radius: 6px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+  th, td { border: 1px solid #d1d5db; padding: 8px 12px; text-align: left; }
+  th { background: #f9fafb; font-weight: 600; }
+  blockquote { border-left: 4px solid #6366f1; margin: 1em 0; padding: 8px 16px; background: #f5f3ff; color: #4b5563; }
+  hr { border: none; border-top: 1px solid #e5e7eb; margin: 2em 0; }
+  a { color: #4f46e5; }
+</style>
+</head>
+<body>
+<h1 id="am_pos_terminal-technical-documentation">am_pos_terminal — Technical Documentation</h1>
+<h2 id="change-log">Change Log</h2>
+<ul>
+<li><strong>2026-04-22</strong>: Added per-user terminal allow-list support via <code>res.users.allowed_pos_terminal_ids</code>, enforced in terminal check-in/sync/session switcher payload and terminal-required create flows.</li>
+</ul>
+<h2 id="module-info">Module Info</h2>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Technical Name</strong></td>
+<td><code>am_pos_terminal</code></td>
+</tr>
+<tr>
+<td><strong>Version</strong></td>
+<td>16.0.1.0.0</td>
+</tr>
+<tr>
+<td><strong>Author</strong></td>
+<td>ALITEC PTE. LTD.</td>
+</tr>
+<tr>
+<td><strong>License</strong></td>
+<td>LGPL-3</td>
+</tr>
+<tr>
+<td><strong>Category</strong></td>
+<td>Alitec</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Dependencies:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>web</code></td>
+<td>Backend assets, systray, session</td>
+</tr>
+<tr>
+<td><code>am_master</code></td>
+<td>Configuration menu parent</td>
+</tr>
+<tr>
+<td><code>sale_management</code></td>
+<td><code>sale.order</code> extension</td>
+</tr>
+<tr>
+<td><code>account</code></td>
+<td><code>account.move</code>, <code>account.payment</code> extensions</td>
+</tr>
+<tr>
+<td><code>am_sale_ui</code></td>
+<td>POS sale form view inheritance (<code>terminal_id</code> on <code>view_sale_order_pos_form</code>)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Related (optional integration):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>am_mobile_api</code></td>
+<td>Settings field <strong>Mobile API Default Terminal</strong> and controller context for API-created sales/payments</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="purpose">Purpose</h2>
+<p><code>am_pos_terminal</code> introduces a <strong>session-wide POS terminal context</strong>, similar in spirit to the company switcher. Internal users pick a terminal from the backend systray; that choice is stored on <code>res.users</code> and exposed through Odoo’s user context as <code>pos_terminal_id</code>. Sale orders, customer invoices/credit notes, and payments created in the UI receive a readonly <strong><code>terminal_id</code></strong> field populated from that context.</p>
+<hr />
+<h2 id="architecture-overview">Architecture Overview</h2>
+<ol>
+<li><strong>Master data</strong> — <code>am.pos.terminal</code> records define terminals (name, optional company, visibility, color, sequence).</li>
+<li><strong>User preference &amp; restriction</strong> — <code>res.users.context_pos_terminal_id</code> maps to context key <code>pos_terminal_id</code>, and optional <code>res.users.allowed_pos_terminal_ids</code> restricts which terminals the user can sign in to.</li>
+<li><strong>Session / Web client</strong> — <code>ir.http.session_info()</code> enriches the payload with <code>pos_terminal_switcher</code> (current id, ordered terminal list for the dropdown, colors).</li>
+<li><strong>Sanitization</strong> — On each <code>session_info</code> call, <code>_sync_context_pos_terminal()</code> clears an invalid selection (wrong company / not visible) and <strong>auto-selects</strong> the first terminal allowed in the current environment when none is set.</li>
+<li><strong>Documents</strong> — <code>sale.order</code>, <code>account.move</code> (out_invoice / out_refund only), and <code>account.payment</code> set <code>terminal_id</code> on create when context supplies a valid terminal.</li>
+</ol>
+<hr />
+<h2 id="models">Models</h2>
+<h3 id="amposterminal-modelspos_terminalpy"><code>am.pos.terminal</code> — <code>models/pos_terminal.py</code></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td><code>Char</code></td>
+<td>Required, translatable</td>
+</tr>
+<tr>
+<td><code>active</code></td>
+<td><code>Boolean</code></td>
+<td>Default True</td>
+</tr>
+<tr>
+<td><code>company_id</code></td>
+<td><code>Many2one</code> → <code>res.company</code></td>
+<td><strong>Optional</strong>. Empty = terminal available in every company; if set, scoped to that company</td>
+</tr>
+<tr>
+<td><code>show_in_odoo</code></td>
+<td><code>Boolean</code></td>
+<td>Default True. If False, terminal is hidden from the backend switcher (can still be used elsewhere, e.g. API default)</td>
+</tr>
+<tr>
+<td><code>color</code></td>
+<td><code>Char</code></td>
+<td>Navbar accent color (CSS value), default theme-dependent</td>
+</tr>
+<tr>
+<td><code>sequence</code></td>
+<td><code>Integer</code></td>
+<td>Display order, default 10</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Model order:</strong> <code>_order = 'sequence, name'</code></p>
+<h4 id="helpers">Helpers</h4>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>_am_active_company_ids()</code></td>
+<td>Resolves “active” companies: <code>cids</code> cookie ∩ user’s companies, else <code>allowed_company_ids</code> / <code>env.companies</code> / <code>env.company</code></td>
+</tr>
+<tr>
+<td><code>_am_terminal_domain_current_env()</code></td>
+<td>Domain for terminals visible in the switcher: active, <code>show_in_odoo</code>, and either global (<code>company_id</code> empty) or company in active set</td>
+</tr>
+<tr>
+<td><code>_am_require_context_terminal_id()</code></td>
+<td>Returns <code>pos_terminal_id</code> from context; if missing and <code>from_am_mobile_api</code> is set, falls back to <code>ir.config_parameter</code> <code>am_mobile_api.mobile_api_terminal_id</code>; raises <strong>UserError</strong> if missing/invalid, and also enforces <code>allowed_pos_terminal_ids</code> when configured</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="resusers-modelsres_userspy"><code>res.users</code> — <code>models/res_users.py</code></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>allowed_pos_terminal_ids</code></td>
+<td><code>Many2many</code> → <code>am.pos.terminal</code></td>
+<td>Optional allow-list for check-in. Empty means no extra restriction (all visible terminals allowed)</td>
+</tr>
+<tr>
+<td><code>context_pos_terminal_id</code></td>
+<td><code>Many2one</code> → <code>am.pos.terminal</code></td>
+<td>Domain restricts to active + <code>show_in_odoo</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Constraints:</strong> Selected terminal must be shown in Odoo, belong to a user company when <code>company_id</code> is set, belong to the <strong>currently active</strong> company set when applicable, and be part of <code>allowed_pos_terminal_ids</code> when that list is configured.</p>
+<p><strong><code>_am_allowed_terminal_domain_current_env()</code>:</strong> Returns switchable terminals for the current request by combining:</p>
+<ul>
+<li>base terminal visibility domain (<code>active</code>, <code>show_in_odoo</code>, active companies), and</li>
+<li>user allow-list filter (<code>id in allowed_pos_terminal_ids</code>) when set.</li>
+</ul>
+<p><strong><code>_sync_context_pos_terminal()</code>:</strong> If current terminal is not in <code>_am_allowed_terminal_domain_current_env()</code>, it is cleared; then the <strong>first</strong> terminal from that domain (<code>order='sequence, name'</code>) is assigned if any exist.</p>
+<hr />
+<h3 id="irhttp-modelsir_httppy"><code>ir.http</code> — <code>models/ir_http.py</code></h3>
+<p>Extends <code>session_info()</code>:</p>
+<ul>
+<li>Calls <code>_sync_context_pos_terminal()</code> for internal users before building session data.</li>
+<li>Adds <strong><code>pos_terminal_switcher</code></strong> to the session dict:</li>
+<li><code>current_id</code>: from <code>user_context['pos_terminal_id']</code></li>
+<li><code>terminals</code>: list of <code>{ id, name, sequence, color, company_id }</code>, search <code>order='sequence, name'</code>, limit 200</li>
+</ul>
+<p>Terminal list generation uses <code>user._am_allowed_terminal_domain_current_env()</code>, so the systray only receives terminals the user is allowed to check in to.</p>
+<hr />
+<h3 id="saleorder-modelssale_orderpy"><code>sale.order</code> — <code>models/sale_order.py</code></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>terminal_id</code></td>
+<td><code>Many2one</code> → <code>am.pos.terminal</code>, readonly, not copied</td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>create</code>:</strong> If <code>terminal_id</code> not in vals, sets it from <code>am.pos.terminal._am_require_context_terminal_id()</code>.</p>
+<p><strong><code>_prepare_invoice</code>:</strong> Passes <code>terminal_id</code> to the invoice vals when present.</p>
+<hr />
+<h3 id="accountmove-modelsaccount_movepy"><code>account.move</code> — <code>models/account_move.py</code></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>terminal_id</code></td>
+<td>Readonly, not copied</td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>create</code>:</strong> For <code>out_invoice</code> / <code>out_refund</code> only, fills <code>terminal_id</code> from <code>_am_require_context_terminal_id()</code> unless already set or <code>skip_am_pos_terminal_check</code> is in context.</p>
+<hr />
+<h3 id="accountpayment-modelsaccount_paymentpy"><code>account.payment</code> — <code>models/account_payment.py</code></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>terminal_id</code></td>
+<td>Readonly, not copied</td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>create</code>:</strong> Sets <code>terminal_id</code> from context when missing.</p>
+<hr />
+<h2 id="mobile-api-am_mobile_api">Mobile API (<code>am_mobile_api</code>)</h2>
+<p>Not part of <code>am_pos_terminal</code>, but dependent on it:</p>
+<ul>
+<li><strong>Settings:</strong> <code>res.config.settings.mobile_api_terminal_id</code> → <code>ir.config_parameter</code> <code>am_mobile_api.mobile_api_terminal_id</code>. Domain: <strong>global terminals only</strong> (<code>company_id</code> unset).</li>
+<li><strong>Controllers:</strong> API flows use context <code>from_am_mobile_api=True</code> and may set <code>pos_terminal_id</code> from that parameter so <code>_am_require_context_terminal_id()</code> resolves without a browser session.</li>
+</ul>
+<hr />
+<h2 id="security">Security</h2>
+<table>
+<thead>
+<tr>
+<th>Asset</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>security/ir.model.access.csv</code></td>
+<td>Users: read <code>am.pos.terminal</code>; Settings: full access</td>
+</tr>
+<tr>
+<td><code>security/pos_terminal_rules.xml</code></td>
+<td>Record rule: user sees terminals with no company <strong>or</strong> company in <code>company_ids</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="frontend">Frontend</h2>
+<table>
+<thead>
+<tr>
+<th>Asset</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>static/src/js/pos_terminal_systray.js</code></td>
+<td>Systray dropdown: writes <code>context_pos_terminal_id</code>, reloads; filters by active companies; sorts by sequence/name; applies navbar color</td>
+</tr>
+<tr>
+<td><code>static/src/xml/pos_terminal_systray.xml</code></td>
+<td>OWL template</td>
+</tr>
+<tr>
+<td><code>static/src/scss/pos_terminal_systray.scss</code></td>
+<td>Toggler styling</td>
+</tr>
+</tbody>
+</table>
+<p>Registry: <code>systray</code> item <code>am_pos_terminal.Switcher</code>.</p>
+<hr />
+<h2 id="views">Views</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>views/am_pos_terminal_views.xml</code></td>
+<td>Tree/form + menu under <code>am_master.menu_config_general</code> (<strong>POS Terminals</strong>), <code>groups="base.group_system"</code></td>
+</tr>
+<tr>
+<td><code>views/res_users_views.xml</code></td>
+<td>User form inheritance: adds <code>allowed_pos_terminal_ids</code> for admin configuration</td>
+</tr>
+<tr>
+<td><code>views/sale_order_views.xml</code></td>
+<td>Standard sale form: <code>terminal_id</code></td>
+</tr>
+<tr>
+<td><code>views/am_sale_ui_sale_order_views.xml</code></td>
+<td>POS sale form (<code>am_sale_ui.view_sale_order_pos_form</code>): <code>terminal_id</code></td>
+</tr>
+<tr>
+<td><code>views/account_move_views.xml</code></td>
+<td>Invoice form: <code>terminal_id</code> (customer inv/refund)</td>
+</tr>
+<tr>
+<td><code>views/account_payment_views.xml</code></td>
+<td>Payment form: <code>terminal_id</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="testing">Testing</h2>
+<p>Tests live under <code>am_pos_terminal/tests/</code> (e.g. sync behavior, domain, <code>context_get</code> exposure of <code>pos_terminal_id</code>, and allowed-terminal enforcement).</p>
+<hr />
+<h2 id="operational-notes">Operational Notes</h2>
+<ul>
+<li>Users must have a valid terminal in context before creating sales documents from the UI, or they see the configured <strong>UserError</strong> message.</li>
+<li>If <code>allowed_pos_terminal_ids</code> is configured for a user, check-in and terminal-dependent create flows are restricted to that allow-list.</li>
+<li>Changing terminal <strong>sequence</strong> in configuration affects dropdown order after reload (session lists are built in <code>session_info</code>).</li>
+<li>To bypass terminal injection on specific <code>account.move</code> creates, use context <code>skip_am_pos_terminal_check</code> (use sparingly).</li>
+</ul>
+</body>
+</html>

@@ -1,0 +1,35 @@
+/* Match service.booking calendar status colors (am_operation/models/booking.py COLOR) */
+.o_service_booking_state_list .o_field_badge .text-bg-success {
+    background-color: #bddab3 !important;
+    color: #212529 !important;
+}
+
+.o_service_booking_state_list .o_field_badge .text-bg-info {
+    background-color: #95abf0 !important;
+    color: #212529 !important;
+}
+
+.o_service_booking_state_list .o_field_badge .text-bg-warning {
+    background-color: #e6db17 !important;
+    color: #212529 !important;
+}
+
+.o_service_booking_state_list .o_field_badge .text-bg-danger {
+    background-color: #f98f90 !important;
+    color: #212529 !important;
+}
+
+.o_service_booking_state_list .o_field_badge .text-bg-primary {
+    background-color: #dea520 !important;
+    color: #212529 !important;
+}
+
+.o_service_booking_state_list .o_field_badge .text-bg-bf {
+    background-color: #e07ecd !important;
+    color: #212529 !important;
+}
+
+.o_service_booking_state_list .o_field_badge .text-bg-muted {
+    background-color: #deb887 !important;
+    color: #212529 !important;
+}

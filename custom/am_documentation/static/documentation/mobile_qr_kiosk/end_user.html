@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>End User</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 900px; margin: 40px auto; padding: 0 24px; color: #1a1a1a; line-height: 1.6; }
+  h1 { border-bottom: 2px solid #e5e7eb; padding-bottom: 12px; }
+  h2 { border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; margin-top: 2em; }
+  h3 { margin-top: 1.5em; }
+  code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+  pre { background: #f3f4f6; padding: 16px; border-radius: 6px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+  th, td { border: 1px solid #d1d5db; padding: 8px 12px; text-align: left; }
+  th { background: #f9fafb; font-weight: 600; }
+  blockquote { border-left: 4px solid #6366f1; margin: 1em 0; padding: 8px 16px; background: #f5f3ff; color: #4b5563; }
+  hr { border: none; border-top: 1px solid #e5e7eb; margin: 2em 0; }
+  a { color: #4f46e5; }
+</style>
+</head>
+<body>
+<h1 id="mobile-qr-kiosk-end-user-guide">Mobile QR Kiosk - End User Guide</h1>
+<h2 id="what-this-feature-does">What this feature does</h2>
+<p>This feature lets members check in by scanning a QR code at the kiosk.</p>
+<ul>
+<li>The mobile app requests a short QR token from the server.</li>
+<li>The QR code contains only a short token string.</li>
+<li>The kiosk scans the token and validates it from server-side Redis data.</li>
+</ul>
+<p>This makes QR scanning faster and more reliable.</p>
+<h2 id="normal-user-flow">Normal user flow</h2>
+<ol>
+<li>Member opens mobile app and taps to generate QR.</li>
+<li>App receives a short token and displays QR.</li>
+<li>Member scans QR at kiosk.</li>
+<li>Kiosk validates token and completes check-in.</li>
+</ol>
+<h2 id="important-behavior">Important behavior</h2>
+<ul>
+<li>QR token is short-lived (expires quickly).</li>
+<li>If member generates QR repeatedly within a short time, system may return the same active token.</li>
+<li>Token is one-time use when scanned by kiosk.</li>
+<li>If token is expired or already consumed, member must generate a new QR.</li>
+</ul>
+<h2 id="why-member-may-see-same-qr-token">Why member may see same QR token</h2>
+<p>This is expected for anti-spam and performance:</p>
+<ul>
+<li>If the member already has a valid unexpired token, backend returns that same token.</li>
+<li>This avoids creating many duplicate tokens in a short period.</li>
+</ul>
+<h2 id="common-issues-and-what-to-do">Common issues and what to do</h2>
+<h3 id="1-qr-code-has-expired">1) "QR code has expired"</h3>
+<ul>
+<li>Generate a new QR in mobile app and scan again immediately.</li>
+</ul>
+<h3 id="2-invalid-or-expired-token">2) "Invalid or expired token"</h3>
+<ul>
+<li>Token may have been used already or expired.</li>
+<li>Refresh and generate a new QR.</li>
+</ul>
+<h3 id="3-scan-is-successful-on-some-devices-but-not-others">3) Scan is successful on some devices but not others</h3>
+<ul>
+<li>Ensure enough screen brightness on mobile device showing QR.</li>
+<li>Hold device steady and center QR in kiosk camera frame.</li>
+<li>For iPad, use back camera where possible for better focus.</li>
+</ul>
+<h3 id="4-repeated-generation-requests">4) Repeated generation requests</h3>
+<ul>
+<li>System may intentionally return the same active token for the same member.</li>
+<li>This is normal and helps prevent spam requests.</li>
+</ul>
+<h2 id="operational-notes-for-support-team">Operational notes (for support team)</h2>
+<ul>
+<li>Redis stores short-lived token records and member token index records.</li>
+<li>Records are auto-expired by TTL.</li>
+<li>Settings (Redis host/port/db/password and default TTL) are configurable in Odoo.</li>
+</ul>
+</body>
+</html>

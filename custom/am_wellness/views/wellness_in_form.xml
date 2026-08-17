@@ -1,0 +1,95 @@
+<odoo>
+
+    <record id="wellness_in_form_view_form" model="ir.ui.view">
+        <field name="name">wellness_in_form_view_form</field>
+        <field name="model">wellness.in.form</field>
+        <field name="arch" type="xml">
+            <form string="Wellness In Form">
+                <header>
+                    <field name="state" widget="statusbar"/>
+                </header>
+
+
+                <span>In compliance with Singapore Police Licensing and Regulatory Department, please assist us by taking a moment to answer the questions below</span>
+                <br/>
+                <span>Do you have any of the following that may affect your SPA treatment today ?</span>
+                <br/>
+                <br/>
+
+                <group>
+                    <group>
+                        <field name="partner_id"/>
+                        <field name="service_booking_id" readonly="1"/>
+                        <field name="check_in_datetime"/>
+                        <field name="check_out_datetime"/>
+                    </group>
+                    <group>
+                        <field name="nric"/>
+                        <field name="nationality"/>
+                        <field name="citizenship_country_id" attrs="{'invisible': [('nationality', '=', 'Singaporean')]}"/>
+<!--                        <field name="country_name" attrs="{'invisible': [('nationality', '=', 'Singaporean')]}"/>-->
+                    </group>
+                </group>
+
+                <group>
+                    <field name="injury_pregnant"/>
+                    <field name="injury_pregnant_details" attrs="{'invisible': [('injury_pregnant', '=', False)]}"/>
+                </group>
+                <group>
+                    <field name="allergies_skin_disease"/>
+                    <field name="allergies_skin_disease_details" attrs="{'invisible': [('allergies_skin_disease', '=', False)]}"/>
+                </group>
+                <group>
+                    <field name="heart_disease"/>
+                    <field name="heart_disease_details" attrs="{'invisible': [('heart_disease', '=', False)]}"/>
+                </group>
+                <group>
+                    <field name="diabetes"/>
+                    <field name="diabetes_details" attrs="{'invisible': [('diabetes', '=', False)]}"/>
+                </group>
+                <group>
+                    <field name="high_blood_pressure"/>
+                    <field name="high_blood_pressure_details" attrs="{'invisible': [('high_blood_pressure', '=', False)]}"/>
+                </group>
+                <group>
+                    <field name="running_nose_cough_asthma"/>
+                    <field name="running_nose_cough_asthma_details" attrs="{'invisible': [('running_nose_cough_asthma', '=', False)]}"/>
+                </group>
+                <group>
+                    <field name="visited_last_14_days"/>
+                    <field name="last_visited_country_id" attrs="{'invisible': [('visited_last_14_days', '=', False)]}"/>
+                </group>
+
+            </form>
+        </field>
+    </record>
+
+    <record id="wellness_in_fom_view_list" model="ir.ui.view">
+        <field name="name">wellness_in_fom_view_list</field>
+        <field name="model">wellness.in.form</field>
+        <field name="arch" type="xml">
+            <tree string="Check-in list">
+                <field name="check_in_datetime"/>
+                <field name="check_out_datetime"/>
+                <field name="partner_id"/>
+                <field name="nric"/>
+                <field name="nationality"/>
+                <field name="has_detail"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="wellness_in_form_action" model="ir.actions.act_window">
+        <field name="name">Check In Form</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">wellness.in.form</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+
+    <menuitem id="menu_wellnessin_form" parent="menu_wellness_root"
+              action="wellness_in_form_action"
+              sequence="50"/>
+
+</odoo>

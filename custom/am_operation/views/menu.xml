@@ -1,0 +1,8 @@
+<odoo>
+
+<!--    <menuitem id="menu_operation_root" name="Booking" groups="am_operation.group_sales" sequence="10"/>-->
+<!--              sequence="40"/>-->
+
+    <menuitem id="sale.sale_menu_root" name="Sales" groups="am_operation.group_sales"/>
+
+</odoo>

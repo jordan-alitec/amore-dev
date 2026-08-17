@@ -1,0 +1,45 @@
+<odoo>
+
+    <record id="penalty_package_usage_view_form" model="ir.ui.view">
+        <field name="name">penalty_package_usage_view_form</field>
+        <field name="model">package.usage</field>
+        <field name="inherit_id" ref="am_operation.package_usage_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='combo_package_id']" position="after">
+                <field name="is_fitness"/>
+            </xpath>
+
+            <xpath expr="//field[@name='product_activity_id']" position="after">
+                <field name="fitness_usage_source" readonly="1"/>
+            </xpath>
+
+            <xpath expr="//field[@name='amount']" position="after">
+                <field name="penalty_day" attrs="{'invisible':[('is_fitness', '=', False)]}"/>
+            </xpath>
+
+        </field>
+    </record>
+
+    <record id="package_usage_view_tree_fitness_source" model="ir.ui.view">
+        <field name="name">package.usage.view.tree.fitness.source</field>
+        <field name="model">package.usage</field>
+        <field name="inherit_id" ref="am_operation.package_usage_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='product_activity_id']" position="after">
+                <field name="fitness_usage_source" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="package_usage_view_tree2_fitness_source" model="ir.ui.view">
+        <field name="name">package.usage.view.tree2.fitness.source</field>
+        <field name="model">package.usage</field>
+        <field name="inherit_id" ref="am_operation.package_usage_view_tree2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='product_activity_id']" position="after">
+                <field name="fitness_usage_source" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

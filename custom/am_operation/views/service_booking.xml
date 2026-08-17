@@ -1,0 +1,167 @@
+<odoo>
+
+        <record id="service_booking_view_tree" model="ir.ui.view">
+            <field name="name">service_booking_view_tree</field>
+            <field name="model">service.booking</field>
+            <field name="arch" type="xml">
+                <tree string="Service Booking" editable="bottom" create="false" edit="false">
+                    <header>
+                        <button name="button_check_out" type="object" string="Check Out" class="btn-primary"/>
+                    </header>
+                    <field name="membership"/>
+                    <field name="partner_id"/>
+                    <field name="booking_date" readonly="0"/>
+                    <field name="start_time_display"/>
+                    <field name="end_time_display"/>
+                    <field name="datetime_start" invisible="1"/>
+                    <field name="datetime_end" invisible="1"/>
+                    <field name="consultant_id"/>
+                    <field name="follow_up_id"/>
+<!--                    <button name="action_edit" type="object" string="Edit"/>-->
+                    <button name="button_confirm" type="object" string="Confirm" states="pending"/>
+                    <field name="state"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="service_booking_view_tree2" model="ir.ui.view">
+            <field name="name">service_booking_view_tree2</field>
+            <field name="model">service.booking</field>
+            <field name="arch" type="xml">
+                <tree string="Service Booking" editable="bottom" create="false" edit="false">
+                    <field name="booking_date" readonly="0"/>
+                    <field name="start_time_display"/>
+                    <field name="end_time_display"/>
+                    <field name="datetime_start" invisible="1"/>
+                    <field name="datetime_end" invisible="1"/>
+                    <field name="consultant_id"/>
+                    <field name="follow_up_id"/>
+                    <field name="state"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="service_booking_view_form" model="ir.ui.view">
+            <field name="name">service_booking_view_form</field>
+            <field name="model">service.booking</field>
+            <field name="arch" type="xml">
+                <form string="Service Booking" create="false" edit="false">
+                    <header>
+                        <button name="button_new" type="object" string="Reset" class="btn-primary" states="waiting_list,confirmed,cancelled,forfeited"/>
+                        <button name="button_waiting_list" type="object" string="Waiting List" class="btn-primary" states="pending"/>
+                        <button name="button_confirm" type="object" string="Confirm" class="btn-primary" states="pending,waiting_list"/>
+<!--                        <button name="button_done" type="object" string="Done" class="btn-primary" states="confirmed"/>-->
+                        <button name="button_cancel" type="object" string="CANCEL" class="btn-danger" states="confirmed,pending,waiting_list"/>
+                        <button name="button_absent" type="object" string="ABSENT" class="btn-danger" states="confirmed"/>
+                        <button name="button_checked_in" type="object" string="Checked In" class="btn-primary" states="confirmed"/>
+                        <button name="button_check_out" type="object" string="CHECK OUT" class="btn-danger" states="checked_in"/>
+                        <button name="button_rollback_checkin" type="object" string="ROLL BACK" class="btn-warning" states="checked_in"/>
+                        <field name="state" widget="statusbar"
+                               statusbar_visible="confirmed,checked_in,checked_out"/>
+                    </header>
+                    <sheet>
+
+                        <div class="oe_button_box" name="button_box">
+                        </div>
+
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" readonly="1"/>
+                            </h1>
+                        </div>
+
+                        <group>
+                            <group>
+                                <field name="partner_id"/>
+                                <field name="membership"/>
+                                <field name="mobile"/>
+                                <field name="sms_only"/>
+                                <field name="consultant_id"/>
+                                <field name="follow_up_id"/>
+                            </group>
+
+                            <group>
+                                <field name="datetime_start" invisible="1"/>
+                                <field name="datetime_end" invisible="1"/>
+                                <field name="booking_date"/>
+                                <field name="start_time_display" readonly="1"/>
+                                <field name="end_time_display" readonly="1"/>
+                                <field name="company_id"/>
+                                <field name="category_id"/>
+                            </group>
+
+                        </group>
+
+                        <notebook/>
+                    </sheet>
+
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+
+                </form>
+            </field>
+        </record>
+
+        <record id="service_booking_view_calendar" model="ir.ui.view">
+            <field name="name">service_booking_view_calendar</field>
+            <field name="model">service.booking</field>
+            <field name="arch" type="xml">
+                <calendar js_class="service_calendar" string="Service Booking" mode="day" 
+                          date_start="datetime_start" date_stop="datetime_end" 
+                          quick_add="False" event_open_popup="True" color="color">
+                    <field name="color" invisible="1"/>
+                    <field name="partner_id"/>
+                    <field name="state"/>
+                    <field name="datetime_start"/>
+                    <field name="datetime_end"/>
+                </calendar>
+            </field>
+        </record>
+
+        <record id="service_booking_view_search" model="ir.ui.view">
+            <field name="name">service_booking_view_search</field>
+            <field name="model">service.booking</field>
+            <field name="arch" type="xml">
+                <search string="Search Booking">
+                    <field name="booking_date" string="Date"/>
+                    <field name="partner_id" string="Member" filter_domain="['|', ('partner_id.name', 'ilike', self), ('partner_id.membership', 'ilike', self)]"/>
+                    <separator/>
+                    <filter name="confirmed" string="Confirmed" domain="[('state', '=', 'confirmed')]"/>
+                    <filter name="waiting_list" string="Waiting List" domain="[('state', '=', 'waiting_list')]"/>
+                    <filter string="Today" name="booking_today" domain="[('booking_date', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                    <filter string="Current" name="booking_current" domain="[('booking_date', '>=', context_today().strftime('%Y-%m-%d'))]"/>
+                    <separator/>
+                    <group expand="0" string="Group By">
+                        <filter string="Date" name="scheduled_date" domain="[]" context="{'group_by': 'booking_date'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="service_booking_action" model="ir.actions.act_window">
+            <field name="name">Service Booking Calendar</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">service.booking</field>
+            <field name="view_mode">calendar,tree,form</field>
+            <field name="domain">[('state', 'in', ['pending', 'confirmed', 'absent', 'checked_in', 'checked_out'])]</field>
+        </record>
+
+        <record id="service_booking_list_action" model="ir.actions.act_window">
+            <field name="name">Service Booking List</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">service.booking</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <record id="service_booking_waiting_list_action" model="ir.actions.act_window">
+            <field name="name">Waiting List</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">service.booking</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('state', '=', 'waiting_list')]</field>
+            <field name="context">{'default_state': 'waiting_list'}</field>
+        </record>
+</odoo>

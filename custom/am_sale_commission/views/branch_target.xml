@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="view_branch_target_tree" model="ir.ui.view">
+            <field name="name">branch.target.form</field>
+            <field name="model">branch.target</field>
+            <field name="arch" type="xml">
+                <tree string="Branch Target">
+                    <field name="name"/>
+                    <field name="company_id"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="branch_target_view_form" model="ir.ui.view">
+            <field name="name">branch_target_view_form</field>
+            <field name="model">branch.target</field>
+            <field name="arch" type="xml">
+                <form>
+
+                    <header>
+                        <button name="button_reset_target" type="object" string="Reset Target" class="oe_highlight"/>
+                    </header>
+
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                            <field name="name" placeholder="Name"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="active" widget="boolean_toggle"/>
+                                <field name="company_id"/>
+                            </group>
+                            <group>
+                                <field name="year"/>
+                            </group>
+
+                        </group>
+                        <label for="note"/>
+                        <field name="note" placeholder="Description, example: Target for Company - wellness product sale - Therapist"/>
+
+                        <notebook>
+
+                            <page string="Wellness Package">
+                                <field name="wellness_package_target_ids">
+                                    <tree editable="bottom">
+                                        <field name="sale_type" optional="hide"/>
+                                        <field name="month"/>
+                                        <field name="target_value"/>
+                                        <field name="achieved_value"/>
+                                    </tree>
+                                </field>
+                            </page>
+
+                            <page string="Wellness Product">
+                                <field name="wellness_product_target_ids">
+                                    <tree editable="bottom">
+                                        <field name="sale_type" optional="hide"/>
+                                        <field name="month"/>
+                                        <field name="target_value"/>
+                                        <field name="achieved_value"/>
+                                    </tree>
+                                </field>
+                            </page>
+
+                            <page string="Fitness Package">
+                                <field name="fitness_package_target_ids">
+                                    <tree editable="bottom">
+                                        <field name="sale_type" optional="hide"/>
+                                        <field name="month"/>
+                                        <field name="target_value"/>
+                                        <field name="achieved_value"/>
+                                    </tree>
+                                </field>
+                            </page>
+
+                            <page string="Fitness Product">
+                                <field name="fitness_product_target_ids">
+                                    <tree editable="bottom">
+                                        <field name="sale_type" optional="hide"/>
+                                        <field name="month"/>
+                                        <field name="target_value"/>
+                                        <field name="achieved_value"/>
+                                    </tree>
+                                </field>
+                            </page>
+
+                            <page string="PT Package">
+                                <field name="pt_package_target_ids">
+                                    <tree editable="bottom">
+                                        <field name="sale_type" optional="hide"/>
+                                        <field name="month"/>
+                                        <field name="target_value"/>
+                                        <field name="achieved_value"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_branch_target" model="ir.actions.act_window">
+            <field name="name">Branch Target</field>
+            <field name="res_model">branch.target</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create a new Branch Target
+                </p>
+            </field>
+        </record>
+
+
+        <record id="menu_branch_target" model="ir.ui.menu">
+            <field name="name">Branch Target</field>
+            <field name="parent_id" ref="menu_commission_rules"/>
+            <field name="action" ref="action_branch_target"/>
+            <field name="sequence">10</field>
+        </record>
+
+
+    </data>
+</odoo>

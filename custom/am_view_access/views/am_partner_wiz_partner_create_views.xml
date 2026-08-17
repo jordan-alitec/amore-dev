@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_wiz_partner_create_form_access" model="ir.ui.view">
+        <field name="name">wiz.partner.create.form.access</field>
+        <field name="model">wiz.partner.create</field>
+        <field name="inherit_id" ref="am_partner_ui.view_wiz_partner_create_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='create_partner']" position="attributes">
+                <attribute name="groups">am_view_access.cap_member_create</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

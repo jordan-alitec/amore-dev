@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="am_wellness.menu_wellness_root" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [
+            ref('am_master.group_wellness_therapist'),
+            ref('am_operation.group_sales'),
+        ])]"/>
+    </record>
+</odoo>

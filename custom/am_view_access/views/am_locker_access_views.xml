@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+      Locker access (Amore), centralized here:
+      - Renew rental:
+        users with am_view_access.cap_locker_rental.
+      - Block / member update / transfer:
+        users with am_view_access.cap_locker_block_update_transfer.
+    -->
+
+    <record id="branch_locker_form_access" model="ir.ui.view">
+        <field name="name">branch.locker.form.amore.access</field>
+        <field name="model">branch.locker</field>
+        <field name="inherit_id" ref="am_locker.branch_locker_view_form_inherited"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <field name="can_update_locker_info" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='name']" position="attributes">
+                <attribute name="attrs">{'readonly': [('can_update_locker_info', '=', False)]}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='locker_id']" position="attributes">
+                <attribute name="attrs">{'readonly': [('can_update_locker_info', '=', False)]}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="attributes">
+                <attribute name="attrs">{'readonly': [('can_update_locker_info', '=', False)]}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='expiry_date']" position="attributes">
+                <attribute name="attrs">{'readonly': [('can_update_locker_info', '=', False)]}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='blocked']" position="attributes">
+                <attribute name="groups">am_view_access.cap_locker_block_update_transfer</attribute>
+                <attribute name="attrs">{'readonly': [('can_update_locker_info', '=', False)]}</attribute>
+            </xpath>
+            <xpath expr="//button[@name='button_rental_create']" position="attributes">
+                <attribute name="groups">am_view_access.cap_locker_rental</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="locker_branch_config_form_access" model="ir.ui.view">
+        <field name="name">locker.branch.config.form.amore.access</field>
+        <field name="model">locker.branch.config</field>
+        <field name="inherit_id" ref="am_locker.locker_branch_config_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='lockers']" position="attributes">
+                <attribute name="groups">am_view_access.cap_locker_block_update_transfer</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="wiz_update_member_locker_form_access" model="ir.ui.view">
+        <field name="name">wiz.update.member.locker.form.amore.access</field>
+        <field name="model">wiz.update.member.locker</field>
+        <field name="inherit_id" ref="am_locker.view_wiz_update_member_locker_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='blocked' and not(@invisible='1')]" position="attributes">
+                <attribute name="groups">am_view_access.cap_locker_block_update_transfer</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_confirm']" position="attributes">
+                <attribute name="groups">am_view_access.cap_locker_block_update_transfer</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_transfer_locker']" position="attributes">
+                <attribute name="groups">am_view_access.cap_locker_block_update_transfer</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_rental']" position="attributes">
+                <attribute name="groups">am_view_access.cap_locker_rental</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="wiz_transfer_locker_form_access" model="ir.ui.view">
+        <field name="name">wiz.transfer.locker.form.amore.access</field>
+        <field name="model">wiz.transfer.locker</field>
+        <field name="inherit_id" ref="am_locker.view_wiz_transfer_locker_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes">
+                <attribute name="groups">am_view_access.cap_locker_block_update_transfer</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="wiz_renew_rental_form_access" model="ir.ui.view">
+        <field name="name">wiz.renew.rental.form.amore.access</field>
+        <field name="model">wiz.renew.rental</field>
+        <field name="inherit_id" ref="am_locker.view_wiz_renew_rental_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes">
+                <attribute name="groups">am_view_access.cap_locker_rental</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

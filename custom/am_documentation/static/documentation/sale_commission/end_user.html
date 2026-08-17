@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>End User</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 900px; margin: 40px auto; padding: 0 24px; color: #1a1a1a; line-height: 1.6; }
+  h1 { border-bottom: 2px solid #e5e7eb; padding-bottom: 12px; }
+  h2 { border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; margin-top: 2em; }
+  h3 { margin-top: 1.5em; }
+  code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+  pre { background: #f3f4f6; padding: 16px; border-radius: 6px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+  th, td { border: 1px solid #d1d5db; padding: 8px 12px; text-align: left; }
+  th { background: #f9fafb; font-weight: 600; }
+  blockquote { border-left: 4px solid #6366f1; margin: 1em 0; padding: 8px 16px; background: #f5f3ff; color: #4b5563; }
+  hr { border: none; border-top: 1px solid #e5e7eb; margin: 2em 0; }
+  a { color: #4f46e5; }
+</style>
+</head>
+<body>
+<h1 id="commission-process-end-user-guide">Commission Process: End-User Guide</h1>
+<p>This guide explains how sales commissions are recorded, locked, and distributed over time within the Point of Sale system, specifically focusing on complex scenarios like In-House Payment Plans (IHP).</p>
+<h2 id="1-standard-commission-locking">1. Standard Commission Locking</h2>
+<p>When a customer pays for a service or package, the system evaluates the sale to generate a commission for the participating Consultants and Therapists.</p>
+<ol>
+<li><strong>Assign Staff:</strong> On the sales order, you click the "Commission" button to assign the primary/secondary Consultants and Therapists involved in the sale.</li>
+<li><strong>Lock Commissions:</strong> Once the sale is finalized, you must click <strong>"Lock Commission"</strong>. </li>
+<li><strong>Tracking:</strong> The system calculates the total baseline commission the staff is entitled to (the <em>Total Allocated Amount</em>) and adds it to the employee's active Monthly Commission Report.</li>
+</ol>
+<hr />
+<h2 id="2-in-house-payment-plans-multi-month-payouts">2. In-House Payment Plans (Multi-Month Payouts)</h2>
+<p>When a customer purchases a package using an <strong>Instalment Plan (IHP)</strong>, they don't pay the total amount upfront. Because the company collects the cash incrementally, <strong>staff commissions are also released incrementally as the customer pays.</strong></p>
+<h3 id="how-it-works-automatically">How It Works Automatically</h3>
+<p>When you click <strong>"Lock Commission"</strong> on an IHP order, the system doesn't immediately give the consultant 100% of the commission. Instead, it securely ties the consultant to the ledger and watches the customer's monthly instalment invoices.</p>
+<p>Every time the customer pays their monthly invoice, the system automatically detects the cash flow and "spawns" a new chunk of commission mapped directly to the day the payment cleared.</p>
+<h3 id="real-world-example">🌟 Real-World Example</h3>
+<p><strong>The Sale:</strong> 
+On <strong>January 1st</strong>, Consultant Sarah sells a <strong>$1,000</strong> Fitness Package to a customer. 
+The total commission owed to Sarah is <strong>$100</strong>. 
+The customer uses a 10-Month IHP Plan ($100 per month). </p>
+<p><strong>The Payout Schedule:</strong>
+1. <strong>January 1st (Instalment 1):</strong> The customer pays the first $100 invoice. 
+    - <em>System Action:</em> Realizing 10% of the order was paid, the system automatically spawns a commission record giving Sarah <strong>$10</strong>. This $10 appears on Sarah's <strong>January</strong> payroll report.
+2. <strong>February 1st (Instalment 2):</strong> The customer returns and pays the next $100.
+    - <em>System Action:</em> The system detects the new payment and seamlessly spawns a <em>second</em> commission record for another <strong>$10</strong>, distinctly dated February 1st. This natively appears on Sarah's <strong>February</strong> payroll report.
+3. This sequence repeats automatically mathematically until the package is 100% paid off and Sarah has received her full $100 across the active months!</p>
+<hr />
+<h2 id="3-correcting-mistakes-unlocking">3. Correcting Mistakes (Unlocking)</h2>
+<p>Sometimes, a manager might assign the wrong consultant to a sale and only realize the mistake a month later. </p>
+<h3 id="what-you-do">What You Do</h3>
+<p>If the wrong staff member was assigned, you simply:
+1. Open the Sales Order.
+2. Click <strong>"Unlock Commission"</strong>.
+3. Select the correct Consultant/Therapist.
+4. Click <strong>"Lock Commission"</strong> again.</p>
+<h3 id="what-happens-behind-the-scenes-soft-deletes">What Happens Behind The Scenes (Soft Deletes)</h3>
+<p>Because historical commissions may have already been published in a previous month's payroll report, <strong>the system strictly forbids deleting past data.</strong> </p>
+<p>When you click "Unlock", the system issues a <strong>"Cancellation Status"</strong> to all the mistakenly generated commission chunks from past months. This permanently preserves the historical audit trail so administrators can see exactly who made the mistake and when it was voided.</p>
+<p>When you click "Lock" again, the system comprehensively rescans the entire ledger history and instantaneously retroactively spawns brand new commission chunks for the natively assigned Consultant, neatly matching the original payment dates!</p>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_wiz_class_cancel_with_extension_form" model="ir.ui.view">
+        <field name="name">wiz.class.cancel.with.extension.form</field>
+        <field name="model">wiz.class.cancel.with.extension</field>
+        <field name="arch" type="xml">
+            <form string="Cancel Class">
+                <group>
+                    <field name="class_schedule_id" invisible="1"/>
+                    <field name="create_extension" widget="boolean_toggle"/>
+                    <field name="reason" placeholder="Describe the cancellation reason"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" string="Confirm" type="object" class="btn-primary"/>
+                    <button string="Discard" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>
+
+
+

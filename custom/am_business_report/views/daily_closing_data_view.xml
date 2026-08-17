@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_daily_closing_data_tree" model="ir.ui.view">
+        <field name="name">am.daily.closing.data.tree</field>
+        <field name="model">am.daily.closing.data</field>
+        <field name="arch" type="xml">
+            <tree string="Daily Closing Data" create="0" delete="0" edit="0">
+                <field name="date"/>
+                <field name="company_id"/>
+                <field name="terminal_id"/>
+                <field name="journal_id"/>
+                <field name="account_id" optional="hide"/>
+                <field name="move_name"/>
+                <field name="name"/>
+
+                <field name="amount" sum="Total"/>
+                <field name="currency_id" invisible="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_daily_closing_data_search" model="ir.ui.view">
+        <field name="name">am.daily.closing.data.search</field>
+        <field name="model">am.daily.closing.data</field>
+        <field name="arch" type="xml">
+            <search string="Daily Closing Data">
+                <field name="date"/>
+                <field name="company_id"/>
+                <field name="terminal_id"/>
+                <field name="journal_id"/>
+                <group expand="0" string="Group By">
+                    <filter string="Date" name="group_date" context="{'group_by': 'date:day'}"/>
+                    <filter string="POS Terminal" name="group_terminal" context="{'group_by': 'terminal_id'}"/>
+                    <filter string="Journal" name="group_journal" context="{'group_by': 'journal_id'}"/>
+                    <filter string="Branch" name="group_company" context="{'group_by': 'company_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_daily_closing_data" model="ir.actions.act_window">
+        <field name="name">Daily Closing Data</field>
+        <field name="res_model">am.daily.closing.data</field>
+        <field name="groups_id" eval="[(4, ref('am_master.group_branch_manager'))]"/>
+        <field name="view_mode">tree,pivot</field>
+        <field name="context">{'search_default_group_date': 1, 'search_default_group_terminal': 1}</field>
+    </record>
+
+    <menuitem id="menu_daily_closing_data"
+              name="Daily Closing Data"
+              parent="am_business_report.menu_business_data_root"
+              action="action_daily_closing_data"
+              groups="am_master.group_branch_manager"
+              sequence="20"/>
+</odoo>

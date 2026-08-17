@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.am.business.report</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('settings')]" position="inside">
+                <div class="app_settings_block" data-string="Report" string="Report" data-key="am_business_report">
+                    <h2>Class Attendance Report</h2>
+                    <div class="row mt16 o_settings_container">
+                        <div class="col-12 col-lg-6 o_setting_box">
+                        <div class="o_setting_left_pane"/>
+                            <div class="o_setting_right_pane">
+                                <span class="o_form_label">Attention Level</span>
+                                <div class="text-muted">
+                                   An Attention Level is a threshold value that determines when a class should be highlighted red in the report.
+                                </div>
+       <div class="content-group row mt16">
+                                <div >
+                                    <label for="class_attendance_attention_type" class="me-4 o_light_label"/>
+                                    <field name="class_attendance_attention_type"/>
+                                </div>
+
+                              
+                                    <div >
+                                        <label for="class_attendance_attention_value" class="me-4 o_light_label"/>
+                                        <field name="class_attendance_attention_value" options="{'no_open': True, 'no_create': True}"/>
+                                    </div>
+                               
+                               
+                                    <span t-if="class_attendance_attention_type == 'percentage'">
+                                        Percentage value (0-100). Example: 10 means 10% of class limit.
+                                    </span>
+                                    <span t-if="class_attendance_attention_type == 'amount'">
+                                        Fixed number of attendees. Example: 4 means classes with less than 4 attendees will be highlighted in red.
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                    </div>
+
+                    <h2 class="mt32">Instructor Fee Report</h2>
+                    <div class="row mt16 o_settings_container">
+                        <div class="col-12 col-lg-6 o_setting_box">
+                            <div class="o_setting_left_pane"/>
+                            <div class="o_setting_right_pane">
+                                <span class="o_form_label">Lateness Threshold</span>
+                                <div class="text-muted">
+                                    Minutes after start time before a session is considered late.
+                                </div>
+                                <div class="mt8">
+                                    <field name="lateness_threshold_minutes"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-lg-6 o_setting_box">
+                            <div class="o_setting_left_pane"/>
+                            <div class="o_setting_right_pane">
+                                <span class="o_form_label">Full Attendance Extra</span>
+                                <div class="text-muted">
+                                    Added for on-time perfect attendance; deducted for late perfect attendance.
+                                </div>
+                                <div class="mt8">
+                                    <field name="full_attendance_extra_amount"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-lg-6 o_setting_box">
+                            <div class="o_setting_left_pane"/>
+                            <div class="o_setting_right_pane">
+                                <span class="o_form_label">Duration Extra Threshold</span>
+                                <div class="text-muted">
+                                    If session duration is greater than this threshold, a flat extra is added.
+                                </div>
+                                <div class="mt8">
+                                    <field name="duration_extra_threshold_minutes"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-lg-6 o_setting_box">
+                            <div class="o_setting_left_pane"/>
+                            <div class="o_setting_right_pane">
+                                <span class="o_form_label">Duration Extra Amount</span>
+                                <div class="text-muted">
+                                    Flat amount added when the duration threshold is exceeded.
+                                </div>
+                                <div class="mt8">
+                                    <field name="duration_extra_amount"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>
+

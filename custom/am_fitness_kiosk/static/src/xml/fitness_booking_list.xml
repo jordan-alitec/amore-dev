@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <!--
+        Legacy Fitness Booking List Template
+        DEPRECATED: Kept for backward compatibility
+        Use the new auto check-in flow instead
+    -->
+
+    <t t-name="FitnessBookingList">
+        <t t-call="FitnessCardLayout">
+            <t t-set="bodyContent">
+                <t t-call="FitnessBackButton"/>
+
+                <t t-if="widget.partner">
+                    <t t-call="FitnessUserBadge">
+                        <t t-set="userId" t-value="widget.partner.id"/>
+                        <t t-set="userName" t-value="widget.partner.name || ''"/>
+                    </t>
+
+                    <div class="flex-grow-1">
+                        <h1 class="mt-5" t-esc="widget.partner.name || ''"/>
+                        
+                        <!-- Class Booking Section -->
+                        <div class="d-flex justify-content-between align-items-center mt-4" t-if="widget.bookings">
+                            <h3 style="text-align: left; margin-bottom: 0;">Class Booking</h3>
+                            <t t-if="widget.bookings and widget.bookings.length">
+                                <button class="btn btn-danger o_fitness_checkin_all" style="width: 108px;margin-right: 9px;">
+                                    ALL
+                                </button>
+                            </t>
+                        </div>
+                        
+                        <div class="o_fitness_booking_list_row d-flex flex-column pb-3">
+                            <div class="col-md-12 mt-2">
+                                <t t-if="widget.bookings and widget.bookings.length">
+                                    <table class="table table-bordered" style="vertical-align: middle;">
+                                        <thead>
+                                            <tr>
+                                                <th>Date &amp; Time</th>
+                                                <th>Class</th>
+                                                <th class="text-center">Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <t t-foreach="widget.bookings" t-as="booking">
+                                                <tr>
+                                                    <td>
+                                                        <t t-esc="booking.class_datetime || ''"/>
+                                                    </td>
+                                                    <td>
+                                                        <t t-esc="booking.class_name || ''"/>
+                                                    </td>
+                                                    <td class="text-center" style="width: 108px;">
+                                                        <button class="btn btn-primary o_fitness_do_checkin" 
+                                                                style="width: 108px;" 
+                                                                t-att-data-booking-id="booking.id">
+                                                            CHECK-IN
+                                                        </button>
+                                                    </td>
+                                                </tr>
+                                            </t>
+                                        </tbody>
+                                    </table>
+                                </t>
+                                <t t-else="">
+                                    <div class="alert alert-info">
+                                        No class bookings available for check-in.
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+
+                        <!-- Personal Trainer Section -->
+                        <div class="d-flex justify-content-between align-items-center mt-4" t-if="widget.pt_bookings.length > 0" id="pt-table-header">
+                            <h3 style="text-align: left; margin-bottom: 0;">Personal Trainer</h3>
+                            <t>
+                                <button class="btn btn-danger o_fitness_checkin_all" style="width: 108px;margin-right: 9px;">
+                                    ALL
+                                </button>
+                            </t>
+                        </div>
+                        
+                        <div class="o_fitness_booking_list_row d-flex flex-column pb-3" t-if="widget.pt_bookings.length > 0">
+                            <div class="col-md-12 mt-2">
+                                <t t-if="widget.pt_bookings and widget.pt_bookings.length > 0">
+                                    <table class="table table-bordered" style="vertical-align: middle;">
+                                        <thead>
+                                            <tr>
+                                                <th>Trainer Name</th>
+                                                <th>Start Time</th>
+                                                <th>End Time</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <t t-foreach="widget.pt_bookings" t-as="booking">
+                                                <tr>
+                                                    <td>
+                                                        <t t-esc="booking.trainer_name || ''"/>
+                                                    </td>
+                                                    <td>
+                                                        <t t-esc="booking.start_time || ''"/>
+                                                    </td>
+                                                    <td>
+                                                        <t t-esc="booking.end_time || ''"/>
+                                                    </td>
+                                                    <td class="text-center" style="width: 108px;">
+                                                        <button class="btn btn-primary o_pt_do_checkin" 
+                                                                style="width: 108px;" 
+                                                                t-att-data-booking-id="booking.id">
+                                                            CHECK-IN
+                                                        </button>
+                                                    </td>
+                                                </tr>
+                                            </t>
+                                        </tbody>
+                                    </table>
+                                </t>
+                                <t t-else="">
+                                    <div class="alert alert-info">
+                                        No personal training bookings available for check-in.
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+
+                        <!-- Gym Section -->
+                        <t t-if="widget.gymPackage.product_id">
+                            <h3 class="mt-4" style="text-align: left;">Gym</h3>
+                            <div class="o_fitness_gym_list_row d-flex flex-column pb-3">
+                                <div class="col-md-12 mt-2">
+                                    <table class="table table-bordered" style="vertical-align: middle;">
+                                        <tbody>
+                                            <tr>
+                                                <td colspan="2">
+                                                    <t t-esc="widget.gymPackage.product_id.name"/>
+                                                </td>
+                                                <td class="text-center">
+                                                    <button class="btn btn-primary o_fitness_gym_enter mt-3 mb-2" style="width: 108px;">
+                                                        ENTER
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </t>
+</templates>
+

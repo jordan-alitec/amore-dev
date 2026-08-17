@@ -1,0 +1,97 @@
+<odoo>
+
+    <menuitem id="menu_wellness_root" name="Wellness"
+          web_icon="am_wellness,static/description/facial-treatment.png"
+          groups="am_master.group_wellness_therapist,am_operation.group_sales"
+          sequence="32"/>
+
+    <menuitem id="menu_service_booking"
+          name="Booking"
+          action="am_operation.service_booking_action"
+          parent="menu_wellness_root" sequence="10"/>
+
+    <menuitem id="menu_service_booking_waiting_list"
+          name="Waiting List"
+          action="am_operation.service_booking_waiting_list_action"
+          parent="menu_wellness_root" sequence="20"/>
+
+    <menuitem id="menu_therapy_order"
+                  name="Therapy Orders"
+                  action="therapy_order_action"
+                  parent="menu_wellness_root" sequence="30"/>
+
+    <menuitem name="Customer Packages"
+              id="menu_package"
+              parent="menu_wellness_root"
+              sequence="50"/>
+
+    <menuitem id="menu_credit_package"
+                  name="Credit Package"
+                  action="am_operation.credit_package_action"
+                  parent="menu_package" sequence="10"/>
+
+
+    <record id="service_package_action" model="ir.actions.act_window">
+        <field name="name">Service Package</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">service.package</field>
+        <field name="domain">[('division', 'in', ['wellness', False])]</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_service_package"
+                  name="Service Package"
+                  action="am_wellness.service_package_action"
+                  parent="menu_package" sequence="20"/>
+
+    <menuitem id="menu_combo_package"
+                  name="Combo Package"
+                  action="am_operation.combo_package_action"
+                  parent="menu_package" sequence="30"/>
+
+
+    <menuitem id="menu_therapist_activities"
+              name="Therapist Activities"
+              action="am_wellness.therapy_order_line_action"
+              parent="menu_wellness_root" sequence="55"/>
+
+    <menuitem id="menu_package_operation"
+              name="Package Operation"
+              parent="menu_wellness_root" sequence="60"/>
+
+    <menuitem id="menu_package_conversion"
+                  name="Package Conversion"
+                  action="am_package_conversion.package_conversion_action"
+                  parent="menu_package_operation" sequence="10"/>
+
+
+
+    <menuitem id="menu_package_usage"
+                  name="Package Usage"
+                  action="am_operation.package_usage_action"
+                  parent="menu_package_operation" sequence="30"/>
+
+    <menuitem id="menu_wellness_catalog" name="Catalog" parent="menu_wellness_root" sequence="40"/>
+    <menuitem id="menu_wellness_product_config" name="All"
+                  parent="menu_wellness_catalog" action="sale.product_template_action" sequence="10"/>
+    <menuitem id="menu_wellness_session" name="Sessions"
+          parent="menu_wellness_catalog"
+          action="am_master.product_template_session_action"
+          sequence="20"/>
+    <menuitem id="menu_wellness_credit_package" name="Credit Packages"
+          parent="menu_wellness_catalog"
+          action="am_master.product_template_credit_package_action"
+          sequence="30"/>
+    <menuitem id="menu_wellness_service_package" name="Service Packages"
+          parent="menu_wellness_catalog"
+          action="am_master.product_template_service_package_action"
+          sequence="40"/>
+    <menuitem id="menu_wellness_combine_package" name="Combo Packages"
+          parent="menu_wellness_catalog"
+          action="am_master.product_template_combined_package_action"
+          sequence="45"/>
+    <menuitem id="menu_wellness_product" name="Products"
+          parent="menu_wellness_catalog"
+          action="am_master.product_template_product_action"
+          sequence="50"/>
+</odoo>

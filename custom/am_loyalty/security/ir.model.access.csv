@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_wiz_use_loyalty_all,access_wiz_use_loyalty_all,model_wiz_use_loyalty,base.group_user,1,1,1,1
+access_wiz_use_loyalty_line_all,access_wiz_use_loyalty_line_all,model_wiz_use_loyalty_line,base.group_user,1,1,1,1
+access_sale_line_loyalty_all,access_sale_line_loyalty_all,model_sale_line_loyalty,base.group_user,1,1,1,1
+access_amore_loyalty_all,access_amore_loyalty_all,model_amore_loyalty,base.group_user,1,1,1,1
+access_amore_loyalty_transaction_read,access_amore_loyalty_transaction_read,model_amore_loyalty_transaction,base.group_user,1,0,0,0
+access_amore_loyalty_expiry_report_read,access_amore_loyalty_expiry_report_read,model_amore_loyalty_expiry_report,base.group_user,1,0,0,0

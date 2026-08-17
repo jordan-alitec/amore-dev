@@ -1,0 +1,68 @@
+<odoo>
+
+    <record id="wiz_edit_booking_view_form" model="ir.ui.view">
+        <field name="name">wiz_edit_booking_view_form</field>
+        <field name="model">wiz.edit.booking</field>
+        <field name="arch" type="xml">
+            <form string="Create/Edit Booking">
+                <notebook>
+                    <page string="Informations">
+                        <group>
+                            <group>
+                                <field name="booking_id" readonly="1"/>
+                                <field name="datetime_start" invisible="1"/>
+                                <field name="datetime_end" invisible="1"/>
+                                <field name="therapist_id" domain="['|', ('job_id.is_therapist', '=', True), ('job_id.is_body_therapist','=',True)]"/>
+                                <field name="employee_id" readonly="1"/>
+                                <field name="booking_date"/>
+                                <label for="start_hour" string="Start Time"/>
+                                <div class="o_row">
+                                    <field name="start_hour" class="o_time_picker" required="1"/>
+                                    <span class="mx-1">:</span>
+                                    <field name="start_minute" class="o_time_picker" required="1"/>
+                                </div>
+                                <label for="end_hour" string="End Time"/>
+                                <div class="o_row">
+                                    <field name="end_hour" class="o_time_picker" required="1"/>
+                                    <span class="mx-1">:</span>
+                                    <field name="end_minute" class="o_time_picker" required="1"/>
+                                </div>
+                                <field name="follow_up_id"/>
+                            </group>
+                            <group>
+                                <field name="partner_id" string="Member" context="{'with_membership': 1}"/>
+                                <field name="friend"/>
+                                <field name="equipment_ids" widget="many2many_tags"/>
+                                <field name="category_id" required="1"/>
+                                <field name="couple_room"/>
+                                <field name="request_therapist"/>
+                                <field name="recommend"/>
+                                <field name="steambath"/>
+                                <field name="hydrobath"/>
+                                <field name="remark"/>
+                            </group>
+                        </group>
+                    </page>
+
+                    <page string="Logs">
+                        <field name="log_history" readonly="1"/>
+                    </page>
+
+                </notebook>
+
+                <footer>
+                    <button name="create_booking" string="Pending" type="object" class="btn-primary"
+                            attrs="{'invisible': [('booking_id', '!=', False)]}"/>
+                    <button name="create_confirmed" string="Confirmed" type="object" class="btn-primary"
+                            attrs="{'invisible': [('booking_id', '!=', False)]}"/>
+                    <button name="create_waiting" string="Waiting List" type="object" class="btn-primary"
+                            attrs="{'invisible': [('booking_id', '!=', False)]}"/>
+                    <button name="confirm_modify" string="Update" type="object" class="btn-primary"
+                            attrs="{'invisible': [('booking_id', '=', False)]}"/>
+                    <button name="cancel" string="Discard" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

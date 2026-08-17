@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="am_business_report.sales_ranking_leaderboard" owl="1">
+        <div class="o_action_manager o_content am-sales-ranking-board" style="padding: 12px; height: 100%; overflow: auto;">
+            <div class="container-fluid">
+                <div class="d-flex flex-wrap align-items-end gap-3 mb-3">
+                    <div>
+                        <label class="form-label fw-bold mb-0">Branch</label>
+                        <select class="form-select form-select-sm" style="min-width: 220px;"
+                                t-on-change="onBranchChange">
+                            <option value="all" t-att-selected="state.allBranches">All branches</option>
+                            <t t-foreach="state.branches" t-as="branch" t-key="branch.id">
+                                <option t-att-value="branch.id"
+                                        t-att-selected="!state.allBranches and state.selectedBranchId === branch.id">
+                                    <t t-esc="branch.name"/>
+                                </option>
+                            </t>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="form-label fw-bold mb-0">Product Category</label>
+                        <div class="am-sr-m2m-field"
+                             t-on-focusin="openCategoryDropdown"
+                             t-on-focusout="onCategoryFieldFocusOut">
+                            <div class="am-sr-m2m-control">
+                                <div class="am-sr-m2m-tags" t-on-click="openCategoryInput">
+                                    <t t-if="selectedProductCategories().length">
+                                        <t t-foreach="selectedProductCategories()" t-as="category" t-key="category.id">
+                                            <span class="am-sr-m2m-tag badge rounded-pill text-bg-primary">
+                                                <span class="am-sr-m2m-tag__text">
+                                                    <t t-esc="category.name"/>
+                                                </span>
+                                                <button type="button"
+                                                        class="btn-close btn-close-white am-sr-m2m-tag__remove"
+                                                        aria-label="Remove"
+                                                        t-att-data-category-id="category.id"
+                                                        t-on-click="onRemoveSelectedCategory"/>
+                                            </span>
+                                        </t>
+                                        <button type="button"
+                                                class="btn btn-link btn-sm am-sr-m2m-clear"
+                                                t-on-click="clearCategorySelection">
+                                            Clear
+                                        </button>
+                                    </t>
+                                </div>
+                                <input type="text"
+                                       class="form-control form-control-sm am-sr-m2m-input"
+                                       placeholder="Start typing..."
+                                       t-att-value="state.categorySearch"
+                                       t-on-input="onCategorySearchInput"
+                                       t-on-keydown="onCategorySearchKeydown"
+                                       t-on-focus="openCategoryDropdown"
+                                       t-on-click="openCategoryDropdown"/>
+                            </div>
+                            <div t-if="state.categoryDropdownOpen" class="am-sr-m2m-options">
+                                <button type="button"
+                                        t-attf-class="am-sr-m2m-option#{state.selectedCategoryIds.includes(category.id) ? ' is-selected' : ''}"
+                                        t-att-data-category-id="category.id"
+                                        t-foreach="filteredProductCategories()"
+                                        t-as="category"
+                                        t-key="category.id"
+                                        t-on-mousedown="onCategoryOptionMouseDown"
+                                        t-on-click="onCategoryOptionClick">
+                                    <span class="am-sr-m2m-option__check">
+                                        <i t-att-class="state.selectedCategoryIds.includes(category.id) ? 'fa fa-check-square-o' : 'fa fa-square-o'"/>
+                                    </span>
+                                    <span class="am-sr-m2m-option__label"><t t-esc="category.name"/></span>
+                                </button>
+                                <div t-if="!filteredProductCategories().length" class="am-sr-m2m-empty text-muted">
+                                    No categories match your search.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="form-label fw-bold mb-0">Period</label>
+                        <select class="form-select form-select-sm" style="min-width: 140px;" t-on-change="onPeriodScopeChange">
+                            <option value="month" t-att-selected="state.periodScope === 'month'">Month</option>
+                            <option value="year" t-att-selected="state.periodScope === 'year'">Full year</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="form-label fw-bold mb-0">Month</label>
+                        <select class="form-select form-select-sm" style="min-width: 140px;" t-on-change="onMonthChange"
+                                t-att-disabled="state.periodScope === 'year'">
+                            <t t-foreach="monthOptions()" t-as="mo" t-key="mo.value">
+                                <option t-att-value="mo.value" t-att-selected="state.month === mo.value">
+                                    <t t-esc="mo.label"/>
+                                </option>
+                            </t>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="form-label fw-bold mb-0">Rank By</label>
+                        <select class="form-select form-select-sm" style="min-width: 140px;" t-on-change="onRankDivisionChange">
+                            <option value="total" t-att-selected="state.rankDivision === 'total'">Total %</option>
+                            <option value="fitness" t-att-selected="state.rankDivision === 'fitness'">Fitness %</option>
+                            <option value="wellness" t-att-selected="state.rankDivision === 'wellness'">Wellness %</option>
+                            <option value="pt" t-att-selected="state.rankDivision === 'pt'">PT %</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="form-label fw-bold mb-0">Year</label>
+                        <select class="form-select form-select-sm" style="min-width: 100px;" t-on-change="onYearChange">
+                            <t t-foreach="yearOptions()" t-as="yr" t-key="yr">
+                                <option t-att-value="yr" t-att-selected="state.year === yr">
+                                    <t t-esc="yr"/>
+                                </option>
+                            </t>
+                        </select>
+                    </div>
+                </div>
+
+                <section t-att-class="'am-sr-summary am-sr-leaderboard' + (state.allBranches ? ' am-sr-leaderboard--all-branches' : '')">
+                    <div class="am-sr-summary__head">
+                        <h2 class="am-sr-summary__title">Staff leaderboard</h2>
+                        <p class="am-sr-summary__subtitle">
+                            Attributed sales by division after therapist / consultant splits.
+                            The Sales / Target / % columns follow <strong>Rank By</strong>
+                            (total or the division you pick).
+                        </p>
+                    </div>
+                    <div class="am-sr-summary__body">
+                        <div class="am-sr-summary-table-wrap" t-if="state.displayRows.length">
+                            <div class="table-responsive">
+                                <table class="table table-sm am-sr-summary-table am-sr-leaderboard-table align-middle mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Rank</th>
+                                            <th t-if="state.allBranches" scope="col">Branch</th>
+                                            <th scope="col">Employee ID</th>
+                                            <th scope="col">Name</th>
+                                            <!-- <th class="text-end" scope="col">Fitness $</th>
+                                            <th class="text-end" scope="col">Fitness Target</th>
+                                            <th class="text-end" scope="col">Fitness %</th>
+                                            <th class="text-end" scope="col">Wellness $</th>
+                                            <th class="text-end" scope="col">Wellness Target</th>
+                                            <th class="text-end" scope="col">Wellness %</th>
+                                            <th class="text-end" scope="col">PT $</th>
+                                            <th class="text-end" scope="col">PT Target</th>
+                                            <th class="text-end" scope="col">PT %</th> -->
+                                            <th class="text-end am-sr-col-total" scope="col"><t t-esc="columnLabelSales()"/></th>
+                                            <th class="text-end am-sr-col-total" scope="col"><t t-esc="columnLabelTarget()"/></th>
+                                            <th class="text-end am-sr-col-total" scope="col"><t t-esc="columnLabelBalance()"/></th>
+                                            <th class="text-end am-sr-col-total" scope="col"><t t-esc="columnLabelPct()"/></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="state.displayRows" t-as="row" t-key="row.id">
+                                            <tr>
+                                                <td><t t-esc="row.display_rank"/></td>
+                                                <td t-if="state.allBranches"><t t-esc="branchName(row.company_id)"/></td>
+                                                <td><t t-esc="row.employee_badge ? row.employee_badge : ''"/></td>
+                                                <td><t t-esc="row.employee_name"/></td>
+                                                <!-- <td class="text-end"><t t-esc="formatMoney(row.fitness_sales)"/></td>
+                                                <td class="text-end"><t t-esc="formatMoney(row.fitness_target)"/></td>
+                                                <td class="text-end"><t t-esc="formatPct(row.fitness_pct)"/></td>
+                                                <td class="text-end"><t t-esc="formatMoney(row.wellness_sales)"/></td>
+                                                <td class="text-end"><t t-esc="formatMoney(row.wellness_target)"/></td>
+                                                <td class="text-end"><t t-esc="formatPct(row.wellness_pct)"/></td>
+                                                <td class="text-end"><t t-esc="formatMoney(row.pt_sales)"/></td>
+                                                <td class="text-end"><t t-esc="formatMoney(row.pt_target)"/></td>
+                                                <td class="text-end"><t t-esc="formatPct(row.pt_pct)"/></td> -->
+                                                <td class="text-end am-sr-col-total"><t t-esc="formatMoney(displaySales(row))"/></td>
+                                                <td class="text-end am-sr-col-total"><t t-esc="formatMoney(displayTarget(row))"/></td>
+                                                <td class="text-end am-sr-col-total"><t t-esc="formatMoney(displayBalance(row))"/></td>
+                                                <td class="text-end am-sr-col-total"><t t-esc="formatPct(displayPct(row))"/></td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <t t-if="!state.rows.length">
+                            <p class="text-muted mb-0 am-sr-leaderboard__empty">No ranking rows for this period.</p>
+                        </t>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </t>
+</templates>

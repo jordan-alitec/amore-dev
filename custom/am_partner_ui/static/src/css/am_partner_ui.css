@@ -1,0 +1,142 @@
+/* Fixed height container to enable internal scrolling */
+.o_am_partner_ui_container {
+    display: flex;
+    /* Use relative positioning or fixed height inside the sheet */
+    height: 85vh;
+    /* Revert to a fixed height or calc relative to window if possible, but inside sheet 85vh is safe */
+    overflow: hidden;
+    /* Prevent container from expanding */
+    border-bottom: 1px solid #e0e0e0;
+    /* background-color: white;  Sheet already has background */
+}
+
+.o_am_partner_ui_left_panel {
+    width: 200px;
+    padding: 10px;
+    background-color: #f9f9f9;
+    border-right: 1px solid #e0e0e0;
+    flex-shrink: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    /* Internal scroll if needed */
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    /* Space between buttons */
+}
+
+/* Ensure buttons take full width if needed or just look nice */
+.o_am_partner_ui_left_panel button {
+    width: 100%;
+    text-align: left;
+}
+
+/* Override button colors to grey */
+.o_am_partner_ui_left_panel .btn-primary {
+    background-color: #e0e0e0 !important;
+    border-color: #d0d0d0 !important;
+    color: #333 !important;
+}
+
+.o_am_partner_ui_left_panel .btn-primary:hover {
+    background-color: #d0d0d0 !important;
+    border-color: #c0c0c0 !important;
+}
+
+/* Add spacing between icon and text in buttons */
+.o_am_partner_ui_left_panel button i {
+    margin-right: 8px;
+    /* Adjust padding as needed */
+}
+
+.o_am_btn_group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 10px;
+}
+
+/* Accordion header styling */
+.o_am_group_header {
+    font-weight: bold;
+    color: #4c4c4c;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    font-size: 0.85em;
+}
+
+.o_am_accordion_header {
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 5px;
+    background-color: #899516;
+    color: white;
+    border-radius: 4px;
+    user-select: none;
+    transition: background-color 0.2s ease;
+}
+
+.o_am_accordion_header:hover {
+    background-color: #6d7812;
+}
+
+/* Chevron icon rotation */
+.o_am_chevron {
+    transition: transform 0.3s ease;
+    font-size: 0.9em;
+    color: white;
+}
+
+/* Accordion content */
+.o_am_accordion_content {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    max-height: 500px;
+    overflow: hidden;
+    transition: max-height 0.3s ease, opacity 0.3s ease;
+    opacity: 1;
+}
+
+.o_am_accordion_content.o_am_collapsed {
+    max-height: 0;
+    opacity: 0;
+}
+
+.o_am_partner_ui_right_panel {
+    flex-grow: 1;
+    padding: 10px;
+    overflow-y: auto;
+    /* Independent scroll */
+    height: 100%;
+}
+
+/* Remove default sheet padding for this specific form view */
+.o_am_partner_form_ui .o_form_sheet {
+    padding: 0 !important;
+    max-width: 100% !important;
+}
+
+/* Center the partner image */
+.o_am_partner_image_container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 5px !important;
+}
+
+.o_am_partner_image_container .o_field_widget {
+    margin: 0 auto;
+    display: block;
+    max-width: 250px !important;
+    width: 100% !important;
+}
+
+.o_am_partner_image_container .o_field_widget img {
+    max-width: 100% !important;
+    width: 200px !important;
+    height: 200px !important;
+    object-fit: cover;
+}

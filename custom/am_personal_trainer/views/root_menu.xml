@@ -1,0 +1,9 @@
+<odoo>
+
+    <menuitem id="menu_trainer_root" name="Trainer"
+          web_icon="am_personal_trainer,static/description/two.png"
+          sequence="36"/>
+
+
+
+</odoo>

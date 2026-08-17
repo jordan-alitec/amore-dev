@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- Modify sale.order.line view in sale.order -->
+    <record id="sale_order_line_package_form_view" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.package</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <data>
+                <xpath expr="//form//sheet//notebook//page[@name='order_lines']//tree//field[@name='name']"
+                       position="after">
+                    <field name="start_date" string="Start date"/>
+                    <field name="end_date" stirng="Duration"/>
+                    <field name="balance" string="Balance"/>
+                </xpath>
+            </data>
+        </field>
+    </record>
+</odoo>

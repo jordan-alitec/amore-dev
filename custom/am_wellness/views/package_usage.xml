@@ -1,0 +1,29 @@
+<odoo>
+    <record id="view_package_usage_form_inherit" model="ir.ui.view">
+        <field name="name">package.usage.view.form.inherit</field>
+        <field name="model">package.usage</field>
+        <field name="inherit_id" ref="am_operation.package_usage_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='qty']" position="after">
+                <field name="therapy_order_id" attrs="{'invisible': [('therapy_order_id', '=', False)]}" readonly="1"/>
+                <field name="deductor_id" readonly="1" />
+            </xpath>
+        </field>
+    </record>
+
+    <record id="package_usage_view_tree_inherit" model="ir.ui.view">
+        <field name="name">package.usage.view.tree.inherit</field>
+        <field name="model">package.usage</field>
+        <field name="inherit_id" ref="am_operation.package_usage_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='employee_id']" position="after">
+                <field name="deductor"/>
+                <field name="deductor_id"  invisible="1" />
+            </xpath>
+        </field>
+    </record>
+
+
+
+
+</odoo>

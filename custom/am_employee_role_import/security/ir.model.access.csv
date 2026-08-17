@@ -1,0 +1,16 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_res_partner_member_viewer,res.partner member viewer,base.model_res_partner,group_member_viewer,1,0,0,0
+access_service_package_member_viewer,service.package member viewer,am_operation.model_service_package,group_member_viewer,1,0,0,0
+access_credit_package_member_viewer,credit.package member viewer,am_operation.model_credit_package,group_member_viewer,1,0,0,0
+access_package_usage_member_viewer,package.usage member viewer,am_operation.model_package_usage,group_member_viewer,1,0,0,0
+access_sale_order_member_viewer,sale.order member viewer,sale.model_sale_order,group_member_viewer,1,0,0,0
+access_account_move_invoice_creator,account.move invoice creator,account.model_account_move,group_invoice_creator,1,1,1,0
+access_account_move_line_invoice_creator,account.move.line invoice creator,account.model_account_move_line,group_invoice_creator,1,1,1,0
+access_stock_quant_balance_viewer,stock.quant balance viewer,stock.model_stock_quant,group_stock_balance_viewer,1,0,0,0
+access_stock_location_balance_viewer,stock.location balance viewer,stock.model_stock_location,group_stock_balance_viewer,1,0,0,0
+access_stock_warehouse_balance_viewer,stock.warehouse balance viewer,stock.model_stock_warehouse,group_stock_balance_viewer,1,0,0,0
+access_product_product_balance_viewer,product.product balance viewer,product.model_product_product,group_stock_balance_viewer,1,0,0,0
+access_product_template_balance_viewer,product.template balance viewer,product.model_product_template,group_stock_balance_viewer,1,0,0,0
+access_hr_employee_viewer,hr.employee viewer,hr.model_hr_employee,group_employee_viewer,1,0,0,0
+access_hr_employee_public_viewer,hr.employee.public viewer,hr.model_hr_employee_public,group_employee_viewer,1,0,0,0
+access_master_schedule_manager,master.schedule manager,am_fitness.model_master_schedule,group_master_schedule_manager,1,1,1,0

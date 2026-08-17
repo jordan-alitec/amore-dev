@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_order_form_inherited_locker" model="ir.ui.view">
+        <field name="name">sale.order.form.inherited.locker</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Locker Rental" name="locker_rental">
+                    <group>
+                        <group>
+                            <field name="locker_branch_id" readonly="1"/>
+                            <field name="old_expiry_date" readonly="1"/>
+                            <field name="new_expiry_date" readonly="1"/>
+                            <field name="old_rental_partner_id" readonly="1"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

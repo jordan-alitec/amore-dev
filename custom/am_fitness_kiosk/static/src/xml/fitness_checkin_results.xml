@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <!--
+        Fitness Check-in Results Template
+        Displays member activities after a successful kiosk check-in.
+    -->
+
+    <t t-name="FitnessCheckinResults">
+        <t t-if="widget.results" class="fitness-checkin-container">
+            <div class="o_amore_results_screen">
+                <div class="o_amore_results_corner o_amore_results_corner_left"/>
+                <div class="o_amore_results_corner o_amore_results_corner_right"/>
+
+                <div class="o_amore_main_menu_top">
+                    <div class="o_amore_results_logo_wrap">
+                        <img t-if="widget.company_image_url"
+                             t-att-src="widget.company_image_url"
+                             alt="Company Logo"
+                             class="o_amore_results_logo"/>
+                        <div t-if="!widget.company_image_url" class="o_amore_results_logo_fallback">amore</div>
+                    </div>
+                    <div class="o_amore_results_datetime">
+                        <div class="o_amore_results_time_row">
+                            <i class="fa fa-clock-o"/>
+                            <div class="o_amore_results_time">--:--</div>
+                        </div>
+                        <div class="o_amore_results_date">Loading date</div>
+                    </div>
+                </div>
+
+                <div t-if="widget.isSafeResult" t-attf-class="o_amore_safe_result o_amore_safe_result_#{widget.results.status}">
+                    <div class="o_amore_safe_result_icon">
+                        <i t-if="widget.results.status === 'success'" class="fa fa-check-circle"/>
+                        <i t-if="widget.results.status !== 'success'" class="fa fa-info-circle"/>
+                    </div>
+                    <p class="o_amore_safe_result_message" t-esc="widget.results.message"/>
+                    <p class="o_amore_safe_result_reset">
+                        Returning to the scanner in
+                        <span class="o_countdown_timer" t-esc="widget.timeRemaining"/>
+                        seconds.
+                    </p>
+                </div>
+
+                <t t-if="!widget.isSafeResult">
+                <div class="o_amore_results_member">
+                    <img t-if="widget.results.avatar_url"
+                         t-att-src="widget.results.avatar_url"
+                         t-att-alt="widget.results.member_name or 'Member'"
+                         class="o_amore_results_avatar"/>
+                    <img t-if="!widget.results.avatar_url and widget.results.partner_id"
+                         t-attf-src="/web/image?model=res.partner&amp;field=avatar_128&amp;id=#{widget.results.partner_id}"
+                         t-att-alt="widget.results.member_name or 'Member'"
+                         class="o_amore_results_avatar"/>
+                    <div t-if="!widget.results.avatar_url and !widget.results.partner_id" class="o_amore_results_avatar o_amore_results_avatar_fallback">
+                        <i class="fa fa-user"/>
+                    </div>
+                    <div class="o_amore_results_member_copy">
+                        <h1 t-esc="widget.results.member_name"/>
+                        <p>
+                            Membership ID:
+                            <t t-esc="widget.results.membership_id"/>
+                        </p>
+                        <div class="o_amore_results_member_accent"/>
+                    </div>
+                </div>
+
+                <div class="o_amore_results_activities_title">
+                    <i class="fa fa-calendar-o"/>
+                    <span>Upcoming Activities</span>
+                </div>
+
+                <div class="o_amore_results_activities"
+                     t-if="widget.results.activities and widget.results.activities.length">
+                    <t t-foreach="widget.results.activities" t-as="activity">
+                        <div t-attf-class="o_amore_results_activity_card o_amore_results_activity_{{activity.type}}">
+                            <div class="o_amore_results_activity_main">
+                                <div class="o_amore_results_activity_name" t-esc="activity.name"/>
+                                <div class="o_amore_results_activity_instructor" t-if="activity.instructor">
+                                    by <t t-esc="activity.instructor"/>
+                                </div>
+                                <div class="o_amore_results_activity_rule"/>
+                                <div class="o_amore_results_activity_time" t-if="activity.start_time and activity.end_time">
+                                    <t t-esc="activity.start_time"/>
+                                    -
+                                    <t t-esc="activity.end_time"/>
+                                </div>
+                                <div class="o_amore_results_activity_time" t-if="activity.start_time and !activity.end_time">
+                                    <t t-esc="activity.start_time"/>
+                                </div>
+                            </div>
+                            <div class="o_amore_results_activity_spot" t-if="activity.spot">
+                                <span>Spot:</span>
+                                <strong>
+                                    <t t-esc="activity.spot"/>
+                                </strong>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+
+                <div class="o_amore_results_empty"
+                     t-if="!widget.results.activities or !widget.results.activities.length">
+                    No activities found for this time period.
+                </div>
+                </t>
+
+                <div class="o_amore_results_footer">
+                    <button class="o_fitness_button_dismiss o_amore_results_done" type="button">
+                        Done
+                    </button>
+                </div>
+            </div>
+        </t>
+
+        <t t-call="FitnessDeclarationReminderModal"/>
+    </t>
+
+    <t t-name="FitnessDeclarationReminderModal">
+        <div class="modal fade o_declaration_modal" id="declarationReminderModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content declaration-modal-content">
+                    <div class="modal-header border-0 justify-content-center">
+                        <h5 class="modal-title fw-bold d-flex align-items-center">
+                            <i class="fa fa-bell-o me-2"></i>
+                            Reminder
+                        </h5>
+                        <button type="button" class="btn-close d-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body text-left px-4 mb-2">
+                        <p class="mb-0 declaration-msg">
+                            Hi there! We noticed your declaration form is still pending. You can easily complete it in the mobile app — and if you'd prefer, feel free to drop by the front desk anytime, we're here to help you get it sorted quickly!
+                        </p>
+                    </div>
+                    <div class="modal-footer border-0 justify-content-center pb-4">
+                        <button type="button" class="btn btn-dark btn-lg px-5 py-3 rounded-pill fw-bold fs-4 o_declaration_ack">Got It</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

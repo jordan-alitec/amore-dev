@@ -1,0 +1,24 @@
+.btn-select-service .btn {
+    margin-left: 5px;
+}
+
+.btn-select-service .btn:first-of-type {
+    margin-left: 0;
+}
+
+.o_cw_popover .o_footer_shrink{
+    padding: 1rem 1rem !important;
+}
+
+th[data-name="days"] div {
+    justify-content: center !important;
+}
+
+th[data-name="days"] span.o_list_number_th {
+    text-align: center !important;
+    flex-grow: 0 !important;
+}
+
+td[name="days"] {
+    text-align: center !important;
+}

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Wizard Booking Edit Note Form View -->
+    <record id="view_wiz_booking_edit_note_form" model="ir.ui.view">
+        <field name="name">wiz.booking.edit.note.form</field>
+        <field name="model">wiz.booking.edit.note</field>
+        <field name="arch" type="xml">
+            <form string="Edit Booking Note">
+                <group>
+                    <field name="booking_id" readonly="1"/>
+                    <field name="note"/>
+                </group>
+                <footer>
+                    <button name="button_confirm" type="object" string="Confirm" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Member Check-in Wizard Form View -->
+    <record id="view_wiz_member_checkin_form" model="ir.ui.view">
+        <field name="name">wiz.member.checkin.form</field>
+        <field name="model">wiz.member.checkin</field>
+        <field name="arch" type="xml">
+            <form string="Member Check-in">
+                <header>
+                    <button name="action_checkin" string="Check In" type="object" class="btn-primary"/>
+                    <button name="action_cancel" string="Cancel" type="object" class="btn-secondary"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>Member Check-in</h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="partner_id" options="{'no_create': True}"/>
+                            <field name="membership"/>
+                            <field name="checkin_time"/>
+                            <field name="latitude"/>
+                            <field name="longitude"/>
+                        </group>
+                        <group>
+                            <field name="partner_image" widget="image" class="oe_avatar"/>
+                        </group>
+                    </group>
+                    
+                    <group string="Booking Information">
+                        <field name="checkin_type" readonly="1"/>
+                        <field name="active_class_booking" readonly="1" attrs="{'invisible': [('checkin_type', '!=', 'class')]}"/>
+                        <field name="active_service_booking" readonly="1" attrs="{'invisible': [('checkin_type', '!=', 'service')]}"/>
+                        <field name="booking_info" readonly="1" nolabel="1"/>
+                    </group>
+                    
+                    <group string="Status">
+                        <field name="message" readonly="1" nolabel="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action for Member Check-in Wizard -->
+    <record id="action_wiz_member_checkin" model="ir.actions.act_window">
+        <field name="name">Member Check-in</field>
+        <field name="res_model">wiz.member.checkin</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{}</field>
+    </record>
+
+    <!-- Menu Item for Member Check-in Wizard -->
+<!--    Temporarily remove-->
+<!--    <menuitem id="menu_wiz_member_checkin" -->
+<!--              name="Check In Member" -->
+<!--              parent="am_fitness.menu_fitness_root" -->
+<!--              action="action_wiz_member_checkin" -->
+<!--              sequence="61"/>-->
+
+</odoo>

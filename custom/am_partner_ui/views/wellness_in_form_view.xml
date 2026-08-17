@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="wellness_in_form_view_form_inherit_partner_ui" model="ir.ui.view">
+        <field name="name">wellness.in.form.view.form.inherit.partner.ui</field>
+        <field name="model">wellness.in.form</field>
+        <field name="inherit_id" ref="am_wellness.wellness_in_form_view_form"/>
+        <field name="arch" type="xml">
+            <field name="partner_id" position="attributes">
+                <attribute name="context">{'form_view_ref': 'am_partner_ui.view_partner_form_ui'}</attribute>
+            </field>
+        </field>
+    </record>
+</odoo>

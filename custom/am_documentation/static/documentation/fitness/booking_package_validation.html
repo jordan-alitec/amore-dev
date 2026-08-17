@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Booking Package Validation</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 900px; margin: 40px auto; padding: 0 24px; color: #1a1a1a; line-height: 1.6; }
+  h1 { border-bottom: 2px solid #e5e7eb; padding-bottom: 12px; }
+  h2 { border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; margin-top: 2em; }
+  h3 { margin-top: 1.5em; }
+  code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+  pre { background: #f3f4f6; padding: 16px; border-radius: 6px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+  th, td { border: 1px solid #d1d5db; padding: 8px 12px; text-align: left; }
+  th { background: #f9fafb; font-weight: 600; }
+  blockquote { border-left: 4px solid #6366f1; margin: 1em 0; padding: 8px 16px; background: #f5f3ff; color: #4b5563; }
+  hr { border: none; border-top: 1px solid #e5e7eb; margin: 2em 0; }
+  a { color: #4f46e5; }
+</style>
+</head>
+<body>
+<h1 id="fitness-booking-package-validation-technical-documentation">Fitness Booking Package Validation - Technical Documentation</h1>
+<h2 id="overview">Overview</h2>
+<p>This document explains how fitness booking checks whether a member has a valid package before allowing class booking.</p>
+<p>The same core validation is reused across:</p>
+<ul>
+<li>Mobile API booking flow</li>
+<li>Back-office class booking flow</li>
+<li>Personal trainer bookings when PT products require a fitness package</li>
+<li>Other fitness-dependent features (for example kiosk modules)</li>
+</ul>
+<p>Core validator:</p>
+<ul>
+<li><code>custom/am_fitness/models/partner.py</code></li>
+<li>Method: <code>res.partner.has_valid_gym_package(booking_date=None, peak_periods=False)</code></li>
+</ul>
+<h2 id="booking-flows-that-enforce-package-check">Booking Flows That Enforce Package Check</h2>
+<h3 id="1-mobile-api">1) Mobile API</h3>
+<p>Endpoint logic:</p>
+<ul>
+<li><code>custom/am_mobile_api/controllers/fitness.py</code></li>
+<li>Booking handler calls:</li>
+<li><code>partner.has_valid_gym_package(booking_date=class_schedule.start_datetime.date(), peak_periods=(class_schedule.class_period_type == 'normal'))</code></li>
+<li>If invalid, API returns:</li>
+<li><code>"No valid fitness package found"</code> (HTTP 400)</li>
+</ul>
+<h3 id="2-back-office-booking">2) Back-office Booking</h3>
+<p>Model logic:</p>
+<ul>
+<li><code>custom/am_fitness/models/class_schedule.py</code></li>
+<li><code>class.schedule.book_class(...)</code> calls:</li>
+<li><code>partner_id.has_valid_gym_package(booking_date=booking_date, peak_periods=is_peak_period)</code></li>
+<li>If invalid, raises:</li>
+<li><code>UserError('No valid package found for this member.')</code></li>
+</ul>
+<h3 id="3-personal-trainer-am_personal_trainer">3) Personal Trainer (<code>am_personal_trainer</code>)</h3>
+<p>When a PT product is configured with <code>required_fitness_package=True</code>, PT flows also enforce
+fitness package eligibility via <code>has_valid_gym_package(...)</code>.</p>
+<p>Main enforcement points:</p>
+<ul>
+<li><code>custom/am_personal_trainer/models/trainer_booking.py</code></li>
+<li>During booking creation/update, if PT package requires fitness:<ul>
+<li><code>partner.has_valid_gym_package(booking_date=start_dt.date(), peak_periods=False)</code></li>
+</ul>
+</li>
+<li>If invalid, raises <code>ValidationError</code> and blocks PT booking.</li>
+<li>
+<p>During PT check-in (<code>action_checkin_pt_slot</code>), it validates again before usage creation.</p>
+</li>
+<li>
+<p><code>custom/am_personal_trainer/models/trainer_package.py</code></p>
+</li>
+<li>In <code>button_trainer_book</code>, when the selected PT package requires fitness:<ul>
+<li><code>partner.has_valid_gym_package(booking_date=self.booking_id.datetime_start.date(), peak_periods=False)</code></li>
+</ul>
+</li>
+<li>If invalid, raises <code>UserError</code>.</li>
+</ul>
+<p>Notes for PT integration:</p>
+<ul>
+<li>PT fitness requirement is product-driven (<code>required_fitness_package</code> on PT product template).</li>
+<li>PT check always passes <code>peak_periods=False</code>, so it requires a valid fitness package
+  but does not enforce peak-period-only class restriction.</li>
+<li>On PT check-in/no-show flows, additional package usage/penalty logic may run for the
+  linked fitness package when required.</li>
+</ul>
+<h2 id="validation-rules-in-has_valid_gym_package">Validation Rules in <code>has_valid_gym_package</code></h2>
+<p>Method:</p>
+<ul>
+<li><code>custom/am_fitness/models/partner.py</code></li>
+<li><code>def has_valid_gym_package(self, booking_date=None, peak_periods=False):</code></li>
+</ul>
+<p>Checks performed:</p>
+<ol>
+<li><strong>Suspension check</strong></li>
+<li>
+<p>If member has a completed suspension record covering <code>booking_date</code>, validation fails.</p>
+</li>
+<li>
+<p><strong>Fitness package domain</strong></p>
+</li>
+<li><code>product_id.division = 'fitness'</code></li>
+<li><code>state in ['new', 'valid', 'extended']</code></li>
+<li>
+<p><code>qty &gt; 0</code></p>
+</li>
+<li>
+<p><strong>Peak-period restriction</strong></p>
+</li>
+<li>When <code>peak_periods=True</code> (peak class), only packages with:<ul>
+<li><code>class_period_type = 'normal'</code></li>
+</ul>
+</li>
+<li>
+<p>When <code>peak_periods=False</code> (non-peak class), all fitness packages are considered.</p>
+</li>
+<li>
+<p><strong>Current booking consumption</strong></p>
+</li>
+<li>Counts member's future bookings in states:<ul>
+<li><code>['booked', 'waiting_list']</code></li>
+</ul>
+</li>
+<li>
+<p>Uses this count to determine whether package quantity still covers booking capacity.</p>
+</li>
+<li>
+<p><strong>Available quantity decision</strong></p>
+</li>
+<li>Returns <code>True</code> only when total usable package qty exceeds current future booking count.</li>
+<li>Otherwise returns <code>False</code>.</li>
+</ol>
+<h2 id="peak-vs-non-peak-behavior">Peak vs Non-Peak Behavior</h2>
+<ul>
+<li>Peak classes are identified by:</li>
+<li><code>class_schedule.class_period_type == 'normal'</code></li>
+<li>For peak classes, member must have a peak-eligible fitness package (<code>class_period_type='normal'</code>).</li>
+<li>Non-peak classes accept any valid fitness package.</li>
+</ul>
+<h2 id="related-notes">Related Notes</h2>
+<ul>
+<li>Mobile booking also applies class/waiting-list behavior after package validation:</li>
+<li>booking state is set to <code>booked</code> or <code>waiting_list</code> depending on booking and class limits.</li>
+<li>Package validation itself is centralized in <code>res.partner.has_valid_gym_package</code>, which keeps behavior consistent across callers.</li>
+<li>PT module adds conditional fitness enforcement on top of PT package rules, based on each PT product configuration.</li>
+<li>PT-specific details are documented in:</li>
+<li><code>documentation/personal_trainer/fitness_dependency.md</code></li>
+</ul>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<p>If member cannot book despite owning a package, verify:</p>
+<ul>
+<li>Package division is <code>fitness</code></li>
+<li>Package state is <code>new</code>, <code>valid</code>, or <code>extended</code></li>
+<li>Package <code>qty</code> is still greater than zero</li>
+<li>For peak classes, package <code>class_period_type</code> is <code>normal</code></li>
+<li>Member has no active suspension covering the booking date</li>
+<li>Member does not already consume all available quantity with existing future bookings</li>
+</ul>
+</body>
+</html>

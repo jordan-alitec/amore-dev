@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_service_booking_confirm" model="ir.ui.view">
+            <field name="name">service.booking.confirm.form</field>
+            <field name="model">service.booking.confirm</field>
+            <field name="arch" type="xml">
+                <form string="Booking Authenticate">
+                    <group>
+                        <field name="employee_id" required="1"/>
+                        <field name="pwd" password="True" required="1"/>
+                    </group>
+                    <footer>
+                        <button name="confirm_booking" string="OK" type="object" class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

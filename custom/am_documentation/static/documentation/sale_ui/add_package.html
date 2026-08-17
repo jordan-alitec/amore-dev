@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add Package</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 900px; margin: 40px auto; padding: 0 24px; color: #1a1a1a; line-height: 1.6; }
+  h1 { border-bottom: 2px solid #e5e7eb; padding-bottom: 12px; }
+  h2 { border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; margin-top: 2em; }
+  h3 { margin-top: 1.5em; }
+  code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+  pre { background: #f3f4f6; padding: 16px; border-radius: 6px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+  th, td { border: 1px solid #d1d5db; padding: 8px 12px; text-align: left; }
+  th { background: #f9fafb; font-weight: 600; }
+  blockquote { border-left: 4px solid #6366f1; margin: 1em 0; padding: 8px 16px; background: #f5f3ff; color: #4b5563; }
+  hr { border: none; border-top: 1px solid #e5e7eb; margin: 2em 0; }
+  a { color: #4f46e5; }
+</style>
+</head>
+<body>
+<h1 id="adding-packages-to-a-sale-order-user-guide">Adding Packages to a Sale Order — User Guide</h1>
+<blockquote>
+<p>This guide covers the <strong>PACKAGE / PRODUCT section</strong> — adding service packages, credit packages, combo packages, and physical products to a sale order. For discounts, see <a href="../../discount/end_user.md">Discounts</a>.</p>
+</blockquote>
+<h2 id="overview">Overview</h2>
+<p>Packages and products are added from the <strong>PACKAGE / PRODUCT</strong> section in the left panel of the POS order form. The panel provides filters to narrow down the catalogue, then the matching packages appear in a table in the centre panel. Once a package is added and the order is confirmed, the system automatically creates the corresponding service or credit package records for the member.</p>
+<blockquote>
+<p>The PACKAGE / PRODUCT section and its catalogue are only available while the order is in <strong>Draft</strong> status.</p>
+</blockquote>
+<hr />
+<h2 id="the-left-panel-add-and-filters">The Left Panel — ADD and Filters</h2>
+<h3 id="add-buttons">ADD Buttons</h3>
+<p>These buttons appear directly in the left panel under the <strong>ADD</strong> separator:</p>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Admin Fee</strong></td>
+<td>Opens a wizard to add an admin fee line directly to the order</td>
+</tr>
+<tr>
+<td><strong>Loyalty</strong></td>
+<td>Opens the loyalty redemption wizard</td>
+</tr>
+<tr>
+<td><strong>Pay Deposit</strong></td>
+<td>Adds a deposit payment line (only shown when the order has no lines yet)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="filters">Filters</h3>
+<p>Set filters before clicking <strong>Package</strong> or <strong>Product</strong> to narrow the results shown in the centre panel.</p>
+<table>
+<thead>
+<tr>
+<th>Filter</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Division</strong></td>
+<td>Dropdown</td>
+<td>Restrict to a business division: Wellness, Fitness, or Personal Trainer</td>
+</tr>
+<tr>
+<td><strong>Type</strong></td>
+<td>Dropdown</td>
+<td>Restrict by package type: Service Package, Credit Package, Session, or Combo Package</td>
+</tr>
+<tr>
+<td><strong>Category</strong></td>
+<td>Dropdown</td>
+<td>Restrict by POS category</td>
+</tr>
+<tr>
+<td><strong>Keyword</strong></td>
+<td>Text</td>
+<td>Search by product code or name</td>
+</tr>
+<tr>
+<td><strong>Package</strong> button</td>
+<td>—</td>
+<td>Inline button inside the Filters group — apply filters and populate the Packages table with matching packages</td>
+</tr>
+<tr>
+<td><strong>Product</strong> button</td>
+<td>—</td>
+<td>Inline button inside the Filters group — apply filters and populate the Packages table with matching physical products</td>
+</tr>
+<tr>
+<td><strong>Other</strong> button</td>
+<td>—</td>
+<td>Full-width button below the Filters group — populates the Packages table with miscellaneous products (<code>action_populate_other_product</code>)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="adding-a-package-service-or-credit">Adding a Package (Service or Credit)</h2>
+<h3 id="step-1-set-filters-optional">Step 1 — Set filters (optional)</h3>
+<p>In the left panel, set the relevant filters:</p>
+<ul>
+<li><strong>Division</strong> — set to <code>Wellness</code>, <code>Fitness</code>, or <code>Personal Trainer</code> to limit results</li>
+<li><strong>Type</strong> — set to <code>Service Package</code>, <code>Credit Package</code>, <code>Session</code>, or <code>Combo Package</code></li>
+<li><strong>Category</strong> — further restrict by package category if needed</li>
+<li><strong>Keyword</strong> — type part of the package name or code to search</li>
+</ul>
+<h3 id="step-2-click-package">Step 2 — Click Package</h3>
+<p>Click the <strong>Package</strong> button. The <strong>Packages</strong> table in the centre panel refreshes to show all packages matching the current filters.</p>
+<p>Each row in the table shows:</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Code</strong></td>
+<td>Product code</td>
+</tr>
+<tr>
+<td><strong>Name</strong></td>
+<td>Package name</td>
+</tr>
+<tr>
+<td><strong>Price</strong></td>
+<td>List price</td>
+</tr>
+<tr>
+<td><strong>Loyalty</strong></td>
+<td>Loyalty points awarded</td>
+</tr>
+<tr>
+<td><strong>Qty</strong></td>
+<td>Quantity to add (editable, default: 1)</td>
+</tr>
+<tr>
+<td><strong>Birthday</strong></td>
+<td>Applies a birthday promotion (shown where available)</td>
+</tr>
+<tr>
+<td><strong>Add</strong></td>
+<td>Adds the package line to the order</td>
+</tr>
+<tr>
+<td><strong>Redeem</strong></td>
+<td>Redeems the package against an existing member balance (shown where applicable)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="step-3-set-quantity">Step 3 — Set quantity</h3>
+<p>Change <strong>Qty</strong> if the member is purchasing more than one of the same package.</p>
+<h3 id="step-4-click-add">Step 4 — Click Add</h3>
+<p>Click the <strong>Add</strong> button on the row.</p>
+<p><strong>If the package requires a branch selection</strong> (Fitness service packages with multi-club support), a <strong>Branch Selection</strong> popup opens:</p>
+<ul>
+<li>Select the club(s) where the member will use the package from the <strong>Branch(es)</strong> field</li>
+<li>Click <strong>Add</strong> to confirm and add the line to the order</li>
+<li>Click <strong>Cancel</strong> to abort without adding</li>
+</ul>
+<blockquote>
+<p>The maximum number of clubs selectable per package is configured on the product. Selecting more than the allowed number will show an error.</p>
+</blockquote>
+<p>If no branch selection is required, the line is added directly.</p>
+<hr />
+<h2 id="adding-a-physical-product">Adding a Physical Product</h2>
+<ol>
+<li>Set filters if needed (Division, Category, Keyword)</li>
+<li>Click <strong>Product</strong> — the Packages table refreshes showing physical products (storable and consumable)</li>
+<li>Set the <strong>Qty</strong></li>
+<li>Click <strong>Add</strong></li>
+</ol>
+<hr />
+<h2 id="package-types-and-what-happens-on-confirmation">Package Types and What Happens on Confirmation</h2>
+<p>When <strong>Confirm and Pay</strong> is clicked, the system automatically creates the relevant package records:</p>
+<table>
+<thead>
+<tr>
+<th>Package Type</th>
+<th>Created Record</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Service Package</strong></td>
+<td><code>service.package</code></td>
+<td>Sessions-based package; one record created per unit quantity</td>
+</tr>
+<tr>
+<td><strong>Credit Package</strong></td>
+<td><code>credit.package</code></td>
+<td>Credit/dollar-value package; one record per unit quantity</td>
+</tr>
+<tr>
+<td><strong>Combo Package</strong></td>
+<td><code>combo.package</code></td>
+<td>Combined package containing both service and credit sub-packages</td>
+</tr>
+<tr>
+<td><strong>Session (Booking)</strong></td>
+<td>—</td>
+<td>Individual session booking</td>
+</tr>
+</tbody>
+</table>
+<p>The member can then use these packages for future service bookings and redemptions.</p>
+<hr />
+<h2 id="package-filtering-rules">Package Filtering Rules</h2>
+<p>The Packages table only shows packages that meet all of the following:</p>
+<ul>
+<li>The package is <strong>available for sale</strong> at the current branch (<code>sale_company_ids</code> includes the current branch, or is unrestricted)</li>
+<li>The package is <strong>currently valid</strong> — today falls within the package's start and end dates (packages with no dates set are always shown)</li>
+<li>The package matches any <strong>Division</strong>, <strong>Type</strong>, or <strong>Category</strong> filters set in the left panel</li>
+</ul>
+<hr />
+<h2 id="adjusting-quantity-after-adding">Adjusting Quantity After Adding</h2>
+<p>Once a line is on the order, use the <strong>+</strong> and <strong>−</strong> buttons on the order line to adjust the quantity, as long as:</p>
+<ul>
+<li>The order is still in <strong>Draft</strong></li>
+<li>No discount has been applied to that line</li>
+</ul>
+<hr />
+<h2 id="removing-a-line">Removing a Line</h2>
+<p>Click the <strong>trash icon</strong> on the order line to delete it. Lines with an active discount applied cannot be deleted — remove the discount first.</p>
+<hr />
+<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+<p><strong>Why is a package not showing in the Packages table?</strong>
+Check that the package is within its validity dates and that its <code>sale_company_ids</code> includes the current branch. Also verify that the Division, Type, or Category filters match the package's configuration.</p>
+<p><strong>Why does a Branch Selection popup appear when I click Add?</strong>
+Certain Fitness service packages require specifying which club(s) the member will use. This is configured on the product. Select the appropriate branch(es) in the popup and confirm to proceed.</p>
+<p><strong>Can I add the same package more than once?</strong>
+Yes. You can add the same package on separate lines, or increase the <strong>Qty</strong> field to add multiple units in one line.</p>
+<p><strong>What happens to the packages if I cancel the order?</strong>
+Any service or credit packages created on confirmation are automatically set to <strong>Cancelled</strong> and their balance is zeroed. The locker rental (if any) also reverts to its previous state.</p>
+<p><strong>Can I add packages after confirming the order?</strong>
+No. The ADD buttons and Packages table are only available in Draft status. To add more packages, cancel the order and reset to draft — or create a new order.</p>
+</body>
+</html>

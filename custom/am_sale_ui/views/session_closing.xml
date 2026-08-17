@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Menu Item for Sale Sessions under Point of Sale -->
+        <menuitem id="menu_pos_amore_sale_session"
+                  name="Session Closing"
+                  parent="am_sale_ui.menu_point_of_sale_root"
+                  action="am_operation_session.action_amore_sale_session"
+                  sequence="20"/>
+    </data>
+</odoo>

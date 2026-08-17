@@ -1,0 +1,23 @@
+<odoo>
+
+    <record id="bank_installment_config_view_tree" model="ir.ui.view">
+        <field name="name">bank_installment_config_view_tree</field>
+        <field name="model">bank.installment.config</field>
+        <field name="arch" type="xml">
+            <tree string="Bank Installment Config" editable="bottom">
+                <field name="name"/>
+                <field name="rate"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="bank_installment_config_action" model="ir.actions.act_window">
+        <field name="name">Bank Installment Configuration</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">bank.installment.config</field>
+        <field name="view_mode">tree</field>
+    </record>
+
+    <menuitem id="menu_bank_installment_config" parent="am_master.menu_installment"
+              action="bank_installment_config_action" sequence="50"/>
+</odoo>

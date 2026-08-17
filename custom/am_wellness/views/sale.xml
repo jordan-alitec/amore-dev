@@ -1,0 +1,15 @@
+<odoo>
+
+    <record id="sale_commission_view_form" model="ir.ui.view">
+        <field name="name">sale_commission_view_form</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+<!--            Mark a sale order line for therapist commission-->
+            <xpath expr="//field[@name='order_line']/form//field[@name='analytic_distribution']" position="after">
+                <field name="am_line_type"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

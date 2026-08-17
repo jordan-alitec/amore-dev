@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_class_period_all,access_class_period_all,model_class_period,base.group_user,1,0,0,0
+access_class_period_admin,access_class_period_admin,model_class_period,am_master.group_admin,1,1,1,1
+access_member_checkin_admin,access_member_checkin_admin,model_member_checkin,am_master.group_admin,1,1,1,0
+access_member_checkin_alert_user,access_member_checkin_alert_user,model_member_checkin_alert,base.group_user,0,0,0,0

@@ -1,0 +1,54 @@
+<odoo>
+
+    <record id="ir_cron_generate_class_schedule" model="ir.cron">
+        <field name="name">Amore : Generate Class Schedules</field>
+        <field name="model_id" ref="model_master_schedule"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_generate_class_schedule()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="ir_cron_apply_penalty_fitness" model="ir.cron">
+        <field name="name">Amore : Apply Penalty No Show Up Booked Class</field>
+        <field name="model_id" ref="model_class_booking"/>
+        <field name="state">code</field>
+        <field name="code">
+# This should be called after the set_no_show_booking_fitness cron job
+# It is assumed that the cron job is executed after midnight (utc = 8) for the previous day
+
+now_tz = datetime.datetime.now() + datetime.timedelta(hours=8) - datetime.timedelta(days=1)
+today = now_tz.date()
+model.apply_penalty(date=today)</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="ir_cron_auto_assign_spots_fitness" model="ir.cron">
+        <field name="name">Amore : Auto-assign Fitness Spots 1h Before Class</field>
+        <field name="model_id" ref="model_class_schedule"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_auto_assign_spots()</field>
+        <field name="interval_number">5</field>
+        <field name="interval_type">minutes</field>
+        <field name="numbercall">-1</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- New: Open class schedules 7 days before start -->
+    <record id="ir_cron_open_upcoming_class_schedules" model="ir.cron">
+        <field name="name">Amore : Open Class Schedules 7 Days Before</field>
+        <field name="model_id" ref="model_class_schedule"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_open_upcoming_class_schedules()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="active" eval="True"/>
+    </record>
+
+</odoo>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- Modify res.partner view -->
+    <record id="res_partner_form_view" model="ir.ui.view">
+        <field name="name">res.partner.inherit.package</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <notebook position="inside">
+                <page string="Packages">
+                    <field name="other_package_ids" widget="section_and_note_one2many" mode="tree">
+                        <tree editable="bottom" create="false">
+                            <field name="sale_order_id" string="Sale Order Reference"/>
+                            <field name="start_date"/>
+                            <field name="end_date"/>
+                            <field name="balance"/>
+                        </tree>
+                    </field>
+                </page>
+                <page string="Credit Packages">
+                    <field name="credit_package_ids" widget="section_and_note_one2many" mode="tree">
+                        <tree editable="bottom" create="false">
+                            <field name="sale_order_id" string="Sale Order Reference"/>
+                            <field name="start_date"/>
+                            <field name="end_date"/>
+                            <field name="balance"/>
+                        </tree>
+                    </field>
+                </page>
+            </notebook>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Commit Log</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 900px; margin: 40px auto; padding: 0 24px; color: #1a1a1a; line-height: 1.6; }
+  h1 { border-bottom: 2px solid #e5e7eb; padding-bottom: 12px; }
+  h2 { border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; margin-top: 2em; }
+  h3 { margin-top: 1.5em; }
+  code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+  pre { background: #f3f4f6; padding: 16px; border-radius: 6px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+  th, td { border: 1px solid #d1d5db; padding: 8px 12px; text-align: left; }
+  th { background: #f9fafb; font-weight: 600; }
+  blockquote { border-left: 4px solid #6366f1; margin: 1em 0; padding: 8px 16px; background: #f5f3ff; color: #4b5563; }
+  hr { border: none; border-top: 1px solid #e5e7eb; margin: 2em 0; }
+  a { color: #4f46e5; }
+</style>
+</head>
+<body>
+<h1 id="commit-log">Commit Log</h1>
+<h2 id="2026-04-27">2026-04-27</h2>
+<h3 id="feat-move-declaration-signing-flow-into-standalone-module">feat: move declaration signing flow into standalone module</h3>
+<ul>
+<li>Added the <code>am_mobile_member_declaration</code> module to own the Admin Member API integration.</li>
+<li>Kept <code>am_operation</code> and <code>am_partner_ui</code> back to their original responsibility boundaries.</li>
+<li>The module adds API settings, a member form action, and the declaration signing button.</li>
+</ul>
+<h2 id="2026-04-27_1">2026-04-27</h2>
+<h3 id="feat-add-admin-declaration-signing-flow-for-member-ui">feat: add admin declaration signing flow for member UI</h3>
+<ul>
+<li>Added Odoo settings for the Admin Member API URL, authorization header, and timeout.</li>
+<li>Added a member form action that calls the external admin-members API and opens the returned declaration signing URL.</li>
+<li>Added declaration status visibility and a <code>Declaration Form</code> button to the member UI.</li>
+<li>Verified the module upgrade on database <code>230426-amore-test3</code>.</li>
+<li>Operational note: refreshed stale test-database view records for old <code>filtered_product_ids</code> sale-order customizations so the upgrade could complete. This database cleanup is not part of the git diff.</li>
+</ul>
+</body>
+</html>

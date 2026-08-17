@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Configuration Note</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 900px; margin: 40px auto; padding: 0 24px; color: #1a1a1a; line-height: 1.6; }
+  h1 { border-bottom: 2px solid #e5e7eb; padding-bottom: 12px; }
+  h2 { border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; margin-top: 2em; }
+  h3 { margin-top: 1.5em; }
+  code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+  pre { background: #f3f4f6; padding: 16px; border-radius: 6px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+  th, td { border: 1px solid #d1d5db; padding: 8px 12px; text-align: left; }
+  th { background: #f9fafb; font-weight: 600; }
+  blockquote { border-left: 4px solid #f59e0b; margin: 1em 0; padding: 8px 16px; background: #fffbeb; color: #4b5563; }
+  .note { border-left: 4px solid #6366f1; margin: 1em 0; padding: 8px 16px; background: #f5f3ff; color: #4b5563; }
+  hr { border: none; border-top: 1px solid #e5e7eb; margin: 2em 0; }
+  a { color: #4f46e5; }
+  .tag { display: inline-block; background: #fef3c7; color: #92400e; border-radius: 4px; padding: 1px 8px; font-size: 0.85em; font-weight: 600; margin-left: 6px; }
+</style>
+</head>
+<body>
+
+<h1>Configuration Note</h1>
+<div class="note">
+  <p>This page documents manual configuration steps that must be applied after deployment or module upgrade. These settings are not handled automatically by data files.</p>
+</div>
+
+<hr>
+
+<h2>1. Relax the <code>hr.employee</code> Multi-Company Record Rule</h2>
+
+<h3>Problem</h3>
+<p>By default, Odoo's multi-company rule for <code>hr.employee</code> restricts each user to reading only employees belonging to their active company. In the Amore setup, users and managers often operate across branches (companies) and need to read employee records from other companies — for example, when assigning therapists or viewing staff schedules from a different branch.</p>
+
+<h3>What to do</h3>
+<p>Disable the <strong>Read</strong> permission on the <code>hr.employee</code> multi-company record rule so that all users can read employee records across companies.</p>
+
+<ol>
+  <li>Go to <strong>Settings → Technical → Security → Record Rules</strong> (developer mode must be active).</li>
+  <li>Search for the rule named <strong>"Employees: multi-company"</strong> (XML ID: <code>hr.hr_emp_multi_company_rule</code>).</li>
+  <li>Edit the rule and <strong>uncheck the "Read" permission</strong> (<code>perm_read</code>).</li>
+  <li>Save.</li>
+</ol>
+
+<blockquote>
+  <strong>Note:</strong> Write, Create, and Delete permissions remain enforced — only the Read restriction is lifted. Users can read employee data from any company but can still only create or modify employees in their own company.
+</blockquote>
+
+<h3>Why not done via data file?</h3>
+<p>The rule <code>hr.hr_emp_multi_company_rule</code> is owned by the <code>hr</code> module. Overriding it via XML data file requires a module upgrade whenever the <code>hr</code> module is updated, which can silently re-enable the restriction. Manual configuration ensures it is deliberately applied and visible to administrators.</p>
+
+<p>If you want to automate this, add the following to <code>am_sale_ui/security/ir_rule.xml</code> (same pattern as the existing <code>account.account_payment_comp_rule</code> override):</p>
+
+<pre><code>&lt;record id="hr.hr_emp_multi_company_rule" model="ir.rule"&gt;
+    &lt;field name="perm_read" eval="False"/&gt;
+&lt;/record&gt;</code></pre>
+
+<hr>
+
+<h2>2. Record Rules Already Configured via Module</h2>
+
+<p>The following multi-company record rule overrides are applied automatically by the <code>am_sale_ui</code> module (<code>security/ir_rule.xml</code>):</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Rule XML ID</th>
+      <th>Model</th>
+      <th>Change</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>sale.sale_order_comp_rule</code></td>
+      <td><code>sale.order</code></td>
+      <td>Read restriction disabled</td>
+    </tr>
+  </tbody>
+</table>
+
+<hr>
+
+<p style="color: #9ca3af; font-size: 0.85em;">Last updated: 2026-06-24 &mdash; am_master configuration note</p>
+
+</body>
+</html>

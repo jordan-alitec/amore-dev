@@ -1,0 +1,26 @@
+<odoo>
+
+    <!-- Wizard Request Extended Date Form View -->
+    <record id="view_wiz_request_extended_date_form" model="ir.ui.view">
+        <field name="name">wiz.request.extended.date.form</field>
+        <field name="model">wiz.request.extended.date</field>
+        <field name="arch" type="xml">
+            <form string="Request Extended Date">
+                <group>
+                    <field name="credit_package_id" invisible="1"/>
+                    <field name="service_package_id" invisible="1"/>
+                    <field name="current_expiry_date" readonly="1"/>
+                    <field name="show_additional_days"/>
+                    <field name="additional_days" attrs="{'invisible': [('show_additional_days', '=', False)]}"/>
+                    <field name="extended_date" required="1"/>
+                    <field name="reason" placeholder="Enter reason for extension..."/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Confirm" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

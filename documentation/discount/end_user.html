@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Discounts — User Guide</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 900px; margin: 40px auto; padding: 0 24px; color: #1a1a1a; line-height: 1.6; }
+  h1 { border-bottom: 2px solid #e5e7eb; padding-bottom: 12px; }
+  h2 { border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; margin-top: 2em; }
+  h3 { margin-top: 1.5em; }
+  code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+  pre { background: #f3f4f6; padding: 16px; border-radius: 6px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+  th, td { border: 1px solid #d1d5db; padding: 8px 12px; text-align: left; }
+  th { background: #f9fafb; font-weight: 600; }
+  blockquote { border-left: 4px solid #6366f1; margin: 1em 0; padding: 8px 16px; background: #f5f3ff; color: #4b5563; }
+  hr { border: none; border-top: 1px solid #e5e7eb; margin: 2em 0; }
+  a { color: #4f46e5; }
+</style>
+</head>
+<body>
+
+<h1>Discounts — User Guide</h1>
+
+<h2>Overview</h2>
+<p>The Discount module allows sales staff to apply three types of discounts to a sale order — <strong>Item</strong>, <strong>Category</strong>, and <strong>Order</strong> — as well as <strong>Free of Charge (FOC)</strong> products and <strong>Birthday promotions</strong>. Discounts are applied through wizards accessible from the sale order header.</p>
+<p><strong>Combination rules:</strong> Item and Category discounts can coexist on the same order. However, applying an <strong>Order Discount</strong> immediately locks all other discount types — no Item or Category discounts can be added once an Order Discount is present.</p>
+
+<hr>
+
+<h2>Roles</h2>
+<table>
+<thead><tr><th>Role</th><th>Responsibilities</th></tr></thead>
+<tbody>
+<tr><td><strong>Sales Staff</strong></td><td>Apply discounts, select rewards, use Explain Mode</td></tr>
+<tr><td><strong>Manager / Admin</strong></td><td>Configure discount rules, FOC rules, and birthday promo settings</td></tr>
+</tbody>
+</table>
+
+<hr>
+
+<h2>Discount Types</h2>
+<table>
+<thead><tr><th>Type</th><th>Scope</th><th>Button</th></tr></thead>
+<tbody>
+<tr><td><strong>Item Discount</strong></td><td>A single selected order line</td><td><strong>Item Discount</strong></td></tr>
+<tr><td><strong>Category Discount</strong></td><td>All lines within a business category (Wellness, Fitness, PT, Product)</td><td><strong>Category Discount</strong></td></tr>
+<tr><td><strong>Order Discount</strong></td><td>The entire order</td><td><strong>Order Discount</strong></td></tr>
+</tbody>
+</table>
+
+<blockquote>
+<p><strong>Lock behaviour:</strong> Each discount type can only be applied once. Once an <strong>Order Discount</strong> is applied, all three discount buttons are hidden and no further discounts can be added. If only an Item or Category Discount is applied, the other non-order discount types remain available until an Order Discount is added.</p>
+</blockquote>
+
+<hr>
+
+<h2>Applying an Item Discount</h2>
+<p>An item discount reduces the price of a specific line on the order.</p>
+<ol>
+  <li>On the sale order, click <strong>Item Discount</strong></li>
+  <li>A line selection popup opens — click <strong>Select</strong> next to the line you want to discount</li>
+  <li>The Item Discount wizard opens:
+    <ul>
+      <li><strong>Rule</strong> — select the applicable discount rule (filtered to rules valid for the selected product or brand, within date range, meeting minimum qty/amount)</li>
+      <li><strong>Discount Type</strong> — choose <strong>Cash</strong> (fixed amount) or <strong>Percent</strong></li>
+      <li><strong>Discount Amount / Percent</strong> — filled automatically from the rule; the percent amount can be adjusted</li>
+    </ul>
+  </li>
+  <li>If the rule includes free rewards, the <strong>Free</strong> tab shows available products and services:
+    <ul>
+      <li>Tick <strong>Selected</strong> on the items you want to add</li>
+      <li>Respect the <strong>Max Reward</strong> limit — you cannot select more than allowed</li>
+    </ul>
+  </li>
+  <li>Click <strong>Select</strong> to apply</li>
+</ol>
+<p>The discount appears as a dedicated line on the order linked to the selected item. That item's quantity buttons are then locked — remove the discount first to change the quantity.</p>
+
+<hr>
+
+<h2>Applying a Category Discount</h2>
+<p>A category discount applies to all lines belonging to a specific business category.</p>
+<ol>
+  <li>On the sale order, click <strong>Category Discount</strong></li>
+  <li>The Category Discount wizard opens:
+    <ul>
+      <li><strong>Rule</strong> — select the applicable rule (filtered by category, date range, and minimum category amount)</li>
+      <li><strong>Discount Type</strong> — choose <strong>Cash</strong> or <strong>Percent</strong></li>
+      <li><strong>Category Purchase</strong> — total for the selected category on this order (read-only)</li>
+      <li><strong>Cash Discount / Discount Percent Amount</strong> — filled from the rule (read-only)</li>
+      <li><strong>Discount Percent</strong> — can be adjusted</li>
+    </ul>
+  </li>
+  <li>If the rule includes free rewards, select them in the <strong>Free</strong> tab (same process as Item Discount)</li>
+  <li>Click <strong>Redeem Rewards</strong> to apply</li>
+</ol>
+<p>The discount is added as a section header and discount line. All lines in the category are locked from quantity changes while the category discount is active.</p>
+
+<hr>
+
+<h2>Applying an Order Discount</h2>
+<p>An order discount applies a single discount across the whole order.</p>
+<ol>
+  <li>On the sale order, click <strong>Order Discount</strong></li>
+  <li>The Order Discount wizard opens:
+    <ul>
+      <li><strong>Rule</strong> — select the applicable rule (filtered by order total and date range)</li>
+      <li><strong>Discount Amount</strong> — shown if the rule has a fixed cash discount (read-only)</li>
+    </ul>
+  </li>
+  <li>If the rule includes free rewards, select them in the <strong>Free</strong> tab</li>
+  <li>Click <strong>Redeem Reward</strong> to apply</li>
+</ol>
+<blockquote>
+<p>Once an order discount is applied, the Item Discount and Category Discount buttons are also hidden. No further product lines can be added to the order while an order discount is active.</p>
+</blockquote>
+
+<hr>
+
+<h2>Rewards (Free Products and Services)</h2>
+<p>All three discount wizards support optional free reward items. When a rule has rewards configured:</p>
+<ul>
+  <li>The <strong>Free</strong> tab in the wizard lists available free products and/or services</li>
+  <li>Each reward line shows the <strong>item</strong>, <strong>quantity</strong>, and a <strong>Selected</strong> checkbox</li>
+  <li><strong>Max Reward Product</strong> and <strong>Max Reward Service</strong> caps limit how many free items can be chosen from each pool</li>
+  <li><strong>Max Reward</strong> limits the combined count across both types</li>
+  <li>The wizard validates your selection before allowing confirmation</li>
+</ul>
+<blockquote>
+<p>If no reward lines are configured on the rule, the Free tab is hidden.</p>
+</blockquote>
+
+<hr>
+
+<h2>Removing a Discount</h2>
+<p>Each discount type has its own removal path:</p>
+<table>
+<thead><tr><th>Discount Type</th><th>How to Remove</th></tr></thead>
+<tbody>
+<tr><td><strong>Order Discount</strong></td><td>Click <strong>Remove</strong> on the "Order Discount" section header line in the order</td></tr>
+<tr><td><strong>Category Discount</strong></td><td>Click <strong>Remove</strong> on the "Category Discount" section header line (only available when no Order Discount is also present)</td></tr>
+<tr><td><strong>Item Discount</strong></td><td>Delete the discount line directly from the order lines</td></tr>
+</tbody>
+</table>
+<p>Removing a discount releases the corresponding lock and re-enables the discount button for that type.</p>
+
+<hr>
+
+<h2>Explain Mode</h2>
+<p><strong>Explain Mode</strong> provides a per-line breakdown of how the final price was calculated.</p>
+<ol>
+  <li>Toggle <strong>Explain</strong> on in the Member Info section of the order (visible on confirmed orders)</li>
+  <li>The order lines switch view to show:
+    <ul>
+      <li><strong>Qty</strong> and <strong>Unit Price</strong> columns</li>
+      <li><strong>Tendered Amount</strong> — the effective price after all discounts</li>
+      <li>An <strong>Explain</strong> button on lines that have a discount applied</li>
+    </ul>
+  </li>
+  <li>Click <strong>Explain</strong> on a line to open the full discount allocation formula for that line</li>
+</ol>
+<p>See <a href="tendered_amount.html">Tendered Amount — Computation and Explain Mode</a> for full details on how the formula is built.</p>
+
+<hr>
+
+<h2>Birthday Promotion</h2>
+<p>Members receive a birthday promotion during their birthday month:</p>
+<ul>
+  <li><strong>Sessions (Wellness):</strong> 50% discount, claimable once per year</li>
+  <li><strong>Products:</strong> 30% discount</li>
+</ul>
+<p>The promotion is available when the member's birthday month matches the current month. When adding a package line from the Products panel, eligible lines show a birthday promo indicator. The system checks that the promo has not already been claimed for the current year before making it available.</p>
+<blockquote>
+<p>Birthday discount percentages are configurable by an administrator in the system settings.</p>
+</blockquote>
+
+<hr>
+
+<h2>Free of Charge (FOC) Products</h2>
+<p>FOC allows offsetting the cost of a product already on the order to zero, subject to eligibility rules.</p>
+
+<h3>How FOC is Triggered</h3>
+<p>The FOC flow starts when a sales staff member adds a product flagged as <strong>Is Discount for FOC</strong> to the order via the product selection panel. This flag is set on the product form (Package Info tab). When this product is added, the system intercepts the action and opens the FOC selection wizard instead of adding a regular order line.</p>
+
+<h3>Eligibility Rules</h3>
+<p>Whether a product on the order can be made FOC is controlled by <strong>FOC Rules</strong>. Each rule grants FOC eligibility to products matching <strong>any</strong> of three criteria:</p>
+<table>
+<thead><tr><th>Criterion</th><th>How it works</th></tr></thead>
+<tbody>
+<tr><td><strong>Specific Products</strong></td><td>Individual products explicitly listed on the rule</td></tr>
+<tr><td><strong>Brand</strong></td><td>Any product whose brand matches the rule's brand</td></tr>
+<tr><td><strong>Division</strong></td><td>Any product whose division matches (Wellness, Fitness, or PT)</td></tr>
+</tbody>
+</table>
+<p>A product is eligible if it matches at least one active rule by any of these criteria. There is no date range on FOC rules — a rule is active as long as it exists.</p>
+
+<h3>Selection Wizard</h3>
+<p>The wizard shows only order lines whose products are eligible under the FOC rules. The staff member clicks <strong>Apply</strong> on the line to make free. This adds a new order line with:</p>
+<ul>
+  <li>The FOC discount product as the line product</li>
+  <li>Description: "Free of charge product: [product name]"</li>
+  <li>Quantity: 1</li>
+  <li>Price: the <strong>negative</strong> of the selected line's unit price</li>
+  <li>Linked to the selected line via <code>sale_line_origin_id</code></li>
+</ul>
+<p>The net effect is that the original line and the FOC offset line sum to zero for that unit.</p>
+<blockquote>
+<p>If no products on the current order match any FOC rule, the system raises an error and the wizard does not open.</p>
+</blockquote>
+
+<hr>
+
+<h2>Discount Locks</h2>
+<table>
+<thead><tr><th>Lock</th><th>Set when</th><th>Effect</th></tr></thead>
+<tbody>
+<tr>
+  <td><strong>Order Discount Lock</strong></td>
+  <td>An order discount line exists on the order</td>
+  <td>Hides all three discount buttons; prevents adding new product lines</td>
+</tr>
+<tr>
+  <td><strong>Category Discount Lock</strong></td>
+  <td>An order discount exists, OR no applicable category discount rules are found</td>
+  <td>Hides the Category Discount button</td>
+</tr>
+<tr>
+  <td><strong>Item Discount Lock</strong></td>
+  <td>An order discount exists, OR no applicable item discount rules are found for any unlocked line</td>
+  <td>Hides the Item Discount button</td>
+</tr>
+</tbody>
+</table>
+
+<hr>
+
+<h2>Quantity Restrictions</h2>
+<p>Once a discount has been applied to a line, the <strong>+</strong> and <strong>−</strong> quantity buttons for that line are disabled. This applies when:</p>
+<ul>
+  <li>An item discount line is linked to the line (<code>line_item_lock</code>)</li>
+  <li>A category discount exists for the line's category (<code>line_categ_lock</code>)</li>
+  <li>An order discount is present on the order (<code>order_discount_lock</code>)</li>
+</ul>
+<p>Remove the relevant discount first, adjust the quantity, then re-apply.</p>
+<p>Similarly, <strong>deleting a line</strong> is blocked if a category discount covers its category, or if an order discount is present (except for the order discount line itself).</p>
+
+<hr>
+
+<h2>Status Reference</h2>
+<table>
+<thead><tr><th>Button visible</th><th>Condition</th></tr></thead>
+<tbody>
+<tr><td><strong>Item Discount</strong></td><td>Order in Draft; no order discount; at least one line has applicable item discount rules</td></tr>
+<tr><td><strong>Category Discount</strong></td><td>Order in Draft; no order discount; at least one category has applicable category discount rules</td></tr>
+<tr><td><strong>Order Discount</strong></td><td>Order in Draft; no order discount already applied; at least one order discount rule matches the order total</td></tr>
+<tr><td><strong>Explain</strong> (toggle)</td><td>Order is confirmed (Sale or Locked state)</td></tr>
+</tbody>
+</table>
+
+<hr>
+
+<h2>Frequently Asked Questions</h2>
+
+<p><strong>Can I apply more than one type of discount to the same order?</strong><br>
+Item and Category discounts can coexist. However, once an <strong>Order Discount</strong> is applied, no other discount type can be added. If you need all three, apply Item and Category discounts first, then add the Order Discount last.</p>
+
+<p><strong>Can I apply a discount after confirming the order?</strong><br>
+No. Discount buttons are only available while the order is in <strong>Draft</strong> state.</p>
+
+<p><strong>The discount button is not visible — why?</strong><br>
+Either the order is no longer in Draft, an order discount is present (which locks all others), the discount type has already been applied, or no applicable rules are found for the current order state. Check the order state and whether an order discount line already exists.</p>
+
+<p><strong>Can I select more free reward items than the maximum shown?</strong><br>
+No. The wizard validates the selection against the maximum reward limits before the confirm button becomes active.</p>
+
+<p><strong>Can a member claim the birthday discount more than once a year?</strong><br>
+No. The birthday session discount is limited to one claim per calendar year per member.</p>
+
+<p><strong>What happens to discounts if I cancel the order?</strong><br>
+Cancelling the order removes all lines including discount lines. Discount locks exist only on the order record and are no longer relevant once the order is cancelled.</p>
+
+<p><strong>Why can't I delete a product line?</strong><br>
+If the line belongs to a category that has a category discount, or if an order discount is present, deletion is blocked. Remove the relevant discount first.</p>
+
+</body>
+</html>

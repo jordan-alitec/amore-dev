@@ -1,0 +1,25 @@
+<odoo>
+
+    <record id="wiz_message_before_payment_commission_view_form" model="ir.ui.view">
+        <field name="name">wiz.message.before.payment.commission.form</field>
+        <field name="model">wiz.message.before.payment</field>
+        <field name="inherit_id" ref="am_sale_payment.wiz_message_before_payment_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//span" position="replace">
+                <field name="show_discount_warning" invisible="1"/>
+                <field name="show_commission_warning" invisible="1"/>
+                <field name="show_loyalty_warning" invisible="1"/>
+                <p attrs="{'invisible': [('show_discount_warning', '=', False)]}">
+                    There are available discounts for this order. Do you want to continue without applying them?
+                </p>
+                <p attrs="{'invisible': [('show_commission_warning', '=', False)]}">
+                    Some lines still need commission information.
+                </p>
+                <p attrs="{'invisible': [('show_loyalty_warning', '=', False)]}">
+                    Some loyalty points are going to expire this year.
+                </p>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

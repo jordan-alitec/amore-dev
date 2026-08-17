@@ -1,0 +1,18 @@
+$o-master-kanban-default-record-width: 174px;
+$o-master-kanban-small-record-width: 120px;
+
+$o-booking-kanban-default-record-width: 150px;
+$o-booking-kanban-small-record-width: 120px;
+$o-booking-kanban-image-width: 50px;
+
+.o_kanban_view {
+    .o_master_schedule_kanban {
+        --KanbanRecord-width: #{$o-master-kanban-default-record-width};
+        --KanbanRecord--small-width: #{$o-master-kanban-small-record-width};
+    }
+    .o_kanban_class_booking {
+        --KanbanRecord-width: #{$o-booking-kanban-default-record-width};
+        --KanbanRecord--small-width: #{$o-booking-kanban-small-record-width};
+        --KanbanRecord__image-width: #{$o-booking-kanban-image-width};
+    }
+}

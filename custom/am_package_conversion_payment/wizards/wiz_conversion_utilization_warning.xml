@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="wiz_conversion_utilization_warning_view_form" model="ir.ui.view">
+        <field name="name">wiz.conversion.utilization.warning.view.form</field>
+        <field name="model">wiz.conversion.utilization.warning</field>
+        <field name="arch" type="xml">
+            <form string="Package Conversion Warning">
+                <div class="alert alert-warning" role="alert">
+                    <p>
+                        <strong>Package conversion not fully utilised.</strong>
+                    </p>
+                    <p>
+                        An amount of <field name="unapplied_amount" widget="monetary" nolabel="1" readonly="1"/>
+                        will not be applied to this sale.
+                    </p>
+                    <p>Do you want to continue or abort?</p>
+                </div>
+                <field name="sale_id" invisible="1"/>
+                <footer>
+                    <button name="action_continue" string="Continue" type="object" class="btn-primary"/>
+                    <button name="action_abort" string="Abort" type="object" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

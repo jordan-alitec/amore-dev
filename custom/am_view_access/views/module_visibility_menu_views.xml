@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="am_fitness.menu_fitness_root" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [
+            ref('am_view_access.group_module_fitness'),
+            ref('am_master.group_admin'),
+            ref('base.group_system'),
+        ])]"/>
+    </record>
+
+    <record id="am_personal_trainer.menu_trainer_root" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [
+            ref('am_view_access.group_module_trainer'),
+            ref('am_master.group_admin'),
+            ref('base.group_system'),
+        ])]"/>
+    </record>
+
+    <record id="am_wellness.menu_wellness_root" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [
+            ref('am_view_access.group_module_wellness'),
+            ref('am_master.group_admin'),
+            ref('base.group_system'),
+        ])]"/>
+    </record>
+
+    <record id="am_fitness_kiosk.menu_fitness_kiosk_root" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [
+            ref('am_view_access.group_module_checkin'),
+            ref('am_master.group_admin'),
+            ref('base.group_system'),
+        ])]"/>
+    </record>
+
+    <record id="am_fitness_monitor.menu_fitness_monitor" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [
+            ref('am_view_access.group_module_checkin_monitor'),
+            ref('am_master.group_admin'),
+            ref('base.group_system'),
+        ])]"/>
+    </record>
+
+    <record id="crm.crm_menu_root" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [
+            ref('am_view_access.group_module_crm'),
+            ref('base.group_system'),
+        ])]"/>
+    </record>
+
+    <record id="am_sale_commission.menu_commission_master" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [
+            ref('am_view_access.group_module_performance'),
+            ref('am_master.group_admin'),
+            ref('base.group_system'),
+        ])]"/>
+    </record>
+
+    <record id="purchase.menu_purchase_root" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [
+            ref('am_view_access.group_module_purchase'),
+            ref('base.group_system'),
+        ])]"/>
+    </record>
+</odoo>

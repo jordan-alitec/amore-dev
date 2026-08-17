@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How the Converted Amount is Applied on Sale Order Lines</title>
+
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 900px; margin: 40px auto; padding: 0 24px; color: #1a1a1a; line-height: 1.6; }
+  h1 { border-bottom: 2px solid #e5e7eb; padding-bottom: 12px; }
+  h2 { border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; margin-top: 2em; }
+  h3 { margin-top: 1.5em; }
+  code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+  pre { background: #f3f4f6; padding: 16px; border-radius: 6px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+  th, td { border: 1px solid #d1d5db; padding: 8px 12px; text-align: left; }
+  th { background: #f9fafb; font-weight: 600; }
+  blockquote { border-left: 4px solid #6366f1; margin: 1em 0; padding: 8px 16px; background: #f5f3ff; color: #4b5563; }
+  .warn { border-left: 4px solid #f59e0b; background: #fffbeb; color: #78350f; padding: 8px 16px; margin: 1em 0; }
+  hr { border: none; border-top: 1px solid #e5e7eb; margin: 2em 0; }
+  a { color: #4f46e5; }
+  .tag { display: inline-block; background: #e0e7ff; color: #3730a3; border-radius: 4px; padding: 1px 8px; font-size: 0.85em; font-weight: 600; margin-right: 4px; }
+</style>
+
+</head>
+<body>
+
+<h1>Package Conversion — How the Converted Amount is Applied on Sale Order Lines</h1>
+
+<blockquote>
+  <p>This is a developer reference. For the calculation of the converted amount itself, see
+  <a href="conversion_amount.html">Converted Amount Calculation</a>.
+  For the end-user workflow, see <a href="end_user.html">Package Conversion User Guide</a>.</p>
+</blockquote>
+
+<hr />
+
+<h2>Overview</h2>
+
+<p>Once the member's package has been selected for conversion, the system must decide how much of the
+converted value can be offset against the lines on the current sale order, and express that offset
+both as a <em>line-level discount</em> (visible to the member) and as <em>order-level fields</em> used by the
+payment flow to compute the voucher amount.</p>
+
+<p>The process happens in three stages:</p>
+
+<ol>
+  <li><strong>Selection</strong> — the member's package is staged as a <code>package.conversion.simulator</code> record
+      attached to the sale order. Its <code>converted_amount</code> field holds the raw converted value
+      (pre-tax, pre-cap).</li>
+  <li><strong>Validation</strong> — <code>action_check_conversion_valid()</code> routes to the top-up or normal path,
+      caps the converted amount against the actual order line totals, and writes the result into
+      the order's <code>applied_*</code> fields. For top-up conversions it also adds a discount line.</li>
+  <li><strong>Payment</strong> — <code>payment_processing()</code> finalises the <code>package.conversion</code> record and calls
+      <code>_get_conversion_amount_taxed()</code>, which turns the applied amounts into a GST-inclusive
+      voucher line in the payment wizard.</li>
+</ol>
+
+<hr />
+
+<h2>Stage 1 — Package Selection (<code>package.conversion.simulator</code>)</h2>
+
+<p>When the user picks a package in the <em>Select Member Package</em> wizard
+(<code>wiz.select.member.package.action_apply_selection()</code>), a <code>package.conversion.simulator</code> record
+is written onto the sale order via <code>package_simulator_ids</code>.</p>
+
+<table>
+  <thead><tr><th>Field</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>converted_amount</code></td><td>Raw value available from the source package (pre-cap). For top-up this is <code>cp.amount</code>; for normal it is the result of <code>_calculate_conversion()</code>.</td></tr>
+    <tr><td><code>applied_amount</code></td><td>How much of <code>converted_amount</code> was actually absorbed by the order lines. Written by the validation step.</td></tr>
+    <tr><td><code>to_use_with</code></td><td><code>'service'</code> or <code>'credit'</code> — which type of order line the conversion targets.</td></tr>
+    <tr><td><code>is_top_up</code></td><td><code>True</code> when this is a wellness top-up conversion.</td></tr>
+  </tbody>
+</table>
+
+<p>Multiple simulators can coexist on a single order (e.g. two normal conversions), but a top-up
+simulator must be alone — mixing it with any other conversion raises a <code>UserError</code>.</p>
+
+<hr />
+
+<h2>Stage 2 — Validation (<code>action_check_conversion_valid()</code>)</h2>
+
+<p>Called by the UI "Apply" button and also internally by <code>payment_processing()</code>.
+It routes to one of two methods depending on whether a top-up simulator is present:</p>
+
+<pre><code>if len(simulators) == 1 and simulators[0].is_top_up:
+    self.check_for_top_up_conversion()
+else:
+    self.check_for_normal_conversion()
+</code></pre>
+
+<h3>2a — Top-Up Conversion (<code>check_for_top_up_conversion()</code>)</h3>
+
+<p>Applies when a credit package is being topped up into a single-session wellness service package.
+The method enforces strict preconditions before writing any values:</p>
+
+<ul>
+  <li>Only one positive-price order line is allowed.</li>
+  <li>That line's product must have <code>am_type = 'service'</code>.</li>
+  <li>The service product must have <code>package_qty = 1</code> and the line quantity must be 1.</li>
+</ul>
+
+<p><strong>Discount line</strong> — if no discount line exists yet on the order, the method creates one:</p>
+
+<pre><code>discount_percent = simulator.credit_package_id.package_discount   # e.g. 10
+price_unit       = service_line.price_unit * -1 * discount_percent / 100
+                 # e.g.  90 * -1 * 10 / 100  =  -9
+</code></pre>
+
+<p>This line uses the system-wide discount product (<code>ir.config_parameter</code> key
+<code>sale.discount_product_id</code>) and is flagged <code>line_locked = True</code> so it cannot be
+edited manually. It is linked to the service line via <code>sale_line_origin_id</code>, which the
+category-discount computation uses later.</p>
+
+<p><strong>Applied amount</strong> — the converted amount is capped against the subtotal of all
+<code>am_type='service'</code> lines (the discount line is <em>not</em> in this set because the discount
+product has no <code>am_type</code>):</p>
+
+<pre><code>service_total                = sum(service_lines.mapped('price_subtotal'))  # 90
+applied_credit_converted     = min(converted_amount, service_total)         # min(28, 90) = 28
+</code></pre>
+
+<p>The order fields are then written:</p>
+
+<pre><code>sale_order.applied_credit_converted_amount = 28
+sale_order.applied_service_converted_amount = 0
+sale_order.unapplied_credit_converted_amount = converted_amount - applied  # 0
+</code></pre>
+
+<p><strong>Net payable</strong> is a computed field that reflects the result immediately:</p>
+
+<pre><code>net_payable_untaxed = amount_untaxed - (applied_service + applied_credit)
+                    = (90 - 9) - 28  =  53          # before GST
+</code></pre>
+
+<blockquote>
+  <p>The discount line reduces <code>amount_untaxed</code> (90 → 81) while <code>applied_credit_converted_amount</code>
+  is subtracted on top. Both are needed to arrive at the correct member-payable amount of 53.</p>
+</blockquote>
+
+<h3>2b — Normal Conversion (<code>check_for_normal_conversion()</code>)</h3>
+
+<p>Handles one or more simulators targeting existing credit or service package lines on the order.
+No discount line is added. The logic runs in three steps:</p>
+
+<p><strong>Step 1 — Apply service-targeted conversions to service lines</strong></p>
+
+<p>Simulators with <code>to_use_with='service'</code> are processed in order. Each is capped against the
+remaining service line subtotal:</p>
+
+<pre><code>applied = min(simulator.converted_amount, remaining_service_total)
+remaining_service_total -= applied
+simulator.applied_amount = applied
+</code></pre>
+
+<p>A minimum top-up check is applied: if the source package has been used before
+(<code>not package.is_unused()</code>), the member must still pay at least <code>package.conversion.min</code>
+(system parameter, default 500) after the conversion.</p>
+
+<p><strong>Step 2 — Spill excess service conversion onto credit lines</strong></p>
+
+<p>If a service-targeted simulator has leftover unconsumed amount after Step 1 (because the service
+lines were smaller than the converted amount), the excess spills onto any credit package lines:</p>
+
+<pre><code>unapplied = simulator.converted_amount - simulator.applied_amount
+spill     = min(unapplied, remaining_credit_total)
+remaining_credit_total -= spill
+simulator.applied_amount += spill
+</code></pre>
+
+<p><strong>Step 3 — Apply credit-targeted conversions to credit lines</strong></p>
+
+<p>Simulators with <code>to_use_with='credit'</code> are then applied to whatever credit line total remains.
+The same minimum top-up check applies.</p>
+
+<p>Final order fields:</p>
+
+<pre><code>applied_service_converted_amount = total service-targeted amount actually absorbed
+applied_credit_converted_amount  = total credit-targeted amount actually absorbed
+unapplied_*                       = any leftover not absorbed by either line type
+</code></pre>
+
+<hr />
+
+<h2>Stage 3 — Payment (<code>_get_conversion_amount_taxed()</code>)</h2>
+
+<p>Called from <code>_prepare_voucher_wiz_vals()</code> when building the payment wizard.
+It reads the order's <code>applied_*</code> fields — which were set by Stage 2 — and adds GST:</p>
+
+<pre><code>conversion_amount = applied_service_converted_amount + applied_credit_converted_amount
+                  # e.g.  0 + 28  =  28
+
+tax_id = order_line.tax_id[:1]
+result = tax_id.compute_all(conversion_amount)['total_included']
+       # 28 * 1.09  =  30.52
+</code></pre>
+
+<p>The taxed amount becomes the value of the <em>Package Conversion</em> voucher line in the payment
+wizard, drawn from <code>company.voucher_journal_id</code>.</p>
+
+<div class="warn">
+  <strong>Bug fixed (2026-06-24):</strong> An earlier version of this method also added
+  <code>top_up_add</code> — the sum of amounts from <code>package.conversion</code> records with
+  <code>top_up=True, state='done'</code> on the same order. In the standard payment flow,
+  <code>payment_processing()</code> calls both <code>action_convert_package()</code> (which creates that record
+  with <code>amount=28</code>) and <code>action_check_conversion_valid()</code> (which sets
+  <code>applied_credit_converted_amount=28</code>), causing the same 28 to be counted twice:
+  56 × 1.09 = S$61.04 instead of 28 × 1.09 = S$30.52.
+  The fix removes <code>top_up_add</code> from both <code>_get_conversion_amount_taxed()</code> and
+  <code>_non_commissionable_voucher_total()</code>.
+</div>
+
+<hr />
+
+<h2>Field Reference</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Field (on <code>sale.order</code>)</th>
+      <th>Set by</th>
+      <th>Meaning</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>applied_service_converted_amount</code></td>
+      <td><code>check_for_top_up_conversion</code> / <code>check_for_normal_conversion</code></td>
+      <td>Amount absorbed from service-targeted simulators</td>
+    </tr>
+    <tr>
+      <td><code>applied_credit_converted_amount</code></td>
+      <td><code>check_for_top_up_conversion</code> / <code>check_for_normal_conversion</code></td>
+      <td>Amount absorbed from credit-targeted simulators (or top-up)</td>
+    </tr>
+    <tr>
+      <td><code>unapplied_service_converted_amount</code></td>
+      <td><code>check_for_normal_conversion</code></td>
+      <td>Leftover service conversion not absorbed by any line</td>
+    </tr>
+    <tr>
+      <td><code>unapplied_credit_converted_amount</code></td>
+      <td><code>check_for_top_up_conversion</code> / <code>check_for_normal_conversion</code></td>
+      <td>Leftover credit conversion not absorbed by any line</td>
+    </tr>
+    <tr>
+      <td><code>net_payable_untaxed</code></td>
+      <td>Computed</td>
+      <td><code>amount_untaxed − (applied_service + applied_credit)</code></td>
+    </tr>
+    <tr>
+      <td><code>total_conversion_amount</code></td>
+      <td>Computed</td>
+      <td><code>applied_service + applied_credit</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<table>
+  <thead>
+    <tr>
+      <th>Field (on <code>package.conversion.simulator</code>)</th>
+      <th>Set by</th>
+      <th>Meaning</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>converted_amount</code></td>
+      <td>Package selection wizard</td>
+      <td>Raw value from the source package (pre-cap)</td>
+    </tr>
+    <tr>
+      <td><code>applied_amount</code></td>
+      <td><code>check_for_top_up_conversion</code> / <code>check_for_normal_conversion</code></td>
+      <td>How much of <code>converted_amount</code> was actually absorbed</td>
+    </tr>
+  </tbody>
+</table>
+
+<hr />
+
+<h2>Call Sequence (Standard Payment Flow)</h2>
+
+<pre><code>payment_processing()
+  ├── action_convert_package()          # creates package.conversion record(s), state='done'
+  ├── action_check_conversion_valid()
+  │     ├── check_for_top_up_conversion()   [if single top-up simulator]
+  │     │     ├── adds discount line (-9)
+  │     │     └── sets applied_credit_converted_amount = 28
+  │     └── check_for_normal_conversion()   [otherwise]
+  │           └── sets applied_service/credit_converted_amount
+  └── super().payment_processing()
+        └── _prepare_payment_wiz_vals()
+              └── _prepare_voucher_wiz_vals()
+                    └── _get_conversion_amount_taxed()
+                          └── (applied_service + applied_credit) × (1 + GST%)
+                              → voucher line in payment wizard
+</code></pre>
+
+</body>
+</html>

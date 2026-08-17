@@ -1,0 +1,10 @@
+<odoo>
+    <data noupdate="1">
+
+        <record id="am_loyalty_redeem_config_parameter" model="ir.config_parameter">
+            <field name="key">amore.loyalty.redeem</field>
+            <field name="value">2000</field>
+        </record>
+    </data>
+
+</odoo>

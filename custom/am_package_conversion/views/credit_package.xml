@@ -1,0 +1,28 @@
+<odoo>
+
+    <record id="credit_package_conversion_view_form" model="ir.ui.view">
+        <field name="name">credit_package_conversion_view_form</field>
+        <field name="model">credit.package</field>
+        <field name="inherit_id" ref="am_operation.credit_package_view_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//header/field[@name='state']" position="before">
+                <button name="button_convert_package" type="object" string="Convert Package" class="btn-primary"
+                        attrs="{'invisible': ['|', ('state', 'not in', ['new', 'valid']), ('refunded', '=', True)]}" groups="base.group_no_one"/>
+            </xpath>
+
+            <div name="button_box" position="inside">
+
+                <button name="show_source_package" type="object" string="Conv. from" class="oe_stat_button"/>
+                <button name="show_destination_package" type="object" string="Converted to" class="oe_stat_button"/>
+
+                <button name="show_converted_package" type="object" class="oe_stat_button"
+                        icon="fa-exchange-alt" attrs="{'invisible': [('converted_package_count', '=', 0)]}" groups="base.group_no_one">
+                    <field name="converted_package_count" widget="statinfo" string="Convert"/>
+                </button>
+            </div>
+
+        </field>
+    </record>
+
+</odoo>

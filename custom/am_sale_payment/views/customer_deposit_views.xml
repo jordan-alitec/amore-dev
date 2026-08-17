@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_amore_customer_deposit_form" model="ir.ui.view">
+        <field name="name">amore.customer.deposit.form</field>
+        <field name="model">amore.customer.deposit</field>
+        <field name="arch" type="xml">
+            <form string="Customer Deposit">
+                <header>
+                    <field name="state" widget="statusbar" statusbar_visible="new,cancelled,refunded,forfeited"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="amount"/>
+                            <field name="date"/>
+                        </group>
+                        <group>
+                            <field name="sale_line_id" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Note">
+                            <field name="note"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_amore_customer_deposit_tree" model="ir.ui.view">
+        <field name="name">amore.customer.deposit.tree</field>
+        <field name="model">amore.customer.deposit</field>
+        <field name="arch" type="xml">
+            <tree string="Customer Deposits">
+                <field name="date"/>
+                <field name="partner_id"/>
+                <field name="amount"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_amore_customer_deposit" model="ir.actions.act_window">
+        <field name="name">Customer Deposits</field>
+        <field name="res_model">amore.customer.deposit</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Adding to settings/tech menu for system admins -->
+    <menuitem id="menu_amore_customer_deposit"
+              name="Customer Deposits"
+              parent="am_master.menu_members_deposits"
+              action="action_amore_customer_deposit"
+              sequence="100"/>
+</odoo>

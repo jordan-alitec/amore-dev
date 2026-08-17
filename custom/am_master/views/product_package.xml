@@ -1,0 +1,115 @@
+<odoo>
+
+<!--    Product Menus associated with the Master configuration-->
+
+    <record id="product_template_session_action" model="ir.actions.act_window">
+        <field name="name">Session</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('am_type' ,'=', 'booking')]</field>
+        <field name="context">{'default_am_type': 'booking',
+                            'default_detailed_type': 'service',
+                            'default_invoice_policy': 'order',
+                            'default_usage': 'na'}</field>
+    </record>
+
+
+    <record id="product_template_credit_package_action" model="ir.actions.act_window">
+        <field name="name">Credit Package</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('am_type' ,'=', 'credit')]</field>
+        <field name="context">{'default_am_type': 'credit',
+                            'default_detailed_type': 'service',
+                            'default_invoice_policy': 'order',
+                            'default_usage': 'na'}</field>
+    </record>
+
+ 
+
+    <record id="product_template_service_package_action" model="ir.actions.act_window">
+        <field name="name">Service Package</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('am_type' ,'=', 'service')]</field>
+        <field name="context">{'default_am_type': 'service',
+                            'default_detailed_type': 'service',
+                            'default_invoice_policy': 'order',
+                            'default_usage': 'na'}</field>
+    </record>
+
+    <record id="product_template_combined_package_action" model="ir.actions.act_window">
+        <field name="name">Combo Package</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('am_type' ,'=', 'combined')]</field>
+        <field name="context">{'default_am_type': 'combined',
+                            'default_detailed_type': 'service',
+                            'default_invoice_policy': 'order',
+                            'default_usage': 'na'}</field>
+    </record>
+
+
+    <record id="product_template_product_action" model="ir.actions.act_window">
+        <field name="name">Products</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('detailed_type' ,'!=', 'service')]</field>
+        <field name="context">{ 'default_detailed_type': 'consu',
+                            'default_invoice_policy': 'order'}</field>
+    </record>
+
+
+    <menuitem id="menu_package" name="Packages"
+              parent="menu_master_package"
+              sequence="30"/>
+        <menuitem id="menu_master_combine_package" name="Combo Packages"
+              parent="menu_package"
+              action="product_template_combined_package_action"
+              sequence="45"/>
+    <menuitem id="menu_master_session" name="Sessions"
+              parent="menu_package"
+              action="product_template_session_action"
+              sequence="20"/>
+    <menuitem id="menu_master_product" name="Products"
+              parent="menu_master_package"
+              action="product_template_product_action"
+              sequence="20"/>
+    <menuitem id="menu_product_config" name="All"
+                  parent="menu_master_package" action="sale.product_template_action" sequence="15"/>
+    <menuitem id="menu_master_session" name="Sessions"
+              parent="menu_package"
+              action="product_template_session_action"
+              sequence="20"/>
+                 <menuitem id="menu_master_credit_package" name="Credit Packages"
+              parent="menu_package"
+              action="product_template_credit_package_action"
+              sequence="30"/>
+
+    <menuitem id="menu_master_service_package" name="Service Packages"
+              parent="menu_package"
+              action="product_template_service_package_action"
+              sequence="40"/>
+
+    <record id="product_template_other_action" model="ir.actions.act_window">
+        <field name="name">Others</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('am_type', '=', 'other')]</field>
+        <field name="context" eval="{'default_sale_ok': True,
+                                     'default_detailed_type': 'service',
+                                     'default_am_type': 'other',
+                                     'default_categ_id': ref('am_master.category_other')}"/>
+    </record>
+
+    <menuitem id="menu_master_other" name="Others"
+              parent="menu_master_package"
+              action="product_template_other_action"
+              sequence="40"/>
+</odoo>

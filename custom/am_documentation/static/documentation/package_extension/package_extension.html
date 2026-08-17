@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Package Extension</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 900px; margin: 40px auto; padding: 0 24px; color: #1a1a1a; line-height: 1.6; }
+  h1 { border-bottom: 2px solid #e5e7eb; padding-bottom: 12px; }
+  h2 { border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; margin-top: 2em; }
+  h3 { margin-top: 1.5em; }
+  code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+  pre { background: #f3f4f6; padding: 16px; border-radius: 6px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+  th, td { border: 1px solid #d1d5db; padding: 8px 12px; text-align: left; }
+  th { background: #f9fafb; font-weight: 600; }
+  blockquote { border-left: 4px solid #6366f1; margin: 1em 0; padding: 8px 16px; background: #f5f3ff; color: #4b5563; }
+  hr { border: none; border-top: 1px solid #e5e7eb; margin: 2em 0; }
+  a { color: #4f46e5; }
+</style>
+</head>
+<body>
+<h1 id="package-extension-user-guide">Package Extension — User Guide</h1>
+<h2 id="overview">Overview</h2>
+<p>A <strong>Package Extension</strong> compensates a member for a <strong>past</strong> period during which they could not use their fitness package (illness, travel, gym closure, etc.). The extension adds the exact number of missed days back onto the package's "Used by Date".</p>
+<p>For <strong>future</strong> suspension periods (planned leave), use <a href="package_suspension.md">Package Suspension</a> instead.</p>
+<p>Extensions can be created in two ways:</p>
+<table>
+<thead>
+<tr>
+<th>How</th>
+<th>Who</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Staff creates a past-period extension from the Package Extension menu</td>
+<td>Staff / Manager</td>
+</tr>
+<tr>
+<td>A class booking is cancelled with compensation — 1 day is added automatically</td>
+<td>Staff</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="roles">Roles</h2>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Responsibilities</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Staff / Manager</strong></td>
+<td>Creates, tests, approves, and cancels extensions</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="workflow">Workflow</h2>
+<pre><code>New → (Testing) → Approved
+               ↘ Cancelled  (from Approved — full reversal)
+</code></pre>
+<p><strong>Testing</strong> is an optional dry-run step that validates the request and previews the outcome without changing any dates.</p>
+<hr />
+<h2 id="step-by-step-guide">Step-by-Step Guide</h2>
+<h3 id="1-creating-an-extension">1. Creating an Extension</h3>
+<ol>
+<li>Go to <strong>Fitness → Packages → Package Extension</strong></li>
+<li>Create a new record and fill in:</li>
+<li><strong>Member</strong></li>
+<li><strong>Missed Period Date Start</strong> and <strong>Missed Period Date End</strong> — the dates the member could not use the gym. The end date must be strictly before today.</li>
+<li>Save the record.</li>
+</ol>
+<hr />
+<h3 id="2-running-a-test-recommended">2. Running a Test (Recommended)</h3>
+<p>Before approving, click <strong>Testing</strong> to validate the request without changing any dates.</p>
+<p>The system will:
+- Confirm there are no recorded usages during the missed period
+- Identify the package that was active at the start of the missed period
+- Calculate the new expiry date
+- Post a chatter message describing the planned change</p>
+<p>If another active package has a start date that falls before the new expiry date, an <strong>orange warning banner</strong> appears at the top of the form listing the overlapping package(s). You will need to handle those packages manually (e.g. via <a href="#reassign-deductions-on-a-service-package">Reassign Deductions</a>) before or after approving.</p>
+<p>Use <strong>↻ Refresh Overlapping</strong> on the banner at any time to re-check after making adjustments.</p>
+<hr />
+<h3 id="3-approving-an-extension">3. Approving an Extension</h3>
+<ol>
+<li>Open the extension in <strong>New</strong> status</li>
+<li>Click <strong>Approve</strong></li>
+</ol>
+<p>The system will run the same checks as Testing, then extend the package's "Used by Date" by the number of missed days. An entry is recorded in the <strong>Service Package Actions</strong> tab for audit purposes.</p>
+<hr />
+<h3 id="4-cancelling-an-approved-extension">4. Cancelling an Approved Extension</h3>
+<p>If an extension was approved in error:</p>
+<ol>
+<li>Open the extension in <strong>Approved</strong> status</li>
+<li>Click <strong>Cancel</strong></li>
+</ol>
+<p>The system will reverse all package date changes recorded in the <strong>Service Package Actions</strong> tab and restore the original expiry dates.</p>
+<hr />
+<h3 id="5-booking-cancellation-with-compensation-staff">5. Booking Cancellation with Compensation (Staff)</h3>
+<p>When cancelling a class booking on behalf of a member, staff can grant a one-day extension:</p>
+<ol>
+<li>Open the <strong>Class Booking</strong> record</li>
+<li>Click <strong>Cancel with Extension</strong></li>
+</ol>
+<p>The system immediately adds 1 day to the member's package "Used by Date". No approval step is needed.</p>
+<hr />
+<h2 id="how-the-extension-is-calculated">How the Extension is Calculated</h2>
+<p><strong>Days added</strong> = Missed Period End − Missed Period Start + 1 (inclusive)</p>
+<p><strong>New "Used by Date"</strong> = Current "Used by Date" + days added</p>
+<p>The system locates the package that was active at the <strong>start</strong> of the missed period and extends that package.</p>
+<blockquote>
+<p><strong>Safeguards — the system will refuse to proceed if:</strong>
+- The missed period end date is today or in the future
+- The member has confirmed package usages during the missed period
+- No active package can be found at the start of the missed period</p>
+</blockquote>
+<hr />
+<h2 id="overlapping-packages">Overlapping Packages</h2>
+<p>If the calculated new expiry date overlaps with the start date of another active package, the warning banner lists those packages. The system does <strong>not</strong> automatically adjust the other package — this must be done manually.</p>
+<p>The recommended action is to use <strong>Reassign Deductions</strong> on the other (newer) package to move its deductions back to the extended (older) package. See <a href="#reassign-deductions-on-a-service-package">Reassign Deductions</a> below.</p>
+<hr />
+<h2 id="status-reference">Status Reference</h2>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>New</strong></td>
+<td>Extension created, pending test or approval</td>
+</tr>
+<tr>
+<td><strong>Approved</strong></td>
+<td>Extension applied — package "Used by Date" updated</td>
+</tr>
+<tr>
+<td><strong>Cancelled</strong></td>
+<td>Approved extension reversed — original dates restored</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="action-log">Action Log</h2>
+<p>Every package date change is recorded in the <strong>Service Package Actions</strong> tab. Each entry shows:</p>
+<ul>
+<li>The affected package</li>
+<li>The original date (Date 1) and the new date (Date 2)</li>
+<li>Whether the action is active or has been reversed (Cancelled)</li>
+</ul>
+<hr />
+<hr />
+<h1 id="reassign-deductions-on-a-service-package">Reassign Deductions on a Service Package</h1>
+<h2 id="overview_1">Overview</h2>
+<p><strong>Reassign Deductions</strong> moves <code>package.usage</code> records from one fitness package to another for a given date range. It is typically used after a Package Extension, to transfer the deductions that were recorded on a newer package back to the older (now-extended) package.</p>
+<p>The button is available on the <strong>Service Package</strong> form and is only visible when the package has recorded deductions.</p>
+<hr />
+<h2 id="when-to-use">When to Use</h2>
+<p>Use Reassign Deductions when:</p>
+<ul>
+<li>A member renewed to a new package while their old package was being extended</li>
+<li>Deductions that occurred after the old package's original expiry now need to be counted against the old (extended) package instead of the new one</li>
+</ul>
+<hr />
+<h2 id="step-by-step">Step-by-Step</h2>
+<ol>
+<li>Open the <strong>Service Package</strong> form for the <strong>source</strong> package (the one that currently holds the deductions you want to move)</li>
+<li>Click <strong>Reassign Deductions</strong></li>
+<li>In the wizard:</li>
+<li><strong>Destination Package</strong> — the package to move deductions to</li>
+<li><strong>From Date / To Date</strong> — the date range of deductions to move</li>
+<li>Review the preview showing how many deductions are in range</li>
+<li>Click <strong>Confirm</strong></li>
+</ol>
+<hr />
+<h2 id="how-the-transfer-works">How the Transfer Works</h2>
+<ul>
+<li>Deductions are transferred <strong>oldest first</strong> (chronological order)</li>
+<li>The transfer stops when either all deductions in range have been moved, or the destination package has <strong>no remaining quantity</strong></li>
+<li>For each moved deduction: the source package's quantity is refunded, and the destination package's quantity is re-deducted</li>
+<li>Linked records (class bookings, gym usages, gym entry logs) are automatically re-pointed to the destination package</li>
+</ul>
+<h2 id="what-happens-to-the-source-package-after-transfer">What Happens to the Source Package After Transfer</h2>
+<p><strong>If all deductions have been moved</strong> (no remaining usages):
+- The source package is reset to <strong>New</strong>
+- Start date, expiry date, and extended date are all cleared</p>
+<p><strong>If some deductions remain on the source:</strong>
+- <strong>Start Date</strong> is set to the deduction date of the earliest remaining usage
+- <strong>Expiry Date</strong> is recalculated as: Start Date + original package duration
+- The extended date recomputes automatically from the new expiry date</p>
+<hr />
+<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+<p><strong>What if the destination package does not have enough quantity for all deductions?</strong>
+The system transfers as many deductions as the destination can absorb (oldest first) and stops. The remaining deductions stay on the source package.</p>
+<p><strong>Are class bookings and gym entry logs updated?</strong>
+Yes. All linked class bookings, gym usages, and gym entry logs within the date range are automatically re-pointed to the destination package.</p>
+<p><strong>Can I reassign deductions between packages belonging to different members?</strong>
+No. Source and destination must belong to the same member.</p>
+</body>
+</html>

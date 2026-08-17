@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<!-- Therapy order  -->
+   	<record id="action_report_therapy_receipt" model="ir.actions.report">
+        <field name="name">Therapy Customer Form</field>
+        <field name="model">wiz.therapy.form</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">am_wellness.report_therapy_order_receipt</field>
+        <field name="report_file">am_wellness.report_therapy_order_receipt</field>
+        <field name="print_report_name">'Customer Form - %s' % (object.partner_id.name)</field>
+        <field name="binding_model_id" ref="model_wiz_therapy_form"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>End User</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 900px; margin: 40px auto; padding: 0 24px; color: #1a1a1a; line-height: 1.6; }
+  h1 { border-bottom: 2px solid #e5e7eb; padding-bottom: 12px; }
+  h2 { border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; margin-top: 2em; }
+  h3 { margin-top: 1.5em; }
+  code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+  pre { background: #f3f4f6; padding: 16px; border-radius: 6px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+  th, td { border: 1px solid #d1d5db; padding: 8px 12px; text-align: left; }
+  th { background: #f9fafb; font-weight: 600; }
+  blockquote { border-left: 4px solid #6366f1; margin: 1em 0; padding: 8px 16px; background: #f5f3ff; color: #4b5563; }
+  hr { border: none; border-top: 1px solid #e5e7eb; margin: 2em 0; }
+  a { color: #4f46e5; }
+</style>
+</head>
+<body>
+<h1 id="locker-management-user-guide">Locker Management — User Guide</h1>
+<h2 id="overview">Overview</h2>
+<p>The Locker Management module allows Amore branches to assign, renew, and transfer locker rentals for members. Each locker belongs to a branch configuration and tracks the assigned member, rental expiry date, and availability status. Rental transactions are processed through sale orders, keeping locker history fully traceable.</p>
+<hr />
+<h2 id="roles">Roles</h2>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Responsibilities</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sales Staff</strong></td>
+<td>View locker status from member profile, initiate rentals</td>
+</tr>
+<tr>
+<td><strong>Branch Manager</strong></td>
+<td>Assign/remove members, update expiry dates, block lockers, transfer lockers between slots</td>
+</tr>
+<tr>
+<td><strong>Administrator</strong></td>
+<td>Configure locker layouts and lock configurations</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="locker-states">Locker States</h2>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>Colour</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Available</strong></td>
+<td>Green</td>
+<td>No member assigned</td>
+</tr>
+<tr>
+<td><strong>Occupied</strong></td>
+<td>Blue</td>
+<td>Member assigned and rental is active</td>
+</tr>
+<tr>
+<td><strong>Expired</strong></td>
+<td>Red</td>
+<td>Member assigned but rental expiry date has passed</td>
+</tr>
+<tr>
+<td><strong>Blocked</strong></td>
+<td>Black</td>
+<td>Locker is manually blocked and cannot be rented</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="viewing-lockers-from-a-member-profile">Viewing Lockers from a Member Profile</h2>
+<p>From the member's form (<strong>res.partner</strong>), the <strong>Show Locker</strong> button gives quick access to all lockers assigned to that member.</p>
+<ul>
+<li>The button appears <strong>blue</strong> when all lockers are active (expiry more than 30 days away)</li>
+<li>The button turns <strong>red</strong> when at least one locker is expiring within 30 days or has already expired</li>
+</ul>
+<p>Click <strong>Show Locker</strong> to open the list of lockers linked to the member.</p>
+<hr />
+<h2 id="locker-configuration-branch-grid">Locker Configuration (Branch Grid)</h2>
+<p>Administrators set up lockers per branch under <strong>Configuration &gt; Locker Configuration</strong>.</p>
+<h3 id="setting-up-a-new-locker-layout">Setting up a new locker layout</h3>
+<ol>
+<li>Go to <strong>Configuration &gt; Locker Configuration</strong></li>
+<li>Click <strong>New</strong></li>
+<li>Set the <strong>Company</strong> (branch)</li>
+<li>Enter the number of <strong>Rows</strong> and <strong>Columns</strong> for the grid</li>
+<li>Click <strong>Create Lockers</strong> — the system generates one locker per grid cell, named <code>R{row}C{column}</code></li>
+<li>Toggle <strong>Locked</strong> on to prevent further configuration changes</li>
+</ol>
+<blockquote>
+<p>Once <strong>Locked</strong> is enabled, only administrators can unlock it. Rows and columns become read-only.</p>
+</blockquote>
+<p>The <strong>Locker View</strong> tab shows an interactive grid of all lockers with colour-coded states.</p>
+<p>The <strong>Lockers</strong> tab (Branch Managers only) shows the full editable list with member assignment, expiry date, and block status per locker.</p>
+<hr />
+<h2 id="renting-a-locker">Renting a Locker</h2>
+<p>Locker rentals are created through a wizard and result in a sale order.</p>
+<h3 id="from-the-locker-grid">From the Locker Grid</h3>
+<ol>
+<li>Click on a locker cell in the grid to open it</li>
+<li>In the locker form, click <strong>Renew Rental</strong></li>
+<li>In the wizard:</li>
+<li><strong>Locker</strong> — pre-filled with the selected locker</li>
+<li><strong>Member</strong> — select the member to assign</li>
+<li><strong>Qty (Months)</strong> — enter the number of months for the rental</li>
+<li>Click <strong>Confirm</strong></li>
+</ol>
+<p>The system creates a sale order with the locker rental product and sets:
+- <strong>New Expiry Date</strong> — calculated from the current expiry (or today for new rentals) plus the number of months
+- <strong>Previous Expiry Date</strong> — the expiry date before this renewal
+- <strong>Previous Rental Member</strong> — the member previously assigned (if any)</p>
+<blockquote>
+<p>Once the sale order is <strong>confirmed</strong>, the locker is automatically updated with the new member and expiry date. If the sale order is <strong>cancelled</strong>, the locker reverts to its previous member and expiry date.</p>
+</blockquote>
+<hr />
+<h2 id="updating-a-locker-directly">Updating a Locker Directly</h2>
+<p>Branch Managers can update a locker without going through a sale order.</p>
+<ol>
+<li>Open the locker (from the grid or the Lockers list tab)</li>
+<li>Click on a locker cell to open the <strong>Update Member Locker</strong> popup</li>
+</ol>
+<blockquote>
+<p>If the locker belongs to a different branch than your currently active company, the popup will not open. A warning is displayed instead: <strong>"Not authorised to modify this locker (wrong branch)"</strong>. Switch to the correct branch to proceed.</p>
+</blockquote>
+<ol>
+<li>In the popup:</li>
+<li><strong>Member</strong> — change the assigned member (editable for Branch Managers, or if the locker is currently empty)</li>
+<li><strong>Expiry Date</strong> — set or update the rental end date</li>
+<li><strong>Blocked</strong> — toggle to block the locker from being rented (Branch Managers only)</li>
+<li><strong>Note</strong> — add a note that will be logged in the locker's history (appears when data has changed)</li>
+<li>Use the action buttons:</li>
+<li><strong>Update</strong> — saves the member, expiry date, and note to the locker; available when at least one field has changed</li>
+<li><strong>Rental</strong> — opens the Renew Rental wizard; available when a member is selected and no other changes are pending. On an empty locker, selecting a member immediately reveals this button without needing to save first</li>
+<li><strong>Transfer to Another Locker</strong> — moves the member to a different locker slot; available when a member is assigned and no unsaved changes are pending</li>
+<li>Click <strong>Cancel</strong> to close without saving</li>
+</ol>
+<hr />
+<h2 id="transferring-a-member-to-another-locker">Transferring a Member to Another Locker</h2>
+<p>Use the <strong>Transfer to Another Locker</strong> action when a member needs to move to a different locker slot within the same branch.</p>
+<ol>
+<li>Open the locker and click <strong>Transfer to Another Locker</strong> in the Update popup</li>
+<li>In the transfer wizard:</li>
+<li><strong>Current Locker</strong> and <strong>Member</strong> are pre-filled (read-only)</li>
+<li><strong>New Locker</strong> — select an available locker in the same configuration</li>
+<li>Click <strong>Transfer</strong></li>
+</ol>
+<p>The system:
+- Moves the member and expiry date to the new locker
+- Clears the original locker (no member, no expiry)
+- Logs a message on both lockers recording the transfer</p>
+<blockquote>
+<p>Only <strong>available</strong> (unoccupied, unblocked) lockers within the same branch configuration can be selected as the destination.</p>
+</blockquote>
+<hr />
+<h2 id="locker-history">Locker History</h2>
+<p>Each locker keeps a message log of all changes:
+- Rental renewals (with old and new expiry dates and the related sale order)
+- Rental reversals on cancellation
+- Manual member updates and notes
+- Transfers to/from other lockers</p>
+<p>The log is visible in the <strong>chatter</strong> section at the bottom of the locker form.</p>
+<hr />
+<h2 id="locker-rental-on-a-sale-order">Locker Rental on a Sale Order</h2>
+<p>When a sale order is a locker rental, the <strong>Locker</strong> tab appears in the left panel of the POS order form. It is hidden on orders that have no locker linked.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Locker Branch</strong></td>
+<td>The locker being rented</td>
+</tr>
+<tr>
+<td><strong>Previous Expiry Date</strong></td>
+<td>Expiry date before this order</td>
+</tr>
+<tr>
+<td><strong>New Expiry Date</strong></td>
+<td>Expiry date after confirming this order</td>
+</tr>
+<tr>
+<td><strong>Previous Rental Member</strong></td>
+<td>Member previously assigned to the locker</td>
+</tr>
+</tbody>
+</table>
+<p>All fields are read-only. The locker is updated automatically when the order is confirmed or cancelled.</p>
+<hr />
+<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+<p><strong>Can I rent a blocked locker?</strong>
+No. Blocked lockers cannot be rented. A Branch Manager must unblock the locker first.</p>
+<p><strong>What happens if I cancel a locker rental order?</strong>
+The locker automatically reverts to the previous member and expiry date recorded on the order at the time of creation.</p>
+<p><strong>Can I transfer a member to a locker in a different branch?</strong>
+No. Transfers are restricted to lockers within the same branch configuration.</p>
+<p><strong>The Show Locker button is red — what does that mean?</strong>
+At least one of the member's lockers is expiring within 30 days or has already expired. Click the button to see which locker needs renewal.</p>
+<p><strong>Who can block a locker?</strong>
+Only <strong>Branch Managers</strong> can toggle the blocked status on a locker.</p>
+<p><strong>Can I assign a locker to a member without creating a sale order?</strong>
+Yes. Branch Managers can assign a member and set an expiry date directly through the <strong>Update Member Locker</strong> popup without going through a rental sale order.</p>
+<p><strong>I clicked a locker cell and got a "wrong branch" warning — what does that mean?</strong>
+Your currently active company does not match the branch that owns that locker configuration. You can only modify lockers that belong to your active branch. Switch to the correct company and try again.</p>
+<p><strong>Can I rent a locker for a new member directly from the grid, without saving first?</strong>
+Yes. On an empty locker, open the popup, select a member in the <strong>Member</strong> field, and the <strong>Rental</strong> button appears immediately. Click it to open the Renew Rental wizard without having to save the popup first.</p>
+</body>
+</html>

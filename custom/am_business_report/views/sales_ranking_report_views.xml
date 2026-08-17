@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_business_report_sales_ranking_tree" model="ir.ui.view">
+        <field name="name">business.report.sales.ranking.tree</field>
+        <field name="model">business.report.sales.ranking</field>
+        <field name="arch" type="xml">
+            <tree string="Sales Ranking" create="false" edit="false" delete="false">
+                <field name="company_id"/>
+                <field name="period_kind"/>
+                <field name="period_start"/>
+                <field name="sales_rank"/>
+                <field name="employee_badge" string="Employee ID"/>
+                <field name="employee_name"/>
+                <field name="fitness_sales" sum="Total"/>
+                <field name="fitness_pct"/>
+                <field name="wellness_sales" sum="Total"/>
+                <field name="wellness_pct"/>
+                <field name="pt_sales" sum="Total"/>
+                <field name="pt_pct"/>
+                <field name="fitness_target" sum="Total"/>
+                <field name="wellness_target" sum="Total"/>
+                <field name="pt_target" sum="Total"/>
+                <field name="total_target" sum="Total"/>
+                <field name="total_balance" sum="Total"/>
+                <field name="total_sales" sum="Total"/>
+                <field name="total_pct"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_business_report_sales_ranking_search" model="ir.ui.view">
+        <field name="name">business.report.sales.ranking.search</field>
+        <field name="model">business.report.sales.ranking</field>
+        <field name="arch" type="xml">
+            <search string="Sales Ranking">
+                <field name="company_id"/>
+                <field name="period_kind"/>
+                <field name="period_start"/>
+                <field name="employee_name"/>
+                <field name="employee_badge"/>
+                <filter string="Monthly rows" name="period_month" domain="[('period_kind', '=', 'month')]"/>
+                <filter string="Yearly rows" name="period_year" domain="[('period_kind', '=', 'year')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Branch" name="group_company" context="{'group_by': 'company_id'}"/>
+                    <filter string="Period type" name="group_period_kind" context="{'group_by': 'period_kind'}"/>
+                    <filter string="Period start" name="group_period_start" context="{'group_by': 'period_start'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_business_report_sales_ranking_export" model="ir.actions.act_window">
+        <field name="name">Sales Ranking (grid)</field>
+        <field name="res_model">business.report.sales.ranking</field>
+        <field name="groups_id" eval="[(4, ref('am_master.group_branch_manager'))]"/>
+        <field name="view_mode">tree</field>
+        <field name="search_view_id" ref="view_business_report_sales_ranking_search"/>
+        <field name="context">{}</field>
+    </record>
+
+    <menuitem id="menu_sales_ranking_export"
+              name="Sales Ranking (grid)"
+              parent="menu_business_data_root"
+              action="action_business_report_sales_ranking_export"
+              groups="am_master.group_branch_manager"
+              sequence="15"/>
+</odoo>

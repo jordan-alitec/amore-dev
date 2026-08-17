@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Active Package Technical</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 900px; margin: 40px auto; padding: 0 24px; color: #1a1a1a; line-height: 1.6; }
+  h1 { border-bottom: 2px solid #e5e7eb; padding-bottom: 12px; }
+  h2 { border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; margin-top: 2em; }
+  h3 { margin-top: 1.5em; }
+  code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+  pre { background: #f3f4f6; padding: 16px; border-radius: 6px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+  th, td { border: 1px solid #d1d5db; padding: 8px 12px; text-align: left; }
+  th { background: #f9fafb; font-weight: 600; }
+  blockquote { border-left: 4px solid #6366f1; margin: 1em 0; padding: 8px 16px; background: #f5f3ff; color: #4b5563; }
+  hr { border: none; border-top: 1px solid #e5e7eb; margin: 2em 0; }
+  a { color: #4f46e5; }
+</style>
+</head>
+<body>
+<h1 id="fitness-package-technical-reference">Fitness Package — Technical Reference</h1>
+<h2 id="active-package-resolution">Active Package Resolution</h2>
+<h3 id="get_current_gym_package-respartner-am_fitness"><code>get_current_gym_package()</code> — <code>res.partner</code> (am_fitness)</h3>
+<p>Returns the single active fitness package for a member as of today.</p>
+<pre><code class="language-python">domain = [
+    ('division', '=', 'fitness'),
+    ('partner_id', '=', self.id),
+    ('state', 'in', ['valid', 'extended']),
+    ('extended_date', '&gt;=', today),
+    ('qty', '&gt;', 0),
+]
+# ordered by extended_date ASC, returns first
+</code></pre>
+<p><strong>All four conditions must be satisfied simultaneously.</strong> If no record matches, returns <code>False</code>. Used by the package extension logic to identify the current package to co-extend.</p>
+<hr />
+<h3 id="get_gym_package_at_datebooking_date-respartner-am_fitness"><code>get_gym_package_at_date(booking_date)</code> — <code>res.partner</code> (am_fitness)</h3>
+<p>Returns the package that was active on a given past date. Used exclusively by the package extension flow.</p>
+<pre><code class="language-python">domain = [
+    ('division', '=', 'fitness'),
+    ('partner_id', '=', self.id),
+    ('state', 'not in', ['new', 'cancelled']),
+    ('start_date', '&lt;=', booking_date),
+    ('extended_date', '&gt;=', booking_date),
+]
+# ordered by extended_date DESC, returns first
+</code></pre>
+<p>Accepts any state except <code>new</code> and <code>cancelled</code>, so it matches packages that are expired, extended, done, or valid — as long as their date range covers the target date.</p>
+<hr />
+<h3 id="has_valid_gym_packagebooking_date-peak_periods-respartner-am_fitness"><code>has_valid_gym_package(booking_date, peak_periods)</code> — <code>res.partner</code> (am_fitness)</h3>
+<p>Used at booking time to verify the member has enough entries to book a future class. Returns <code>True</code> if <code>(sum of eligible package qty) - (count of existing booked/waiting_list bookings) &gt; 0</code>.</p>
+<p>Key distinctions from <code>get_current_gym_package</code>:
+- Includes packages in state <code>new</code> (not yet started), since the booking may be in the future
+- Checks suspension history for the target date before anything else
+- When <code>peak_periods=True</code>, filters packages by <code>class_period_type = 'normal'</code></p>
+<hr />
+<h2 id="extended-date-computation">Extended Date Computation</h2>
+<p><code>extended_date</code> is a <strong>computed stored field</strong> on <code>service.package</code>, overridden in <code>am_fitness</code>:</p>
+<pre><code class="language-python"># am_fitness/models/service_package.py
+extended_date = expiry_date + timedelta(days=additional_days - penalty_day)
+</code></pre>
+<ul>
+<li><code>expiry_date</code> — set at purchase/activation from the product duration</li>
+<li><code>additional_days</code> — adjusted by <code>extend_package()</code> to shift the effective end date forward</li>
+<li><code>penalty_day</code> — cumulative no-show penalties for unlimited packages, updated by <code>update_penalty_days()</code></li>
+</ul>
+<p><strong>Do not set <code>extended_date</code> directly.</strong> Always go through <code>extend_package()</code> or <code>update_penalty_days()</code>, which adjust <code>additional_days</code> and <code>penalty_day</code> respectively, letting the compute re-derive the date.</p>
+<hr />
+<h2 id="deduction-flow">Deduction Flow</h2>
+<h3 id="attended-path">Attended path</h3>
+<pre><code>class.booking state: booked → show_up → attended
+</code></pre>
+<p>At <code>set_attended()</code> (<code>am_fitness/models/class_booking.py:545</code>):</p>
+<ol>
+<li><code>_set_service_package()</code> — resolves and writes <code>service_package_id</code> on the booking if not already set (calls <code>get_single_gym_package()</code>)</li>
+<li><code>service_package_id.get_same_day_package_usage(deduction_datetime)</code> — finds or creates a <code>package.usage</code> record for that calendar day (in SGT, +8h offset). <code>qty=1</code> on the usage record indicates a real attendance deduction.</li>
+<li><code>package_usage_id.button_confirm()</code> — if not already confirmed, confirms the usage which calls <code>service_package.adjust_qty(-1)</code>:</li>
+<li>Decrements <code>qty</code> by 1</li>
+<li>If the package was in state <code>new</code>, activates it via <code>action_validate()</code></li>
+<li>Triggers revenue amortization journal entry</li>
+<li>If <code>qty</code> reaches 0, transitions state to <code>done</code></li>
+</ol>
+<h3 id="no-show-forfeited-path">No-show (Forfeited) path</h3>
+<p>At <code>set_forfeited()</code> (<code>am_fitness/models/class_booking.py:570</code>):</p>
+<ul>
+<li><strong>Entry/Unit packages</strong> (<code>qty_unit in ['unit', 'entry']</code>): same as attended — <code>get_same_day_package_usage()</code> → <code>button_confirm()</code> → <code>adjust_qty(-1)</code></li>
+<li><strong>Unlimited packages</strong> (all other <code>qty_unit</code>): creates a new <code>package.usage</code> with <code>qty=0</code> and <code>penalty_day=1</code>, then calls <code>update_penalty_days()</code> on the package</li>
+</ul>
+<p><code>update_penalty_days()</code> (<code>am_fitness/models/service_package.py:81</code>):
+- Sums <code>penalty_day</code> across all <code>used</code> package usages with <code>penalty_day &gt; 0</code>
+- Writes the total to <code>service_package.penalty_day</code>
+- <code>extended_date</code> is recomputed automatically (it depends on <code>penalty_day</code>)</p>
+<hr />
+<h2 id="same-day-deduction-grouping">Same-Day Deduction Grouping</h2>
+<p><code>get_same_day_package_usage(deduction_datetime)</code> (<code>am_fitness/models/service_package.py:97</code>):</p>
+<pre><code class="language-python">deduction_date = (deduction_datetime + timedelta(hours=8)).date()  # SGT
+domain = [
+    ('package_type', '=', 'service'),
+    ('service_package_id', '=', self.id),
+    ('deduction_date', '=', deduction_date),
+    ('state', 'in', ['used', 'draft']),
+    ('qty', '=', 1),
+]
+</code></pre>
+<p>Returns an existing record if one is found, otherwise creates a new one in draft with <code>qty=1</code>. This ensures multiple attended bookings on the same day share one usage record and produce only one deduction.</p>
+<hr />
+<h2 id="package-extension-technical-flow">Package Extension — Technical Flow</h2>
+<p>Defined in <code>am_fitness/models/package_extension.py</code>.</p>
+<h3 id="state-machine-fitness-division">State machine (fitness division)</h3>
+<pre><code>new → (button_approve) → approved
+approved → (button_cancel) → cancelled
+rejected/cancelled → (button_reset) → new
+</code></pre>
+<h3 id="_execute_past_period_extensiontest_mode"><code>_execute_past_period_extension(test_mode)</code></h3>
+<p>Called by <code>button_approve</code> (via <code>_execute_extension</code>):</p>
+<ol>
+<li>Computes <code>missed_duration = (missed_period_end - missed_period_start).days + 1</code></li>
+<li>Resolves <code>package_at_time_id = partner.get_gym_package_at_date(missed_period_start)</code></li>
+<li>Computes <code>new_extended_date = package_at_time_id.extended_date + timedelta(days=missed_duration)</code></li>
+<li>Resolves <code>current_package_id = partner.get_current_gym_package()</code></li>
+<li>If <code>test_mode=False</code>:</li>
+<li>Calls <code>package_at_time_id.extend_package(new_extended_date)</code> (always)</li>
+<li>Calls <code>current_package_id.extend_package(current_new_date)</code> if a current package exists and is different</li>
+<li>Creates a <code>package.extension.action</code> record per call to <code>extend_package()</code> for audit and reversibility</li>
+</ol>
+<h3 id="extend_packageextended_date-servicepackage-am_operation"><code>extend_package(extended_date)</code> — <code>service.package</code> (am_operation)</h3>
+<pre><code class="language-python">additional_days = self.additional_days + (extended_date - current_extended_date).days
+self.additional_days = additional_days
+</code></pre>
+<p>Adjusts <code>additional_days</code> by the delta, records the old and new dates in <code>service.package.extension</code> history, and transitions state to <code>extended</code> (or <code>expired</code> if the new date is still in the past).</p>
+<h3 id="cancellation-reversal">Cancellation reversal</h3>
+<p><code>button_cancel()</code> in <code>am_fitness/models/package_extension.py:142</code>:</p>
+<p>Iterates <code>action_ids</code> filtered to <code>state=done, action_type=extend</code> and calls <code>extend_package(action.date1)</code> — restoring the package's <code>extended_date</code> back to what it was before the extension was applied. Each reversed action is then marked <code>cancelled</code>.</p>
+<hr />
+<h2 id="guards-in-_execute_extension">Guards in <code>_execute_extension</code></h2>
+<p>Before any extension is applied, the following checks run:</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Error raised if</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Date range validity</td>
+<td><code>missed_period_start &gt; missed_period_end</code> or either is missing</td>
+</tr>
+<tr>
+<td>Period is in the past</td>
+<td><code>missed_period_end &gt;= today</code></td>
+</tr>
+<tr>
+<td>No gym usage during period</td>
+<td>Any <code>package.usage</code> with <code>state='used'</code> exists for the partner in the date range</td>
+</tr>
+<tr>
+<td>New date is future</td>
+<td><code>new_extended_date &lt;= today</code></td>
+</tr>
+<tr>
+<td>Package found at date</td>
+<td>No package found by <code>get_gym_package_at_date()</code></td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<odoo>
+
+    <record id="wiz_sale_package_birthday_view_form" model="ir.ui.view">
+        <field name="name">wiz_sale_package_birthday_view_form</field>
+        <field name="model">wiz.sale.package</field>
+        <field name="inherit_id" ref="am_operation.wiz_sale_package_view_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='line_ids']/tree/button[@name='add_product']" position="before">
+                <field name="birthday_promo_available" invisible="1"/>
+                <button name="apply_birthday_promo" string="Birthday promo" type="object" class="btn-primary"
+                        attrs="{'invisible': [('birthday_promo_available', '=', False)]}"/>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

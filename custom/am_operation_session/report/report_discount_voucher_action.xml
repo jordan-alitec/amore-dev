@@ -1,0 +1,12 @@
+<odoo>
+
+    <record id="action_report_discount_voucher" model="ir.actions.report">
+        <field name="name">Discount Voucher List</field>
+        <field name="model">wiz.discount.voucher.list</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">am_operation_session.report_discount_voucher</field>
+        <field name="report_file">am_operation_session.report_discount_voucher</field>
+        <field name="print_report_name">'Discount Vouchers - %s' % (object.session_date)</field>
+    </record>
+
+</odoo>

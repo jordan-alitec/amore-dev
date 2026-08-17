@@ -1,0 +1,184 @@
+<odoo>
+
+    <record id="master_schedule_action" model="ir.actions.act_window">
+        <field name="name">Master Schedule</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">master.schedule</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="context">{
+            'default_view_type': 'kanban',
+            'group_by': ['day'],
+            'search_default_current': 1
+        }</field>
+    </record>
+
+    <menuitem id="menu_master_schedule" parent="menu_fitness_config" action="master_schedule_action"
+              groups="am_master.group_admin"
+              sequence="50"/>
+
+    <record id="master_schedule_view_form" model="ir.ui.view">
+        <field name="name">master_schedule_view_form</field>
+        <field name="model">master.schedule</field>
+        <field name="arch" type="xml">
+            <form string="Master Schedule">
+                <sheet>
+                    <div class="oe_title mb24">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group string="Time Settings">
+                            <field name="period_from"/>
+                            <field name="period_to"/>
+                            <field name="day"/>
+                            <label for="start_hour" string="Start Time"/>
+                            <div class="o_row w-50">
+                                <field name="start_hour" class="o_time_picker" required="1"/>
+                                <span class="mx-1">:</span>
+                                <field name="start_minute" class="o_time_picker" required="1"/>
+                            </div>
+                            <label for="end_hour" string="End Time"/>
+                            <div class="o_row w-50">
+                                <field name="end_hour" class="o_time_picker" required="1"/>
+                                <span class="mx-1">:</span>
+                                <field name="end_minute" class="o_time_picker" required="1"/>
+                            </div>
+                        </group>
+                        <group string="Schedule Details">
+                            <field name="active"/>
+                            <field name="company_id"/>
+                            <field name="studio_id"
+                                   domain="[('company_id', '=', company_id)]"
+                                   options="{'no_create': True}"
+                                   context="{'default_company_id': company_id}"/>
+                            <field name="class_id"
+                                   options="{'no_create': True}"
+                                   context="{'default_company_id': company_id}"/>
+                            <field name="instructor_id"
+                                   domain="[('company_id', '=', company_id), ('job_id.is_instructor', '=', True)]"
+                                   options="{'no_create': True}"
+                                   context="{'default_company_id': company_id}"/>
+                        </group>
+
+                    </group>
+
+                    <group>
+                        <group string="Class Settings">
+                            <field name="class_limit"/>
+                            <field name="booking_limit"/>
+                            <field name="commission_type"/>
+                            <field name="class_period_type"/>
+                        </group>
+                        <group string="Booking Options" inivisible="1">
+                            <field name="is_free"/>
+                            <!-- <field name="booking_required"/> -->
+                            <!-- <field name="students_allowed_peak_hours"/> -->
+                            <field name="is_online"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <field name="start_time_display" invisible="1"/>
+                        <field name="end_time_display" invisible="1"/>
+                    </group>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="master_schedule_view_tree" model="ir.ui.view">
+        <field name="name">master_schedule_view_tree</field>
+        <field name="model">master.schedule</field>
+        <field name="arch" type="xml">
+            <tree string="Master Schedule">
+                <field name="name"/>
+                <field name="day"/>
+                <field name="start_time_display"/>
+                <field name="end_time_display"/>
+                <field name="class_id"/>
+                <field name="instructor_id"/>
+                <field name="studio_id"/>
+                <field name="is_online"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="master_schedule_view_kanban" model="ir.ui.view">
+        <field name="name">master.schedule.kanban</field>
+        <field name="model">master.schedule</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="day" class="o_master_schedule_kanban">
+                <field name="name"/>
+                <field name="day"/>
+                <field name="start_time_display"/>
+                <field name="end_time_display"/>
+                <field name="class_id"/>
+                <field name="instructor_id"/>
+                <field name="studio_id"/>
+                <field name="is_online"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click o_kanban_record_has_image_fill">
+                            <div class="oe_kanban_details">
+                                <div class="mb-2">
+                                    <t t-if="record.period_from.value and record.period_to.value">
+                                        <field name="period_from"/> - <field name="period_to"/>
+                                    </t>
+                                    <t t-elif="record.period_from.value">
+                                        <field name="period_from"/>
+                                    </t>
+                                </div>
+
+                                <t t-if="record.start_time_display.value and record.end_time_display.value">
+                                    <div class="d-flex align-items-center mb-2">
+                                        <i class="fa fa-clock-o fa-fw me-2" role="img" aria-label="Time"/>
+                                        <div>
+                                            <field name="start_time_display"/> -
+                                            <field name="end_time_display"/>
+                                        </div>
+                                    </div>
+                                </t>
+
+                                <t t-if="record.class_id.value">
+                                    <div class="d-flex align-items-center mb-2">
+                                        <i class="fa fa-graduation-cap fa-fw me-2" role="img" aria-label="Class"/>
+                                        <field name="class_id"/>
+                                    </div>
+                                </t>
+
+                                <t t-if="record.instructor_id.value">
+                                    <div class="d-flex align-items-center mb-2">
+                                        <i class="fa fa-user fa-fw me-2" role="img" aria-label="Instructor"/>
+                                        <field name="instructor_id"/>
+                                    </div>
+                                </t>
+
+                                <t t-if="record.is_online.raw_value">
+                                    <div class="d-flex align-items-center mb-2">
+                                        <i class="fa fa-globe fa-fw me-2 text-primary" role="img" aria-label="Online Class"/>
+                                        <span class="text-primary fw-bold">Online Class</span>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+
+    <record id="master_schedule_filter" model="ir.ui.view">
+        <field name="name">master_schedule_filter</field>
+        <field name="model">master.schedule</field>
+        <field name="arch" type="xml">
+            <search>
+                <filter name='current' string="Current" domain="[('period_from', '&lt;=', context_today()), '|', ('period_to', '&gt;=', context_today()), ('period_to', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+</odoo>

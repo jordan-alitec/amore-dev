@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Active Member view -->
+    <record id="active_member_report_view_form" model="ir.ui.view">
+        <field name="name">active.member.report.form.active</field>
+        <field name="model">active.member.report</field>
+        <field name="arch" type="xml">
+            <form string="Active Member Report">
+                <header>
+                    <button name="action_refresh" string="Refresh" type="object"
+                            class="btn-primary" icon="fa-sync"/>
+                    <button name="action_export_active" string="Export to Excel" type="object"
+                            class="btn-secondary" icon="fa-floppy-o"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-info" role="alert">
+                        Members with at least one active fitness service package, grouped by branch.
+                    </div>
+                    <field name="line_ids">
+                        <tree string="Active Members by Branch" create="false" delete="false">
+                            <field name="company_id" string="Branch"/>
+                            <field name="active_count" string="Active Members"/>
+                        </tree>
+                    </field>
+                </sheet>
+                <footer>
+                    <button string="Close" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Renewal Report view -->
+    <record id="renewal_report_view_form" model="ir.ui.view">
+        <field name="name">active.member.report.form.renewal</field>
+        <field name="model">active.member.report</field>
+        <field name="arch" type="xml">
+            <form string="Renewal Report">
+                <header>
+                    <button name="action_refresh" string="Refresh" type="object"
+                            class="btn-primary" icon="fa-sync"/>
+                    <button name="action_export_renewal" string="Export to Excel" type="object"
+                            class="btn-secondary" icon="fa-floppy-o"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-info" role="alert">
+                        Members whose active fitness package expires next month and have no other active non-expiring fitness package, grouped by branch.
+                    </div>
+                    <field name="line_ids">
+                        <tree string="Renewal by Branch" create="false" delete="false">
+                            <field name="company_id" string="Branch"/>
+                            <field name="expiring_count" string="Expiring Next Month"/>
+                        </tree>
+                    </field>
+                </sheet>
+                <footer>
+                    <button string="Close" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Actions -->
+    <record id="action_active_member_report" model="ir.actions.act_window">
+        <field name="name">Active Member Report</field>
+        <field name="res_model">active.member.report</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="active_member_report_view_form"/>
+        <field name="target">new</field>
+    </record>
+
+    <record id="action_renewal_report" model="ir.actions.act_window">
+        <field name="name">Renewal Report</field>
+        <field name="res_model">active.member.report</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="renewal_report_view_form"/>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Parent menu -->
+    <menuitem id="menu_fitness_member_report"
+              name="Fitness Member Report"
+              parent="menu_sales_dashboard_root"
+              sequence="26"
+              groups="am_master.group_branch_manager"/>
+
+    <!-- Submenus -->
+    <menuitem id="menu_active_member_report"
+              name="Active Member"
+              parent="menu_fitness_member_report"
+              action="action_active_member_report"
+              sequence="10"
+              groups="am_master.group_branch_manager"/>
+
+    <menuitem id="menu_renewal_report"
+              name="Renewal Report"
+              parent="menu_fitness_member_report"
+              action="action_renewal_report"
+              sequence="20"
+              groups="am_master.group_branch_manager"/>
+
+</odoo>

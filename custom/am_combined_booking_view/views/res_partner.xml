@@ -1,0 +1,14 @@
+<odoo>
+    <record id="partner_package_form_inherit" model="ir.ui.view">
+            <field name="name">partner_package.form</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="priority" eval="8"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@name='button_box']" position="inside">
+                    <button name="show_service_booking" type="object" string="Booking" class="oe_stat_button" icon="fa-calendar"/>
+                </xpath>
+            </field>
+        </record>
+
+</odoo>

@@ -1,0 +1,20 @@
+<odoo>
+    <record id="view_partner_form_ui_admin_member_declaration" model="ir.ui.view">
+        <field name="name">res.partner.form.ui.admin.member.declaration</field>
+        <field name="model">res.partner</field>
+<field name="inherit_id" ref="am_partner_ui.view_partner_form_ui"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_update_member_info']" position="after">
+                <button name="action_open_admin_member_declaration"
+                        string="Sign Declaration"
+                        type="object"
+                        class="btn-primary mb-2"
+                        icon="fa-pencil-square-o"
+                        attrs="{'invisible': [('declaration_form_signed', '=', True)]}"/>
+            </xpath>
+            <xpath expr="//field[@name='is_member']" position="after">
+                <field name="declaration_form_signed" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,28 @@
+<odoo>
+
+    <record id="view_wiz_discount_voucher_list_form" model="ir.ui.view">
+        <field name="name">wiz.discount.voucher.list.form</field>
+        <field name="model">wiz.discount.voucher.list</field>
+        <field name="arch" type="xml">
+            <form string="Discount Vouchers">
+                <group>
+                    <field name="session_date" readonly="1"/>
+                    <field name="company_id" readonly="1"/>
+                </group>
+                <field name="line_ids">
+                    <tree create="false" delete="false" edit="false">
+                        <field name="order_date"/>
+                        <field name="order_id"/>
+                        <field name="partner_id"/>
+                        <field name="am_reference" string="Reference"/>
+                    </tree>
+                </field>
+                <footer>
+                    <button name="button_print" type="object" string="Print" class="btn-primary"/>
+                    <button string="Close" special="cancel" class="oe_link"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Extend User Form View -->
+        <record id="view_users_form_api" model="ir.ui.view">
+            <field name="name">res.users.form.api</field>
+            <field name="model">res.users</field>
+            <field name="inherit_id" ref="base.view_users_form"/>
+            <field name="arch" type="xml">
+                <notebook position="inside">
+                    <page string="API Access" groups="am_mobile_api.group_api_user">
+                        <group>
+                            <group>
+                                <field name="can_use_api"/>
+                                <field name="api_key_count" readonly="1"/>
+                            </group>
+                            <group>
+                                <button name="action_generate_api_key" type="object" 
+                                        string="Generate New API Key" 
+                                        class="btn-primary"
+                                        attrs="{'invisible': [('can_use_api', '=', False)]}"/>
+                                <button name="action_view_api_keys" type="object" 
+                                        string="View My API Keys" 
+                                        class="btn-secondary"
+                                        attrs="{'invisible': [('api_key_count', '=', 0)]}"/>
+                                <button name="action_view_api_usage" type="object" 
+                                        string="View API Usage" 
+                                        class="btn-secondary"
+                                        attrs="{'invisible': [('api_key_count', '=', 0)]}"/>
+                            </group>
+                        </group>
+                        <separator string="Active API Keys"/>
+                        <field name="am_api_key_ids" readonly="1" nolabel="1">
+                            <tree decoration-muted="not is_active">
+                                <field name="name"/>
+                                <field name="key_preview"/>
+                                <field name="rate_limit_tier"/>
+                                <field name="is_active"/>
+                                <field name="last_used"/>
+                                <field name="usage_count"/>
+                                <button name="action_revoke" type="object" string="Revoke" 
+                                        attrs="{'invisible': [('is_active', '=', False)]}"
+                                        icon="fa-ban" class="btn-secondary"/>
+                            </tree>
+                        </field>
+                    </page>
+                </notebook>
+            </field>
+        </record>
+        
+        <!-- User Preferences Form for API Settings -->
+        <record id="view_users_form_simple_modif_api" model="ir.ui.view">
+            <field name="name">res.users.preferences.form.api</field>
+            <field name="model">res.users</field>
+            <field name="inherit_id" ref="base.view_users_form_simple_modif"/>
+            <field name="arch" type="xml">
+                <group name="preference" position="after">
+                    <group string="API Settings" groups="am_mobile_api.group_api_user">
+                        <field name="api_key_count" readonly="1" string="Active API Keys"/>
+                        <button name="action_generate_api_key" type="object" 
+                                string="Generate API Key" 
+                                class="btn-primary oe_link"
+                                attrs="{'invisible': [('can_use_api', '=', False)]}"/>
+                        <button name="action_view_api_keys" type="object" 
+                                string="Manage API Keys" 
+                                class="btn-secondary oe_link"
+                                attrs="{'invisible': [('api_key_count', '=', 0)]}"/>
+                    </group>
+                </group>
+            </field>
+        </record>
+        
+    </data>
+</odoo> 

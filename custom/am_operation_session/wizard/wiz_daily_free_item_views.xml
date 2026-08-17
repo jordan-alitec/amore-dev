@@ -1,0 +1,29 @@
+<odoo>
+    <data>
+        <record id="view_wiz_daily_free_item_form" model="ir.ui.view">
+            <field name="name">wiz.daily.free.item.form</field>
+            <field name="model">wiz.daily.free.item</field>
+            <field name="arch" type="xml">
+                <form string="Daily Free Item">
+                    <group>
+                        <field name="report_date" readonly="1"/>
+                        <field name="company_id" readonly="1"/>
+                    </group>
+                    <field name="line_ids">
+                        <tree create="false" delete="false" edit="false">
+                            <field name="sale_line_id" invisible="1"/>
+                            <field name="order_id"/>
+                            <field name="partner_id"/>
+                            <field name="discount_name"/>
+                            <field name="product_code"/>
+                            <field name="product_description"/>
+                        </tree>
+                    </field>
+                    <footer>
+                        <button string="Close" class="oe_link" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

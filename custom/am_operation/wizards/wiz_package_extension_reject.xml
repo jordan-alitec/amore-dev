@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_package_extension_reject_wizard_form" model="ir.ui.view">
+        <field name="name">package.extension.reject.wizard.form</field>
+        <field name="model">package.extension.reject.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Reject Package Extension">
+                <group>
+                    <field name="extension_ids" widget="many2many_tags" readonly="1"/>
+                    <field name="reject_reason_id" options="{'no_create': True}"/>
+                    <field name="is_other" invisible="1"/>
+                    <field
+                        name="custom_reason"
+                        placeholder="Enter custom rejection reason..."
+                        attrs="{'invisible': [('is_other', '=', False)], 'required': [('is_other', '=', True)]}"
+                    />
+                </group>
+                <footer>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                    <button string="Reject" name="action_confirm_reject" type="object" class="btn-primary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>
+

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_wiz_partner_create_form" model="ir.ui.view">
+        <field name="name">wiz.partner.create.form</field>
+        <field name="model">wiz.partner.create</field>
+        <field name="arch" type="xml">
+            <form string="Create Partner">
+                <group>
+                    <group>
+                        <field name="name"/>
+                        <field name="card_name"/>
+                        <field name="nric_fin"/>
+                        <field name="birthdate"/>
+                        <field name="gender"/>
+                        <field name="is_singaporean"/>
+                        <field name="marital_status"/>
+                    </group>
+                    <group>
+                        <field name="email"/>
+                        <field name="phone"/>
+                        <field name="mobile"/>
+                        <field name="office_phone"/>
+                        <field name="sms_only"/>
+                        <field name="citizenship_country_id"/>
+                    </group>
+                </group>
+                <footer>
+                    <button string="Create" name="create_partner" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_wiz_partner_create" model="ir.actions.act_window">
+        <field name="name">Create Partner</field>
+        <field name="res_model">wiz.partner.create</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

@@ -1,0 +1,67 @@
+<odoo>
+
+    <record id="account_journal_installment_view_form" model="ir.ui.view">
+        <field name="name">account_journal_installment_view_form</field>
+        <field name="model">account.journal</field>
+        <field name="priority" eval="80"/>
+        <field name="inherit_id" ref="account.view_account_journal_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//page[@name='bank_account']" position="after">
+                <page name="amore_configuration" string="Amore Configuration">
+                    <group>
+                        <field name="do_not_earn_loyalty"/>
+                        <field name="is_installment"/>
+                        <field name="payment_category_id"/>
+                        <field name="installment_config_id" attrs="{'invisible': [('is_installment', '=', False)], 'required': [('is_installment', '=', True)]}"/>
+                        <field name="bank_fee_account_id"   attrs="{'invisible': [('is_installment', '=', False)], 'required': [('is_installment', '=', True)]}"/>
+                        <div class="o_am_journal_create_all_wrap" style="display: inline-block; min-width: 280px; max-width: 100%; box-sizing: border-box;">
+                            <button
+                                name="action_create_in_all_companies"
+                                type="object"
+                                string="Create In All Companies"
+                                groups="account.group_account_manager"
+                                class="btn btn-primary am_journal_btn_create_all_companies"/>
+                        </div>
+                    </group>
+                </page>
+
+                <page name="help" string="Help">
+                    <p>"is voucher": payments in this journal (payment method) won't be reported as sales to the Mall (not done yet),
+                    and will be excluded from the commissionable amount of the sales order lines</p>
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+
+
+    <record id="account_journal_search_inherit" model="ir.ui.view">
+        <field name="name">account_journal_search_inherit</field>
+        <field name="model">account.journal</field>
+        <field name="inherit_id" ref="account.view_account_journal_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <group>
+                    <filter name="group_by_payment_category" string="Payment Category" context="{'group_by': 'payment_category_id'}"/>
+                    <filter name="group_by_company" string="Company" context="{'group_by': 'company_id'}"/>
+                </group>
+                <filter name="liquidity" position="attributes">
+                    <attribute name="string">Payment Journal</attribute>
+                </filter>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="account_journal_tree_inherit" model="ir.ui.view">
+        <field name="name">account_journal_tree_inherit</field>
+        <field name="model">account.journal</field>
+        <field name="inherit_id" ref="account.view_account_journal_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='type']" position="after">
+                <field name="payment_category_id" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

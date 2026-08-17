@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.mobile.api</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('settings')]" position="inside">
+                <div class="app_settings_block" data-string="Mobile API" string="Mobile API" data-key="am_mobile_api" data-img="/am_mobile_api/static/description/icon.png">
+                    <h2>Mobile API Settings</h2>
+                    <div class="row mt16 o_settings_container">
+                        <div class="col-12 col-lg-6 o_setting_box">
+                            <div class="o_setting_left_pane"/>
+                            <div class="o_setting_right_pane">
+                                <label for="mobile_api_key" string="Mobile API Key"/>
+                                <div class="text-muted">
+                                    API key for mobile application authentication
+                                </div>
+                                <div class="content-group">
+                                    <field name="mobile_api_key" class="o_field_char"/>
+                                </div>
+                                <label for="mobile_api_terminal_id" string="Mobile API Default Terminal" class="mt16"/>
+                                <div class="text-muted">
+                                    Terminal used when API sales/payment do not have terminal context.
+                                </div>
+                                <div class="content-group">
+                                    <field name="mobile_api_terminal_id"/>
+                                </div>
+                                <label for="mobile_api_default_payment_journal_id" string="Mobile API Default Payment Journal" class="mt16"/>
+                                <div class="text-muted">
+                                    Used by process-payment when `is_custom_payment` is false or omitted. Must belong to the current company and have an inbound payment method configured.
+                                </div>
+                                <div class="content-group">
+                                    <field name="mobile_api_default_payment_journal_id"/>
+                                </div>
+                                <label for="mobile_api_pricing_company_id" string="Mobile API Pricing Company" class="mt16"/>
+                                <div class="text-muted">
+                                    Used by mobile sales APIs to compute tax-inclusive product/package prices when a product is shared and has no company assigned. Usually this should be the HQ/default company.
+                                </div>
+                                <div class="content-group">
+                                    <field name="mobile_api_pricing_company_id"/>
+                                </div>
+                                <label for="mobile_profile_update_url" string="Profile Update API URL" class="mt16"/>
+                                <div class="text-muted">
+                                    External endpoint called after member profile fields are updated in Odoo.
+                                </div>
+                                <div class="content-group">
+                                    <field name="mobile_profile_update_url"/>
+                                </div>
+                                <label for="mobile_profile_update_auth" string="Profile Update Authorization" class="mt16"/>
+                                <div class="text-muted">
+                                    Authorization header sent to the external profile update API.
+                                </div>
+                                <div class="content-group">
+                                    <field name="mobile_profile_update_auth" password="True"/>
+                                </div>
+                                <label for="mobile_profile_update_timeout" string="Profile Update Timeout" class="mt16"/>
+                                <div class="text-muted">
+                                    Timeout in seconds. Odoo partner saves are not blocked if the API fails.
+                                </div>
+                                <div class="content-group">
+                                    <field name="mobile_profile_update_timeout"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-lg-6 o_setting_box">
+                            <div class="o_setting_left_pane">
+                                <field name="mobile_api_member_rate_limit_enabled"/>
+                            </div>
+                            <div class="o_setting_right_pane">
+                                <label for="mobile_api_member_rate_limit_enabled" string="Member Rate Limit"/>
+                                <div class="text-muted">
+                                    Limit requests per member_id for Mobile API endpoints.
+                                </div>
+                                <div class="content-group" attrs="{'invisible': [('mobile_api_member_rate_limit_enabled', '=', False)]}">
+                                    <div class="row">
+                                        <div class="col-6">
+                                            <label for="mobile_api_member_rate_limit_requests" string="Max Requests"/>
+                                            <field name="mobile_api_member_rate_limit_requests" class="o_field_integer"/>
+                                        </div>
+                                        <div class="col-6">
+                                            <label for="mobile_api_member_rate_limit_window_seconds" string="Window (sec)"/>
+                                            <field name="mobile_api_member_rate_limit_window_seconds" class="o_field_integer"/>
+                                        </div>
+                                    </div>
+                                    <div class="row mt8">
+                                        <div class="col-6">
+                                            <label for="mobile_api_member_rate_limit_retry_seconds" string="Retry Delay (sec)"/>
+                                            <field name="mobile_api_member_rate_limit_retry_seconds" class="o_field_integer"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

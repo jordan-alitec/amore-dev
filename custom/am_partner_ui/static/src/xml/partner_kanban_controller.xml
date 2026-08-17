@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="am_partner_ui.PartnerKanbanView.Buttons" t-inherit="web.KanbanView.Buttons" t-inherit-mode="primary" owl="1">
+        <xpath expr="//div" position="inside">
+            <button type="button" class="btn btn-primary ms-1" t-on-click="onNewPartnerClick">
+                New Member
+            </button>
+        </xpath>
+    </t>
+</templates>

@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_corporate_sale_user,access_corporate_sale_user,model_corporate_sale,sales_team.group_sale_salesman_all_leads,1,1,0,0
+access_corporate_sale_admin,access_corporate_sale_admin,model_corporate_sale,group_corporate_sale,1,1,1,1

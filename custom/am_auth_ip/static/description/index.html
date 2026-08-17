@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <style>
+        body { font-family: sans-serif; max-width: 800px; margin: 20px auto; color: #333; }
+        h1 { color: #714B67; }
+        h2 { color: #555; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+        code { background: #f5f5f5; padding: 2px 5px; border-radius: 3px; font-size: 0.9em; }
+        .warning { background: #fff3cd; border-left: 4px solid #ffc107; padding: 10px 14px; border-radius: 3px; }
+    </style>
+</head>
+<body>
+
+<h1>Auth IP Mapping</h1>
+<p>
+    Automatically logs in a specific Odoo user when a request originates from a known IP address,
+    bypassing the password prompt entirely. Useful for kiosk terminals, reception desks, or any
+    dedicated machine that should always run under a fixed user account.
+</p>
+
+<h2>How it works</h2>
+<ol>
+    <li>On every login attempt, the module reads the client IP from <code>REMOTE_ADDR</code>.</li>
+    <li>It looks up the IP in the <strong>IP Auto-Login Mappings</strong> table
+        (<em>Settings → Technical → IP Auto-Login Mappings</em>).</li>
+    <li>If a match is found, the mapped user is logged in immediately — no password required.</li>
+    <li>If no match is found, the standard Odoo login flow continues unchanged.</li>
+</ol>
+
+<h2>Security Notes</h2>
+<div class="warning">
+    <strong>Read before deploying.</strong>
+</div>
+<ul>
+    <li>
+        <strong>Trust <code>REMOTE_ADDR</code> only on controlled networks.</strong>
+        If Odoo runs behind a reverse proxy, <code>REMOTE_ADDR</code> will be the proxy's IP —
+        not the client's. In that case, read <code>X-Forwarded-For</code> instead, but only if
+        you fully trust the proxy (the header can be spoofed by any client otherwise).
+    </li>
+    <li>
+        Mapped users bypass password authentication entirely. Grant them only the minimum
+        required access rights.
+    </li>
+    <li>
+        Only add entries for static, LAN-reserved IP addresses — never for public or
+        DHCP-assigned addresses.
+    </li>
+    <li>
+        Only users in the <em>Settings / Technical</em> group (<code>base.group_system</code>)
+        can create or modify IP mappings.
+    </li>
+</ul>
+
+<h2>Configuration</h2>
+<ol>
+    <li>Install the module.</li>
+    <li>Go to <strong>Settings → Technical → IP Auto-Login Mappings</strong>.</li>
+    <li>Create an entry: set the <em>IP Address</em>, select the <em>Force User</em>,
+        and optionally add a <em>Label</em> for the machine.</li>
+    <li>Test from the target machine — the Odoo login page should skip credentials and
+        land directly in the backend as the mapped user.</li>
+</ol>
+
+</body>
+</html>

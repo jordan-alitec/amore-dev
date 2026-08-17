@@ -1,0 +1,24 @@
+<odoo>
+
+    <record id="year_benefit_category_view_form" model="ir.ui.view">
+        <field name="name">year_benefit_category_view_form</field>
+        <field name="model">year.benefit.category</field>
+        <field name="arch" type="xml">
+            <tree string="Anniversary Discount Category" editable="bottom">
+                <field name="name"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="year_benefit_category_action" model="ir.actions.act_window">
+        <field name="name">Anniversary Discount Category</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">year.benefit.category</field>
+        <field name="view_mode">tree</field>
+    </record>
+
+    <menuitem id="menu_year_benefit_category"
+              parent="am_sale_discount.menu_discount_rule_root" action="year_benefit_category_action" sequence="50"/>
+
+</odoo>

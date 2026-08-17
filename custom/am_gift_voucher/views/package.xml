@@ -1,0 +1,42 @@
+<odoo>
+
+    <record id="credit_package_gift_button_view_form" model="ir.ui.view">
+        <field name="name">credit_package_gift_button_view_form</field>
+        <field name="model">credit.package</field>
+        <field name="inherit_id" ref="am_operation.credit_package_view_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//header/field[@name='state']" position="before">
+                <button name="button_add_gift" type="object" string="Gift" class="btn-primary"/>
+            </xpath>
+
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="show_gift" type="object" class="oe_stat_button" icon="fa-gift" attrs="{'invisible': [('gift_count', '=', 0)]}">
+                    <field name="gift_count" widget="statinfo" string="Gift"/>
+                </button>
+            </xpath>
+
+        </field>
+    </record>
+
+
+    <record id="service_package_gift_button_view_form" model="ir.ui.view">
+        <field name="name">service_package_gift_button_view_form</field>
+        <field name="model">service.package</field>
+        <field name="inherit_id" ref="am_operation.service_package_view_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//header/field[@name='state']" position="before">
+                <button name="button_add_gift" type="object" string="Gift" class="btn-primary"/>
+            </xpath>
+
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="show_gift" type="object" class="oe_stat_button" icon="fa-gift" attrs="{'invisible': [('gift_count', '=', 0)]}">
+                    <field name="gift_count" widget="statinfo" string="Gift"/>
+                </button>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

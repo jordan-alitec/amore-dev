@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <!--
+        Fitness Main Menu Template
+        Initial kiosk interface with sign-in/out functionality
+        Fully responsive design for all screen sizes
+    -->
+
+    <t t-name="FitnessMainMenu">
+        <div class="o_amore_main_menu_screen" role="presentation">
+            <div class="o_amore_main_menu_background" aria-hidden="true"/>
+            <div class="o_amore_main_menu_datetime">
+                <div class="o_amore_main_menu_time_box">
+                    <div class="o_amore_main_menu_time">--.--</div>
+                </div>
+                <div class="o_amore_main_menu_date_box">
+                    <div class="o_amore_main_menu_date">Loading date</div>
+                </div>
+            </div>
+            <div class="o_amore_main_menu_hero">
+                <h1 class="o_amore_main_menu_title">
+                    <span class="o_amore_main_menu_brand">AMORE FITNESS</span>
+                    <span class="o_amore_main_menu_branch"
+                          t-esc="widget.company_branch_name or widget.company_name or ''"/>
+                </h1>
+            </div>
+
+            <div class="o_amore_verifying_overlay d-none" role="status" aria-live="polite">
+                <div class="o_amore_verifying_panel">
+                    <div class="o_amore_verifying_bars" aria-hidden="true">
+                        <span class="o_amore_verifying_bar"/>
+                        <span class="o_amore_verifying_bar"/>
+                        <span class="o_amore_verifying_bar"/>
+                        <span class="o_amore_verifying_bar"/>
+                        <span class="o_amore_verifying_bar"/>
+                    </div>
+                    <div class="o_amore_verifying_text">VERIFYING</div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

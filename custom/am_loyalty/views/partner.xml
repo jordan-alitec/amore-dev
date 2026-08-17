@@ -1,0 +1,39 @@
+<odoo>
+
+    <record id="partner_loyalty_view_form" model="ir.ui.view">
+        <field name="name">partner_loyalty_view_form</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button class="oe_stat_button" type="object" name="action_view_loyalty_transactions" icon="fa-gift">
+                    <field string="Loyalty" name="loyalty_point" widget="statinfo"/>
+                </button>
+            </xpath>
+
+            <xpath expr="//sheet/group/group/field[@name='vat']" position="after">
+                <field name="loyalty_point"/>
+                <field name="loyalty_expiring"/>
+            </xpath>
+
+        </field>
+    </record>
+
+    <record id="view_res_partner_kanban_loyalty_inherit" model="ir.ui.view">
+        <field name="name">res.partner.kanban.loyalty.inherit</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="mail.res_partner_view_kanban_inherit_mail"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='activity_ids']" position="before">
+                <div class="mb-2">
+                    <span class="badge rounded-pill bg-warning text-dark" title="Loyalty Points">
+                        <i class="fa fa-star me-1"/> 
+                        <field name="loyalty_point"/>
+                    </span>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

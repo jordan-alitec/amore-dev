@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Wellness matrix (Therapy Orders + Booking):
+        - Therapy Orders menu and limited edits:
+          users with am_view_access.cap_wellness_therapy_limited_edit or deduction access.
+        - Edit Package (line pencil), Remove package link, Deduct:
+          users with am_view_access.cap_wellness_therapy_deduct.
+          (simplified_view is not group-restricted: deduction line attrs reference it and Odoo rejects mixed visibility.)
+        Partner "To Sign" (unsigned therapy list): same as Therapy Orders menu.
+    -->
+    <record id="am_wellness.menu_therapy_order" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [
+            ref('am_view_access.cap_wellness_therapy_limited_edit'),
+            ref('am_view_access.cap_wellness_therapy_deduct'),
+            ref('base.group_system'),
+        ])]"/>
+    </record>
+
+    <record id="therapy_order_form_matrix_groups" model="ir.ui.view">
+        <field name="name">therapy.order.form.wellness.matrix</field>
+        <field name="model">therapy.order</field>
+        <field name="inherit_id" ref="am_wellness.therapy_order_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_confirm']" position="attributes">
+                <attribute name="groups">am_view_access.cap_wellness_therapy_deduct,base.group_system</attribute>
+            </xpath>
+            <xpath expr="//button[@name='button_deduction_line']" position="attributes">
+                <attribute name="groups">am_view_access.cap_wellness_therapy_deduct,base.group_system</attribute>
+            </xpath>
+            <xpath expr="//button[@name='button_remove_deduction']" position="attributes">
+                <attribute name="groups">am_view_access.cap_wellness_therapy_deduct,base.group_system</attribute>
+            </xpath>
+            <xpath expr="//field[@name='note']" position="attributes">
+                <attribute name="groups">am_view_access.cap_wellness_therapy_limited_edit,base.group_system</attribute>
+            </xpath>
+            <xpath expr="//button[@name='button_add_service']" position="attributes">
+                <attribute name="groups">am_view_access.cap_wellness_therapy_limited_edit,base.group_system</attribute>
+            </xpath>
+            <xpath expr="//field[@name='line_ids']" position="attributes">
+                <attribute name="groups">am_view_access.cap_wellness_therapy_limited_edit,base.group_system</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="partner_ui_unsigned_therapy_matrix" model="ir.ui.view">
+        <field name="name">res.partner.form.ui.unsigned.therapy.matrix</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="am_partner_ui.view_partner_form_ui"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_open_unsigned_therapy_order']" position="attributes">
+                <attribute name="groups">am_master.group_wellness_therapist,am_master.group_customer_service,am_operation.group_sales,am_master.group_supervisor,am_master.group_spa_mship_manager,am_master.group_branch_manager,am_master.group_area_manager,am_master.group_admin,base.group_system</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="partner_wellness_unsigned_therapy_matrix" model="ir.ui.view">
+        <field name="name">res.partner.wellness.unsigned.therapy.matrix</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="am_wellness.partner_unsigned_order_form_inherit"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_open_unsigned_therapy_order']" position="attributes">
+                <attribute name="groups">am_master.group_wellness_therapist,am_master.group_customer_service,am_operation.group_sales,am_master.group_supervisor,am_master.group_spa_mship_manager,am_master.group_branch_manager,am_master.group_area_manager,am_master.group_admin,base.group_system</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

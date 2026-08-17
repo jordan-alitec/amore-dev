@@ -1,0 +1,65 @@
+<odoo>
+
+    <record id="wiz_commission_config_view_form" model="ir.ui.view">
+        <field name="name">wiz_commission_config_view_form</field>
+        <field name="model">wiz.commission.config</field>
+        <field name="arch" type="xml">
+            <form string="Configuration">
+                <header>
+                    <button string="Update" type="object" name="action_update" class="btn-primary"/>
+                </header>
+
+                <group>
+                    <field name="no_value" string="Please click on Update (mandatory)" attrs="{'invisible': [('no_value', '=', False)]}"/>
+                </group>
+                <group string="Therapist">
+
+                    <group string="Product Commission">
+                        <field name="product_commission"/>
+                        <field name="additional_product_commission"/>
+                    </group>
+
+                    <group string="Service Commission">
+                        <field name="range_service_commission_spa"/>
+                        <field name="range_service_commission_body"/>
+                        <field name="range_base_service_commission"/>
+                        <field name="range_additional_service_commission"/>
+                    </group>
+
+                    <group string="Referral Commission">
+                      <div colspan="2">
+                        <field name="sale_referral_spa_ids">
+                            <tree editable="bottom" string="Referral Spa Commission" create="false" delete="false">
+                                <field name="sequence" invisible="1"/>
+                                <field name="code" optional="hide"/>
+                                <field name="minimum"/>
+                                <field name="maximum"/>
+                                <field name="value"/>
+                            </tree>
+                        </field>
+                      </div>
+                    </group>
+                </group>
+
+                <group string="Consultant">
+                    <group>
+                        <field name="achieved"/>
+                        <field name="base"/>
+                    </group>
+                </group>
+
+            </form>
+        </field>
+    </record>
+
+    <record id="commission_config_action" model="ir.actions.act_window">
+        <field name="name">Commission Config</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">wiz.commission.config</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+    </record>
+
+    <menuitem id="menu_commission_config" parent="menu_commission_master" action="commission_config_action" sequence="200"/>
+
+</odoo>

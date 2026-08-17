@@ -1,0 +1,70 @@
+<odoo>
+
+    <record id="unpaid_invoice_partner_view_form" model="ir.ui.view">
+        <field name="name">unpaid_invoice_partner_view_form</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="am_operation.partner_package_form_inherit"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//button[@name='action_open_packages']" position="after">
+                <field name="unpaid_invoice_count" invisible="1"/>
+                <button name="action_list_unpaid_invoice" type="object" string="Unpaid Invoices"
+                        class="btn-danger" attrs="{'invisible': [('unpaid_invoice_count', '=', 0)]}"/>
+            </xpath>
+
+        </field>
+    </record>
+
+    <record id="view_partner_form_inherit_label_visible" model="ir.ui.view">
+        <field name="name">view.partner.form.inherit.label.visible</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//b[normalize-space(text())='Address']" position="attributes">
+                <attribute name="attrs">{}</attribute>
+            </xpath>
+        </field>
+    </record>
+    
+    
+    <!-- Inherited kanban view and replaced sale count with unpaid invoice -->
+    <record id="crm_lead_partner_kanban_view_inherited" model="ir.ui.view">
+        <field name="name">res.partner.kanban.saleorder.inherit.inherited</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="sale.crm_lead_partner_kanban_view"/>
+        <field name="priority" eval="20"/>
+        <field name="arch" type="xml">
+        	<xpath expr="//field[@name='sale_order_count']" position="replace">
+        		<field name="unpaid_invoice_count" />
+        	</xpath>
+            <xpath expr="//a[@data-name='action_view_sale_order']" position="replace">
+                <a t-if="record.unpaid_invoice_count.value > 0"
+                   data-type="object"
+                   data-name="action_list_unpaid_invoice"
+                   href="#"
+                   class="oe_kanban_action oe_kanban_action_a me-1">
+                    <span class="badge rounded-pill text-white"
+                          style="background-color: #5F9EA0; border: 1px solid #5F9EA0;">
+                        <i class="fa fa-fw" role="img" aria-label="Unpaid Invoices" title="Unpaid Invoices"/>
+                        <t t-out="record.unpaid_invoice_count.value"/>
+                    </span>
+                </a>
+            </xpath>
+        </field>
+    </record>
+    
+    <!-- Smart Button for Deposits -->
+    <record id="view_partner_form_deposit_button" model="ir.ui.view">
+        <field name="name">res.partner.form.deposit.button</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="show_deposit" type="object" class="oe_stat_button" icon="fa-bank" attrs="{'invisible': [('deposit_count', '=', 0)]}">
+                    <field name="deposit_count" widget="statinfo" string="Deposits"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,32 @@
+<odoo>
+
+    <record id="anniversary_wiz_service_therapy_package_select_view_form" model="ir.ui.view">
+        <field name="name">anniversary_wiz_service_therapy_package_select_view_form</field>
+        <field name="model">wiz.service.therapy.package.select</field>
+        <field name="inherit_id" ref="am_wellness.view_wiz_service_therapy_package_select_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='line_ids']/tree/button[@name='action_select']" position="after">
+                <field name="show_anniversary_promo" invisible="1"/>
+                <button name="button_anniversary_promo" type="object" class="oe_highlight"
+                        string="Anniversary" attrs="{'invisible': [('show_anniversary_promo', '=', False)]}"/>
+            </xpath>
+
+        </field>
+    </record>
+
+
+    <record id="anniversary_wiz_update_deduction_package_select_view_form" model="ir.ui.view">
+        <field name="name">anniversary_wiz_update_deduction_package_select_view_form</field>
+        <field name="model">wiz.update.deduction.package.select</field>
+        <field name="inherit_id" ref="am_wellness.wiz_update_deduction_package_select_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='line_ids']/tree/button[@name='action_select']" position="after">
+                <field name="show_anniversary_promo" invisible="1"/>
+                <button name="button_anniversary_promo" type="object" class="oe_highlight"
+                        string="Anniversary" attrs="{'invisible': [('show_anniversary_promo', '=', False)]}"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

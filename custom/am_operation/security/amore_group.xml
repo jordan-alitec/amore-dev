@@ -1,0 +1,13 @@
+<odoo>
+
+    <record id="group_sales" model="res.groups">
+        <field name="name">Amore Sales Consultant</field>
+        <field name="category_id" ref="am_master.module_category_amore"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user')), (4, ref('sales_team.group_sale_salesman_all_leads'))]"/>
+    </record>
+
+    <record id="am_master.group_admin" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('am_operation.group_sales'))]"/>
+    </record>
+
+</odoo>

@@ -1,0 +1,15 @@
+<odoo>
+    <data noupdate="1">
+        <record id="rule_amore_sale_session_multi_company" model="ir.rule">
+            <field name="name">Sale Session Multi Company</field>
+            <field name="model_id" ref="model_amore_sale_session"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
+
+        <record id="group_period_lock" model="res.groups">
+			<field name="name">Accounting Period Lock Super User</field>
+			<field name="category_id" ref="base.module_category_hidden"/>
+		</record>
+
+    </data>
+</odoo>

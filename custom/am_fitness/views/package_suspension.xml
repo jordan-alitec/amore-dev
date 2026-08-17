@@ -1,0 +1,131 @@
+<odoo>
+
+    <record id="package_suspension_action" model="ir.actions.act_window">
+        <field name="name">Package Suspension</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">package.suspension</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="package_suspension_view_tree" model="ir.ui.view">
+        <field name="name">package.suspension.tree</field>
+        <field name="model">package.suspension</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="create_date" string="Create Date"/>
+                <field name="partner_id"/>
+                <field name="service_package_id"/>
+                <field name="suspended_service_package_id"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="package_suspension_view_form" model="ir.ui.view">
+        <field name="name">package.suspension.form</field>
+        <field name="model">package.suspension</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="button_create_sale_order" string="Create Sale Order" type="object"
+                            class="oe_highlight" attrs="{'invisible': [('state', '!=', 'new')]}"/>
+                    <button name="button_done" string="Confirm" type="object"
+                            class="oe_highlight" attrs="{'invisible': [('state', '!=', 'new')]}"/>
+                    <button name="button_cancel" string="Cancel" type="object"
+                            attrs="{'invisible': [('state', '!=', 'done')]}"/>
+                    <field name="state" widget="statusbar" statusbar_visible="new,done,cancelled"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="button_show_sale" type="object" class="oe_stat_button" icon="fa-shopping-cart"
+                                attrs="{'invisible': [('sale_count', '=', 0)]}">
+                            <field name="sale_count" widget="statinfo" string="Sale Orders"/>
+                        </button>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="service_package_id" readonly="1"/>
+                            <field name="suspended_service_package_id" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="create_date" string="Create Date" readonly="1"/>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Actions" attrs="{'invisible': [('action_ids', '=', [])]}">
+                            <field name="action_ids" readonly="1">
+                                <tree>
+                                    <field name="action_type"/>
+                                    <field name="service_package_id"/>
+                                    <field name="date1"/>
+                                    <field name="date2"/>
+                                    <field name="state"/>
+                                    <field name="action_log"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="How to Use">
+                            <div class="o_field_widget ms-2 mt-2" style="max-width: 800px;">
+                                <h4>Purpose</h4>
+                                <p>
+                                    Use this form to schedule a <strong>future</strong> membership suspension
+                                    (e.g. upcoming medical leave, travel). The member's current active package
+                                    is extended by the exact number of suspended days so no validity is lost.
+                                    For past periods that have already occurred, use <strong>Package Extension</strong> instead.
+                                </p>
+
+                                <h4>Step-by-step</h4>
+                                <ol>
+                                    <li>
+                                        <strong>Set the Member and suspension period</strong> — fill in
+                                        <em>Date From</em> and <em>Date To</em>.
+                                        The suspension period must start in the future.
+                                    </li>
+                                    <li>
+                                        <strong>Click Create Sale Order</strong> — applies the suspension,
+                                        extends the member's current package, and generates a sale order
+                                        for the suspension fee.
+                                    </li>
+                                    <li>
+                                        <strong>Cancelling</strong> — a confirmed suspension can be cancelled.
+                                        The package extension is automatically rolled back to its original
+                                        expiry date and any linked sale orders are cancelled.
+                                    </li>
+                                </ol>
+
+                                <h4>Validation rules</h4>
+                                <ul>
+                                    <li>The suspension period must start in the future.</li>
+                                    <li>The member must have no confirmed class bookings during the suspension period.</li>
+                                    <li>There must be no other confirmed suspension overlapping with the selected period.</li>
+                                    <li>The member must have an active fitness package at the time of confirmation.</li>
+                                </ul>
+
+                                <h4>How the package is extended</h4>
+                                <p><strong>Number of days added</strong> = (Date To − Date From) + 1</p>
+                                <p>
+                                    The member's current active package expiry date is pushed forward
+                                    by that number of days.
+                                </p>
+                            </div>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <menuitem id="menu_package_suspension" parent="menu_fitness_package_root"
+              name="Package Suspension" action="package_suspension_action" sequence="50"/>
+
+</odoo>

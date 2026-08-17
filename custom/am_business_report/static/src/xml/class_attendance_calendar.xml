@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates>
+    <t t-name="am_business_report.ClassAttendanceCalendarEvent" owl="1">
+        <div class="fc-content d-flex flex-column h-100" style="padding: 4px; padding-bottom: 6px;">
+            <!-- Top row: datetime left, attendance right -->
+            <div class="d-flex justify-content-between align-items-center">
+                <span class="fc-time small" style="color: #fff;" t-esc="startTime"/>
+                <span class="badge" style="background-color: #e9ecef; color: #000; border: 1px solid #000;" t-esc="attendanceCount"/>
+            </div>
+            <!-- Center: class name and instructor -->
+            <div class="flex-grow-1 d-flex flex-column justify-content-center">
+                <div class="text-center fw-bold" style="color: #fff;" t-esc="className"/>
+                <div class="text-center small" style="color: #ddd;" t-esc="instructorName"/>
+            </div>
+            <!-- Bottom: weekly attendance boxes - placed higher with margin -->
+            <div class="d-flex" style="margin-bottom: 8px;">
+                <span class="badge flex-fill text-center" style="background-color: #e9ecef; color: #000; border: 1px solid #000; border-radius: 0;" t-esc="wk1"/>
+                <span class="badge flex-fill text-center" style="background-color: #e9ecef; color: #000; border: 1px solid #000; border-left: none; border-radius: 0;" t-esc="wk2"/>
+                <span class="badge flex-fill text-center" style="background-color: #e9ecef; color: #000; border: 1px solid #000; border-left: none; border-radius: 0;" t-esc="wk3"/>
+                <span class="badge flex-fill text-center" style="background-color: #e9ecef; color: #000; border: 1px solid #000; border-left: none; border-radius: 0;" t-esc="wk4"/>
+            </div>
+        </div>
+    </t>
+</templates>

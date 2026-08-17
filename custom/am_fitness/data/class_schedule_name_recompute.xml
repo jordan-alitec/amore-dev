@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <function model="class.schedule" name="_refresh_stored_schedule_names"/>
+</odoo>

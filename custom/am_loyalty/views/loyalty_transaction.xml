@@ -1,0 +1,53 @@
+<odoo>
+
+    <record id="view_amore_loyalty_transaction_tree" model="ir.ui.view">
+        <field name="name">amore.loyalty.transaction.tree</field>
+        <field name="model">amore.loyalty.transaction</field>
+        <field name="arch" type="xml">
+            <tree string="Loyalty Transactions" create="false" edit="false" delete="false">
+                <field name="date"/>
+                <field name="partner_id"/>
+                <field name="type"/>
+                <field name="sale_order_id" invisible="1"/>
+                <field name="reference"/>
+                <field name="points" sum="total_points"/>
+                <field name="balance" sum="total_balance"/>
+                <field name="loyalty_state"/>
+                <field name="payment_id" invisible="1"/>
+                <field name="sale_line_id" invisible="1"/>
+                <field name="loyalty_id" invisible="1"/>
+                <field name="note" invisible="1"/>
+                <button name="open_order" type="object" string="Open Order" icon="fa-external-link" class="btn-primary" attrs="{'invisible': [('payment_id', '=', False), ('sale_order_id', '=', False)]}"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_amore_loyalty_transaction_search" model="ir.ui.view">
+        <field name="name">amore.loyalty.transaction.search</field>
+        <field name="model">amore.loyalty.transaction</field>
+        <field name="arch" type="xml">
+            <search string="Loyalty Transactions">
+                <field name="partner_id"/>
+                <field name="reference"/>
+                <filter name="hide_cancelled" string="Hide Cancelled"
+                        domain="[('loyalty_state', '!=', 'cancelled')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_amore_loyalty_transaction" model="ir.actions.act_window">
+        <field name="name">Loyalty Transactions</field>
+        <field name="res_model">amore.loyalty.transaction</field>
+        <field name="view_mode">tree</field>
+        <field name="search_view_id" ref="view_amore_loyalty_transaction_search"/>
+        <field name="context">{'search_default_hide_cancelled': 1}</field>
+    </record>
+<!-- 
+    <menuitem id="menu_amore_loyalty_transaction"
+              name="Loyalty Transactions"
+              parent="am_master.menu_sys_admin"
+              action="action_amore_loyalty_transaction"
+              sequence="20"/> -->
+
+</odoo>
+

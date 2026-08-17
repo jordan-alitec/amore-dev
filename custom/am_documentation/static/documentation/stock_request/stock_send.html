@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stock Send</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 900px; margin: 40px auto; padding: 0 24px; color: #1a1a1a; line-height: 1.6; }
+  h1 { border-bottom: 2px solid #e5e7eb; padding-bottom: 12px; }
+  h2 { border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; margin-top: 2em; }
+  h3 { margin-top: 1.5em; }
+  code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+  pre { background: #f3f4f6; padding: 16px; border-radius: 6px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+  th, td { border: 1px solid #d1d5db; padding: 8px 12px; text-align: left; }
+  th { background: #f9fafb; font-weight: 600; }
+  blockquote { border-left: 4px solid #6366f1; margin: 1em 0; padding: 8px 16px; background: #f5f3ff; color: #4b5563; }
+  hr { border: none; border-top: 1px solid #e5e7eb; margin: 2em 0; }
+  a { color: #4f46e5; }
+</style>
+</head>
+<body>
+<h1 id="stock-send-user-guide">Stock Send — User Guide</h1>
+<blockquote>
+<p>This guide covers the <strong>Stock Send</strong> flow. For the pull-based flow where a branch requests stock from another, see <a href="stock_request.md">Stock Request</a>.</p>
+</blockquote>
+<h2 id="overview">Overview</h2>
+<p>The Stock Send flow allows a branch to push goods to another branch without waiting for a request. The sending branch initiates the transfer and dispatches the goods. The receiving branch then accepts or rejects the incoming stock. If a quantity discrepancy is found, the sending branch can unlock the record, correct the quantities, and resynchronise the delivery order.</p>
+<hr />
+<h2 id="roles">Roles</h2>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Branch</th>
+<th>Responsibilities</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sending Branch</strong></td>
+<td>Company A</td>
+<td>Creates the send, dispatches goods, can unlock and correct quantities</td>
+</tr>
+<tr>
+<td><strong>Receiving Branch</strong></td>
+<td>Company B</td>
+<td>Accepts or rejects the incoming stock</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="workflow-summary">Workflow Summary</h2>
+<pre><code>Draft → Sent → Received
+            ↘ Rejected
+↘ Cancelled
+</code></pre>
+<hr />
+<h2 id="step-by-step-guide">Step-by-Step Guide</h2>
+<h3 id="1-creating-a-stock-send-sending-branch">1. Creating a Stock Send (Sending Branch)</h3>
+<ol>
+<li>Go to <strong>Inventory &gt; Stock Sends &gt; Sends Issued</strong></li>
+<li>Click <strong>New</strong></li>
+<li>Fill in:</li>
+<li><strong>Sending Branch</strong> — your branch (filled automatically)</li>
+<li><strong>Receiving Branch</strong> — the branch you are sending goods to</li>
+<li><strong>Send Date</strong> — the date of dispatch</li>
+<li>In the <strong>Products</strong> tab, add one or more lines:</li>
+<li>Select the <strong>Product</strong></li>
+<li>Enter the <strong>Qty to Send</strong></li>
+<li>Click <strong>SEND</strong></li>
+</ol>
+<p>The system will automatically:
+- Create and validate a <strong>delivery order</strong> from your warehouse
+- Move the record to <strong>Sent</strong> status</p>
+<blockquote>
+<p>Use the <strong>Delivery</strong> smart button at the top of the form to view the outgoing delivery order.</p>
+</blockquote>
+<hr />
+<h3 id="2-accepting-the-stock-receiving-branch">2. Accepting the Stock (Receiving Branch)</h3>
+<p>Once the goods have physically arrived:</p>
+<ol>
+<li>Go to <strong>Inventory &gt; Stock Sends &gt; Sends Received</strong></li>
+<li>Open the send record in <strong>Sent</strong> status</li>
+<li>Verify the quantities</li>
+<li>Click <strong>ACCEPT</strong></li>
+</ol>
+<p>The system will automatically:
+- Create and validate an <strong>incoming receipt</strong> at your warehouse
+- Move the record to <strong>Received</strong> status</p>
+<blockquote>
+<p>Use the <strong>Receipt</strong> smart button at the top of the form to view the incoming receipt.</p>
+</blockquote>
+<hr />
+<h3 id="3-rejecting-the-stock-receiving-branch">3. Rejecting the Stock (Receiving Branch)</h3>
+<p>If the receiving branch cannot accept the incoming goods:</p>
+<ol>
+<li>Open the send record in <strong>Sent</strong> status from <strong>Sends Received</strong></li>
+<li>Click <strong>REJECT</strong></li>
+</ol>
+<p>The record moves to <strong>Rejected</strong> status. No receipt is created.</p>
+<blockquote>
+<p>Quantity discrepancies should be communicated offline to the sending branch so they can correct the quantities (see below).</p>
+</blockquote>
+<hr />
+<h3 id="4-correcting-quantities-after-dispatch-sending-branch">4. Correcting Quantities After Dispatch (Sending Branch)</h3>
+<p>If a quantity discrepancy is identified after the goods have been dispatched (e.g. reported by the receiving branch):</p>
+<ol>
+<li>Open the send record in <strong>Sent</strong> status from <strong>Sends Issued</strong></li>
+<li>Click <strong>UNLOCK</strong> — this enables editing of the quantities</li>
+<li>Update the <strong>Qty to Send</strong> values on the relevant lines</li>
+<li>Click <strong>UPDATE QTY</strong> to apply the changes</li>
+</ol>
+<p>The system will update:
+- The <strong>delivery order</strong> (already validated) — move quantities are rewritten
+- The <strong>receipt</strong> (if it has been created but not yet validated) — move quantities are updated accordingly</p>
+<blockquote>
+<p><strong>Note:</strong> Quantities cannot be updated if the receipt has already been validated by the receiving branch.</p>
+</blockquote>
+<hr />
+<h3 id="5-cancelling-a-stock-send">5. Cancelling a Stock Send</h3>
+<p>A send can only be cancelled while it is still in <strong>Draft</strong> status (before clicking SEND):</p>
+<ol>
+<li>Open the send record in <strong>Draft</strong> status</li>
+<li>Click <strong>CANCEL</strong></li>
+</ol>
+<blockquote>
+<p>Once dispatched (Sent status), the record cannot be cancelled. The receiving branch must reject it instead.</p>
+</blockquote>
+<hr />
+<h2 id="status-reference">Status Reference</h2>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Draft</strong></td>
+<td>Send created, goods not yet dispatched</td>
+</tr>
+<tr>
+<td><strong>Sent</strong></td>
+<td>Sending branch has dispatched the goods; delivery order validated</td>
+</tr>
+<tr>
+<td><strong>Received</strong></td>
+<td>Receiving branch has accepted and confirmed receipt</td>
+</tr>
+<tr>
+<td><strong>Rejected</strong></td>
+<td>Receiving branch rejected the incoming stock</td>
+</tr>
+<tr>
+<td><strong>Cancelled</strong></td>
+<td>Send was cancelled before dispatch</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="navigation">Navigation</h2>
+<table>
+<thead>
+<tr>
+<th>Menu</th>
+<th>Who uses it</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sends Issued</strong></td>
+<td>Sending branch</td>
+<td>Sends initiated by your branch</td>
+</tr>
+<tr>
+<td><strong>Sends Received</strong></td>
+<td>Receiving branch</td>
+<td>Sends addressed to your branch</td>
+</tr>
+</tbody>
+</table>
+<p>Both menus are found under <strong>Inventory &gt; Stock Sends</strong>.</p>
+<hr />
+<h2 id="smart-buttons">Smart Buttons</h2>
+<p>On the stock send form, two smart buttons provide quick access to the related warehouse operations:</p>
+<ul>
+<li><strong>Delivery</strong> — the outgoing delivery created when the sending branch clicks SEND</li>
+<li><strong>Receipt</strong> — the incoming receipt created when the receiving branch clicks ACCEPT</li>
+</ul>
+<hr />
+<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+<p><strong>Can both branches see the same send record?</strong>
+Yes. The security rules ensure the record is visible to both the sending and receiving branch.</p>
+<p><strong>Can I send stock to my own branch?</strong>
+No. The sending branch and the receiving branch must be different.</p>
+<p><strong>Can I delete a send record?</strong>
+No. Send records cannot be deleted. Cancel them instead (only possible in Draft status).</p>
+<p><strong>Who can unlock and update quantities?</strong>
+Only users logged in as the <strong>sending branch</strong> can unlock and correct quantities. The receiving branch cannot edit quantities.</p>
+<p><strong>What is the difference between Stock Request and Stock Send?</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Stock Request</th>
+<th>Stock Send</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Initiated by</td>
+<td>Receiving branch (pull)</td>
+<td>Sending branch (push)</td>
+</tr>
+<tr>
+<td>Requires a prior request</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Who dispatches goods</td>
+<td>Source branch</td>
+<td>Sending branch</td>
+</tr>
+<tr>
+<td>Who confirms receipt</td>
+<td>Requesting branch</td>
+<td>Receiving branch</td>
+</tr>
+<tr>
+<td>Sequence prefix</td>
+<td><code>SR/yyyy/nnnnn</code></td>
+<td><code>SS/yyyy/nnnnn</code></td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Tree View -->
+    <record id="referral_rule_view_tree" model="ir.ui.view">
+        <field name="name">referral.rule.view.tree</field>
+        <field name="model">referral.rule</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="division"/>
+                <field name="rule_type"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="referral_rule_view_form" model="ir.ui.view">
+        <field name="name">referral.rule.view.form</field>
+        <field name="model">referral.rule</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="division"/>
+                            <field name="rule_type"/>
+                        </group>
+                        <group>
+                            <field name="start_date"/>
+                            <field name="end_date"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Tiers">
+                            <p class="alert alert-info"
+                               attrs="{'invisible': [('division', '!=', 'fitness')]}">
+                                <strong>Note:</strong> For Fitness rules, <em>Min Value</em> is in <strong>months</strong>. For example, enter <em>12</em> to require at least 1 year of fitness products.
+                            </p>
+                            <field name="tier_ids">
+                                <tree editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="min_value"/>
+                                    <field name="recipient"/>
+                                    <field name="referrer_product_ids" widget="many2many_tags"/>
+                                    <field name="referrer_qty"/>
+                                    <field name="new_member_product_ids" widget="many2many_tags"/>
+                                    <field name="new_member_qty"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="referral_rule_action" model="ir.actions.act_window">
+        <field name="name">Referral Rules</field>
+        <field name="res_model">referral.rule</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Referral Rules — directly under Members (no intermediate "Referral" container) -->
+    <menuitem id="menu_referral_rules_grp"
+              name="Referral Rules"
+              parent="am_master.menu_members_loyalty"
+              sequence="30"/>
+
+    <menuitem id="menu_referral_rules"
+              name="Referral Rules"
+              parent="am_sale_referral.menu_referral_rules_grp"
+              sequence="10"
+              action="referral_rule_action"/>
+
+    <!-- Referral Records — directly under Members -->
+    <menuitem id="menu_referral_records"
+              name="Referral Records"
+              parent="am_master.menu_members_loyalty"
+              sequence="40"/>
+
+</odoo>

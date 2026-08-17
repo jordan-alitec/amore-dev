@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="partner_package_form_inherit" model="ir.ui.view">
+            <field name="name">partner_package.form</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="priority" eval="8"/>
+            <field name="arch" type="xml">
+                 <!-- <xpath expr="//field[@name='image_1920']" position="attributes">
+                    <attribute name="widget">partner_hover_image</attribute>
+                </xpath> -->
+                <xpath expr="//div[@name='button_box']" position="inside">
+                    <button name="show_service_package" type="object" string="Service" class="oe_stat_button" icon="fa-hand-paper-o" groups="base.group_system"/>
+                    <button name="show_credit_package" type="object" string="Credit" class="oe_stat_button" icon="fa-usd" groups="base.group_system"/>
+                    <button name="show_package_usage" type="object" string="Usage" class="oe_stat_button" icon="fa-calendar"/>
+                </xpath>
+                <xpath expr="//sheet" position="before">
+                    <header>
+<button name="action_open_packages"
+                                type="object"
+                                string="Packages"
+                                class="btn-primary"
+                                icon="fa-cubes"/>
+                        <button name="action_create_sale_order"
+                                type="object"
+                                string="New Order"
+                                class="btn-primary"
+                                icon="fa-dollar"/>
+                    </header>
+                </xpath>
+                <xpath expr="//field[@name='category_id']" position="after">
+                    <field name="allow_package_sharing" 
+                           attrs="{'invisible': [('is_company', '=', True)]}"
+                           help="If checked, this partner can be selected in the shared members field of packages"/>
+                    <field name="shared_partner_ids" 
+                           widget="many2many_tags"
+                           attrs="{'invisible': [('is_company', '=', True)]}"
+                           help="Define friends and family members who can be selected when sharing packages. These partners will appear in the shared members field when creating/editing packages."/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_partners_form_inherit_hide_meeting" model="ir.ui.view">
+            <field name="name">res.partner.form.inherit.hide.meeting</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="calendar.view_partners_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//button[@name='schedule_meeting']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

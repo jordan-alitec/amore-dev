@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>End User</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 900px; margin: 40px auto; padding: 0 24px; color: #1a1a1a; line-height: 1.6; }
+  h1 { border-bottom: 2px solid #e5e7eb; padding-bottom: 12px; }
+  h2 { border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; margin-top: 2em; }
+  h3 { margin-top: 1.5em; }
+  code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+  pre { background: #f3f4f6; padding: 16px; border-radius: 6px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+  th, td { border: 1px solid #d1d5db; padding: 8px 12px; text-align: left; }
+  th { background: #f9fafb; font-weight: 600; }
+  blockquote { border-left: 4px solid #6366f1; margin: 1em 0; padding: 8px 16px; background: #f5f3ff; color: #4b5563; }
+  hr { border: none; border-top: 1px solid #e5e7eb; margin: 2em 0; }
+  a { color: #4f46e5; }
+</style>
+</head>
+<body>
+<h1 id="pos-terminal-user-guide">POS Terminal — User Guide</h1>
+<blockquote>
+<p>This guide explains how <strong>POS terminals</strong> work in the Amore Odoo backend: choosing a terminal from the header, what it affects, and how administrators configure terminals.</p>
+</blockquote>
+<h2 id="overview">Overview</h2>
+<p>A <strong>POS terminal</strong> identifies <em>where</em> or <em>which counter</em> a staff member is working from. Like switching <strong>companies</strong>, you select a terminal from the top bar so that new <strong>sale orders</strong>, <strong>customer invoices</strong>, and <strong>payments</strong> are tagged with that terminal. The terminal field on those documents is <strong>read-only</strong> and is filled automatically; you do not edit it by hand.</p>
+<hr />
+<h2 id="who-uses-this">Who uses this?</h2>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sales / front desk</strong></td>
+<td>Select the correct terminal when starting a shift so transactions are attributed to the right location</td>
+</tr>
+<tr>
+<td><strong>Managers / administrators</strong></td>
+<td>Create and order terminals, assign companies, control visibility, and configure user-level allowed terminals</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="selecting-a-terminal-backend-header">Selecting a terminal (backend header)</h2>
+<ol>
+<li>Sign in to Odoo as an internal user (<strong>Settings</strong> users with backend access).</li>
+<li>In the <strong>top bar</strong> (main navbar), find the <strong>terminal</strong> control (desktop icon and terminal name).</li>
+<li>Open the dropdown and choose your terminal.</li>
+</ol>
+<p><strong>Notes:</strong></p>
+<ul>
+<li>Only terminals that apply to your <strong>currently active company (or companies)</strong> appear. Terminals defined for “all companies” always appear when relevant.</li>
+<li>Your administrator may assign an <strong>Allowed POS Terminals</strong> list on your user. If configured, you can only pick terminals from that list.</li>
+<li>If you had an invalid selection (for example after switching companies), the system may <strong>automatically pick</strong> the first available terminal for your environment.</li>
+<li>The <strong>navbar color</strong> may reflect the active terminal’s color so the active terminal is easy to see at a glance.</li>
+</ul>
+<hr />
+<h2 id="what-happens-if-no-terminal-is-selected">What happens if no terminal is selected?</h2>
+<p>For normal <strong>sale transactions</strong> created from the backend, the system expects a valid terminal in context. If none can be resolved, you may see an error asking you to <strong>sign in to a POS terminal</strong> before continuing. Fix this by selecting a terminal from the header (or ask an administrator to ensure a terminal exists and is visible for your company).</p>
+<p>If your selected terminal is outside your allowed list, the system blocks the action and asks you to choose an allowed terminal.</p>
+<hr />
+<h2 id="configuration-system-administrators">Configuration (system administrators)</h2>
+<p><strong>Access:</strong> The <strong>POS Terminals</strong> menu is available only to users in the <strong>Settings / Administration</strong> group (<code>Settings</code> permission), because the menu item is restricted to system administrators.</p>
+<p><strong>Menu path:</strong> Open the Amore <strong>Configuration</strong> section, then <strong>POS Terminals</strong> (same label as the list view title).</p>
+<h3 id="terminal-fields-summary">Terminal fields (summary)</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Name</strong></td>
+<td>Display name in the switcher and on documents</td>
+</tr>
+<tr>
+<td><strong>Company</strong></td>
+<td>Leave <strong>empty</strong> so the terminal is available in <strong>every</strong> company, or set a specific company so only that company sees it</td>
+</tr>
+<tr>
+<td><strong>Show in Odoo</strong></td>
+<td>If disabled, the terminal does not appear in the header switcher (it can still be used for integrations if configured elsewhere)</td>
+</tr>
+<tr>
+<td><strong>Header color</strong></td>
+<td>Color used for the navbar accent when this terminal is active</td>
+</tr>
+<tr>
+<td><strong>Sequence</strong></td>
+<td>Order of terminals in the dropdown (lower numbers appear first; then name)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="user-level-allowed-terminal-setup">User-level allowed terminal setup</h3>
+<p>In <strong>Users &amp; Companies &gt; Users</strong>, administrators can configure <strong>Allowed POS Terminals</strong> on each internal user.</p>
+<ul>
+<li><strong>If empty:</strong> the user can sign in to any terminal that is visible for their active company context.</li>
+<li><strong>If set:</strong> the user can sign in only to terminals in that allow-list.</li>
+<li>This is intentionally a <strong>check-in restriction</strong>, not a record rule; terminals can still be visible in reports where needed.</li>
+</ul>
+<hr />
+<h2 id="documents-that-show-the-terminal">Documents that show the terminal</h2>
+<p>After a terminal is active in the header:</p>
+<ul>
+<li><strong>Sales orders</strong> — Terminal appears on the order (including the POS sale form if you use it).</li>
+<li><strong>Customer invoices and credit notes</strong> — Terminal appears when created from those flows.</li>
+<li><strong>Payments</strong> — Terminal is stored on the payment when created in context.</li>
+</ul>
+<p>You can open the form view of each document to <strong>see</strong> which terminal was used; you typically <strong>cannot</strong> change it there.</p>
+<hr />
+<h2 id="mobile-api-for-reference">Mobile API (for reference)</h2>
+<p>Sales or payments created through the <strong>Mobile API</strong> do not use the browser switcher. An administrator can set a <strong>Mobile API default terminal</strong> in <strong>Settings</strong> (Mobile API section) so API transactions are still tagged with a terminal. That setting only allows <strong>company-agnostic</strong> (global) terminals.</p>
+<p>If you do not use the Mobile API, you can ignore this section.</p>
+<hr />
+<h2 id="tips">Tips</h2>
+<ul>
+<li>Set <strong>sequence</strong> so the most-used branch or counter appears at the top of the list.</li>
+<li>Use <strong>Show in Odoo</strong> to hide test or integration-only terminals from everyday users while keeping them for technical use.</li>
+<li>After changing companies with the company switcher, check that the terminal list still matches your location; pick another terminal if needed.</li>
+</ul>
+</body>
+</html>

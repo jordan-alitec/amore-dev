@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+wiz_access_wiz_sale_summary_all,wiz_access_wiz_sale_summary_all,model_wiz_sale_summary,base.group_user,1,1,1,1
+
+
+

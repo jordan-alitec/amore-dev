@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Window Action for Sale Order (Current Company Only) -->
+    <record id="action_sale_order_pos_ui" model="ir.actions.act_window">
+        <field name="name">Orders</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('company_id', '=', allowed_company_ids[0])]</field>
+        <field name="context">{'search_default_this_month': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new quotation, the first step of a new sale!
+            </p>
+        </field>
+    </record>
+
+    <record id="action_sale_order_pos_ui_tree" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="view_sale_order_pos_tree"/>
+        <field name="act_window_id" ref="action_sale_order_pos_ui"/>
+    </record>
+
+    <record id="action_sale_order_pos_ui_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_sale_order_pos_form"/>
+        <field name="act_window_id" ref="action_sale_order_pos_ui"/>
+    </record>
+
+    <!-- Root Menu: Point of Sale -->
+    <menuitem id="menu_point_of_sale_root"
+              name="Point of Sale"
+              web_icon="am_sale_ui,static/description/pos-icon.png"
+              sequence="10"/>
+
+    <!-- Submenu: Orders -->
+    <!-- No need to control this menu everyone can create orders -->
+    <menuitem id="menu_sale_order_pos_ui"
+              name="Orders"
+              parent="menu_point_of_sale_root"
+              action="action_sale_order_pos_ui"
+              sequence="10"/>
+
+    <!-- Submenu: Customer Payment -->
+    <record id="action_customer_payment_pos_ui" model="ir.actions.act_window">
+        <field name="name">Customer Payment</field>
+        <field name="res_model">account.payment</field>
+        <field name="view_mode">tree,kanban,form,graph</field>
+        <field name="domain">[('payment_type', '=', 'inbound')]</field>
+        <field name="context">{
+            'default_payment_type': 'inbound',
+            'default_partner_type': 'customer',
+            'default_move_journal_types': ('bank', 'cash'),
+        }</field>
+        <field name="view_id" ref="account.view_account_payment_tree"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Register a customer payment
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_customer_payment_pos_ui"
+              name="Customer Payment"
+              parent="menu_point_of_sale_root"
+              action="action_customer_payment_pos_ui"
+              groups="am_master.group_branch_manager"
+              sequence="15"/>
+
+    <!-- Submenu: Commission (own records only) -->
+    <record id="action_staff_commission_line_my" model="ir.actions.act_window">
+        <field name="name">Commission</field>
+        <field name="res_model">staff.commission.line</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('employee_id.user_id', '=', uid)]</field>
+    </record>
+
+    <menuitem id="menu_sale_commission_my"
+              name="Commission"
+              parent="menu_point_of_sale_root"
+              action="action_staff_commission_line_my"
+              sequence="30"/>
+
+    <!-- Submenu: Commission (All) -->
+    <menuitem id="menu_sale_commission_pos_ui"
+              name="Commission (All)"
+              parent="menu_point_of_sale_root"
+              action="am_sale_commission.staff_commission_line_action"
+              groups="am_master.group_branch_manager"
+              sequence="40"/>
+
+    <!-- Submenu: Orders (All) - deactivated -->
+<!--    <menuitem id="menu_sale_order_pos_all"-->
+<!--              name="Orders (All)"-->
+<!--              parent="menu_point_of_sale_root"-->
+<!--              action="action_sale_order_pos_all"-->
+<!--              sequence="20"/>-->
+
+    <!-- Odoo Root Menu -->
+    <menuitem id="menu_odoo_root"
+              name="Odoo"
+              groups="base.group_system"
+              web_icon="am_sale_ui,static/description/odoo_logo.png"
+              sequence="20"/>
+
+    <!-- Reparent Sales Menu under Odoo -->
+    <menuitem id="sale.sale_menu_root"
+              parent="menu_odoo_root"
+              name="Sales"
+              sequence="10"/>
+
+    <!-- Reparent Invoicing Menu under Odoo -->
+    <menuitem id="account.menu_finance"
+              parent="menu_odoo_root"
+              name="Invoicing"
+              sequence="20"/>
+
+    <!-- Reparent Website Menu under Odoo -->
+    <menuitem id="website.menu_website_configuration"
+              parent="menu_odoo_root"
+              name="Website"
+              sequence="20"/>
+
+    <!-- Reparent Dashboard Menu under Odoo -->
+    <menuitem id="base.menu_board_root"
+              parent="menu_odoo_root"
+              name="Dashboard"
+              sequence="260"/>
+
+    <!-- Reparent Discuss Menu under Odoo -->
+    <menuitem id="mail.menu_root_discuss"
+              parent="menu_odoo_root"
+              name="Dashboard"
+              sequence="5"/>
+
+    <!-- Reparent Contact Menu under Odoo -->
+    <menuitem id="contacts.menu_contacts" name="Contacts"
+              parent="menu_odoo_root" sequence="70"/>
+</odoo>

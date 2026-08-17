@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="am_business_report.IncomeByCategoryReport" owl="1">
+        <div class="o_action_manager o_content" style="padding: 20px; height: 100%; overflow-y: auto;">
+            <div class="container-fluid">
+                <h1 class="mb-4">Income by Category</h1>
+                
+                <!-- Monthly Report Section -->
+                <div class="mb-5">
+                    <h2 class="mb-3">Monthly Income</h2>
+
+                    <div class="d-flex align-items-center mb-3">
+                        <label for="periodSelect" class="mr-2 mb-0 font-weight-bold">Period:</label>
+                        <select id="periodSelect" 
+                                class="form-control" 
+                                t-on-change="onPeriodChange" 
+                                style="width: auto;">
+                            <t t-foreach="state.availablePeriods" t-as="period" t-key="period.key">
+                                <option t-att-value="period.key" 
+                                        t-att-selected="period.key === state.selectedPeriod">
+                                    <t t-esc="period.label"/>
+                                </option>
+                            </t>
+                        </select>
+                    </div>
+
+                    <!-- Loading Indicator -->
+                    <div t-if="state.loading" class="text-center my-5">
+                        <i class="fa fa-spinner fa-spin fa-3x text-muted"/>
+                        <p class="text-muted mt-3">Loading data...</p>
+                    </div>
+
+                    <!-- Report Table -->
+                    <div t-if="!state.loading">
+                        <table class="table table-striped table-bordered">
+                            <thead class="thead-light">
+                                <tr>
+                                    <th>Category</th>
+                                    <t t-foreach="companies" t-as="company" t-key="company.id">
+                                        <th class="text-right"><t t-esc="company.name"/></th>
+                                    </t>
+                                    <th class="text-right font-weight-bold">Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="state.reportData" t-as="row" t-key="row.category_id">
+                                    <td><t t-esc="row.category_name"/></td>
+                                    <t t-foreach="companies" t-as="company" t-key="company.id">
+                                        <td class="text-right">
+                                            <t t-esc="formatCurrency(row.totals[company.id] || 0)"/>
+                                        </td>
+                                    </t>
+                                    <td class="text-right font-weight-bold">
+                                        <t t-esc="formatCurrency(row.total)"/>
+                                    </td>
+                                </tr>
+                                
+                                <!-- No Data Row -->
+                                <tr t-if="state.reportData.length === 0">
+                                    <td t-att-colspan="companies.length + 2" class="text-center text-muted">
+                                        No data found for selected period
+                                    </td>
+                                </tr>
+                            </tbody>
+                            
+                            <!-- Grand Total Footer -->
+                            <tfoot t-if="state.reportData.length > 0" class="font-weight-bold" style="background-color: #e9ecef;">
+                                <tr>
+                                    <td>Grand Total</td>
+                                    <t t-foreach="companies" t-as="company" t-key="company.id">
+                                        <td class="text-right">
+                                            <t t-esc="formatCurrency(getCompanyTotal(company.id))"/>
+                                        </td>
+                                    </t>
+                                    <td class="text-right">
+                                        <t t-esc="formatCurrency(getGrandTotal())"/>
+                                    </td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Daily Report Section -->
+                <div class="mb-5">
+                    <h2 class="mb-3">Daily Income</h2>
+
+                    <!-- Date Selector -->
+                    <div class="d-flex align-items-center mb-3">
+                        <label for="dateSelect" class="mr-2 mb-0 font-weight-bold">Date:</label>
+                        <input type="date" id="dateSelect"
+                               class="form-control"
+                               t-att-value="state.selectedDate"
+                               t-on-change="onDateChange"
+                               style="width: auto;"/>
+                    </div>
+
+                    <!-- Daily Loading -->
+                    <div t-if="state.dailyLoading" class="text-center my-3">
+                        <i class="fa fa-spinner fa-spin fa-2x text-muted"/>
+                    </div>
+
+                    <!-- Daily Table -->
+                    <div t-if="!state.dailyLoading">
+                        <table class="table table-striped table-bordered">
+                            <thead class="thead-light">
+                                <tr>
+                                    <th>Category</th>
+                                    <t t-foreach="companies" t-as="company" t-key="company.id">
+                                        <th class="text-right"><t t-esc="company.name"/></th>
+                                    </t>
+                                    <th class="text-right font-weight-bold">Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="state.dailyReportData" t-as="row" t-key="row.category_id">
+                                    <td><t t-esc="row.category_name"/></td>
+                                    <t t-foreach="companies" t-as="company" t-key="company.id">
+                                        <td class="text-right">
+                                            <t t-esc="formatCurrency(row.totals[company.id] || 0)"/>
+                                        </td>
+                                    </t>
+                                    <td class="text-right font-weight-bold">
+                                        <t t-esc="formatCurrency(row.total)"/>
+                                    </td>
+                                </tr>
+
+                                <!-- No Data Row -->
+                                <tr t-if="state.dailyReportData.length === 0">
+                                    <td t-att-colspan="companies.length + 2" class="text-center text-muted">
+                                        No data found for selected date
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                            <!-- Grand Total Footer -->
+                            <tfoot t-if="state.dailyReportData.length > 0" class="font-weight-bold" style="background-color: #e9ecef;">
+                                <tr>
+                                    <td>Grand Total</td>
+                                    <t t-foreach="companies" t-as="company" t-key="company.id">
+                                        <td class="text-right">
+                                            <t t-esc="formatCurrency(getDailyCompanyTotal(company.id))"/>
+                                        </td>
+                                    </t>
+                                    <td class="text-right">
+                                        <t t-esc="formatCurrency(getDailyGrandTotal())"/>
+                                    </td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

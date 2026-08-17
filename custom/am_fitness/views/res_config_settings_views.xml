@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.am.operation</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="am_operation.res_config_settings_view_form_am_operation"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='amore_fitness_setting_container']" position="inside">
+                <div class="col-12 col-lg-6 o_setting_box" id="misc_service_product">
+                    <div class="o_setting_left_pane"/>
+                    <div class="o_setting_right_pane">
+                        <span class="o_form_label">Package Suspension</span>
+<!--                        <div class="text-muted">-->
+<!--                            Product used for miscellaneous services-->
+<!--                        </div>-->
+                        <div class="text-muted">
+                            <label for="suspension_product_id" string="Product"/>
+                            <field name="suspension_product_id" domain="[('type', '=', 'service')]"/>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-lg-6 o_setting_box" id="upgrade_fee_product">
+                    <div class="o_setting_left_pane"/>
+                    <div class="o_setting_right_pane">
+                        <span class="o_form_label">Upgrade Fee</span>
+                        <div class="text-muted">
+                            Product for Fitness package upgrade fees
+                        </div>
+                        <div class="text-muted">
+                            <label for="upgrade_fee" string="Product"/>
+                            <field name="upgrade_fee" domain="[('type', '=', 'service')]"/>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

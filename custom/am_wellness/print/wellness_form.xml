@@ -1,0 +1,81 @@
+<odoo>
+
+    <template id="report_therapy_form_document">
+        <t t-call="web.internal_layout">
+            <t t-set="o" t-value="o.with_context(lang=o.partner_id.lang)" />
+
+            <div class="page">
+                <div class="oe_structure"/>
+				<span>Member name: <span t-field="o.partner_id"/></span><br></br>
+				<span>Date: <span t-if="o.therapy_id" t-field="o.therapy_id.date"/></span>
+
+                <table class="table table-sm o_main_table table-borderless mt-4">
+                <!-- In case we want to repeat the header, remove "display: table-row-group" -->
+                    <thead style="display: table-row-group">
+                        <tr>
+                        	<th name="th_package_no" class="text-start">Package No.</th>
+                            <th name="th_package" class="text-start">Package Code</th>
+                            <th name="th_amount" class="text-end">Quantity / Amount</th>
+                            <th name="th_remaining" class="text-end">Remaining</th>
+                        </tr>
+                    </thead>
+
+                    <t t-set="lines" t-value="o.line_ids"/>
+
+                    <tbody class="sale_tbody">
+                        <t t-set="i" t-value="1"/>
+
+                        <t t-foreach="lines" t-as="line">
+                            <tr>
+                            	<td name="td_package_no">
+                            		<span t-if="line.service_package_id" t-field="line.service_package_id"/>
+                            		<span t-if="line.credit_package_id" t-field="line.credit_package_id"/>
+                            	</td>
+                                <td name="td_package"><span t-field="line.product_id"/></td>
+                                <td name="td_amount" class="text-end">
+                                    <span t-field="line.amount"/>
+                                </td>
+                                <td name="td_remaining" class="text-end">
+                                    <span t-field="line.remaining"/>
+                                </td>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+
+                <div t-if="o.signature" class="mt-4 ml64 mr4" name="signature">
+                    <div class="offset-8">
+                        <strong>Signature</strong>
+                    </div>
+                    <div class="offset-8">
+                        <img t-att-src="image_data_uri(o.signature)" style="max-height: 4cm; max-width: 8cm;"/>
+                    </div>
+                    <div class="offset-8 text-center">
+                        <p t-field="o.partner_id"/>
+                    </div>
+                </div>
+
+            </div>
+        </t>
+    </template>
+
+    <template id="report_therapy_form">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="am_wellness.report_therapy_form_document" t-lang="o.partner_id.lang"/>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_therapy_form" model="ir.actions.report">
+        <field name="name">Therapy Customer Form</field>
+        <field name="model">wiz.therapy.form</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">am_wellness.report_therapy_form</field>
+        <field name="report_file">am_wellness.report_therapy_form</field>
+        <field name="print_report_name">'Customer Form - %s' % (object.partner_id.name)</field>
+        <field name="binding_model_id" ref="model_wiz_therapy_form"/>
+        <field name="binding_type">report</field>
+<!--        <field name="groups_id" eval="[(4, ref('sale.group_proforma_sales'))]"/>-->
+    </record>
+</odoo>

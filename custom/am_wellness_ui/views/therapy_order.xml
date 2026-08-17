@@ -1,0 +1,197 @@
+<odoo>
+
+    <record id="therapy_order_view_form_wellness_ui" model="ir.ui.view">
+        <field name="name">therapy.order.view.form.wellness.ui</field>
+        <field name="model">therapy.order</field>
+        <field name="inherit_id" ref="am_wellness.therapy_order_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//strong[normalize-space()='Therapist Section']" position="replace">
+                <div class="o_wellness_ui_section_title">
+                    <span><i class="fa fa-user-md"/> Therapist Section</span>
+                </div>
+            </xpath>
+
+            <xpath expr="//button[@name='button_add_service']" position="attributes">
+                <attribute name="class">btn-primary mb16 o_wellness_ui_action_button</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='line_ids']" position="attributes">
+                <attribute name="class">o_wellness_ui_lines o_wellness_ui_service_lines</attribute>
+                <attribute name="mode">kanban</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='line_ids']/tree" position="attributes">
+                <attribute name="class">custom_tree o_wellness_ui_tree o_wellness_ui_service_tree</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='line_ids']/tree" position="after">
+                <kanban create="false" delete="false" class="o_wellness_ui_kanban o_wellness_ui_service_kanban">
+                    <field name="product_activity_id"/>
+                    <field name="qty"/>
+                    <field name="therapist_id"/>
+                    <field name="note"/>
+                    <field name="deduction_line_id"/>
+                    <field name="package_ref"/>
+                    <field name="order_state"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div class="o_wellness_ui_card">
+                                <div class="o_wellness_ui_card_main">
+                                    <div class="o_wellness_ui_card_title">
+                                        <i class="fa fa-leaf" title="Service"/>
+                                        <field name="product_activity_id"/>
+                                    </div>
+                                    <div class="o_wellness_ui_card_grid">
+                                        <div>
+                                            <span><i class="fa fa-hashtag"/> Quantity</span>
+                                            <strong><field name="qty"/></strong>
+                                        </div>
+                                        <div>
+                                            <span><i class="fa fa-user-md"/> Therapist</span>
+                                            <strong><field name="therapist_id"/></strong>
+                                        </div>
+                                        <div>
+                                            <span><i class="fa fa-sticky-note-o"/> Note</span>
+                                            <strong><field name="note"/></strong>
+                                        </div>
+                                        <div>
+                                            <span><i class="fa fa-archive"/> Package Ref</span>
+                                            <strong><field name="package_ref"/></strong>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="o_wellness_ui_card_actions" t-if="record.order_state.raw_value == 'draft'">
+                                    <button t-if="!record.deduction_line_id.raw_value"
+                                            name="button_deduction_line" type="object"
+                                            class="btn btn-primary btn-sm"
+                                            title="Assign package">
+                                        Assign Package
+                                    </button>
+                                    <button t-if="record.deduction_line_id.raw_value"
+                                            name="button_remove_deduction" type="object"
+                                            class="btn btn-warning btn-sm"
+                                            title="Remove package link">
+                                        Remove Package
+                                    </button>
+                                    <button t-if="!record.deduction_line_id.raw_value"
+                                            name="button_delete" type="object"
+                                            class="btn btn-danger btn-sm"
+                                            title="Remove service line">
+                                        Remove
+                                    </button>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </xpath>
+
+            <xpath expr="//strong[normalize-space()='Package Section']" position="replace">
+                <div class="o_wellness_ui_section_title">
+                    <span><i class="fa fa-archive"/> Package Section</span>
+                </div>
+            </xpath>
+
+            <xpath expr="//field[@name='simplified_view']/ancestor::group[1]" position="attributes">
+                <attribute name="class">o_wellness_ui_toggle_group</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='deduction_line_ids']" position="attributes">
+                <attribute name="class">o_wellness_ui_lines o_wellness_ui_package_lines</attribute>
+                <attribute name="mode">kanban</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='deduction_line_ids']/tree" position="attributes">
+                <attribute name="class">o_wellness_ui_tree o_wellness_ui_package_tree</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='deduction_line_ids']/tree" position="after">
+                <kanban create="false" delete="false" class="o_wellness_ui_kanban o_wellness_ui_package_kanban">
+                    <field name="type"/>
+                    <field name="combo_package_id"/>
+                    <field name="package_ref"/>
+                    <field name="description"/>
+                    <field name="purchase_date"/>
+                    <field name="expiry_date"/>
+                    <field name="therapist_id"/>
+                    <field name="activity_description"/>
+                    <field name="note"/>
+                    <field name="qty"/>
+                    <field name="base_amount"/>
+                    <field name="amount"/>
+                    <field name="remaining"/>
+                    <field name="free_credit"/>
+                    <field name="remaining_estimate"/>
+                    <field name="use_birthday_discount"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div class="o_wellness_ui_card">
+                                <div class="o_wellness_ui_card_main">
+                                    <div class="o_wellness_ui_card_title">
+                                        <span><i class="fa fa-archive" title="Package"/> <field name="package_ref"/></span>
+                                        <small><field name="type"/></small>
+                                    </div>
+                                    <div class="o_wellness_ui_card_subtitle">
+                                        <i class="fa fa-tag" title="Description"/>
+                                        <field name="description"/>
+                                    </div>
+                                    <div class="o_wellness_ui_card_grid">
+                                        <div>
+                                            <span><i class="fa fa-object-group"/> Combo</span>
+                                            <strong><field name="combo_package_id"/></strong>
+                                        </div>
+                                        <div>
+                                            <span><i class="fa fa-calendar-plus-o"/> Purchase Date</span>
+                                            <strong><field name="purchase_date"/></strong>
+                                        </div>
+                                        <div>
+                                            <span><i class="fa fa-calendar-times-o"/> Expiry Date</span>
+                                            <strong><field name="expiry_date"/></strong>
+                                        </div>
+                                        <div>
+                                            <span><i class="fa fa-user-md"/> Therapist</span>
+                                            <strong><field name="therapist_id"/></strong>
+                                        </div>
+                                        <div>
+                                            <span><i class="fa fa-leaf"/> Service</span>
+                                            <strong><field name="activity_description"/></strong>
+                                        </div>
+                                        <div>
+                                            <span><i class="fa fa-hashtag"/> Quantity</span>
+                                            <strong><field name="qty"/></strong>
+                                        </div>
+                                        <div>
+                                            <span><i class="fa fa-calculator"/> Base Amount</span>
+                                            <strong><field name="base_amount"/></strong>
+                                        </div>
+                                        <div>
+                                            <span><i class="fa fa-money"/> Amount</span>
+                                            <strong><field name="amount"/></strong>
+                                        </div>
+                                        <div>
+                                            <span><i class="fa fa-battery-half"/> Remaining</span>
+                                            <strong><field name="remaining"/></strong>
+                                        </div>
+                                        <div>
+                                            <span><i class="fa fa-gift"/> Free Credit</span>
+                                            <strong><field name="free_credit"/></strong>
+                                        </div>
+                                        <div>
+                                            <span><i class="fa fa-line-chart"/> Remaining Estimate</span>
+                                            <strong><field name="remaining_estimate"/></strong>
+                                        </div>
+                                        <div t-if="record.use_birthday_discount.raw_value">
+                                            <span><i class="fa fa-birthday-cake"/> Anniversary Discount</span>
+                                            <strong>Applied</strong>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

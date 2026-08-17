@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="login_branch_field" inherit_id="web.login" name="Login branch / company selection">
+        <xpath expr="//div[contains(@t-attf-class, 'oe_login_buttons')]" position="before">
+            <div class="mb-3 field-login-branch" t-if="show_branch_selector">
+                <label for="company_id" class="form-label">Branch</label>
+                <select name="company_id" id="company_id" t-attf-class="form-control #{'form-control-sm' if form_small else ''}" required="required">
+                    <option value="" disabled="disabled" t-att-selected="'selected' if not selected_company_id else None">Select branch…</option>
+                    <t t-foreach="login_branch_companies" t-as="comp">
+                        <option t-att-value="comp.id" t-att-selected="'selected' if comp.id == selected_company_id else None" t-esc="comp.name"/>
+                    </t>
+                </select>
+            </div>
+            <input t-if="not show_branch_selector and login_branch_companies" type="hidden" name="company_id" t-att-value="login_branch_companies[0].id"/>
+        </xpath>
+    </template>
+</odoo>

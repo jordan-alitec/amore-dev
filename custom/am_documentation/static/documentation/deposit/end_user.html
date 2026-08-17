@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>End User</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 900px; margin: 40px auto; padding: 0 24px; color: #1a1a1a; line-height: 1.6; }
+  h1 { border-bottom: 2px solid #e5e7eb; padding-bottom: 12px; }
+  h2 { border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; margin-top: 2em; }
+  h3 { margin-top: 1.5em; }
+  code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+  pre { background: #f3f4f6; padding: 16px; border-radius: 6px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+  th, td { border: 1px solid #d1d5db; padding: 8px 12px; text-align: left; }
+  th { background: #f9fafb; font-weight: 600; }
+  blockquote { border-left: 4px solid #6366f1; margin: 1em 0; padding: 8px 16px; background: #f5f3ff; color: #4b5563; }
+  hr { border: none; border-top: 1px solid #e5e7eb; margin: 2em 0; }
+  a { color: #4f46e5; }
+</style>
+</head>
+<body>
+<h1 id="deposits-user-guide">Deposits — User Guide</h1>
+<blockquote>
+<p>This guide covers how to record and apply member deposits on sale orders. For payment processing, see the <a href="../sale_ui/end_user.md">Sale Orders guide</a>.</p>
+</blockquote>
+<h2 id="overview">Overview</h2>
+<p>A deposit is a partial upfront payment collected from a member before their sale order is fully paid. Deposits are recorded on a draft sale order and tracked against the member's account. Once a deposit exists, it can be applied to a sale order as a voucher — reducing the amount due when the order is processed for payment.</p>
+<hr />
+<h2 id="roles">Roles</h2>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Responsibilities</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sales Staff</strong></td>
+<td>Record deposits on draft orders, apply deposits to orders</td>
+</tr>
+<tr>
+<td><strong>Manager / Admin</strong></td>
+<td>View all deposits, access Customer Deposits list, manage deposit states</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="workflow-summary">Workflow Summary</h2>
+<pre><code>Record a deposit:
+  Draft order → (Pay Deposit) → deposit line added → (Confirm and Pay) → Deposit created (New)
+
+Apply a deposit:
+  Payment tab → (Apply Deposit) → select deposit → Deposit claimed → included in payment wizard
+</code></pre>
+<hr />
+<h2 id="recording-a-deposit">Recording a Deposit</h2>
+<p>A deposit is recorded directly on a draft sale order before the order is confirmed.</p>
+<ol>
+<li>Open the sale order in <strong>Draft</strong> status</li>
+<li>Click <strong>Pay Deposit</strong> in the order header</li>
+<li>The Pay Deposit wizard opens — enter the <strong>Deposit Amount</strong></li>
+<li>Click <strong>Confirm</strong></li>
+</ol>
+<p>The system adds a deposit line to the order. When <strong>Confirm and Pay</strong> is later clicked, the system automatically creates a deposit record in the member's account with state <strong>New</strong>.</p>
+<blockquote>
+<p><strong>Pay Deposit</strong> is only visible when the order is in <strong>Draft</strong> status.</p>
+<p>A deposit product must be configured in system settings (<strong>Settings &gt; Amore Misc &gt; Deposit Product</strong>) before deposits can be recorded. If it is missing, the system will show an error.</p>
+</blockquote>
+<hr />
+<h2 id="applying-a-deposit-to-an-order">Applying a Deposit to an Order</h2>
+<p>When a member has an existing deposit (state: <strong>New</strong>), it can be applied to a sale order to reduce the amount due at payment.</p>
+<ol>
+<li>Open the sale order and switch to the <strong>Payment</strong> tab in the left panel</li>
+<li>If the member has an unclaimed deposit, the <strong>Apply Deposit</strong> button is visible — click it</li>
+<li>The Apply Deposit wizard opens, showing only deposits belonging to the member that are in <strong>New</strong> state and not yet applied to another order</li>
+<li>Select the deposit you want to apply</li>
+<li>Click <strong>Apply</strong></li>
+</ol>
+<p>The deposit state changes to <strong>Claimed</strong> and it appears in the <strong>Applied Deposits</strong> field in the Payment tab. Its amount will be pre-filled as a voucher line when <strong>Confirm and Pay</strong> is clicked.</p>
+<blockquote>
+<p><strong>Apply Deposit</strong> is only visible when the member has at least one unclaimed deposit. If the button is not visible, the member has no deposits available.</p>
+<p>Only one deposit can be selected per application. Repeat the process to apply additional deposits if the member has more than one.</p>
+</blockquote>
+<hr />
+<h2 id="payment-processing-with-deposits">Payment Processing with Deposits</h2>
+<p>When an order has one or more claimed deposits, the payment wizard accounts for them automatically.</p>
+<ol>
+<li>Click <strong>Confirm and Pay</strong></li>
+<li>The payment wizard opens — claimed deposit amounts appear as pre-filled voucher lines</li>
+<li>Add any remaining payment methods to cover the outstanding balance</li>
+<li>Click <strong>Pay</strong> to complete the transaction</li>
+</ol>
+<p>The system creates payment entries for each line, including the voucher lines, and reconciles them against the invoice.</p>
+<blockquote>
+<p>The deposit voucher amount reduces the <strong>Remaining Amount</strong> shown in the payment wizard. Staff only need to cover the difference using cash, card, or other payment methods.</p>
+</blockquote>
+<hr />
+<h2 id="cancelling-an-order-with-deposits">Cancelling an Order with Deposits</h2>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>What happens to the deposit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Order with a recorded deposit (not yet applied elsewhere) is cancelled</td>
+<td>Deposit is marked <strong>Cancelled</strong></td>
+</tr>
+<tr>
+<td>Order where a deposit has been applied (claimed) is cancelled</td>
+<td>Deposit reverts to <strong>New</strong> and becomes available to apply again</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="viewing-deposits">Viewing Deposits</h2>
+<h3 id="from-the-members-profile">From the member's profile</h3>
+<p>Open the member's contact record. A <strong>Deposits</strong> smart button appears in the top button bar when the member has unclaimed (<strong>New</strong>) deposits. Click it to see the list.</p>
+<h3 id="from-the-system-admin-menu">From the System Admin menu</h3>
+<p>Go to <strong>System Admin &gt; Customer Deposits</strong> to view all deposits across all members. This list shows the date, member, amount, and current state of every deposit record.</p>
+<blockquote>
+<p>Access to the Customer Deposits menu is restricted to managers and system administrators.</p>
+</blockquote>
+<hr />
+<h2 id="status-reference">Status Reference</h2>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>New</strong></td>
+<td>Deposit recorded and available to apply</td>
+</tr>
+<tr>
+<td><strong>Claimed</strong></td>
+<td>Deposit has been applied to a sale order and will be used in payment</td>
+</tr>
+<tr>
+<td><strong>Cancelled</strong></td>
+<td>Deposit was cancelled (usually because the originating order was cancelled)</td>
+</tr>
+<tr>
+<td><strong>Refunded</strong></td>
+<td>Deposit amount was returned to the member</td>
+</tr>
+<tr>
+<td><strong>Forfeited</strong></td>
+<td>Deposit was forfeited and will not be refunded or applied</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="button-visibility-reference">Button Visibility Reference</h2>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Location</th>
+<th>Visible when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pay Deposit</strong></td>
+<td>Sale order header</td>
+<td>Order is in <strong>Draft</strong> status</td>
+</tr>
+<tr>
+<td><strong>Apply Deposit</strong></td>
+<td>Payment tab (left panel)</td>
+<td>Member has at least one deposit in <strong>New</strong> state with no order applied</td>
+</tr>
+<tr>
+<td><strong>Deposits</strong> (smart button)</td>
+<td>Member contact form</td>
+<td>Member has at least one <strong>New</strong> (unclaimed) deposit</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+<p><strong>The Pay Deposit button is not visible — why?</strong>
+The button only appears when the order is in <strong>Draft</strong> status. If the order has already been confirmed, the button is hidden. Reset the order to Draft if needed.</p>
+<p><strong>The Apply Deposit button is not visible — why?</strong>
+The member has no deposits in <strong>New</strong> state. Either no deposit has been recorded for them, or all existing deposits have already been claimed, cancelled, or refunded.</p>
+<p><strong>Can I apply a deposit to the same order it was recorded on?</strong>
+Yes. Record the deposit with <strong>Pay Deposit</strong>, confirm the order, then open a new order for the same member and apply the deposit there — or it can be used on any future order for that member.</p>
+<p><strong>What happens to a claimed deposit if I cancel the order?</strong>
+The deposit reverts to <strong>New</strong> and becomes available to apply to another order.</p>
+<p><strong>Can I apply more than one deposit to a single order?</strong>
+Yes. Use <strong>Apply Deposit</strong> once for each deposit. Each application claims one deposit at a time.</p>
+<p><strong>Who can refund or forfeit a deposit?</strong>
+State changes to <strong>Refunded</strong> or <strong>Forfeited</strong> must be done by a manager or system administrator directly on the deposit record in <strong>System Admin &gt; Customer Deposits</strong>.</p>
+</body>
+</html>

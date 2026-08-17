@@ -1,0 +1,21 @@
+<odoo>
+
+    <record id="branch_locker_view_form_inherited" model="ir.ui.view">
+        <field name="name">branch.locker.view.form.inherited</field>
+        <field name="model">branch.locker</field>
+        <field name="inherit_id" ref="am_master.branch_locker_view_form"/>
+        <field name="arch" type="xml">
+            <header position="inside">
+                <button name="button_rental_create" string="Renew Rental" type="object" class="btn-primary"/>
+                <field name="state" widget="statusbar"/>
+            </header>
+
+            <field name="partner_id" position="after">
+                <field name="membership"/>
+                <field name="blocked"/>
+            </field>
+
+        </field>
+    </record>
+
+</odoo>

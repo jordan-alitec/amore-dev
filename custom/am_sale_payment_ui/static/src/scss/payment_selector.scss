@@ -1,0 +1,362 @@
+.o_payment_ux_sheet {
+    margin: 12px 0 16px;
+    padding: 14px;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    background: #fff;
+
+    h4 {
+        margin: 0 0 12px;
+        font-size: 16px;
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+}
+
+.o_payment_ux_selector {
+    .o_payment_ux_entry_row {
+        gap: 10px;
+        margin-right: 0;
+        margin-left: 0;
+    }
+
+    h5 {
+        margin-bottom: 8px;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .col {
+        min-width: 150px;
+    }
+
+    .o_payment_ux_entry_row > .col:first-child {
+        padding-left: 0;
+    }
+
+    .o_field_one2many {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    .o_kanban_renderer {
+        background: transparent;
+        border: 0;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    .o_kanban_record {
+        border: 0;
+        box-shadow: none;
+        width: 100%;
+        margin: 0 0 8px 0 !important;
+        padding: 0 !important;
+    }
+
+    .o_payment_ux_options {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    .o_payment_ux_option {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-width: 100%;
+        min-height: 36px;
+        height: 36px;
+        margin: 0;
+        padding: 0 12px;
+        font-weight: 600;
+        text-align: center;
+        white-space: normal;
+    }
+
+    .o_field_widget:not(.o_field_one2many) {
+        width: 100%;
+        margin: 0;
+    }
+
+    .o_input,
+    .o_field_monetary input {
+        min-height: 36px;
+        height: 36px;
+        padding-top: 6px;
+        padding-bottom: 6px;
+        box-sizing: border-box;
+    }
+
+    .o_field_widget[name="payment_entry_amount"].o_field_monetary {
+        @extend %o_payment_ux_monetary_input;
+
+        > span,
+        input {
+            color: #6c757d;
+        }
+    }
+
+    .o_field_widget[name="payment_entry_last_digit"] input {
+        color: #6c757d;
+    }
+
+}
+
+.o_field_widget.o_payment_ux_amount_to_pay.o_field_monetary {
+    @extend %o_payment_ux_summary_monetary_input;
+}
+
+.o_payment_ux_summary_group {
+    .o_form_label {
+        color: #212529 !important;
+        margin-bottom: 0;
+        line-height: 30px;
+
+        * {
+            color: #212529 !important;
+        }
+    }
+
+    .o_field_widget.o_payment_ux_amount_tendered,
+    .o_field_widget.o_payment_ux_amount_tendered *,
+    .o_field_widget.o_payment_ux_amount_to_pay,
+    .o_field_widget.o_payment_ux_amount_to_pay *,
+    .o_field_widget.o_payment_ux_remaining_amount,
+    .o_field_widget.o_payment_ux_remaining_amount * {
+        color: #495057 !important;
+    }
+
+    .o_field_widget.o_payment_ux_amount_tendered {
+        display: inline-flex;
+        align-items: center;
+        min-height: 30px;
+        line-height: 30px;
+        vertical-align: top;
+    }
+}
+
+.o_field_widget.o_payment_ux_remaining_amount.o_field_monetary {
+    @extend %o_payment_ux_summary_monetary_input;
+}
+
+%o_payment_ux_monetary_input {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 36px;
+    height: 36px;
+    padding: 0 4px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    background: #fff;
+    box-sizing: border-box;
+
+    &:focus-within {
+        border-color: #71639e;
+        box-shadow: 0 0 0 1px #71639e;
+    }
+
+    > span {
+        flex: 0 0 auto;
+        color: #212529;
+        pointer-events: none;
+    }
+
+    input {
+        flex: 1 1 auto;
+        width: auto;
+        min-width: 0;
+        height: 34px;
+        min-height: 34px;
+        padding: 6px 0 6px 4px;
+        border: 0 !important;
+        background: transparent;
+        box-shadow: none !important;
+    }
+}
+
+%o_payment_ux_summary_monetary_input {
+    @extend %o_payment_ux_monetary_input;
+    min-height: 30px;
+    height: 30px;
+
+    input {
+        height: 28px;
+        min-height: 28px;
+        padding-top: 3px;
+        padding-bottom: 3px;
+    }
+}
+
+.o_field_widget.o_payment_ux_remaining_amount.o_field_monetary {
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+
+    input {
+        background: transparent;
+    }
+}
+
+.o_payment_ux_selector .o_field_monetary {
+    span,
+    .o_currency_symbol,
+    input {
+        color: #6c757d !important;
+    }
+}
+
+.o_payment_ux_actions {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin: -4px 0 12px;
+    clear: both;
+    box-sizing: border-box;
+    text-align: right;
+
+    .btn {
+        min-width: 150px;
+        padding: 10px 14px;
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+}
+
+.o_payment_ux_empty {
+    padding: 10px 0;
+    color: #6c757d;
+}
+
+.o_field_widget[name="selected_payment_line_ids"] {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+}
+
+.o_kanban_renderer.o_payment_ux_selected_kanban {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    overflow: visible;
+
+    .o_kanban_record {
+        width: 100%;
+        max-width: 100%;
+        flex: 0 0 100%;
+        margin: 0 0 8px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    .o_kanban_record:last-child {
+        margin-bottom: 0;
+    }
+
+    .o_view_nocontent,
+    .o_nocontent_help {
+        display: none;
+    }
+
+    .o_payment_ux_selected_row {
+        background: #f8f9fa !important;
+
+        span {
+            font-size: 12px !important;
+        }
+
+        strong,
+        strong *,
+        .o_field_widget,
+        .o_field_widget *,
+        a {
+            color: #212529 !important;
+            font-size: 14px !important;
+        }
+    }
+}
+
+.o_payment_ux_selected_row {
+    display: grid;
+    position: relative;
+    grid-template-columns: repeat(5, minmax(120px, 1fr));
+    gap: 10px;
+    align-items: stretch;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 0;
+    padding: 10px 62px 10px 10px;
+    border: 1px solid #e9ecef;
+    border-radius: 4px;
+    background: #f8f9fa;
+
+    > div {
+        display: flex;
+        min-width: 0;
+        flex-direction: column;
+        justify-content: flex-start;
+    }
+
+    span {
+        display: block;
+        min-height: 15px;
+        margin-bottom: 4px;
+        color: #6c757d;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 15px;
+        text-transform: uppercase;
+    }
+
+    strong {
+        display: block;
+        color: #212529;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 18px;
+        word-break: break-word;
+    }
+
+    strong,
+    strong *,
+    .o_field_widget,
+    .o_field_widget *,
+    a {
+        color: #212529 !important;
+    }
+}
+
+.o_payment_ux_delete_line {
+    display: inline-flex;
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border-radius: 6px;
+    font-size: 16px;
+    transform: translateY(-50%);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16);
+}
+
+.o_field_widget[name="package_conversion_ids"] {
+    display: none !important;
+}

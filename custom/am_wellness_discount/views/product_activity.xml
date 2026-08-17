@@ -1,0 +1,29 @@
+<odoo>
+
+    <record id="year_category_product_activity_view_form" model="ir.ui.view">
+        <field name="name">year_category_product_activity_view_form</field>
+        <field name="model">product.activity</field>
+        <field name="inherit_id" ref="am_master.product_activity_view_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//notebook/page//field[@name='credit_package_discount_disabled']" position="after">
+                <field name="benefit_category_id"/>
+            </xpath>
+
+        </field>
+    </record>
+
+    <record id="year_category_product_activity_view_tree" model="ir.ui.view">
+        <field name="name">year_cateogry_product_activity_view_tree</field>
+        <field name="model">product.activity</field>
+        <field name="inherit_id" ref="am_master.product_activity_view_tree"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='service_type_id']" position="after">
+                <field name="benefit_category_id"/>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_wiz_company_booking_show_authenticate" model="ir.ui.view">
+        <field name="name">wiz.company.booking.show.authenticate.form</field>
+        <field name="model">wiz.company.booking.show.authenticate</field>
+        <field name="arch" type="xml">
+            <form string="Staff Authentication">
+                <group>
+                    <field name="class_schedule_id" invisible="1"/>
+                    <field name="badge" required="1"/>
+                    <field name="password" password="True" required="1"/>
+                </group>
+                <footer>
+                    <button name="action_authenticate" string="Authenticate" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

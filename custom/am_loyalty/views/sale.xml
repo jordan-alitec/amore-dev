@@ -1,0 +1,31 @@
+<odoo>
+
+    <record id="sale_loyalty_view_form" model="ir.ui.view">
+        <field name="name">sale_loyalty_view_form</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="am_operation.sale_amore_view_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//div[@name='amore_button']/button[@name='action_select_product']" position="after">
+                <button name="action_use_loyalty" type="object" string="Loyalty" class="btn-primary"/>
+            </xpath>
+
+            <xpath expr="//field[@name='date_order']" position="after">
+                <field name="loyalty_point"/>
+                <field name="expiring_loyalty_point"/>
+                <field name="product_redeem_points" groups="base.group_no_one"/>
+            </xpath>
+
+            <xpath expr="//field[@name='filtered_product_ids']/tree/field[@name='price']" position="after">
+                <field name="loyalty_point" invisible="1"/>
+                <field name="show_redeem" invisible="1"/>
+            </xpath>
+
+            <xpath expr="//field[@name='filtered_product_ids']/tree/button[@name='add_product']" position="after">
+                <button name="button_redeem" type="object" string="Redeem" class="btn-primary" attrs="{'invisible': [('show_redeem', '=', False)]}"/>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

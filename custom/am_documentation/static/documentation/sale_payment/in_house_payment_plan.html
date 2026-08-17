@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>In House Payment Plan</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 900px; margin: 40px auto; padding: 0 24px; color: #1a1a1a; line-height: 1.6; }
+  h1 { border-bottom: 2px solid #e5e7eb; padding-bottom: 12px; }
+  h2 { border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; margin-top: 2em; }
+  h3 { margin-top: 1.5em; }
+  code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+  pre { background: #f3f4f6; padding: 16px; border-radius: 6px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+  th, td { border: 1px solid #d1d5db; padding: 8px 12px; text-align: left; }
+  th { background: #f9fafb; font-weight: 600; }
+  blockquote { border-left: 4px solid #6366f1; margin: 1em 0; padding: 8px 16px; background: #f5f3ff; color: #4b5563; }
+  hr { border: none; border-top: 1px solid #e5e7eb; margin: 2em 0; }
+  a { color: #4f46e5; }
+</style>
+</head>
+<body>
+<h1 id="in-house-payment-plan-ihp">In-House Payment Plan (IHP)</h1>
+<h2 id="part-1-end-user-guide">Part 1: End-User Guide</h2>
+<p>The <strong>In-House Payment Plan (IHP)</strong> feature allows customers to pay for their service or wellness packages in flexible, monthly instalments rather than a single upfront lump sum. </p>
+<h3 id="how-it-works-for-the-customer">How It Works For The Customer</h3>
+<p>When a customer opts for an instalment plan, their total order cost is divided into scheduled monthly payments. They will receive an initial invoice for the first instalment (due today), and subsequent invoices will be generated for the remaining months automatically. </p>
+<h3 id="how-to-apply-an-instalment-plan-staff">How to Apply an Instalment Plan (Staff)</h3>
+<ol>
+<li><strong>Create the Order:</strong> Add the desired Service or Wellness packages to the customer's cart in the POS/Sales Order.
+    &gt; [!IMPORTANT]<br />
+    &gt; <strong>Physical Products are Not Allowed.</strong> The system will block the usage of an In-House Payment plan if the sales order contains any physical, tangible products. IHP is exclusively for services and packages.</li>
+<li><strong>Select IHP:</strong> On the Sales Order form, check the <strong>"In-House Payt Plan"</strong> checkbox.</li>
+<li><strong>Choose the Plan Term:</strong> Select the specific plan template from the "In House Payment Plan" dropdown (e.g., "3 Months Plan", "6 Months Plan").</li>
+<li><strong>Confirm &amp; Process:</strong> When you click <strong>Confirm and Pay</strong>, the system will automatically:<ul>
+<li>Apply any existing vouchers or deposit balances explicitly to the <em>first</em> instalment invoice.</li>
+<li>Generate a series of partial down-payment invoices for the remaining term, scheduled exactly one month apart.</li>
+<li>Output a neat "Payment Schedule" text block directly on the customer's invoice so they understand when future payments are due.</li>
+</ul>
+</li>
+</ol>
+<h3 id="package-usage-limitations-the-70-rule">Package Usage Limitations (The 70% Rule)</h3>
+<p>When a package is purchased via an In-House Payment Plan, the system restricts how much of the package the member can actually use until the plan is fully paid off. </p>
+<blockquote>
+<p>[!WARNING]<br />
+If the sales order is not 100% paid, the member is <strong>only allowed to use up to 70%</strong> of the proportion they have paid for.</p>
+</blockquote>
+<p><strong>Example Scenario:</strong>
+- A customer buys a <strong>10-session</strong> Service Package for <strong>$1,000</strong> using an IHP.
+- They have paid <strong>$500</strong> (50% of the total cost).
+- Unrestricted, they would be entitled to 5 sessions.
+- Because of the IHP limit, they are restricted to 70% of that paid proportion.
+- <strong>Allowed Usage:</strong> <code>(500 / 1000) * 10 * 0.7</code> = <strong>3.5</strong> (rounds down to <strong>3 sessions</strong>).</p>
+<p>Once the <code>paid_amount</code> perfectly matches the total cost, this throttling restriction is instantly lifted, and they immediately gain access to 100% of their remaining package balance. This rule applies equally to both <strong>Fitness</strong> and <strong>Wellness</strong> packages.</p>
+<h3 id="invoice-presentation">Invoice Presentation</h3>
+<p>To ensure customers understand exactly what they are receiving, every partial invoice lists <em>all</em> the original services they bought (for transparency), immediately followed by an offset/reversal line, leaving only the required instalment amount payable for that specific month.</p>
+<hr />
+<h2 id="part-2-technical-documentation">Part 2: Technical Documentation</h2>
+<p>The <code>am_sale_payment</code> module manages the generation of monthly invoices mimicking a deferred payment ledger.</p>
+<h3 id="data-models">Data Models</h3>
+<ul>
+<li><code>in.house.plan</code>: The template model defining an active plan (e.g., "12 Months Instalment").</li>
+<li><code>in.house.plan.line</code>: The child matrix dictating the sequential breakdown of the plan. It features:</li>
+<li><code>sequence</code>: Ordering (e.g., 10, 20, 30).</li>
+<li><code>percentage</code>: The fractional slice of the subtotal due for this interval (e.g., 33.33%).</li>
+</ul>
+<h3 id="execution-flow-salepy">Execution Flow (<code>sale.py</code>)</h3>
+<p>When an order containing an active <code>ihp_id</code> is processed via <code>button_payment()</code> -&gt; <code>payment_processing()</code>:</p>
+<ol>
+<li>
+<p><strong>Validation (<code>action_confirm</code>)</strong>: 
+   The system raises a <code>UserError</code> if any line is of type <code>product</code> and <code>price_subtotal &gt; 0</code>, explicitly forbidding tangibles on IHP.</p>
+</li>
+<li>
+<p><strong>First Invoice Execution (<code>_create_multiple_down_payment</code>)</strong>:</p>
+</li>
+<li>Computes <code>net_amount = amount_untaxed - voucher_amount</code>.</li>
+<li>Fetches the <code>0</code>th index of <code>line_ids</code>.</li>
+<li>Creates the first invoice using <code>sale.advance.payment.inv</code> (Fixed Amount) with the calculation: <code>(percentage / 100 * net_amount) + voucher_amount</code>.</li>
+<li>
+<p><em>Voucher/Deposit Reconcilation:</em> If vouchers exist, the wizard forcibly generates <code>account.payment</code> inbound records connected to the <code>voucher_journal_id</code> and instantaneously reconciles them (<code>_get_line_to_reconcile()</code>) against the first invoice.</p>
+</li>
+<li>
+<p><strong>Subsequent Iterations (<code>_create_down_payment_except_last</code>)</strong>:
+   Loops through indices <code>1</code> to <code>count - 2</code>. It generates consecutive <code>fixed_amount</code> down-payment invoices. The <code>invoice_date</code> is recursively bumped by <code>relativedelta(months=1)</code>.</p>
+</li>
+<li>
+<p><strong>Trailing Balance Settlement</strong>:
+   The very last invoice explicitly deviates from the <code>fixed_amount</code> logic. Instead, it utilizes <code>advance_payment_method = 'delivered'</code> strictly commanding Odoo to invoice the residual unbilled amount. This acts as a safeguard against algorithmic floating-point errors, ensuring the overall ledger identically balances.</p>
+</li>
+<li>
+<p><strong>Visual Formatting (<code>_add_all_sale_line_with_reversal</code>)</strong>:
+   To present an intuitive document rather than a generic "Down Payment" line, the algorithm edits the <code>invoice_line_ids</code> post-creation:</p>
+</li>
+<li>Replicates identical copies of the <code>sale.order.line</code> items onto the invoice.</li>
+<li>Appends a single negative reversal <code>line_section</code> of <code>-total_untaxed</code> to perfectly neutralize the ledger impact of the replicated items.</li>
+<li>Re-sequences the ledger. This guarantees the customer sees exactly what services map to the overarching contract without corrupting the financial double-entry.</li>
+</ol>
+<h3 id="usage-restrictions-member_packagepy">Usage Restrictions (<code>member_package.py</code>)</h3>
+<p>A critical component of IHP is limiting package consumption prior to full settlement. The module overrides the baseline quantity and credit calculation methods in <code>credit.package</code> and <code>service.package</code>:
+- <code>_calculate_available_credit()</code>
+- <code>_calculate_available_qty()</code></p>
+<p>If evaluating a package bounded to an active <code>ihp_id</code> where <code>paid_amount &lt; sale_amount</code>, it injects a 70% threshold algorithm:
+<code>Usage Limit = (Paid / Total Sale) * Total Configured Package Value * 0.7</code></p>
+<p>Because these overrides hook into the root package calculation pipelines, this restriction applies sitewide to all divisions (fitness and wellness) automatically, preventing customers from aggressively exhausting packages that they haven't paid off.</p>
+</body>
+</html>

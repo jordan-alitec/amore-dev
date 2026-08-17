@@ -1,0 +1,33 @@
+<odoo>
+    <record id="res_config_settings_view_form_admin_member_declaration" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.admin.member.declaration</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="am_mobile_apps.res_config_settings_view_form_mobile_apps"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('settings')]//div[@data-key='am_mobile_apps']" position="inside">
+                <h2 class="mt24">Mobile Member Declaration</h2>
+                <div class="row mt16 o_settings_container">
+                    <div class="col-12 col-lg-6 o_setting_box">
+                        <div class="o_setting_left_pane"/>
+                        <div class="o_setting_right_pane">
+                            <span class="o_form_label">Mobile Apps Member API</span>
+                            <div class="text-muted">
+                                Settings for generating declaration signing links for members without portal accounts.
+                            </div>
+                            <div class="content-group">
+                                <div class="row mt16">
+                                    <label string="Authorization" for="mobile_member_declaration_api_auth" class="col-lg-3 o_light_label"/>
+                                    <field name="mobile_member_declaration_api_auth" password="True"/>
+                                </div>
+                                <div class="row mt16">
+                                    <label string="Timeout (sec)" for="mobile_member_declaration_api_timeout" class="col-lg-3 o_light_label"/>
+                                    <field name="mobile_member_declaration_api_timeout"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,73 @@
+# -*- coding: utf-8 -*-
+{
+    'name': 'Amore Fitness',
+    'version': '16.0.1.0.29',
+    'category': 'Alitec',
+    'author': 'Alitec Pte Ltd',
+    'website': 'www.alitec.sg',
+    'summary': 'Fitness Module',
+    'sequence': 0,
+    'description': """Fitness Module""",
+    'depends' : ["web", "bus", "am_master", "am_operation", "am_sale_discount", "am_package_conversion", "am_package_conversion_payment", "am_locker", "am_sale_ui"],
+    'data': [
+        # Security Model Access
+        'security/ir.model.access.csv',
+        'security/studio_branch_rule.xml',
+        'security/master_schedule_security.xml',
+        'security/fitness_group.xml',
+
+        # Views
+        'views/root_menu.xml',
+        'views/branch_studio.xml',
+        'views/fitness_class.xml',
+        'views/master_schedule.xml',    # Must be after roo_menu.xml
+        'views/class_schedule.xml',
+        'views/class_booking.xml',
+        'views/fitness_instructor_attendance.xml',
+        'views/service_package.xml',
+        'views/package_usage.xml',
+        'views/gym_usage.xml',      # Must be after service_package.xml
+        'views/sale_suspension.xml',
+        'views/menu_locker.xml',
+        'views/res_partner.xml',
+        'views/package_extension.xml',
+        'views/package_suspension.xml',
+        'views/res_config_settings_views.xml',
+        
+        # Wizards
+        'wizards/wiz_register_instructor_attendance.xml',
+        'wizards/wiz_book_class.xml',
+        'wizards/wiz_select_spot.xml',
+        'wizards/wiz_trainer_registration_authenticate.xml',
+        # 'wizards/wiz_cancel_booking_with_extension.xml',
+        'wizards/wiz_manual_package_extension.xml',
+        'wizards/wiz_company_staff_authenticate.xml',
+        'wizards/wiz_booking_forfeited_authenticate.xml',
+        'wizards/wiz_select_package_for_suspension.xml',
+        'wizards/wiz_class_cancel_with_extension.xml',
+        'wizards/wiz_fitness_package_upgrade_confirm.xml',
+        'wizards/wiz_class_schedule_edit_authenticate.xml',
+        'wizards/wiz_edit_class_schedule.xml',
+        'wizards/wiz_reassign_deduction.xml',
+        'wizards/wiz_confirm_suspension_no_fee.xml',
+        'data/class_schedule_name_recompute.xml',
+        'data/cron_job.xml',
+    ],
+    'assets': {
+        'web.assets_backend': [
+            'am_fitness/static/src/js/tree_button.js',
+            'am_fitness/static/src/xml/tree_button.xml',
+            'am_fitness/static/src/views/**/*',
+            'am_fitness/static/src/views/*',
+            'am_fitness/static/src/scss/search_panel.scss',
+            'am_fitness/static/src/scss/partner_booking_buttons.scss',
+            # 'am_fitness/static/src/css/class_schedule_calendar.css',
+            'am_fitness/static/src/xml/class_schedule_calendar_legend.xml',
+            ('after', 'web/static/src/views/kanban/kanban.variables.scss', 'am_fitness/static/src/scss/master_schedule_kanban.scss'),
+        ],
+    },
+    'installable': True,
+    'auto_install': False,
+    'license': 'LGPL-3',
+    # 'post_init_hook': 'post_init_hook',
+}

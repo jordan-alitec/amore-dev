@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_fitness_monitor_main_menu" model="ir.actions.client">
+        <field name="name">Check-In Monitor</field>
+        <field name="tag">fitness_monitor_main_menu</field>
+        <field name="target">fullscreen</field>
+    </record>
+
+    <record id="action_fitness_monitor_mode" model="ir.actions.client">
+        <field name="name">Monitor Mode</field>
+        <field name="tag">fitness_monitor_mode</field>
+        <field name="target">fullscreen</field>
+    </record>
+
+    <record id="action_fitness_monitor_dashboard" model="ir.actions.client">
+        <field name="name">Monitor Dashboard</field>
+        <field name="tag">fitness_monitor_dashboard</field>
+        <field name="target">fullscreen</field>
+    </record>
+
+    <menuitem
+        id="menu_fitness_monitor"
+        name="Check-In Monitor"
+        web_icon="am_fitness_monitor,static/description/monitor-checkin.png"
+        action="action_fitness_monitor_main_menu"
+        sequence="52"
+        groups="am_fitness_monitor.group_kiosk_monitor"/>
+
+    <record id="view_gym_entry_log_tree" model="ir.ui.view">
+        <field name="name">gym.entry.log.tree</field>
+        <field name="model">gym.entry.log</field>
+        <field name="arch" type="xml">
+            <tree string="Gym Entries" decoration-info="entry_time &gt;= (context_today()-datetime.timedelta(days=1))">
+                <field name="entry_time"/>
+                <field name="partner_id"/>
+                <field name="service_package_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_gym_entry_log_form" model="ir.ui.view">
+        <field name="name">gym.entry.log.form</field>
+        <field name="model">gym.entry.log</field>
+        <field name="arch" type="xml">
+            <form string="Gym Entry">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="service_package_id"/>
+                            <field name="entry_time"/>
+                        </group>
+                        <group>
+                            <field name="latitude"/>
+                            <field name="longitude"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_gym_entry_log" model="ir.actions.act_window">
+        <field name="name">Gym Entries</field>
+        <field name="res_model">gym.entry.log</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No gym entries found
+            </p>
+        </field>
+    </record>
+
+    <menuitem
+        id="menu_gym_entry_log"
+        name="Gym Entries"
+        parent="am_fitness_kiosk.menu_fitness_kiosk_root"
+        action="action_gym_entry_log"
+        sequence="30"/>
+
+    <record id="view_class_booking_form_inherit_monitor" model="ir.ui.view">
+        <field name="name">class.booking.form.inherit.monitor</field>
+        <field name="model">class.booking</field>
+        <field name="inherit_id" ref="am_fitness.class_booking_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='create_date']" position="after">
+                <field name="checkin_time" readonly="1" attrs="{'invisible': [('state', '!=', 'attended')]}"/>
+                <field name="monitor_displayed" readonly="1" attrs="{'invisible': [('state', '!=', 'attended')]}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_monitor_checkin_history_search" model="ir.ui.view">
+        <field name="name">monitor.checkin.history.search</field>
+        <field name="model">class.booking</field>
+        <field name="arch" type="xml">
+            <search string="Check-in History">
+                <field name="partner_id"/>
+                <field name="class_schedule_id"/>
+                <filter string="Today" name="today" domain="[('checkin_time', '&gt;=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter string="This Week" name="this_week" domain="[('checkin_time', '&gt;=', (context_today() - datetime.timedelta(days=7)).strftime('%Y-%m-%d'))]"/>
+                <filter string="This Month" name="this_month" domain="[('checkin_time', '&gt;=', (context_today().replace(day=1)).strftime('%Y-%m-%d'))]"/>
+                <filter string="Checked-in" name="checked_in" domain="[('state', '=', 'attended')]"/>
+                <filter string="Displayed on Monitor" name="displayed" domain="[('monitor_displayed', '=', True)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Member" name="group_by_partner" context="{'group_by': 'partner_id'}"/>
+                    <filter string="Class" name="group_by_class" context="{'group_by': 'class_schedule_id'}"/>
+                    <filter string="Check-in Date" name="group_by_date" context="{'group_by': 'checkin_time:day'}"/>
+                    <filter string="Check-in Status" name="group_by_check_in_status" context="{'group_by': 'check_in_status'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_monitor_checkin_history_tree" model="ir.ui.view">
+        <field name="name">monitor.checkin.history.tree</field>
+        <field name="model">class.booking</field>
+        <field name="arch" type="xml">
+            <tree string="Check-in History" decoration-info="checkin_time &gt;= (context_today()-datetime.timedelta(days=1))">
+                <field name="checkin_time"/>
+                <field name="partner_id"/>
+                <field name="class_schedule_id"/>
+                <field name="state"/>
+                <field name="monitor_displayed"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_monitor_checkin_history" model="ir.actions.act_window">
+        <field name="name">Check-in History</field>
+        <field name="res_model">class.booking</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'search_default_checked_in': 1}</field>
+        <field name="domain">[('state', '=', 'attended')]</field>
+        <field name="view_id" ref="view_monitor_checkin_history_tree"/>
+        <field name="search_view_id" ref="view_monitor_checkin_history_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No check-ins found
+            </p>
+        </field>
+    </record>
+
+    <menuitem
+        id="menu_monitor_checkin_history"
+        name="Check-in History"
+        parent="am_fitness_kiosk.menu_fitness_kiosk_root"
+        action="action_monitor_checkin_history"
+        sequence="40"/>
+</odoo>

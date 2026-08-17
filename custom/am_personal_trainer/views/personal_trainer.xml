@@ -1,0 +1,108 @@
+<odoo>
+
+  <record id="view_employee_form_am_master_inherit" model="ir.ui.view">
+    <field name="name">hr.employee.form.inherit</field>
+    <field name="model">hr.employee</field>
+    <field name="inherit_id" ref="am_master.view_employee_form_inherit"/>
+    <field name="arch" type="xml">
+
+      <xpath expr="//page[@name='hr_settings']" position="inside">
+        <group name="trainer_settings_group">
+          <group string="Trainer Booking" name="active_group">
+            <field name="trainer_booking" invisible="1"/>
+            <field name="trainer_booking"/>
+            <field name="trainer_type" attrs="{'invisible': [('trainer_booking', '!=', True)]}"/>
+          </group>
+        </group>
+      </xpath>
+    </field>
+  </record>
+
+
+  <record id="hr_employee_view_search" model="ir.ui.view">
+    <field name="name">hr.employee.skill.search</field>
+    <field name="model">hr.employee</field>
+    <field name="inherit_id" ref="hr.view_employee_filter"/>
+    <field name="arch" type="xml">
+      <filter name="my_team" position="before">
+        <filter name="filter_full_time" string="Full Time" domain="[('trainer_type', '=', 'employee')]"/>
+        <filter name="filter_freelance" string="Freelance" domain="[('trainer_type', '=', 'freelance')]"/>
+      </filter>
+    </field>
+  </record>
+
+
+  <!--    Action-->
+  <!--    All Trainer-->
+  <record id="open_view_employee_list" model="ir.actions.act_window">
+    <field name="name">All Trainer</field>
+    <field name="res_model">hr.employee</field>
+    <field name="view_mode">kanban,tree,form,activity</field>
+    <field name="domain">[('trainer_booking','=',True)]</field>
+    <field name="context">{'chat_icon': True,'default_trainer_booking':True, 'default_trainer_Type':'employee'}</field>
+    <field name="view_id" eval="False"/>
+    <field name="search_view_id" ref="hr_employee_view_search"/>
+    <field name="help" type="html">
+      <p class="o_view_nocontent_smiling_face">
+           Add a new employee
+      </p>
+      <p>
+           With just a quick glance on the Odoo employee screen, you
+           can easily find all the information you need for each person;
+           contact data, job position, availability, etc.
+      </p>
+    </field>
+  </record>
+
+  <!-- Full Time -->
+  <record id="open_view_employee_list_full_time" model="ir.actions.act_window">
+    <field name="name">Full Time Trainer</field>
+    <field name="res_model">hr.employee</field>
+    <field name="view_mode">kanban,tree,form,activity</field>
+    <field name="domain">[('trainer_booking','=',True)]</field>
+    <field name="context">{'chat_icon': True,'search_default_filter_full_time': 1, 'default_trainer_booking':True,'default_trainer_Type':'employee'}</field>
+    <field name="view_id" eval="False"/>
+    <field name="search_view_id" ref="hr_employee_view_search"/>
+    <field name="help" type="html">
+      <p class="o_view_nocontent_smiling_face">
+           Add a new employee
+      </p>
+      <p>
+           With just a quick glance on the Odoo employee screen, you
+           can easily find all the information you need for each person;
+           contact data, job position, availability, etc.
+      </p>
+    </field>
+  </record>
+
+
+  <!-- Freelance -->
+  <record id="open_view_employee_list_freelance" model="ir.actions.act_window">
+    <field name="name">Freelance Trainer</field>
+    <field name="res_model">hr.employee</field>
+    <field name="view_mode">kanban,tree,form,activity</field>
+    <field name="domain">[('trainer_booking','=',True)]</field>
+    <field name="context">{'chat_icon': True,'search_default_filter_freelance': 1,'default_trainer_booking':True,'default_trainer_type':'freelance',}</field>
+    <field name="view_id" eval="False"/>
+    <field name="search_view_id" ref="hr_employee_view_search"/>
+    <field name="help" type="html">
+      <p class="o_view_nocontent_smiling_face">
+           Add a new employee
+      </p>
+      <p>
+           With just a quick glance on the Odoo employee screen, you
+           can easily find all the information you need for each person;
+           contact data, job position, availability, etc.
+      </p>
+    </field>
+  </record>
+
+
+
+
+    <menuitem id="menu_personal_trainer" name="Personal Trainer" parent="menu_trainer_root" sequence="20"/>
+    <menuitem id="menu_all_personal_trainer" parent="menu_personal_trainer" sequence="10" action="open_view_employee_list"/>
+    <menuitem id="menu_full_time_personal_trainer" parent="menu_personal_trainer" sequence="20" action="open_view_employee_list_full_time"/>
+    <menuitem id="menu_free_lance_personal_trainer" parent="menu_personal_trainer" sequence="30" action="open_view_employee_list_freelance"/>
+
+  </odoo>

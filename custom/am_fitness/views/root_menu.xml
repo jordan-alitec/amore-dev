@@ -1,0 +1,10 @@
+<odoo>
+
+    <menuitem id="menu_fitness_root" name="Fitness"
+          web_icon="am_fitness,static/description/flexions-exercise.png"
+          sequence="34"/>
+
+    <menuitem id="menu_fitness_config" name="Configuration" parent="menu_fitness_root"
+              groups="am_master.group_admin" sequence="100"/>
+
+</odoo>

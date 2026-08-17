@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- List view -->
+    <record id="view_auth_ip_mapping_list" model="ir.ui.view">
+        <field name="name">auth.ip.mapping.list</field>
+        <field name="model">auth.ip.mapping</field>
+        <field name="arch" type="xml">
+            <tree string="IP Auto-Login Mappings">
+                <field name="ip_address"/>
+                <field name="user_id"/>
+                <field name="name"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form view -->
+    <record id="view_auth_ip_mapping_form" model="ir.ui.view">
+        <field name="name">auth.ip.mapping.form</field>
+        <field name="model">auth.ip.mapping</field>
+        <field name="arch" type="xml">
+            <form string="IP Auto-Login Mapping">
+                <sheet>
+                    <group>
+                        <field name="ip_address"/>
+                        <field name="user_id"/>
+                        <field name="name"/>
+                        <field name="active"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Window action -->
+    <record id="action_auth_ip_mapping" model="ir.actions.act_window">
+        <field name="name">IP Auto-Login Mappings</field>
+        <field name="res_model">auth.ip.mapping</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Menu item: Settings > Technical > Auth IP Mappings -->
+    <menuitem
+        id="menu_auth_ip_mapping"
+        name="IP Auto-Login Mappings"
+        parent="base.menu_administration"
+        action="action_auth_ip_mapping"
+        groups="base.group_system"
+        sequence="100"/>
+
+</odoo>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="staff_commission_line_view_tree_supervisor_editable" model="ir.ui.view">
+        <field name="name">staff.commission.line.tree.supervisor.editable</field>
+        <field name="model">staff.commission.line</field>
+        <field name="inherit_id" ref="am_sale_commission.staff_commission_line_view_tree"/>
+        <field name="priority" eval="99"/>
+        <field name="arch" type="xml">
+            <data groups="am_master.group_supervisor,am_master.group_spa_mship_manager,am_master.group_branch_manager,am_master.group_area_manager,am_master.group_admin">
+                <xpath expr="//tree" position="attributes">
+                    <attribute name="editable">top</attribute>
+                </xpath>
+            </data>
+        </field>
+    </record>
+
+    <record id="commission_sale_lock_buttons_access" model="ir.ui.view">
+        <field name="name">sale.order.commission.lock.buttons.amore.access</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="am_sale_commission.commission_sale_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='button_commission_lock']" position="attributes">
+                <attribute name="groups">am_view_access.cap_pos_commission_lock_month,am_view_access.cap_pos_commission_lock_after_close</attribute>
+            </xpath>
+            <xpath expr="//button[@name='button_commission_unlock']" position="attributes">
+                <attribute name="groups">am_view_access.cap_pos_commission_lock_month,am_view_access.cap_pos_commission_lock_after_close</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="pos_commission_lock_buttons_access" model="ir.ui.view">
+        <field name="name">sale.order.pos.commission.lock.buttons.amore.access</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="am_sale_ui.view_sale_order_pos_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='button_commission_lock']" position="attributes">
+                <attribute name="groups">am_view_access.cap_pos_commission_lock_month,am_view_access.cap_pos_commission_lock_after_close</attribute>
+            </xpath>
+            <xpath expr="//button[@name='button_commission_unlock']" position="attributes">
+                <attribute name="groups">am_view_access.cap_pos_commission_lock_month,am_view_access.cap_pos_commission_lock_after_close</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="am_sale_commission.menu_staff_commission_line" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [
+            ref('am_master.group_supervisor'),
+            ref('am_master.group_spa_mship_manager'),
+            ref('am_master.group_branch_manager'),
+            ref('am_master.group_area_manager'),
+            ref('am_master.group_admin'),
+        ])]"/>
+    </record>
+
+       <record id="am_sale_ui.menu_sale_commission_pos_ui" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [
+            ref('am_master.group_supervisor'),
+            ref('am_master.group_spa_mship_manager'),
+            ref('am_master.group_branch_manager'),
+            ref('am_master.group_area_manager'),
+            ref('am_master.group_admin'),
+        ])]"/>
+    </record>
+</odoo>

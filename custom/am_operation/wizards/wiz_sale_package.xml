@@ -1,0 +1,37 @@
+<odoo>
+
+    <record id="wiz_sale_package_view_form" model="ir.ui.view">
+        <field name="name">wiz_sale_package_view_form</field>
+        <field name="model">wiz.sale.package</field>
+        <field name="arch" type="xml">
+            <form string="Select the Package">
+                <group>
+                    <group>
+                        <field name="sale_id" invisible="1"/>
+                        <field name="keyword"/>
+                        <button name="action_search" type="object" string="Search" class="btn-primary"/>
+                    </group>
+
+                </group>
+                <field name="line_ids">
+                    <tree editable="bottom">
+                        <field name="default_code" readonly="1"/>
+                        <field name="name" readonly="1"/>
+                        <field name="product_id" invisible="1"/>
+                        <field name="price" readonly="1"/>
+                        <field name="qty"/>
+                        <field name="usage_branch_ids" widget="many2many_tags" attrs="{'invisible': [('branch_required', '=', False)]}" domain="branch_domain"/>
+                        <field name="branch_required" invisible="1"/>
+                        <field name="branch_domain" invisible="1"/>
+                        <button name="add_product" string="Add" type="object" class="btn-primary"/>
+                    </tree>
+                </field>
+
+                <footer>
+                    <button name="cancel" string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

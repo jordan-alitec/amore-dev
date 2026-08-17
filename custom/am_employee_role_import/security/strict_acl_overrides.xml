@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <record id="am_customer_voice.access_am_customer_voice" model="ir.model.access">
+            <field name="group_id" ref="am_employee_role_import.group_customer_voice_user"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="0"/>
+        </record>
+        <record id="am_customer_voice.access_voice_subject_read" model="ir.model.access">
+            <field name="group_id" ref="am_employee_role_import.group_customer_voice_user"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="0"/>
+            <field name="perm_create" eval="0"/>
+            <field name="perm_unlink" eval="0"/>
+        </record>
+
+        <record id="am_sale_commission.access_staff_commission_line_all" model="ir.model.access">
+            <field name="group_id" ref="am_employee_role_import.group_staff_performance_viewer"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="0"/>
+            <field name="perm_create" eval="0"/>
+            <field name="perm_unlink" eval="0"/>
+        </record>
+        <record id="am_sale_commission.access_emloyee_target_user" model="ir.model.access">
+            <field name="group_id" ref="am_employee_role_import.group_staff_performance_viewer"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="0"/>
+            <field name="perm_create" eval="0"/>
+            <field name="perm_unlink" eval="0"/>
+        </record>
+        <record id="am_sale_commission.access_employee_target_line_user" model="ir.model.access">
+            <field name="group_id" ref="am_employee_role_import.group_staff_performance_viewer"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="0"/>
+            <field name="perm_create" eval="0"/>
+            <field name="perm_unlink" eval="0"/>
+        </record>
+
+        <record id="am_business_report.access_daily_sales_report_user" model="ir.model.access">
+            <field name="group_id" ref="am_employee_role_import.group_sales_reporting_viewer"/>
+        </record>
+        <record id="am_business_report.access_business_report_sales_ranking_user" model="ir.model.access">
+            <field name="group_id" ref="am_employee_role_import.group_staff_performance_viewer"/>
+        </record>
+        <record id="am_business_report.access_business_report_class_attendance_user" model="ir.model.access">
+            <field name="group_id" ref="am_employee_role_import.group_class_attendance_viewer"/>
+        </record>
+        <record id="am_business_report.access_business_report_instructor_attendance_user" model="ir.model.access">
+            <field name="group_id" ref="am_employee_role_import.group_class_attendance_viewer"/>
+        </record>
+        <record id="am_business_report.access_instructor_fee_report_user" model="ir.model.access">
+            <field name="group_id" ref="am_employee_role_import.group_class_attendance_viewer"/>
+        </record>
+        <record id="am_business_report.access_instructor_fee_report_line_user" model="ir.model.access">
+            <field name="group_id" ref="am_employee_role_import.group_class_attendance_viewer"/>
+        </record>
+    </data>
+</odoo>

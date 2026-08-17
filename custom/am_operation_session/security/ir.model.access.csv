@@ -1,0 +1,12 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_amore_sale_session_user,amore.sale.session.user,model_amore_sale_session,base.group_user,1,1,1,0
+access_amore_sale_session_admin,amore.sale.session.admin,model_amore_sale_session,am_master.group_admin,1,1,1,1
+access_amore_sale_session_journal_summary_user,amore.sale.session.journal_summary.user,model_amore_sale_session_journal_summary,base.group_user,1,1,1,0
+access_amore_sale_session_journal_summary_admin,amore.sale.session.journal_summary.admin,model_amore_sale_session_journal_summary,am_master.group_admin,1,1,1,1
+access_amore_sale_session_journal_terminal_summary_user,amore.sale.session.journal_terminal_summary.user,model_amore_sale_session_journal_terminal_summary,base.group_user,1,1,1,0
+access_amore_sale_session_journal_terminal_summary_admin,amore.sale.session.journal_terminal_summary.admin,model_amore_sale_session_journal_terminal_summary,am_master.group_admin,1,1,1,1
+access_wiz_change_journal_user,wiz.change.journal.user,model_wiz_change_journal,base.group_user,1,1,1,1
+access_wiz_daily_free_item_user,wiz.daily.free.item.user,model_wiz_daily_free_item,base.group_user,1,1,1,1
+access_wiz_daily_free_item_line_user,wiz.daily.free.item.line.user,model_wiz_daily_free_item_line,base.group_user,1,1,1,1
+access_wiz_discount_voucher_list_user,wiz.discount.voucher.list.user,model_wiz_discount_voucher_list,base.group_user,1,1,1,1
+access_wiz_discount_voucher_list_line_user,wiz.discount.voucher.list.line.user,model_wiz_discount_voucher_list_line,base.group_user,1,1,1,1

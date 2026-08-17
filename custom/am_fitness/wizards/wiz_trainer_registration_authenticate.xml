@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_wiz_trainer_registration_authenticate" model="ir.ui.view">
+        <field name="name">wiz.instructor.registration.authenticate.form</field>
+        <field name="model">wiz.instructor.registration.authenticate</field>
+        <field name="arch" type="xml">
+            <form string="Fitness Registration Authenticate">
+                <group>
+                    <field name="class_schedule_id" invisible="1"/>
+                    <field name="expected_employee_id" invisible="1"/>
+                    <field name="expected_instructor_display" readonly="1"/>
+                    <field name="badge" required="1"/>
+                    <field name="password" password="True" required="1"/>
+                </group>
+                <footer>
+                    <button name="action_authenticate" string="OK" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>
+
+

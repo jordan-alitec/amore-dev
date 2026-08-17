@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="am_business_report.DailyClosingReport" owl="1">
+        <div class="o_action_manager o_content" style="padding: 20px; height: 100%; overflow-y: auto;">
+            <div class="container-fluid">
+                <h1 class="mb-4">Daily Closing Report</h1>
+                
+                <div class="d-flex align-items-center mb-4 flex-wrap">
+                    <!-- Branch Selector -->
+                    <div class="d-flex align-items-center mb-2">
+                         <label for="companySelect" class="mb-0 font-weight-bold" style="padding-right: 12px;">Branch:</label>
+                         <select id="companySelect"
+                                class="form-control"
+                                t-on-change="onCompanyChange"
+                                style="width: auto; min-width: 200px; padding-right: 44px; appearance: none; -webkit-appearance: none; -moz-appearance: none; background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23495057' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M3 6l5 5 5-5'/%3E%3C/svg%3E&quot;); background-repeat: no-repeat; background-position: right 16px center; background-size: 12px 12px;">
+                            <t t-foreach="companies" t-as="company" t-key="company.id">
+                                <option t-att-value="company.id" 
+                                        t-att-selected="company.id == state.selectedCompanyId">
+                                    <t t-esc="company.name"/>
+                                </option>
+                            </t>
+                        </select>
+                    </div>
+
+                    <!-- Divider line between Branch and date range -->
+                    <div class="mb-2" style="border-left: 1px solid #ced4da; height: 26px; margin: 0 14px; align-self: center;"/>
+
+                    <!-- Date Range Selector -->
+                    <div class="d-flex align-items-center me-4 mb-2">
+                        <label for="dateStartSelect" class="mb-0 font-weight-bold" style="padding-right: 12px;">From:</label>
+                        <input type="date"
+                               id="dateStartSelect"
+                               class="form-control"
+                               t-on-change="onDateStartChange"
+                               t-att-value="state.selectedDateStart"/>
+                    </div>
+                    <div class="d-flex align-items-center me-4 mb-2">
+                        <label for="dateEndSelect" class="mb-0 font-weight-bold" style="padding-right: 12px;">To:</label>
+                        <input type="date"
+                               id="dateEndSelect"
+                               class="form-control"
+                               t-on-change="onDateEndChange"
+                               t-att-value="state.selectedDateEnd"/>
+                    </div>
+
+                    <!-- Terminal Selector (division = terminal) -->
+                    <div class="d-flex align-items-center mb-2">
+                        <label for="terminalSelect" class="mb-0 font-weight-bold" style="padding-right: 12px;">Terminal:</label>
+                        <select id="terminalSelect"
+                               class="form-control"
+                               t-on-change="onTerminalChange"
+                               style="width: auto; min-width: 160px; padding-right: 44px; appearance: none; -webkit-appearance: none; -moz-appearance: none; background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23495057' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M3 6l5 5 5-5'/%3E%3C/svg%3E&quot;); background-repeat: no-repeat; background-position: right 16px center; background-size: 12px 12px;">
+                            <option value="">All</option>
+                            <t t-foreach="state.terminalOptions" t-as="terminal" t-key="terminal.id">
+                                <option t-att-value="terminal.id"
+                                        t-att-selected="terminal.id == state.selectedTerminalId">
+                                    <t t-esc="terminal.name"/>
+                                </option>
+                            </t>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Loading Indicator -->
+                <div t-if="state.loading" class="text-center my-5">
+                    <i class="fa fa-spinner fa-spin fa-3x text-muted"/>
+                    <p class="text-muted mt-3">Loading data...</p>
+                </div>
+
+                <!-- Report Table (Trend for the selected date range) -->
+                <div t-if="!state.loading" class="mb-5">
+                    <div class="d-flex align-items-center mb-3">
+                        <h3 class="mb-0 me-3">Trend</h3>
+                        <button class="btn btn-link text-dark p-0" t-on-click="downloadTrendCSV" title="Export to CSV">
+                            <i class="fa fa-floppy-o fa-2x"/>
+                        </button>
+                    </div>
+                    <table class="table table-striped table-bordered text-center display block" style="max-height: 400px; overflow-y: auto;">
+                        <thead class="thead-light">
+                            <tr>
+                                <th class="text-left">Date</th>
+                                <t t-foreach="state.journals" t-as="journal" t-key="journal.id">
+                                    <th class="text-right"><t t-esc="journal.name"/></th>
+                                </t>
+                                <th class="text-right font-weight-bold">Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="state.dates" t-as="date" t-key="date">
+                                <td class="text-left"><t t-esc="date"/></td>
+                                <t t-foreach="state.journals" t-as="journal" t-key="journal.id">
+                                    <td class="text-right">
+                                        <t t-set="amount" t-value="state.reportData[date] ? (state.reportData[date][journal.name] || 0) : 0"/>
+                                        <t t-esc="formatCurrency(amount)"/>
+                                    </td>
+                                </t>
+                                <td class="text-right font-weight-bold">
+                                    <t t-esc="formatCurrency(getDateTotal(date))"/>
+                                </td>
+                            </tr>
+                            
+                            <!-- No Data Row -->
+                            <tr t-if="state.dates.length === 0">
+                                <td t-att-colspan="state.journals.length + 2" class="text-center text-muted">
+                                    No data found for selected period
+                                </td>
+                            </tr>
+                        </tbody>
+                        
+                         <!-- Grand Total Footer -->
+                        <tfoot t-if="state.dates.length > 0" class="font-weight-bold" style="background-color: #e9ecef;">
+                            <tr>
+                                <td class="text-left">Grand Total</td>
+                                <t t-foreach="state.journals" t-as="journal" t-key="journal.id">
+                                    <td class="text-right">
+                                        <t t-esc="formatCurrency(getJournalTotal(journal.name))"/>
+                                    </td>
+                                </t>
+                                <td class="text-right">
+                                    <t t-esc="formatCurrency(getGrandTotal())"/>
+                                </td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+                
+                <!-- Day Details Section -->
+                <div t-if="state.selectedDate &amp;&amp; !state.loadingDetails &amp;&amp; state.dayDetails" class="mt-5 mb-5 pb-5">
+                    <div class="d-flex align-items-center mb-4">
+                        <h2 class="mb-0 me-3">Details for <span t-esc="state.selectedDate"/></h2>
+                        <button class="btn btn-link text-dark p-0" t-on-click="downloadDetailsCSV" title="Export to CSV">
+                            <i class="fa fa-floppy-o fa-2x"/>
+                        </button>
+                    </div>
+                    
+                    <!-- Transactions Table with Column Subtotals -->
+                    <div>
+                         <h4 class="mb-3">Transactions List</h4>
+                         <table class="table table-striped table-bordered table-sm text-center">
+                             <thead class="thead-light">
+                                 <tr>
+                                     <th class="text-left">Payment #</th>
+                                     <th class="text-left">Invoice</th>
+                                     <th class="text-left">POS Terminal</th>
+                                     <t t-foreach="state.dayDetails.journals" t-as="journal" t-key="journal.id">
+                                         <th class="text-right"><t t-esc="journal.name"/></th>
+                                     </t>
+                                     <th class="text-right font-weight-bold">Total</th>
+                                 </tr>
+                             </thead>
+                             <tbody>
+                                 <tr t-foreach="state.dayDetails.moves" t-as="move" t-key="move.name">
+                                     <td class="text-left"><t t-esc="move.name"/></td>
+                                     <td class="text-left"><t t-esc="move.invoice_name"/></td>
+                                     <td class="text-left"><t t-esc="move.terminal_name"/></td>
+                                     <t t-foreach="state.dayDetails.journals" t-as="journal" t-key="journal.id">
+                                         <td class="text-right">
+                                             <t t-set="amount" t-value="move.amounts[journal.name] || 0"/>
+                                             <t t-if="amount != 0">
+                                                 <t t-esc="formatCurrency(amount)"/>
+                                             </t>
+                                             <t t-else="">-</t>
+                                         </td>
+                                     </t>
+                                     <td class="text-right font-weight-bold">
+                                         <t t-esc="formatCurrency(move.total)"/>
+                                     </td>
+                                 </tr>
+                             </tbody>
+                             <tfoot class="font-weight-bold bg-light">
+                                 <tr>
+                                     <td class="text-left" colspan="3">Total</td>
+                                     <t t-foreach="state.dayDetails.journals" t-as="journal" t-key="journal.id">
+                                         <td class="text-right">
+                                             <t t-esc="formatCurrency(getDetailJournalTotal(journal.name))"/>
+                                         </td>
+                                     </t>
+                                     <td class="text-right">
+                                         <t t-esc="formatCurrency(getDetailGrandTotal())"/>
+                                     </td>
+                                 </tr>
+                             </tfoot>
+                         </table>
+                    </div>
+                </div>
+                
+                 <!-- Loading Indicator for Details -->
+                <div t-if="state.loadingDetails" class="text-center my-5">
+                    <i class="fa fa-spinner fa-spin fa-2x text-muted"/>
+                    <p class="text-muted mt-3">Loading details...</p>
+                </div>
+
+                <!-- Session Notes -->
+                <div t-if="!state.loading" class="mt-5 mb-5">
+                    <h4 class="mb-2">Session Notes</h4>
+                    <textarea class="form-control" rows="4" readonly="readonly"
+                              style="resize: none; background-color: #f8f9fa;"
+                              t-att-value="state.sessionNotes"
+                              placeholder="No notes for this session."/>
+                </div>
+
+            </div>
+        </div>
+    </t>
+</templates>

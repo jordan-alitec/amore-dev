@@ -1,0 +1,10 @@
+<odoo>
+
+    <menuitem id="menu_commission_master"
+              name="Performance" sequence="22" web_icon="am_sale_commission,static/description/target_commission.png"/>
+
+    <menuitem id="menu_commission_rules"
+              name="Target" sequence="10" parent="menu_commission_master"/>
+
+
+</odoo>

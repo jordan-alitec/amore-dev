@@ -1,0 +1,8 @@
+/* Make rows clickable in instructor attendance detail list */
+.o_list_view[data-res-model="business.report.instructor.attendance.detail"] tbody tr[data-id] {
+    cursor: pointer;
+}
+
+.o_list_view[data-res-model="business.report.instructor.attendance.detail"] tbody tr[data-id]:hover {
+    background-color: #f0f0f0;
+}

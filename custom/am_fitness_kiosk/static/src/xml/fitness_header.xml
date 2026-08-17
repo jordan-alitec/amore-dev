@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <!--
+        Fitness Header Template
+        Minimal reusable header that only renders the company logo.
+
+        Expected context variables:
+        - headerCompanyImage: URL string for the company logo (optional)
+    -->
+
+    <t t-name="FitnessHeader">
+        <div class="o_fitness_header text-center w-100 mb-4 mb-md-5 px-2 px-md-4" style="margin-top: 4rem;">
+            <t t-if="headerCompanyImage">
+                <img t-att-src="headerCompanyImage"
+                     alt="Company Logo"
+                     class="o_fitness_header_logo img-fluid"
+                     style="max-height: clamp(6rem, 20vh, 11rem); width: auto; object-fit: contain;"/>
+            </t>
+        </div>
+    </t>
+</templates>
+

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="service_booking_extended.CalendarController" t-inherit="web.CalendarController" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o_calendar_sidebar')]" position="after">
+            <t t-if="model.resModel === 'service.booking'">
+                <div class="controller-calendar-checkbox">
+                    <div class="d-flex flex-column gap-2">
+                        <div class="d-flex align-items-center">
+                            <input type="checkbox" class="form-check-input me-2" id="box-normal"
+                                   t-on-change="() => this.toggleFilter('normal')"
+                                   t-att-checked="state.showNormal"/>
+                            <label class="form-check-label" for="box-normal">Normal</label>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <input type="checkbox" class="form-check-input me-2" id="box-waitinglist"
+                                   t-on-change="() => this.toggleFilter('waiting')"
+                                   t-att-checked="state.showWaitingList"/>
+                            <label class="form-check-label" for="box-waitinglist">Waiting List</label>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <input type="checkbox" class="form-check-input me-2" id="box-cancelled"
+                                   t-on-change="() => this.toggleFilter('cancelled')"
+                                   t-att-checked="state.showCancelled"/>
+                            <label class="form-check-label" for="box-cancelled">Cancelled</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="calendar-color-box mt-3">
+                    <div class="legend-title fw-bold mb-2">Status Colors:</div>
+                    <div class="d-flex flex-column gap-2">
+                        <div class="d-flex align-items-center">
+                            <div class="color-box o_calendar_color_pending me-2" style="width: 20px; height: 20px; border-radius: 4px;">
+                            </div>
+                            <span>Pending</span>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <div class="color-box o_calendar_color_confirmed me-2" style="width: 20px; height: 20px; border-radius: 4px;">
+                            </div>
+                            <span>Confirmed</span>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <div class="color-box o_calendar_color_waiting_list me-2" style="width: 20px; height: 20px; border-radius: 4px;">
+                            </div>
+                            <span>Waiting List</span>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <div class="color-box o_calendar_color_absent me-2" style="width: 20px; height: 20px; border-radius: 4px;">
+                            </div>
+                            <span>Absent</span>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <div class="color-box o_calendar_color_checked_in me-2" style="width: 20px; height: 20px; border-radius: 4px;">
+                            </div>
+                            <span>Checked In</span>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <div class="color-box o_calendar_color_checked_out me-2" style="width: 20px; height: 20px; border-radius: 4px;">
+                            </div>
+                            <span>Checked Out</span>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <div class="color-box o_calendar_color_cancelled me-2" style="width: 20px; height: 20px; border-radius: 4px;">
+                            </div>
+                            <span>Cancelled</span>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </xpath>
+    </t>
+    <t t-name="service_booking_extended.CalendarController.controlButtons" t-inherit="web.CalendarController.controlButtons" t-inherit-mode="extension">
+        <xpath expr="//span[hasclass('o_calendar_scale_buttons')]" position="after">
+        <button t-if="model.resModel == 'service.booking' or model.resModel == 'class.schedule'"
+                    class="btn btn-secondary ms-2"
+                    t-on-click="toggleSidebar"
+                    title="Toggle Sidebar">
+                <i class="fa fa-sliders" role="img" aria-label="Toggle Sidebar"/>
+            </button>
+        </xpath>
+    </t>
+</templates>

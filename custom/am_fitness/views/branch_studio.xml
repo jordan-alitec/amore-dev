@@ -1,0 +1,61 @@
+<odoo>
+
+    <record id="branch_studio_view_tree" model="ir.ui.view">
+        <field name="name">branch_studio_view_tree</field>
+        <field name="model">branch.studio</field>
+        <field name="arch" type="xml">
+            <tree string="Studio">
+                <field name="name"/>
+                <field name="spot_max" readonly="1" groups="!am_master.group_admin"/>
+                <field name="spot_max" groups="am_master.group_admin"/>
+                <field name="company_id" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="branch_studio_view_form" model="ir.ui.view">
+        <field name="name">branch_studio_view_form</field>
+        <field name="model">branch.studio</field>
+        <field name="arch" type="xml">
+            <form string="Studio">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="company_id" string="Branch"/>
+                            <field name="spot_max" readonly="1" groups="!am_master.group_admin"/>
+                            <field name="spot_max" groups="am_master.group_admin"/>
+                            <field name="blocked_spot_ids" widget="many2many_tags"  domain="[('number', '&lt;=', spot_max)]"/>
+                        </group>
+                    </group>
+
+<!--                    <notebook>-->
+<!--                        <page name="spot" string="Spots">-->
+<!--                            <field name="spot_ids">-->
+<!--                                <tree editable="bottom">-->
+<!--                                    <field name="name"/>-->
+<!--                                </tree>-->
+<!--                            </field>-->
+<!--                        </page>-->
+<!--                    </notebook>-->
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="branch_studio_action" model="ir.actions.act_window">
+        <field name="name">Studio</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">branch.studio</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="branch_studio_menu" name="Studio" parent="menu_fitness_config"
+              action="branch_studio_action" sequence="10"/>
+
+</odoo>

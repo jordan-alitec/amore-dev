@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conversion Amount</title>
+
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 900px; margin: 40px auto; padding: 0 24px; color: #1a1a1a; line-height: 1.6; }
+  h1 { border-bottom: 2px solid #e5e7eb; padding-bottom: 12px; }
+  h2 { border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; margin-top: 2em; }
+  h3 { margin-top: 1.5em; }
+  code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+  pre { background: #f3f4f6; padding: 16px; border-radius: 6px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+  th, td { border: 1px solid #d1d5db; padding: 8px 12px; text-align: left; }
+  th { background: #f9fafb; font-weight: 600; }
+  blockquote { border-left: 4px solid #6366f1; margin: 1em 0; padding: 8px 16px; background: #f5f3ff; color: #4b5563; }
+  hr { border: none; border-top: 1px solid #e5e7eb; margin: 2em 0; }
+  a { color: #4f46e5; }
+</style>
+
+</head>
+<body>
+<h1>Package Conversion — Converted Amount Calculation</h1>
+<blockquote>
+<p>This document covers how the system calculates the converted amount for each package type. For the end-user workflow, see the <a href="end_user.html">Package Conversion User Guide</a>.</p>
+</blockquote>
+<hr />
+<h2>Overview</h2>
+<p>When a package is converted, the system must determine how much value remains and can be carried forward into the new purchase. This is not simply the current balance displayed on the package — the calculation method depends on the <strong>package type</strong> (credit or service) and the <strong>conversion direction</strong> (same type or cross-type).</p>
+<p>The calculation is performed by <code>package.conversion._calculate_conversion()</code> at the point of confirming the conversion wizard.</p>
+<hr />
+<h2>Credit Package → Credit Package (Same Type)</h2>
+<p>This is the simplest case. The converted amount equals the <strong>unamortized amount</strong> — the system's internal running balance of how much credit the member has left after accounting for revenue recognition.</p>
+<pre><code>converted_amount = credit_package.unamortized_amount
+</code></pre>
+<blockquote>
+<p>This is the same value displayed as the remaining credit balance on the package form.</p>
+</blockquote>
+<hr />
+<h2>Credit Package → Service Package (Cross-Type)</h2>
+<p>When converting a credit package into a service package, the system reconstructs how much value was actually consumed from the original tendered amount. Each usage record on the credit package is priced at the <strong>catalogue price of the activity</strong> (not the price the member paid):</p>
+<pre><code>used_amount = Σ (activity.default_price × usage.qty)
+              for all usage records in state &quot;used&quot;
+
+converted_amount = max(0, tendered_amount − used_amount)
+</code></pre>
+<p><strong>Why this approach?</strong> A member who received a discount on their credit package cannot carry that discount forward into a different product type. By pricing consumed sessions at catalogue rates, any discount advantage is consumed before the conversion value is calculated. If the member used sessions at premium catalogue prices, their converted amount will be lower than a straight balance transfer would suggest.</p>
+<hr />
+<h2>Service Package — Fitness Division</h2>
+<p>Fitness packages come in two subtypes detected automatically at conversion time:</p>
+<ul>
+<li><strong>Entry-based</strong> — a finite number of entries (e.g. 48 entries over 12 months). Detected when <code>product_id.unlimited == False</code>. Fallback: if <code>purchased_qty &lt; 1000</code>.</li>
+<li><strong>Unlimited</strong> — time-based access with no entry limit. Detected when <code>product_id.unlimited == True</code>. Fallback: if <code>purchased_qty &gt;= 1000</code> (legacy packages that pre-date the flag).</li>
+</ul>
+<h3>Entry-Based Fitness Packages</h3>
+<p>Because the member's remaining time matters as much as their remaining entries, the calculation uses a <strong>4 entries per month assumption</strong> alongside the package's expiry date.</p>
+<ol>
+<li><strong>Remaining months</strong> — calculated from today to the expiry date using <code>relativedelta</code>, rounded <strong>down</strong>. Minimum is 0. If the package has no expiry date, remaining months is derived as <code>qty ÷ 4</code>.</li>
+<li><strong>Theoretical entries</strong> — remaining months × 4</li>
+<li><strong>Actual remaining entries</strong> — the current <code>qty</code> on the package</li>
+<li><strong>Effective entries</strong> — <code>min(theoretical_entries, actual_entries)</code> — prevents a member with many entries but a near-expired package from converting at full entry value.</li>
+<li><strong>Value per entry</strong> — <code>tendered_amount ÷ purchased_qty</code> (rounded to 2 decimal places)</li>
+<li><strong>Converted amount</strong> — <code>effective_entries × value_per_entry</code></li>
+</ol>
+<h4>Example</h4>
+<p>A member bought a 48-entry package for 2,400. They have 30 entries remaining and 6 months left on the expiry.</p>
+<table>
+<thead>
+<tr><th>Step</th><th>Calculation</th><th>Result</th></tr>
+</thead>
+<tbody>
+<tr><td>Remaining months</td><td>6 (rounded down)</td><td>6</td></tr>
+<tr><td>Theoretical entries</td><td>6 × 4</td><td>24</td></tr>
+<tr><td>Actual entries</td><td>—</td><td>30</td></tr>
+<tr><td>Effective entries</td><td>min(24, 30)</td><td>24</td></tr>
+<tr><td>Value per entry</td><td>2,400 ÷ 48</td><td>50</td></tr>
+<tr><td><strong>Converted amount</strong></td><td>24 × 50</td><td><strong>1,200</strong></td></tr>
+</tbody>
+</table>
+<p>Even though the member has 30 entries left, only 24 are valued because the package expires in 6 months and only 4 entries per month are assumed usable.</p>
+<h3>Unlimited Fitness Packages</h3>
+<p>Unlimited packages are time-based. Three outcomes are possible depending on the package's activation state:</p>
+<table>
+<thead>
+<tr><th>Situation</th><th>Condition</th><th>Converted Amount</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Not started</strong></td>
+<td>No <code>expiry_date</code> and no <code>extended_date</code> (package never activated)</td>
+<td><code>tendered_amount</code> — full value</td>
+</tr>
+<tr>
+<td><strong>Less than 1 month remaining</strong></td>
+<td><code>months_to_end &lt; 1</code> (end date is within the current calendar month)</td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td><strong>Active, more than 1 month left</strong></td>
+<td>Normal case</td>
+<td><code>max(tendered_amount − used_months × conversion_base_price, 0)</code></td>
+</tr>
+</tbody>
+</table>
+<p>Calculation details for the active case:</p>
+<ul>
+<li><strong>End date</strong> — <code>extended_date</code> if set (accounts for penalty days or manual extensions), otherwise <code>expiry_date</code>.</li>
+<li><strong>Months to end</strong> — <code>relativedelta(end_date, today)</code>, integer part only (rounded down). Must be ≥ 1 to yield any value.</li>
+<li><strong>Used months</strong> — <code>relativedelta(today, start_date)</code>, rounded <strong>up</strong> (any partial month counts as a full used month).</li>
+<li><strong>Duration</strong> — taken from <code>product_id.duration</code>; <code>product_id.duration_unit</code> must be <code>'month'</code>.</li>
+<li><strong>Conversion base price</strong> — taken from <code>product_id.conversion_base_price</code>; represents the per-month reference price for conversion purposes.</li>
+<li><strong>Used amount</strong> — <code>used_months × conversion_base_price</code>.</li>
+<li><strong>Converted amount</strong> — <code>max(tendered_amount − used_amount, 0)</code>.</li>
+</ul>
+<h4>Example</h4>
+<p>A member bought a 12-month unlimited package for 1,200. The product's conversion base price is 100/month. They started 3.5 months ago (used months rounds up to 4). End date is in 9 months.</p>
+<table>
+<thead>
+<tr><th>Step</th><th>Calculation</th><th>Result</th></tr>
+</thead>
+<tbody>
+<tr><td>Used months</td><td>3.5 → rounded up</td><td>4</td></tr>
+<tr><td>Months to end check</td><td>9 ≥ 1 ✓</td><td>—</td></tr>
+<tr><td>Conversion base price</td><td>product setting</td><td>100 / month</td></tr>
+<tr><td>Used amount</td><td>4 × 100</td><td>400</td></tr>
+<tr><td><strong>Converted amount</strong></td><td>max(1,200 − 400, 0)</td><td><strong>800</strong></td></tr>
+</tbody>
+</table>
+<hr />
+<h2>Service Package — Non-Fitness, Standalone</h2>
+<p>For non-fitness service packages without a linked sub-package or parent package, the remaining value is calculated by pricing consumed sessions at the product's <strong>conversion base price</strong>:</p>
+<pre><code>used_qty    = purchased_qty − qty (remaining)
+used_amount = used_qty × product.conversion_base_price
+converted_amount = tendered_amount − used_amount
+</code></pre>
+<blockquote>
+<p><code>conversion_base_price</code> is a dedicated field on the product, set independently of the sale price or the member's actual payment. It represents the per-session reference price for conversion purposes.</p>
+</blockquote>
+<h3>Example</h3>
+<p>A member bought a 10-session package, tendered 800. They have 4 sessions remaining. The product's conversion base price is 90.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Calculation</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Used qty</td>
+<td>10 − 4</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Used amount</td>
+<td>6 × 90</td>
+<td>540</td>
+</tr>
+<tr>
+<td><strong>Converted amount</strong></td>
+<td>800 − 540</td>
+<td><strong>260</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Service Package — Non-Fitness, With Sub-Package or Parent Package</h2>
+<p>Some service packages are part of a bundle — a main package linked to a sub-package (e.g. a PT + wellness bundle). In this case, the remaining quantity is taken as the <strong>minimum of the two packages' current quantities</strong>, since both components are consumed together.</p>
+<p>The conversion base price is always taken from the <strong>main (parent) package's product</strong>.</p>
+<pre><code>other           = sub_package or parent_package
+remaining_qty   = min(other.qty, service_package.qty)
+
+main_package    = parent_package or service_package
+conversion_price = main_package.product.conversion_base_price
+
+used_qty        = service_package.purchased_qty − remaining_qty
+used_amount     = used_qty × conversion_price
+converted_amount = tendered_amount − used_amount
+</code></pre>
+<p>Using the minimum ensures that whichever component of the bundle has been consumed more heavily determines the effective remaining value — the member cannot benefit from one component having more entries left if the other has been largely consumed.</p>
+<hr />
+<h2>Summary Table</h2>
+<table>
+<thead>
+<tr>
+<th>Package Type</th>
+<th>Direction</th>
+<th>Converted Amount Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Credit</td>
+<td>→ Credit (same)</td>
+<td><code>unamortized_amount</code></td>
+</tr>
+<tr>
+<td>Credit</td>
+<td>→ Service (cross)</td>
+<td><code>tendered_amount − Σ(activity_catalogue_price × usage_qty)</code></td>
+</tr>
+<tr>
+<td>Service (Fitness, entry-based)</td>
+<td>Any</td>
+<td><code>effective_entries × (tendered_amount ÷ purchased_qty)</code></td>
+</tr>
+<tr>
+<td>Service (Fitness, unlimited — not started)</td>
+<td>Any</td>
+<td><code>tendered_amount</code> (full value; no expiry set)</td>
+</tr>
+<tr>
+<td>Service (Fitness, unlimited — &lt; 1 month left)</td>
+<td>Any</td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td>Service (Fitness, unlimited — active)</td>
+<td>Any</td>
+<td><code>max(tendered_amount − used_months × conversion_base_price, 0)</code></td>
+</tr>
+<tr>
+<td>Service (non-fitness, standalone)</td>
+<td>Any</td>
+<td><code>tendered_amount − (used_qty × conversion_base_price)</code></td>
+</tr>
+<tr>
+<td>Service (non-fitness, bundled)</td>
+<td>Any</td>
+<td><code>tendered_amount − (used_qty × parent_product.conversion_base_price)</code> where <code>used_qty = purchased_qty − min(main.qty, sub.qty)</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Impact on Sales Commission</h2>
+<p>Package conversion affects sales commission differently depending on the conversion type.</p>
+<h3>Top-Up Conversion</h3>
+<p>A top-up conversion adds a <strong>negative discount line</strong> directly to the sale order (product: discount product, <code>price_unit &lt; 0</code>). This line is present when the order is confirmed.</p>
+<p>At confirmation, <code>_calculate_line_tendered_amount()</code> spreads all negative lines proportionally across positive lines. Each line's <code>tendered_amount</code> is therefore reduced by its share of the discount.</p>
+<p>Since commission is computed from <code>tendered_amount</code> (not <code>price_subtotal</code>), a top-up conversion <strong>reduces the commission base</strong> for all staff assigned to the affected lines.</p>
+<pre><code>tendered_amount = price_subtotal + prorated_discount   ← lower than price_subtotal
+allocated_amount = tendered_amount / employee_count    ← commission per staff, also lower
+</code></pre>
+<h3>Normal Conversion</h3>
+<p>A normal conversion does <strong>not</strong> add any line to the order. It computes the applicable conversion value and stores it in <code>applied_credit_converted_amount</code> / <code>applied_service_converted_amount</code> on the sale order.</p>
+<p>At payment time, these amounts are injected as <strong>voucher payment lines</strong> by <code>_prepare_voucher_wiz_vals()</code> in <code>am_package_conversion_payment</code> — they reduce what the customer pays in cash, but they do not affect <code>price_subtotal</code> or <code>tendered_amount</code>.</p>
+<p>As a result, a normal conversion has <strong>no impact on sales commission</strong>.</p>
+<h3>Summary</h3>
+<table>
+<thead>
+<tr>
+<th>Conversion Type</th>
+<th>Reduces <code>tendered_amount</code>?</th>
+<th>Reduces Commission?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Top-up conversion</td>
+<td>Yes — via negative discount line</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Normal conversion</td>
+<td>No — treated as a voucher payment</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Note:</strong> Commission is locked at the point <code>button_commission_lock()</code> is called. Both conversion types must be applied before confirmation, and commission lock happens after confirmation, so the above applies cleanly with no timing edge case — provided the standard workflow is followed.</p>
+</blockquote>
+<hr />
+<h2>Accounting Entry on Conversion</h2>
+<blockquote>
+<p><strong>Note:</strong> Automatic journal entry creation (<code>confirm_je_conversion()</code>) is currently disabled — the call is commented out in <code>button_confirm()</code>. The JE logic and account configuration below describe the intended design, but no entry is posted automatically when a conversion is confirmed. Entries must be created manually if required.</p>
+</blockquote>
+<p>The system is designed to create a journal entry recognising any <strong>conversion profit</strong> — the difference between the package's book value (unamortized amount) and the converted amount transferred to the member:</p>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Debit</th>
+<th>Credit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Package amount &gt; converted amount</td>
+<td>Deferred Revenue (package amount)</td>
+<td>Conversion P&amp;L (profit), Conversion Contra (converted amount)</td>
+</tr>
+<tr>
+<td>Package amount = converted amount</td>
+<td>Deferred Revenue (package amount)</td>
+<td>Conversion Contra (package amount)</td>
+</tr>
+</tbody>
+</table>
+<p>The accounts used are configured per company in <strong>Settings</strong>: Conversion Journal, Deferred Revenue Account, Conversion Contra Account, and Conversion P&amp;L Account.</p>
+<hr />
+<h2>Configuration Reference</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Location</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>conversion_base_price</code></td>
+<td>Product form</td>
+<td>Per-unit reference price used for conversion calculations. For non-fitness service packages: per-session price. For unlimited fitness packages: per-month price.</td>
+</tr>
+<tr>
+<td>Deferred Revenue Account</td>
+<td>Company settings</td>
+<td>Account debited when deferred income is recognised on conversion</td>
+</tr>
+<tr>
+<td>Conversion Contra Account</td>
+<td>Company settings</td>
+<td>Account credited with the converted amount</td>
+</tr>
+<tr>
+<td>Conversion P&amp;L Account</td>
+<td>Company settings</td>
+<td>Account credited with conversion profit when package amount &gt; converted amount</td>
+</tr>
+<tr>
+<td>Conversion Journal</td>
+<td>Company settings</td>
+<td>Journal used for conversion accounting entries</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<odoo>
+    <record id="view_mobile_notification_queue_tree" model="ir.ui.view">
+        <field name="name">am.mobile.notification.queue.tree</field>
+        <field name="model">am.mobile.notification.queue</field>
+        <field name="arch" type="xml">
+            <tree string="Mobile Notification Queue">
+                <field name="create_date"/>
+                <field name="name"/>
+                <field name="template_id"/>
+                <field name="target_member_ref"/>
+                <field name="state"/>
+                <field name="attempt_count"/>
+                <field name="max_attempts"/>
+                <field name="next_attempt_at"/>
+                <field name="sent_at"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_mobile_notification_queue_form" model="ir.ui.view">
+        <field name="name">am.mobile.notification.queue.form</field>
+        <field name="model">am.mobile.notification.queue</field>
+        <field name="arch" type="xml">
+            <form string="Mobile Notification Queue Item">
+                <header>
+                    <button name="action_force_send"
+                            type="object"
+                            string="Force Send"
+                            class="btn-primary"
+                            attrs="{'invisible': [('state', '=', 'cancelled')]}"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name" readonly="1"/>
+                        <field name="state" readonly="1"/>
+                    </group>
+                    <group>
+                        <field name="template_id" readonly="1"/>
+                        <field name="target_member_ref" readonly="1"/>
+                        <field name="res_model" readonly="1"/>
+                        <field name="res_id" readonly="1"/>
+                        <field name="res_ref" readonly="1"/>
+                    </group>
+                    <group>
+                        <field name="attempt_count" readonly="1"/>
+                        <field name="max_attempts" readonly="1"/>
+                        <field name="next_attempt_at" readonly="1"/>
+                        <field name="sent_at" readonly="1"/>
+                    </group>
+                    <group string="HTTP Result">
+                        <field name="http_status_code" readonly="1"/>
+                        <field name="http_response" widget="text" readonly="1"/>
+                        <field name="last_error" widget="text" readonly="1"/>
+                    </group>
+                    <group string="Payload">
+                        <field name="payload" widget="text" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_mobile_notification_queue" model="ir.actions.act_window">
+        <field name="name">Notification Queue</field>
+        <field name="res_model">am.mobile.notification.queue</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem
+        id="menu_mobile_notification_queue"
+        name="Queue &amp; Logs"
+        parent="menu_mobile_notification_root"
+        action="action_mobile_notification_queue"
+        groups="am_master.group_admin"
+        sequence="30"
+    />
+</odoo>
+

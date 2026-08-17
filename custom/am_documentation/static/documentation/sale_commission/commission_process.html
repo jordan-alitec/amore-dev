@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Commission Process</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 900px; margin: 40px auto; padding: 0 24px; color: #1a1a1a; line-height: 1.6; }
+  h1 { border-bottom: 2px solid #e5e7eb; padding-bottom: 12px; }
+  h2 { border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; margin-top: 2em; }
+  h3 { margin-top: 1.5em; }
+  code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+  pre { background: #f3f4f6; padding: 16px; border-radius: 6px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+  th, td { border: 1px solid #d1d5db; padding: 8px 12px; text-align: left; }
+  th { background: #f9fafb; font-weight: 600; }
+  blockquote { border-left: 4px solid #6366f1; margin: 1em 0; padding: 8px 16px; background: #f5f3ff; color: #4b5563; }
+  hr { border: none; border-top: 1px solid #e5e7eb; margin: 2em 0; }
+  a { color: #4f46e5; }
+</style>
+</head>
+<body>
+<h1 id="sale-commission-process">Sale Commission Process</h1>
+<p>This document outlines the commission process structure built within the <code>am_sale_commission</code> module. Commission calculations distinguish between two main types of employees: <strong>Consultants</strong> and <strong>Therapists/Body Therapists</strong>, calculating their earnings differently.</p>
+<p>Commission calculation relies on a <strong>Commission Report</strong> (<code>commission.report</code>) that administrators generate for a given month. </p>
+<h2 id="1-consultant-commission-workflow">1. Consultant Commission Workflow</h2>
+<p>Consultants’ commissions rely heavily on a <strong>Target vs. Achieved</strong> framework. Calculations evaluate their performance against personal targets (<code>employee.target.line</code>) and overall branch targets (<code>branch.target</code>).</p>
+<ul>
+<li><strong>Baseline Rate:</strong> Consultants have personal sales targets. If they don't achieve their target, they receive a "base rate" commission percentage on their sales. If they meet or exceed it, they receive a higher "achieved rate".</li>
+<li><strong>Branch Performance Bonus:</strong> Additional percentage bonuses are stacked on top of their personal commissions if their <em>Branch</em> performs well:</li>
+<li>Branch hits <strong>85% to 100%</strong> of its target: +0.5% rate.</li>
+<li>Branch hits <strong>&gt;100%</strong> of its target: +2.0% rate.</li>
+<li><strong>Wellness vs Fitness:</strong> Commissions are independently evaluated for specific sale categories like "Wellness Packages" versus "Fitness Packages". Furthermore, hitting branch targets for "Wellness Products" unlocks additional top-up commissions and shared target pools among consultants.</li>
+</ul>
+<h2 id="2-therapist-body-therapist-workflow">2. Therapist &amp; Body Therapist Workflow</h2>
+<p>Therapists and Body Therapists earn commissions primarily through <strong>Service Delivery</strong> and <strong>Referrals/Sales</strong>:</p>
+<ul>
+<li><strong>Service Provided:</strong> The system looks up <code>package.usage</code> records for the calculation period. For every service they deliver, a baseline amount is aggregated based on the service's configured commission value (<code>qty * service_commission_1</code>).</li>
+<li><strong>Range Minimum Bonuses:</strong> If the total baseline value of services provided surpasses a specific threshold (configurable differently for spa vs body therapies), they unlock additional percentage multipliers on their service earnings. These multipliers are further increased if the branch meets its overall package sales target.</li>
+<li><strong>Referral Commission:</strong> Therapists can earn commissions on Spa Packages they helped refer. The system fetches attributed referrers from <code>staff.commission.line</code> to process this payout pool.</li>
+<li><strong>Product Sales Bonus:</strong> They also earn a flat commission rate on wellness products sold. If the branch reaches its sales targets for wellness products, their product sales commission rate increases with an additional bonus percentage.</li>
+</ul>
+<h2 id="3-exceptions-exclusions">3. Exceptions &amp; Exclusions</h2>
+<p>Through the <code>am_sale_commission_payment</code> bridge module, the system manages exclusions that bypass standard commission generation logic:
+- <strong>Deposit Paid:</strong> Any sale order line categorised as a deposit payment (<code>am_line_type == 'deposit_paid'</code>) is intentionally skipped during commission allocation. The manual commission consultant UI assignment block is also hidden directly for these items in the Point of Sale interface.</p>
+<h2 id="4-multi-payment-ihp-compatibility">4. Multi-Payment / IHP Compatibility</h2>
+<p>To accurately track commissions originating from In-House Payment Plans (where invoices are paid incrementally over several months), the system natively utilizes an <strong>incremental chunk structure</strong>:
+- Whenever an invoice is successfully paid against an order, an automated hook triggers <code>compute_commission_amount_paid()</code>.
+- The system scans the individual <code>account.payment</code> records mapping to the order's invoices.
+- It dynamically generates a unique <code>staff.commission.line</code> representing exactly the proportional cash value collected by that specific payment event. 
+- <em>Chronology Check:</em> The generated commission line adopts its <code>commission_date</code> identically from the <code>payment.date</code>. Because monthly commission targets explicitly group by this <code>commission_date</code> and sum the <code>paid_amount</code>, multi-month instalments organically split a consultant's earnings across the exact months the cash is successfully collected!</p>
+<blockquote>
+<p>[!WARNING]
+<strong>Data Immutability (Soft Deletes):</strong> Because generated <code>staff.commission.line</code> rows map chronologically into finalized monthly payroll reports, the system fundamentally enforces strict immutability. If a sales order is cancelled, or if a manager "unlocks" commissions to reassign them, existing commission rows are <strong>never</strong> unlinked or deleted. Instead, the system issues a soft-delete (<code>state = 'cancelled'</code>). The attribution reporting engine <code>get_attributed_sale()</code> is strictly engineered to evaluate only active rows (<code>state = 'normal'</code>), flawlessly excluding cancelled rows while permanently preserving the historic audit trail.</p>
+</blockquote>
+<h2 id="5-record-keeping">5. Record Keeping</h2>
+<p>Once the <code>commission.report</code> completes calculation for the month, it stores individual <code>employee.commission</code> records. These contain:</p>
+<ol>
+<li><strong>Commission Amount:</strong> The final quantitative payout aggregated for the employee within the month.</li>
+<li><strong>Note:</strong> A human-readable multi-line note string with detailed line-by-line step calculations, so that staff and managers can transparently audit how the commission figure was reached.</li>
+<li><strong>Calculation Details:</strong> A technical JSON field that permanently records raw technical metrics like percentage goals, achievement thresholds, and specific performance figures for historical reference and tracking.</li>
+</ol>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates>
+    <t t-name="am_personal_trainer.ControlButtons" t-inherit="web.CalendarController" t-inherit-mode="extension" owl="1">
+        <xpath expr="//div[hasclass('o_calendar_sidebar')]" position="after">
+            <t t-if="model.resModel === 'trainer.booking'">
+                <div class="calendar-color-box mt-3">
+                    <div class="legend-title fw-bold mb-2">Status Colors:</div>
+                    <div class="d-flex flex-column gap-2">
+                        <div class="d-flex align-items-center">
+                            <div class="color-box o_calendar_color_pt_confirmed me-2" style="width: 20px; height: 20px; border-radius: 4px;">
+                            </div>
+                            <span>Confirmed</span>
+                        </div>
+
+                        
+
+                              <div class="d-flex align-items-center">
+                            <div class="color-box o_calendar_color_pt_pending me-2" style="width: 20px; height: 20px; border-radius: 4px;">
+                            </div>
+                            <span>Completed</span>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <div class="color-box o_calendar_color_pt_cancelled me-2" style="width: 20px; height: 20px; border-radius: 4px;">
+                            </div>
+                            <span>Cancelled</span>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <div class="color-box o_calendar_color_pt_absent me-2" style="width: 20px; height: 20px; border-radius: 4px;">
+                            </div>
+                            <span>No Show</span>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </xpath>
+    </t>
+</templates>

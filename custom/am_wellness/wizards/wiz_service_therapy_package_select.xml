@@ -1,0 +1,36 @@
+<odoo>
+    <record id="view_wiz_service_therapy_package_select_form" model="ir.ui.view">
+        <field name="name">wiz.service.therapy.package.select.form</field>
+        <field name="model">wiz.service.therapy.package.select</field>
+        <field name="arch" type="xml">
+            <form string="Select Therapy Package">
+                <group>
+                    <field name="therapy_order_id"/>
+                    <field name="partner_id"/>
+
+                </group>
+
+                <field name="line_ids">
+                    <tree string="Service Packages" create="false" delete="false" editable="bottom">
+                        <field name="type" readonly="1"/>
+                        <field name="combo_package_id" string="Combo" readonly="1"/>
+                        <field name="package_ref" readonly="1"/>
+                        <field name="member_id" readonly="1"/>
+                        <field name="purchase_date" readonly="1"/>
+                        <field name="product_code" readonly="1"/>
+                        <field name="product_name" readonly="1"/>
+                        <field name="credit_package_id" readonly="1" optional="hide"/>
+                        <field name="service_package_id" readonly="1" optional="hide"/>
+                        <field name="remaining" readonly="1"/>
+<!--                        <field name="free_credit" readonly="1"/>-->
+                        <button name="action_select" string="Select" type="object" class="btn-primary"/>
+                    </tree>
+                </field>
+
+                <footer>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

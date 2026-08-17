@@ -1,0 +1,8 @@
+id,name,detailed_type,invoice_policy,am_type,product_activity_id/id,list_price,package_qty,qty_unit,package_discount,service_ids/id,am_categ
+prd_tmpl_01,Aromatherapy (Session),service,order,booking,product_activity_01,200,,,,,wellness
+prd_tmpl_02,Therapeutic body massage (Session),service,order,booking,product_activity_02,200,,,,,wellness
+prd_tmpl_03,Aromatherapy Therapy w Body Wrap (Session),service,order,booking,product_activity_03,300,,,,,wellness
+prd_tmpl_04,Tree release back therapy (Session),service,order,booking,product_activity_04,200,,,,,wellness
+prd_tmpl_05,Harmony massage (Session),service,order,booking,product_activity_05,300,,,,,wellness
+prd_cp_01,Body Treatment CP,service,order,credit,,1500,0,,15,"product_activity_01,product_activity_03,product_activity_04",wellness
+prd_sp_01,Body Treatment SP,service,order,service,,1000,10,unit,0,"product_activity_01,product_activity_03,product_activity_04",wellness

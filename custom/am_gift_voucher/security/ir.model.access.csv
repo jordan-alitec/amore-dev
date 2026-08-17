@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_amore_voucher_all,access_amore_voucher_all,model_amore_voucher,base.group_user,1,1,1,0
+access_amore_voucher_admin,access_amore_voucher_admin,model_amore_voucher,base.group_system,1,1,1,1
+access_wiz_create_gift_all,access_wiz_create_gift_all,model_wiz_create_gift,base.group_user,1,1,1,1
+access_wiz_create_gift_line_all,access_wiz_create_gift_line_all,model_wiz_create_gift_line,base.group_user,1,1,1,1

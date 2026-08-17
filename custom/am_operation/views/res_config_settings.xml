@@ -1,0 +1,42 @@
+<odoo>
+
+    <record id="res_config_settings_view_form_am_operation" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.am.operation</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('settings')]" position="inside">
+                <div class="app_settings_block"
+                    string="Amore Config"
+                    data-string="Amore Config"
+                    data-key="am_operation">
+
+                    <h2>Miscellaneous</h2>
+                    <div class="row mt16 o_settings_container" name="amore_misc_setting_container">
+                        <div class="col-12 col-lg-6 o_setting_box" id="admin_fee_product">
+                            <div class="o_setting_left_pane"/>
+                            <div class="o_setting_right_pane">
+                                <span class="o_form_label">Admin Fee</span>
+                                <div class="text-muted">
+                                    Product used when adding an admin fee to a sale order
+                                </div>
+                                <div class="content-group">
+                                    <div class="row mt16">
+                                        <label string="Product" for="admin_fee_product_id" class="col-lg-3 o_light_label"/>
+                                        <field name="admin_fee_product_id"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h2>Fitness</h2>
+                    <div class="row mt16 o_settings_container" name="amore_fitness_setting_container">
+                    </div>
+
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Wizard Form View -->
+    <record id="view_wiz_renew_rental_form" model="ir.ui.view">
+        <field name="name">wiz.renew.rental.form</field>
+        <field name="model">wiz.renew.rental</field>
+        <field name="arch" type="xml">
+            <form string="Renew Locker Rental">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="locker_id" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="partner_id" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="qty" string="Qty (Months)"/>
+                        </group>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_confirm" string="Confirm" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Wizard Action -->
+    <record id="action_wiz_renew_rental" model="ir.actions.act_window">
+        <field name="name">Renew Locker Rental</field>
+        <field name="res_model">wiz.renew.rental</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

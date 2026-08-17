@@ -1,0 +1,32 @@
+<odoo>
+    <record id="res_config_settings_view_form_am_sale_product" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.am.sale.product</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('settings')]" position="inside">
+                <div class="app_settings_block"
+                     string="Sale Product"
+                     data-string="Sale Product"
+                     data-key="am_sale_product">
+                    <h2>Product Sales Notifications</h2>
+                    <div class="row mt16 o_settings_container">
+                        <div class="col-12 col-lg-6 o_setting_box">
+                            <div class="o_setting_left_pane"/>
+                            <div class="o_setting_right_pane">
+                                <span class="o_form_label">Product Sales Email Template</span>
+                                <div class="text-muted">
+                                    Sent to company email when outgoing delivery is created from
+                                    a product sale order.
+                                </div>
+                                <div class="content-group">
+                                    <field name="stock_outgoing_notification_template_id"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

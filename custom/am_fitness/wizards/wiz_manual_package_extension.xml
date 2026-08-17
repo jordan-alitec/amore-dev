@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_wiz_manual_package_extension" model="ir.ui.view">
+        <field name="name">wiz.manual.package.extension.form</field>
+        <field name="model">wiz.manual.package.extension</field>
+        <field name="arch" type="xml">
+            <form string="Manual Package Extension">
+                <group>
+                    <group>
+                        <field name="partner_id"/>
+                        <field name="package_type"/>
+                        <field name="service_package_id" attrs="{'invisible': [('package_type', '!=', 'service')], 'required': [('package_type', '=', 'service')]}"/>
+                        <field name="credit_package_id" attrs="{'invisible': [('package_type', '!=', 'credit')], 'required': [('package_type', '=', 'credit')]}"/>
+                    </group>
+                    <group>
+                        <field name="duration"/>
+                        <field name="duration_unit"/>
+                    </group>
+                </group>
+                <group>
+                    <group>
+                        <field name="reason"/>
+                        <field name="note"/>
+                    </group>
+                    <group>
+                        <field name="supporting_documents" filename="document_filename"/>
+                        <field name="document_filename" invisible="1"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_extend_package" string="Extend Package" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_wiz_manual_package_extension" model="ir.actions.act_window">
+        <field name="name">Manual Package Extension</field>
+        <field name="res_model">wiz.manual.package.extension</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

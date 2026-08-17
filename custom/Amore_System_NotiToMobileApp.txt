@@ -1,0 +1,43 @@
+Class booking cancellation via mobile app, Auto transfer class booking to waiting list member. 
+
+ "The class booking for " + classObj.strDescription.Trim() + " at " + branch.strBranchName.Trim() + " at " + Convert.ToDateTime(instance.dtStartTime).ToString("h.mmtt") + " on " + Convert.ToDateTime(instance.dtDate).ToString("dd MMM") + " is available. We have automatically confirmed your booking. You may check the confirmation under 'My Bookings'.")
+
+X Member card received via ACMS. 
+
+PushNotification(CurrentMembershipID, "Your membership card is now ready for collection at " + rowCardRequest["strBranchName"].ToString() +" outlet.");
+
+Replace Instructor via ACMS
+
+string strMsgContent ="Your class booking at " + row["strBranchName"].ToString() + " at " + Convert.ToDateTime(row["dtStartTime"]).ToString("h.mmtt") + " on " + Convert.ToDateTime(row["dtDate"]).ToString("dd MMM") + " has been changed to " +  row["strDescription"].ToString() + " by " + row["strReplacementInstructorName"].ToString() + ". Sorry for any inconvenience caused.";
+
+X Open class booking to mobile app user via ACMS 
+
+string strMsgContent = r["strDescription"].ToString() + " by " + r["strInstructorName"].ToString() + " is now available at " + r["strBranchName"].ToString() + " at " + Convert.ToDateTime(r["dtStartTime"]).ToString("h.mmtt") + " on " + Convert.ToDateTime(r["dtStartTime"]).ToString("dd MMM") + ". There " + strAvailableSlot + " available now. Please note that booking is based on first-come-first-served basis. Would you like to confirm booking%3F";       
+
+X Member's photo approved via ACMS 
+
+PushNotification(gridViewMemberCard.GetRowCellValue(rowHandle, "strMembershipID").ToString(), "Your photo has been approved. You can now view it under 'View my profile'. We will notify you once your membership card is ready.", "Push From ACMS for Photo Approved");
+
+X Member's photo rejected via ACMS 
+
+ PushNotification(gridViewMemberCard.GetRowCellValue(rowHandle, "strMembershipID").ToString(), "Your photo has been declined. Kindly re-submit a new passport-sized photo for your Membership Card.", "Push From ACMS For Photo Rejected");  
+
+Member's Package extension approved via ACMS
+
+PushNotification(row["strMembershipID"].ToString(), "Your extension request for your " + row["strPackageType"].ToString() + " Package from " + Convert.ToDateTime(row["dtStartDate"]).ToString("dd-MM-yyyy") + " to " + Convert.ToDateTime(row["dtEndDate"]).ToString("dd-MM-yyyy") + " has been approved.", "Push From ACMS For Package Extension Approved");         
+
+Member's Package extension rejected via ACMS
+
+ PushNotification(row["strMembershipID"].ToString(), "Your extension request for your " + row["strPackageType"].ToString() + " Package from " + Convert.ToDateTime(row["dtStartDate"]).ToString("dd-MM-yyyy") + " to " + Convert.ToDateTime(row["dtEndDate"]).ToString("dd-MM-yyyy") + " has been rejected. Please refer to your branch representative.", "Push From ACMS For Package Extension Rejected");      
+
+Class instance cancelled by operation via ACMS 
+
+ string strMsgContent = row["strDescription"].ToString() + " at " + row["strBranchName"] + " at " + Convert.ToDateTime(row["dtStartTime"]).ToString("h.mmtt") + " on " + Convert.ToDateTime(row["dtDate"]).ToString("dd MMM") + " has been cancelled. Sorry for any inconvenience caused.";      
+
+Changed class type by operation via ACMS 
+ string strMsgContent = oldClassName + " at " + strBranchName + " at " + Convert.ToDateTime(row["dtStartTime"]).ToString("h.mmtt") + " on " + Convert.ToDateTime(row["dtStartTime"]).ToString("dd MMM") + " has been changed to " + newClassName + ". Sorry for any inconvenience caused.";
+
+X Class booking for member via ACMS  
+
+PushNotification(strMembershipID, "Your class booking for " + sqlClass.StrDescription.ToString() + " at " + sqlBranch.StrBranchName.ToString() + " at " + classAttendance.DtStartTime.Value.ToString("h.mmtt") + " on " + classAttendance.DtStartTime.Value.ToString("dd MMM") + " has been confirmed.", "Push From ACMS for Class Reservation");                            
+		}

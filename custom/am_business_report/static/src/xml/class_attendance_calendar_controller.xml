@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="am_business_report.ClassAttendanceCalendarController" t-inherit="web.CalendarController" t-inherit-mode="primary" owl="1">
+        <xpath expr="//div[hasclass('o_calendar_sidebar')]" position="inside">
+            <div class="o_calendar_branch_filter mt-3 p-2">
+                <label class="fw-bold mb-1">Branch</label>
+                <select class="form-select form-select-sm" t-on-change="onBranchChange">
+                    <t t-foreach="state.branches" t-as="branch" t-key="branch.id">
+                        <option t-att-value="branch.id" t-att-selected="state.selectedBranchId === branch.id">
+                            <t t-esc="branch.name"/>
+                        </option>
+                    </t>
+                </select>
+            </div>
+        </xpath>
+    </t>
+
+</templates>

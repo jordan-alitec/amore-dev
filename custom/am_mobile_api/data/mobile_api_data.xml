@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Mobile Bot Partner -->
+        <record id="partner_mobile_bot" model="res.partner">
+            <field name="name">Mobile Bot</field>
+            <field name="email">mobile.bot@amore.com</field>
+            <field name="active" eval="True"/>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <!-- Mobile Bot User -->
+        <record id="user_mobile_bot" model="res.users">
+            <field name="partner_id" ref="partner_mobile_bot"/>
+            <field name="login">mobile.bot@amore.com</field>
+            <field name="password">mobile_bot</field>
+            <field name="active" eval="True"/>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="company_ids" eval="[(4, ref('base.main_company'))]"/>
+            <field name="groups_id" eval="[(4, ref('base.group_user'))]"/>
+            <field name="signature">Mobile Bot</field>
+        </record>
+    </data>
+</odoo>

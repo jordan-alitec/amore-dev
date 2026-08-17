@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+
+    <record id="view_period_lock_tree" model="ir.ui.view">
+            <field name="name">view.period.lock.tree</field>
+            <field name="model">period.lock</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name_seq"/>
+                    <field name="journal_id" widget="many2many_tags" />
+                    <field name="company_id" widget="many2many_tags"/>
+                    <field name="from_date" />
+                    <field name="to_date" />
+                </tree> 
+            </field>
+    </record>
+
+
+    <record model="ir.ui.view" id="period_lock_form_view">
+        <field name="name">period.lock.form.view</field>
+        <field name="model">period.lock</field>
+        <field name="arch" type="xml">
+            <form string="Period Lock">
+                <header>
+                    <button name="action_lock" state="draft" type="object" string="Lock Period" class="oe_highlight" states="draft"/>
+                    <button name="action_unlock" type="object" string="Unlock Period" class="btn-primary" states="locked" />
+                    <button name="reset_draft"  type="object" string="Reset to Draft" class="btn-primary" />
+                    <field name="state" widget="statusbar" statusbar_visible="draft,locked,unlocked" />
+                </header>
+                <sheet>
+                    <h1>
+                        <field name="name_seq"  readonly="1"/>
+                    </h1>
+                    <group>
+                        <group>
+                           <field name="journal_id" widget="many2many_tags" />
+                           <field name="company_id" widget="many2many_tags"/>
+                        </group>
+                        <group>
+                           <field name="from_date" />
+                           <field name="to_date" />
+                        </group>
+                    </group>
+                </sheet>
+            </form> 
+        </field>        
+    </record>
+
+    <record id="action_period_lock" model="ir.actions.act_window">
+        <field name="name">Accounting Period Lock</field>
+        <field name="res_model">period.lock</field>
+        <field name="view_mode">tree,form</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create A New Accounting Period Lock
+            </p>
+        </field>
+    </record>
+
+    <menuitem action="action_period_lock" id="period_lock_menu" parent="account.menu_finance" sequence="40"/>
+</odoo>            

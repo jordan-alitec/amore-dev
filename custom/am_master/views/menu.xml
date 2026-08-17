@@ -1,0 +1,82 @@
+<odoo>
+
+    <menuitem id="menu_master_config" name="Master Config" web_icon="am_master,static/description/icon_book.jpeg"
+              sequence="20" groups="am_master.group_admin"/>
+
+    <!-- ── 1. CATALOG ─────────────────────────────────────────── -->
+    <menuitem id="menu_master_package" name="Catalog" parent="menu_master_config" sequence="10"/>
+
+    <!-- ── 2. PRICING & PAYMENTS ─────────────────────────────── -->
+    <menuitem id="menu_pricing_payments" name="Pricing &amp; Payments"
+              parent="am_master.menu_master_config" sequence="20"/>
+
+    <menuitem id="menu_installment" name="Installment"
+              parent="am_master.menu_pricing_payments" sequence="40"/>
+
+    <!-- Branch must be declared before its children -->
+    <menuitem id="menu_pricing_branch" name="Branch Config"
+              parent="am_master.menu_pricing_payments" sequence="99"/>
+
+    <record id="action_payment_journal" model="ir.actions.act_window">
+        <field name="name">Payment Journal</field>
+        <field name="res_model">account.journal</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('type', 'in', ['cash', 'bank'])]</field>
+        <field name="context">{'default_type': 'bank'}</field>
+    </record>
+
+    <menuitem id="menu_config_general_payment_journal" name="Payment Journals"
+              parent="am_master.menu_pricing_branch"
+              action="action_payment_journal"
+              sequence="10"/>
+
+    <!-- ── 3. BOOKING & OPERATIONS ────────────────────────────── -->
+    <menuitem id="menu_booking" name="Booking &amp; Operations"
+              parent="am_master.menu_master_config" sequence="30"/>
+
+    <menuitem id="menu_config_general" name="General"
+              parent="am_master.menu_booking" sequence="10"/>
+
+    <menuitem id="menu_config_wellness" name="Wellness"
+              parent="am_master.menu_booking" sequence="30"/>
+
+    <menuitem id="menu_config_fitness" name="Fitness"
+              parent="am_master.menu_booking" sequence="40"/>
+
+    <!-- ── 4. MEMBERS ────────────────────────────────────────── -->
+    <menuitem id="menu_members_loyalty" name="Members"
+              parent="am_master.menu_master_config" sequence="40"/>
+
+    <menuitem id="menu_members_loyalty_sub" name="Loyalty"
+              parent="am_master.menu_members_loyalty" sequence="10"/>
+
+    <menuitem id="menu_members_deposits" name="Deposits"
+              parent="am_master.menu_members_loyalty" sequence="20"/>
+
+    <!-- Referral sits at sequence 60 via am_sale_referral/views/menu.xml -->
+
+    <menuitem id="menu_members_config" name="Configuration"
+              parent="am_master.menu_members_loyalty" sequence="99"/>
+
+    <!-- ── 5. HR & STAFF ──────────────────────────────────────── -->
+    <menuitem id="hr.menu_hr_root" name="HR &amp; Staff"
+              parent="am_master.menu_master_config" sequence="50"/>
+
+    <!-- ── 6. REPORTS ─────────────────────────────────────────── -->
+    <menuitem id="menu_master_reports" name="Reports"
+              parent="am_master.menu_master_config" sequence="60"/>
+
+    <!-- ── 7. SYSTEM ──────────────────────────────────────────── -->
+    <menuitem id="menu_sys_admin" name="System"
+              parent="am_master.menu_master_config" sequence="90"/>
+
+    <menuitem id="menu_sys_configuration" name="Configuration"
+              parent="am_master.menu_sys_admin"
+              action="base_setup.action_general_configuration"
+              sequence="10"/>
+
+    <!--  Change access to the default menu -->
+    <menuitem id="base.menu_management" name="Apps" groups="am_master.group_admin"/>
+    <menuitem id="calendar.mail_menu_calendar" name="Calendar" parent="base.menu_administration"/>
+
+</odoo>

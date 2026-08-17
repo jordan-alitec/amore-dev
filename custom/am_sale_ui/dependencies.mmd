@@ -1,0 +1,62 @@
+graph TD
+    subgraph Custom["Amore Custom Modules"]
+        direction TB
+        am_sale_ui[am_sale_ui]
+        am_wellness[am_wellness]
+        am_package_conversion_payment[am_package_conversion_payment]
+        
+        am_sale_cancel[am_sale_cancel]
+        am_package_conversion[am_package_conversion]
+        am_sale_payment[am_sale_payment]
+        am_sale_discount[am_sale_discount]
+        am_operation[am_operation]
+        am_master[am_master]
+    end
+
+    subgraph Standard["Standard/External Modules"]
+        direction TB
+        hr[hr]
+        sale_management[sale_management]
+        contacts[contacts]
+        account[account]
+        web_ir_actions[web_ir_actions_act_window_message]
+        web_view_cal[web_view_calendar_column]
+        mail[mail]
+    end
+
+    %% am_sale_ui Dependencies
+    am_sale_ui --> am_sale_cancel
+
+    %% am_wellness Dependencies
+    am_wellness --> am_package_conversion
+    am_wellness --> web_view_cal
+    am_wellness --> mail
+
+    %% am_package_conversion_payment Dependencies
+    am_package_conversion_payment --> am_package_conversion
+    am_package_conversion_payment --> am_sale_payment
+
+    %% Dependencies
+    am_sale_cancel --> am_package_conversion
+    am_sale_cancel --> am_sale_payment
+
+    am_package_conversion --> am_sale_discount
+
+    am_sale_payment --> am_operation
+
+    am_sale_discount --> am_operation
+
+    am_operation --> am_master
+
+    am_master --> sale_management
+    am_master --> contacts
+    am_master --> hr
+    am_master --> account
+    am_master --> web_ir_actions
+
+    %% Styling
+    classDef custom fill:#e1f5fe,stroke:#01579b,stroke-width:2px;
+    classDef standard fill:#f5f5f5,stroke:#616161,stroke-width:1px;
+    
+    class am_sale_ui,am_wellness,am_package_conversion_payment,am_sale_cancel,am_package_conversion,am_sale_payment,am_sale_discount,am_operation,am_master custom;
+    class hr,sale_management,contacts,account,web_ir_actions,web_view_cal,mail standard;

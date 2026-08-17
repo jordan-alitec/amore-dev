@@ -1,0 +1,103 @@
+<odoo>
+
+    <record id="package_usage_view_tree" model="ir.ui.view">
+        <field name="name">package_usage_view_tree</field>
+        <field name="model">package.usage</field>
+        <field name="arch" type="xml">
+            <tree string="Package Usage">
+                <field name="usage_date"/>
+                <field name="partner_id"/>
+                <field name="membership"/>
+                <field name="package_type"/>
+                <field name="product_activity_id"/>
+                <field name="employee_id" optional="show"/>
+                <field name="deduction_date"/>
+                <field name="amount"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="package_usage_view_tree2" model="ir.ui.view">
+        <field name="name">package_usage_view_tree2</field>
+        <field name="model">package.usage</field>
+        <field name="arch" type="xml">
+            <tree string="Package Usage">
+                <field name="usage_date"/>
+                <field name="package_type"/>
+                <field name="product_activity_id"/>
+                <field name="employee_id" optional="show" string="Service Staff"/>
+                <field name="deduction_date"/>
+                <field name="amount"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="package_usage_view_form" model="ir.ui.view">
+        <field name="name">package_usage_view_form</field>
+        <field name="model">package.usage</field>
+        <field name="arch" type="xml">
+            <form string="Package Usage" edit="false">
+                <header>
+                    <button name="button_confirm" type="object" string="Confirm" class="btn-primary" states="draft" groups="base.group_system"/>
+                    <button name="button_cancel" type="object" string="Cancel" states="used" groups="base.group_system"/>
+                    <button name="button_draft" type="object" string="Draft" states="cancelled" groups="base.group_system"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Package Information">
+                            <field name="partner_id"/>
+                            <field name="membership"/>
+                            <field name="package_type"/>
+                            <field name="credit_package_domain" invisible="1"/>
+                            <field name="service_package_domain" invisible="1"/>
+                            <field name="credit_package_id" attrs="{'invisible': [('package_type', '!=', 'credit')]}"
+                                   domain="credit_package_domain"/>
+                            <field name="service_package_id" attrs="{'invisible': [('package_type', '!=', 'service')]}"
+                                   domain="service_package_domain"/>
+                            <field name="combo_package_id" readonly="1"/>
+                        </group>
+
+                        <group string="Usage Information">
+                            <field name="company_code"/>
+                            <field name="start_datetime"/>
+                            <field name="end_datetime"/>
+                            <field name="deduction_date"/>
+                            <field name="product_activity_id"/>
+                            <field name="qty"/>
+                        </group>
+
+                        <group string="Deduction Details">
+                            <field name="employee_id"/>
+                            <field name="base_amount"
+                                   attrs="{'invisible': [('package_type', '=', 'service')]}"/>
+                            <field name="discount_amount" attrs="{'invisible': [('package_type', '=', 'service')]}"/>
+                            <field name="amount" attrs="{'invisible': [('amount', '=', 0)]}"/>
+                            <field name="legacy_ID" readonly="1"/>
+<!--                                   attrs="{'invisible': [('legacy_ID', '=', 0)]}" readonly="1"/>-->
+                        </group>
+
+                    </group>
+                    <label for="note"/>
+                    <field name="note"/>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="package_usage_action" model="ir.actions.act_window">
+        <field name="name">Package Usage</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">package.usage</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+
+</odoo>

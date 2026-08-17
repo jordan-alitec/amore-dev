@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates>
+    <t t-name="trainer_booking.TrainerCommonPopover.footer" t-inherit="web.CalendarCommonPopover.footer"
+       t-inherit-mode="primary" owl="1">
+        <xpath expr="." position="inside">
+            <a href="#" class="btn btn-primary o_cw_popover_edit ms-2" t-on-click="onEditAuthenticate">Update</a>
+            <a href="#" class="btn btn-primary o_cw_popover_edit ms-2" t-on-click="onViewStatus">Status</a>
+        </xpath>
+    </t>
+</templates>

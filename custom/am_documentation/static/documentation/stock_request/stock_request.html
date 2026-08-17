@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stock Request</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 900px; margin: 40px auto; padding: 0 24px; color: #1a1a1a; line-height: 1.6; }
+  h1 { border-bottom: 2px solid #e5e7eb; padding-bottom: 12px; }
+  h2 { border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; margin-top: 2em; }
+  h3 { margin-top: 1.5em; }
+  code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+  pre { background: #f3f4f6; padding: 16px; border-radius: 6px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+  th, td { border: 1px solid #d1d5db; padding: 8px 12px; text-align: left; }
+  th { background: #f9fafb; font-weight: 600; }
+  blockquote { border-left: 4px solid #6366f1; margin: 1em 0; padding: 8px 16px; background: #f5f3ff; color: #4b5563; }
+  hr { border: none; border-top: 1px solid #e5e7eb; margin: 2em 0; }
+  a { color: #4f46e5; }
+</style>
+</head>
+<body>
+<h1 id="stock-request-user-guide">Stock Request — User Guide</h1>
+<blockquote>
+<p>This guide covers the <strong>Stock Request</strong> flow. For the push-based flow where a branch sends goods without a prior request, see <a href="stock_send.md">Stock Send</a>.</p>
+</blockquote>
+<h2 id="overview">Overview</h2>
+<p>The Stock Request flow allows one branch to request stock from another branch. It manages the full transfer cycle: from the initial request, through dispatch by the source branch, to confirmation of receipt — with an approval flow and traceability at every step.</p>
+<hr />
+<h2 id="roles">Roles</h2>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Branch</th>
+<th>Responsibilities</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Requesting Branch</strong></td>
+<td>Company A</td>
+<td>Creates the request, confirms receipt</td>
+</tr>
+<tr>
+<td><strong>Source Branch</strong></td>
+<td>Company B</td>
+<td>Reviews the request, sends the stock, can reject or update quantities</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="workflow-summary">Workflow Summary</h2>
+<pre><code>Draft → Requested → Sent → Received
+                 ↘ Rejected
+         ↘ Cancelled
+</code></pre>
+<hr />
+<h2 id="step-by-step-guide">Step-by-Step Guide</h2>
+<h3 id="1-creating-a-request-requesting-branch">1. Creating a Request (Requesting Branch)</h3>
+<ol>
+<li>Go to <strong>Inventory &gt; Stock Requests &gt; Requests Issued</strong></li>
+<li>Click <strong>New</strong></li>
+<li>Fill in:</li>
+<li><strong>Requesting Branch</strong> — your branch (filled automatically)</li>
+<li><strong>Source Branch</strong> — the branch you are requesting stock from</li>
+<li><strong>Required By</strong> — the date you need the stock</li>
+<li>In the <strong>Products</strong> tab, add one or more lines:</li>
+<li>Select the <strong>Product</strong></li>
+<li>Enter the <strong>Requested Qty</strong></li>
+<li>Click <strong>SUBMIT REQUEST</strong> to send it to the source branch</li>
+</ol>
+<blockquote>
+<p>The request is now in <strong>Requested</strong> status.</p>
+</blockquote>
+<hr />
+<h3 id="2-sending-the-stock-source-branch">2. Sending the Stock (Source Branch)</h3>
+<ol>
+<li>Go to <strong>Inventory &gt; Stock Requests &gt; Requests Received</strong></li>
+<li>Open the request</li>
+<li>For each product line, enter the <strong>Transferred Qty</strong> — the quantity you are actually going to send (may differ from what was requested)</li>
+<li>Click <strong>SEND</strong></li>
+</ol>
+<p>The system will automatically:
+- Create and validate a <strong>delivery order</strong> from your warehouse
+- Move the request to <strong>Sent</strong> status</p>
+<blockquote>
+<p>Use the <strong>Source Delivery</strong> button at the top of the form to view the delivery order.</p>
+</blockquote>
+<hr />
+<h3 id="3-updating-quantities-after-sending-source-branch">3. Updating Quantities After Sending (Source Branch)</h3>
+<p>If you need to correct the transferred quantities after sending (for example, a counting error was discovered):</p>
+<ol>
+<li>Open the request in <strong>Sent</strong> status</li>
+<li>Click <strong>UNLOCK</strong> — this enables editing of the quantities</li>
+<li>Update the <strong>Transferred Qty</strong> values on the relevant lines</li>
+<li>Click <strong>UPDATE QTY</strong> to apply the changes</li>
+</ol>
+<p>The system will update both the delivery order and the receipt order (if it has already been created but not yet validated).</p>
+<blockquote>
+<p><strong>Note:</strong> Quantities cannot be updated if the receipt has already been validated by the requesting branch.</p>
+</blockquote>
+<hr />
+<h3 id="4-confirming-receipt-requesting-branch">4. Confirming Receipt (Requesting Branch)</h3>
+<p>Once the stock has physically arrived:</p>
+<ol>
+<li>Open the request in <strong>Sent</strong> status from <strong>Requests Issued</strong></li>
+<li>Verify the quantities</li>
+<li>Click <strong>RECEIVE</strong></li>
+</ol>
+<p>The system will automatically:
+- Create and validate an <strong>incoming receipt</strong> at your warehouse
+- Move the request to <strong>Received</strong> status</p>
+<blockquote>
+<p>Use the <strong>Receipt</strong> button at the top of the form to view the receipt order.</p>
+</blockquote>
+<hr />
+<h3 id="5-rejecting-a-request-source-branch">5. Rejecting a Request (Source Branch)</h3>
+<p>If the source branch cannot fulfil the request after it has been sent:</p>
+<ol>
+<li>Open the request in <strong>Sent</strong> status</li>
+<li>Click <strong>REJECT</strong></li>
+</ol>
+<p>The request moves to <strong>Rejected</strong> status. No receipt will be created at the requesting branch.</p>
+<hr />
+<h3 id="6-cancelling-a-request">6. Cancelling a Request</h3>
+<p>A request can be cancelled at any point <strong>before it is sent</strong>:</p>
+<ol>
+<li>Open the request in <strong>Draft</strong> or <strong>Requested</strong> status</li>
+<li>Click <strong>CANCEL</strong></li>
+</ol>
+<blockquote>
+<p>Requests that have already been sent cannot be cancelled. Contact the source branch to reject the transfer instead.</p>
+</blockquote>
+<hr />
+<h2 id="status-reference">Status Reference</h2>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Draft</strong></td>
+<td>Request created, not yet submitted</td>
+</tr>
+<tr>
+<td><strong>Requested</strong></td>
+<td>Submitted to the source branch, awaiting action</td>
+</tr>
+<tr>
+<td><strong>Sent</strong></td>
+<td>Source branch has dispatched the stock</td>
+</tr>
+<tr>
+<td><strong>Received</strong></td>
+<td>Requesting branch has confirmed receipt</td>
+</tr>
+<tr>
+<td><strong>Rejected</strong></td>
+<td>Source branch rejected the transfer after sending</td>
+</tr>
+<tr>
+<td><strong>Cancelled</strong></td>
+<td>Request was cancelled before sending</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="navigation">Navigation</h2>
+<table>
+<thead>
+<tr>
+<th>Menu</th>
+<th>Who uses it</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Requests Issued</strong></td>
+<td>Requesting branch</td>
+<td>Requests created by your branch</td>
+</tr>
+<tr>
+<td><strong>Requests Received</strong></td>
+<td>Source branch</td>
+<td>Requests addressed to your branch</td>
+</tr>
+</tbody>
+</table>
+<p>Both menus are found under <strong>Inventory &gt; Stock Requests</strong>.</p>
+<hr />
+<h2 id="smart-buttons">Smart Buttons</h2>
+<p>On the stock request form, two smart buttons provide quick access to the related warehouse operations:</p>
+<ul>
+<li><strong>Source Delivery</strong> — the outgoing delivery created when the source branch clicks SEND</li>
+<li><strong>Receipt</strong> — the incoming receipt created when the requesting branch clicks RECEIVE</li>
+</ul>
+<hr />
+<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+<p><strong>Can both branches see the same request?</strong>
+Yes. The security rules ensure the request is visible to both the requesting and source branch.</p>
+<p><strong>Can I request stock from my own branch?</strong>
+No. The requesting branch and the source branch must be different.</p>
+<p><strong>Can I delete a request?</strong>
+No. Requests cannot be deleted. Cancel them instead.</p>
+<p><strong>Who can unlock and update quantities?</strong>
+Only users logged in as the <strong>source branch</strong> can unlock and update transferred quantities. The requesting branch cannot edit quantities after submission.</p>
+</body>
+</html>

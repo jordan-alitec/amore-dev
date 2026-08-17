@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_service_package_form_inherit_class_booking" model="ir.ui.view">
+            <field name="name">service.package.form.inherit.class.booking</field>
+            <field name="model">service.package</field>
+            <field name="inherit_id" ref="am_operation.service_package_view_form"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//div[@name='quantity_info']" position="after">
+                    <field name="available_for_booking" attrs="{'invisible': [('division', '!=', 'fitness')]}"/>
+                    <!--                    <field name="fitness_package_expiry" readonly="1" invisible="1" attrs="{'invisible': [('division', '!=', 'fitness')]}"/>-->
+                    <!--                    <field name="fitness_package_expiry_date" invisible="1" attrs="{'invisible': [('division', '!=', 'fitness')]}"/>-->
+                </xpath>
+
+                <xpath expr="//group[@name='variation_days']/group[2]" position="inside">
+                    <field name="penalty_day" attrs="{'invisible': [('division', '!=', 'fitness')]}" readonly="1"/>
+                </xpath>
+
+                <xpath expr="//field[@name='checked']" position="after">
+                  <field name="class_period_type" attrs="{'invisible': [('division', '!=', 'fitness')]}" readonly="1"/>
+                </xpath>
+
+                <xpath expr="//header" position="inside">
+                    <field name="has_usage" invisible="1"/>
+                    <!--                    <button name="action_manual_extension" type="object" string="Manual Extension" groups="am_master.group_branch_manager" attrs="{'invisible': [('division', '!=', 'fitness')]}" class="btn-info"/>-->
+                    <button name="action_manual_extension" type="object" string="Manual Extension" groups="am_master.group_branch_manager" invisible="1" class="btn-info"/>
+                    <button name="button_upgrade_package" type="object" string="Upgrade Package"
+                            class="btn-primary" attrs="{'invisible': [('division', '!=', 'fitness')]}"/>
+                    <button name="action_reassign_deduction" type="object" string="Reassign Deductions"
+                            class="btn-secondary"
+                            groups="am_master.group_branch_manager"
+                            attrs="{'invisible': ['|', ('division', '!=', 'fitness'), ('has_usage', '=', False)]}"/>
+                </xpath>
+
+                <xpath expr="//page[@name='reservation']" position="after">
+                    <page name="class_booking" string="Class Booking" attrs="{'invisible': [('division', '!=', 'fitness')]}">
+                        <field name="class_booking_ids" readonly="1">
+                            <tree>
+                                <!-- <field name="partner_id" context="{'with_membership': 1}" optional="show"/> -->
+                                <field name="class_schedule_id" string="Class Schedule" optional="show"/>
+                                <field name="create_date" string="Booking Date Time" optional="show"/>
+                                <field name="company_id" string="Company" optional="show"/>
+                                <field name="instructor_name" string="Instructor" optional="show"/>
+                                <field name="member_check_in_time" string="Check-in Time" optional="show"/>
+                                <field name="check_in_by" string="Checked in by" optional="show"/>
+                                <field name="create_uid" string="Reserved By" optional="show"/>
+                                <field name="state" optional="hide"/>
+                                <field name="spot" optional="hide"/>
+                                <button name="button_set_cancelled" type="object" string="Cancel"
+                                        class="oe_highlight" groups="am_master.group_branch_manager"
+                                        attrs="{'invisible': [('state', 'not in', ['booked', 'waiting_list', 'show_up', 'attended'])]}"/>
+                                <button name="button_remove_booking" type="object" string="Remove"
+                                        class="btn-warning" groups="am_master.group_branch_manager"
+                                        attrs="{'invisible': [('state', 'not in', ['cancelled', 'trainer_cancelled', 'forfeited', 'attended'])]}"/>
+                            </tree>
+                        </field>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+
+
+        <record id="fitness_service_package_action" model="ir.actions.act_window">
+            <field name="name">Fitness Packages</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">service.package</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('division', '=', 'fitness')]</field>
+        </record>
+
+
+        <menuitem id="menu_fitness_package_root" parent="menu_fitness_root" name="Customer Packages" sequence="30"/>
+
+        <menuitem id="menu_fitness_package" parent="menu_fitness_package_root" action="fitness_service_package_action" sequence="10"/>
+
+    </data>
+</odoo>

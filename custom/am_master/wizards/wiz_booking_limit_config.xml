@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Booking Limit Configuration Wizard Form View -->
+        <record id="wiz_booking_limit_config_view_form" model="ir.ui.view">
+            <field name="name">wiz.booking.limit.config.view.form</field>
+            <field name="model">wiz.booking.limit.config</field>
+            <field name="arch" type="xml">
+                <form string="Booking Limit Configuration (Global)">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="current_limit"/>
+                            </group>
+                            <group>
+                                <field name="new_limit"/>
+                            </group>
+                        </group>
+                        
+                    </sheet>
+                    
+                    <footer>
+                        <button name="action_update_limit" 
+                                type="object" 
+                                string="Update Limit" 
+                                class="btn-primary"/>
+                        <button string="Cancel" 
+                                class="btn-secondary" 
+                                special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <!-- Booking Limit Configuration Wizard Action -->
+        <record id="wiz_booking_limit_config_action" model="ir.actions.act_window">
+            <field name="name">Booking Limit Configuration</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">wiz.booking.limit.config</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="context">{}</field>
+        </record>
+
+        <!-- Menu Item for Booking Limit Configuration -->
+        <menuitem id="menu_booking_limit_config" 
+                  name="Booking Limits" 
+                  parent="menu_config_fitness" 
+                  action="wiz_booking_limit_config_action"
+                  sequence="50"/>
+
+    </data>
+</odoo>

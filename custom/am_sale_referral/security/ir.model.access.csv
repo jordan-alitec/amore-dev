@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_referral_rule,referral.rule,model_referral_rule,,1,1,1,1
+access_referral_rule_tier,referral.rule.tier,model_referral_rule_tier,,1,1,1,1
+access_referral_voucher,referral.voucher,model_referral_voucher,,1,1,1,1
+access_referral_member_voucher,referral.member.voucher,model_referral_member_voucher,,1,1,1,1
+access_wiz_select_referral_voucher,wiz.select.referral.voucher,model_wiz_select_referral_voucher,,1,1,1,1
+access_wiz_redeem_member_gift,wiz.redeem.member.gift,model_wiz_redeem_member_gift,,1,1,1,1
+access_wiz_select_gift_product,wiz.select.gift.product,model_wiz_select_gift_product,,1,1,1,1
+access_wiz_select_gift_product_line,wiz.select.gift.product.line,model_wiz_select_gift_product_line,,1,1,1,1
+access_wiz_generate_referral,wiz.generate.referral,model_wiz_generate_referral,,1,1,1,1
+access_wiz_generate_referral_rule_line,wiz.generate.referral.rule.line,model_wiz_generate_referral_rule_line,,1,1,1,1

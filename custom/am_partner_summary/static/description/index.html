@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AM Partner UI - Module Description</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #7c7bad;
+            border-bottom: 3px solid #7c7bad;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+        h2 {
+            color: #5a5a8d;
+            margin-top: 25px;
+        }
+        .purpose {
+            background-color: #f0f0f7;
+            padding: 15px;
+            border-left: 4px solid #7c7bad;
+            margin: 20px 0;
+        }
+        .deprecated {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .deprecated strong {
+            color: #856404;
+        }
+        .recommendation {
+            background-color: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>AM Partner UI</h1>
+        
+        <div class="purpose">
+            <h2>Purpose</h2>
+            <p>
+                The purpose of this module is to allow users in one company (aka branch) to see the list of orders from all the companies. 
+                In Odoo's default behavior, a user can only see sales orders attached to the active company.
+            </p>
+        </div>
+
+        <div class="deprecated">
+            <h2><strong>⚠️ Deprecation Notice</strong></h2>
+            <p>
+                This module is now <strong>deprecated</strong>. While it still works, it is no longer the recommended approach.
+            </p>
+        </div>
+
+        <div class="recommendation">
+            <h2>✓ Recommended Alternative</h2>
+            <p>
+                Instead of using this module, it is recommended to use <strong>record rules</strong> to allow users to read ALL sales orders, 
+                while maintaining the default create/write/unlink permissions.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

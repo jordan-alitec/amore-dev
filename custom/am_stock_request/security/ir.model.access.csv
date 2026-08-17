@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_stock_request_user,stock.request user,model_stock_request,am_stock_request.group_stock_request_user,1,1,1,0
+access_stock_request_system,stock.request system,model_stock_request,base.group_system,1,1,1,0
+access_stock_request_line_user,stock.request.line user,model_stock_request_line,am_stock_request.group_stock_request_user,1,1,1,0
+access_stock_request_line_system,stock.request.line system,model_stock_request_line,base.group_system,1,1,1,1
+access_stock_send_user,stock.send user,model_stock_send,am_stock_request.group_stock_request_user,1,1,1,0
+access_stock_send_system,stock.send system,model_stock_send,base.group_system,1,1,1,0
+access_stock_send_line_user,stock.send.line user,model_stock_send_line,am_stock_request.group_stock_request_user,1,1,1,0
+access_stock_send_line_system,stock.send.line system,model_stock_send_line,base.group_system,1,1,1,1
+am_stock_request.access_stock_internal_transfer_wizard,access_stock_internal_transfer_wizard,am_stock_request.model_stock_internal_transfer_wizard,base.group_user,1,1,1,1
+am_stock_request.access_stock_qty_internal_transfer_wizard,access_stock_qty_internal_transfer_wizard,am_stock_request.model_stock_qty_internal_transfer_wizard,base.group_user,1,1,1,1

@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_wiz_cancel_confirm,wiz.cancel.confirm,model_wiz_cancel_confirm,am_master.group_spa_mship_manager,1,1,1,1

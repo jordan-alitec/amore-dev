@@ -1,0 +1,91 @@
+<odoo>
+
+    <record id="sale_line_discount_rule_view_tree" model="ir.ui.view">
+        <field name="name">sale_line_discount_rule_view_tree</field>
+        <field name="model">sale.line.discount.rule</field>
+        <field name="arch" type="xml">
+            <tree string="Discount Rules">
+                <field name="name"/>
+                <field name="product_id"/>
+                <field name="brand_id"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
+                <field name="min_amount"/>
+                <field name="discount_percent"/>
+                <field name="discount_amount"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="sale_line_discount_rule_view_form" model="ir.ui.view">
+        <field name="name">sale_line_discount_rule_view_form</field>
+        <field name="model">sale.line.discount.rule</field>
+        <field name="arch" type="xml">
+            <form string="Item Discount Rule">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" required="1"/>
+                            <field name="is_brand_rule" widget="boolean_toggle"/>
+
+                            <field name="product_id" attrs="{'invisible': [('is_brand_rule', '=', True)]}"/>
+                            <field name="min_qty" attrs="{'invisible': [('is_brand_rule', '=', True)]}"/>
+
+                            <field name="brand_id" attrs="{'invisible': [('is_brand_rule', '=', False)]}"/>
+                            <field name="min_amount" attrs="{'invisible': [('is_brand_rule', '=', False)]}"/>
+                        </group>
+                        <group>
+                            <field name="active"/>
+                            <field name="start_date"/>
+                            <field name="end_date"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <group>
+                            <field name="is_voucher" widget="boolean_toggle"/>
+                            <field name="discount_percent"/>
+                            <field name="discount_amount"/>
+                        </group>
+                        <group>
+                            <field name="max_reward_product"/>
+                            <field name="max_reward_service"/>
+                            <field name="max_reward"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="product" string="Reward Products">
+                            <field name="product_ids">
+                                <tree editable="top">
+                                    <field name="default_code"/>
+                                    <field name="name"/>
+                                </tree>
+                            </field>
+                        </page>
+
+                        <page name="service" string="Reward Services">
+                            <field name="service_ids">
+                                <tree editable="top">
+                                    <field name="default_code"/>
+                                    <field name="name"/>
+                                </tree>
+                            </field>
+                        </page>
+
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="sale_line_discount_rule_action" model="ir.actions.act_window">
+        <field name="name">Item Discount Rules</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">sale.line.discount.rule</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_sale_line_discount_rule" parent="menu_discount_rule_root"
+              action="sale_line_discount_rule_action" sequence="20"/>
+
+</odoo>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="public_kiosk_page" name="Amore Public Fitness Kiosk">
+        <html>
+            <head>
+                <meta charset="utf-8"/>
+                <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"/>
+                <title>Amore Kiosk - <t t-esc="company.name"/></title>
+                <script type="text/javascript">
+                    window.amoreKiosk = <t t-raw="kiosk_payload_json"/>;
+                </script>
+                <t t-call-assets="web.assets_common" t-js="false"/>
+                <t t-call-assets="web.assets_backend" t-js="false"/>
+                <t t-call-assets="web.assets_common" t-css="false"/>
+                <t t-call-assets="web.assets_backend" t-css="false"/>
+            </head>
+            <body class="o_web_client o_amore_public_kiosk_body">
+                <div id="o_amore_public_kiosk_root">
+                    <div class="o_amore_public_kiosk_notifications"/>
+                    <div class="o_amore_public_kiosk_mount"/>
+                </div>
+            </body>
+        </html>
+    </template>
+</odoo>

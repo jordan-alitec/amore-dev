@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="class_booking_form_access_caps" model="ir.ui.view">
+        <field name="name">class.booking.form.access.caps</field>
+        <field name="model">class.booking</field>
+        <field name="inherit_id" ref="am_fitness.class_booking_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='button_set_cancelled']" position="attributes">
+                <attribute name="groups">am_view_access.cap_class_booking_manage</attribute>
+            </xpath>
+            <xpath expr="//header/button[@name='button_remove_booking']" position="attributes">
+                <attribute name="groups">am_master.group_branch_manager</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

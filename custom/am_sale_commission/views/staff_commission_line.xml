@@ -1,0 +1,72 @@
+<odoo>
+    <record id="staff_commission_line_view_tree" model="ir.ui.view">
+        <field name="name">staff_commission_line_view_tree</field>
+        <field name="model">staff.commission.line</field>
+        <field name="arch" type="xml">
+            <tree string="Commission" editable="top" >
+                <field name="sale_line_id" optional="hide"/>
+                <field name="order_id"/>
+                <field name="partner_id"/>
+                <field name="date"/>
+                <field name="employee_id"/>
+                <field name="user_id" optional="hide"/>
+                <field name="allocated_amount"/>
+                <field name="paid_amount"/>
+                <field name="sale_type"/>
+                <field name="payment_ids" optional="hide" widget="many2many_tags"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="staff_commission_line_view_search" model="ir.ui.view">
+        <field name="name">staff_commission_line_view_search</field>
+        <field name="model">staff.commission.line</field>
+        <field name="arch" type="xml">
+            <search string="Commission Search">
+                <field name="order_id"/>
+                <field name="partner_id"/>
+                <field name="employee_id"/>
+                <separator/>
+                <filter name="normal" string="Normal" domain="[('state', '=', 'normal')]"/>
+                <filter name="this_month" string="This Month"
+                        domain="[('date', '&gt;=', (context_today() + relativedelta(day=1)).strftime('%Y-%m-%d')),
+                                 ('date', '&lt;',  (context_today() + relativedelta(months=1, day=1)).strftime('%Y-%m-%d'))]"/>
+                <filter name="last_month" string="Last Month"
+                        domain="[('date', '&gt;=', (context_today() + relativedelta(months=-1, day=1)).strftime('%Y-%m-%d')),
+                                 ('date', '&lt;',  (context_today() + relativedelta(day=1)).strftime('%Y-%m-%d'))]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_by_date" string="Date" context="{'group_by': 'date:month'}"/>
+                    <filter name="group_by_sale_type" string="Sale Type" context="{'group_by': 'sale_type'}"/>
+                    <filter name="group_by_employee" string="Employee" context="{'group_by': 'employee_id'}"/>
+                    <filter name="group_by_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="staff_commission_line_view_pivot" model="ir.ui.view">
+        <field name="name">staff_commission_line_view_pivot</field>
+        <field name="model">staff.commission.line</field>
+        <field name="arch" type="xml">
+            <pivot string="Commission">
+                <field name="employee_id" type="row"/>
+                <field name="sale_type" type="col"/>
+                <field name="paid_amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="staff_commission_line_action" model="ir.actions.act_window">
+        <field name="name">Commission (all)</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">staff.commission.line</field>
+        <field name="domain">[('sale_line_id' ,'!=', False)]</field>
+        <field name="view_mode">tree,pivot</field>
+        <field name="search_view_id" ref="staff_commission_line_view_search"/>
+        <field name="context">{'search_default_this_month': 1}</field>
+    </record>
+    
+    <menuitem id="menu_staff_commission_line" parent="sale.sale_menu_root"
+              action="staff_commission_line_action" sequence="60"/>
+</odoo>

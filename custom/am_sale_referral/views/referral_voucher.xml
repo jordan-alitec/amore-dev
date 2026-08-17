@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="referral_voucher_view_tree" model="ir.ui.view">
+        <field name="name">referral.voucher.view.tree</field>
+        <field name="model">referral.voucher</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="id" string="ID"/>
+                <field name="date"/>
+                <field name="new_member_id"/>
+                <field name="new_member_membership"/>
+                <field name="referrer_id"/>
+                <field name="referrer_membership"/>
+                <field name="sale_id"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="referral_voucher_view_form" model="ir.ui.view">
+        <field name="name">referral.voucher.view.form</field>
+        <field name="model">referral.voucher</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="new_member_id" readonly="1"/>
+                            <field name="new_member_membership" readonly="1"/>
+                            <field name="referrer_id" readonly="1"/>
+                            <field name="referrer_membership" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="sale_id" readonly="1"/>
+                            <field name="referral_rule_id" readonly="1"/>
+                            <field name="tier_id" readonly="1"/>
+                            <field name="referrer_sale_line_id" readonly="1"/>
+                            <field name="date" readonly="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="referral_voucher_action" model="ir.actions.act_window">
+        <field name="name">Referral Vouchers</field>
+        <field name="res_model">referral.voucher</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_referral_vouchers"
+              name="Referral Vouchers"
+              parent="am_sale_referral.menu_referral_records"
+              action="referral_voucher_action"
+              sequence="30"/>
+
+</odoo>

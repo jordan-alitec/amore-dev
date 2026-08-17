@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_am_pos_terminal_tree" model="ir.ui.view">
+        <field name="name">am.pos.terminal.tree</field>
+        <field name="model">am.pos.terminal</field>
+        <field name="arch" type="xml">
+            <tree string="POS Terminals">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="company_id"/>
+                <field name="show_in_odoo"/>
+                <field name="color"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_am_pos_terminal_form" model="ir.ui.view">
+        <field name="name">am.pos.terminal.form</field>
+        <field name="model">am.pos.terminal</field>
+        <field name="arch" type="xml">
+            <form string="POS Terminal">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="company_id"/>
+                            <field name="color"/>
+                        </group>
+                        <group>
+                            <field name="sequence"/>
+                            <field name="show_in_odoo"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_am_pos_terminal" model="ir.actions.act_window">
+        <field name="name">POS Terminals</field>
+        <field name="res_model">am.pos.terminal</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{}</field>
+    </record>
+
+    <menuitem id="menu_am_pos_terminal_root" name="POS Terminals" parent="am_master.menu_pricing_branch" action="action_am_pos_terminal" sequence="20" groups="base.group_system"/>
+</odoo>

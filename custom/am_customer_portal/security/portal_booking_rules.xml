@@ -1,0 +1,23 @@
+<odoo>
+
+    <record id="class_booking_portal_rule" model="ir.rule">
+        <field name="name">Class Booking Portal Rule</field>
+        <field name="model_id" ref="am_fitness.model_class_booking"/>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+        <field name="domain_force">
+            [('partner_id', '=', user.partner_id.id)]
+        </field>
+        <field name="perm_read" eval="True"/>
+    </record>
+
+    <record id="service_booking_portal_rule" model="ir.rule">
+        <field name="name">Service Booking Portal Rule</field>
+        <field name="model_id" ref="am_operation.model_service_booking"/>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+        <field name="domain_force">
+            [('partner_id', '=', user.partner_id.id)]
+        </field>
+        <field name="perm_read" eval="True"/>
+    </record>
+
+</odoo>

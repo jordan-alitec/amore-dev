@@ -1,0 +1,40 @@
+<odoo>
+
+    <record id="view_sale_order_form_inherit_package_suspension" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.package.suspension</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="am_operation.sale_amore_view_form"/>
+        <field name="arch" type="xml">
+<!--            <xpath expr="//button[@name='action_select_product']" position="after">-->
+
+<!--                <button name="button_select_package_suspension"-->
+<!--                        string="Package Suspension"-->
+<!--                        type="object"-->
+<!--                        class="oe_highlight" attrs="{'invisible':['|', '|', ('line_count', '!=', 0), ('division', '!=', 'fitness'), ('suspended_package_id', '!=', False)]}"/>-->
+
+<!--                <button name="button_remove_package_suspension"-->
+<!--                        string="Remove Suspension"-->
+<!--                        type="object"-->
+<!--                        class="oe_highlight" attrs="{'invisible':[('suspended_package_id', '=', False)]}"/>-->
+<!--            </xpath>-->
+
+            <xpath expr="//notebook" position="inside">
+                <page string="Package Suspension" attrs="{'invisible': [('suspension_id', '=', False)]}">
+                    <group>
+                        <field name="line_count" invisible="1"/>
+                        <field name="suspension_id" readonly="1"/>
+                        <field name="suspension_date_from" readonly="1"/>
+                        <field name="suspension_date_to" readonly="1"/>
+                    </group>
+                </page>
+
+                <page string="Fitness Package Upgrade" attrs="{'invisible':[('upgraded_package_id', '=', False)]}">
+                    <group>
+                        <field name="upgraded_package_id" readonly="1"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

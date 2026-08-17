@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Package Fields — amount, qty & unamortized_amount</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 900px; margin: 40px auto; padding: 0 24px; color: #1a1a1a; line-height: 1.6; }
+  h1 { border-bottom: 2px solid #e5e7eb; padding-bottom: 12px; }
+  h2 { border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; margin-top: 2em; }
+  h3 { margin-top: 1.5em; }
+  code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+  pre { background: #f3f4f6; padding: 16px; border-radius: 6px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+  th, td { border: 1px solid #d1d5db; padding: 8px 12px; text-align: left; }
+  th { background: #f9fafb; font-weight: 600; }
+  blockquote { border-left: 4px solid #6366f1; margin: 1em 0; padding: 8px 16px; background: #f5f3ff; color: #4b5563; }
+  hr { border: none; border-top: 1px solid #e5e7eb; margin: 2em 0; }
+  a { color: #4f46e5; }
+</style>
+</head>
+<body>
+
+<h1>Package Fields — <code>amount</code>, <code>qty</code> &amp; <code>unamortized_amount</code></h1>
+
+<blockquote>
+  <p>This document explains how the key balance fields on <code>credit.package</code> and <code>service.package</code> are updated across all events: usage, refund, expiry, conversion, and manual actions.</p>
+</blockquote>
+
+<hr>
+
+<h2>Field Glossary</h2>
+<table>
+<thead><tr><th>Model</th><th>Field</th><th>Label</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td><code>credit.package</code></td><td><code>amount</code></td><td>Remaining Credit</td><td>The spendable credit balance visible to staff and used for session deductions</td></tr>
+<tr><td><code>credit.package</code></td><td><code>original_amount</code></td><td>Original Credit</td><td>Value of the package at the time of purchase — never changes after creation</td></tr>
+<tr><td><code>credit.package</code></td><td><code>tendered_amount</code></td><td>Package Amount</td><td>Amount actually paid by the customer (includes conversion top-ups) — used for amortization ratio</td></tr>
+<tr><td><code>credit.package</code></td><td><code>unamortized_amount</code></td><td>Deferred Amount</td><td>Revenue not yet recognised — decreases as sessions are used</td></tr>
+<tr><td><code>credit.package</code></td><td><code>free_credit</code></td><td>Free Credit</td><td>Bonus credit that is not amortized — deducted after <code>amount</code> runs out</td></tr>
+<tr><td><code>service.package</code></td><td><code>qty</code></td><td>Remaining Quantity</td><td>Sessions/entries still available for use</td></tr>
+<tr><td><code>service.package</code></td><td><code>purchased_qty</code></td><td>Purchased Qty</td><td>Total sessions purchased — never changes, used to compute the per-session amortization rate</td></tr>
+<tr><td><code>service.package</code></td><td><code>tendered_amount</code></td><td>Package Amount</td><td>Amount paid by the customer — used to compute the per-session amortization rate</td></tr>
+<tr><td><code>service.package</code></td><td><code>unamortized_amount</code></td><td>Deferred Amount</td><td>Revenue not yet recognised — decreases as sessions are used</td></tr>
+</tbody>
+</table>
+
+<hr>
+
+<h2>credit.package</h2>
+
+<h3>Central method: <code>adjust_amount(amount)</code></h3>
+<p>All credit deductions and refunds flow through this single method in <code>am_operation/models/credit_package.py</code>. A negative value is a usage; a positive value is a refund or top-up.</p>
+
+<h4>Usage / deduction (<code>amount &lt; 0</code>)</h4>
+<pre><code>deduction_normal_amount = min(self.amount, -amount)
+deduction_free_amount   = -amount - deduction_normal_amount
+
+self.amount       -= deduction_normal_amount
+self.free_credit  -= deduction_free_amount
+
+# Amortize proportionally to the ratio (tendered / original)
+amount_to_amortize = round(deduction_normal_amount × (tendered_amount / original_amount), 2)
+amount_to_amortize = min(amount_to_amortize, self.unamortized_amount)   # cap at remaining deferred
+
+self.unamortized_amount -= amount_to_amortize
+# → journal entry posted (only if unamortized_amount > 0)
+</code></pre>
+<blockquote>
+  <p>Free credit is deducted last. It is never amortized — no journal entry is created for the free credit portion of a deduction.</p>
+</blockquote>
+
+<h4>Refund / top-up (<code>amount &gt; 0</code>)</h4>
+<pre><code>refund_free_amount   = min(amount, original_free_credit - free_credit)
+refund_normal_amount = amount - refund_free_amount
+
+self.amount      += refund_normal_amount
+self.free_credit += refund_free_amount
+
+amount_to_amortize = round(refund_normal_amount × (tendered_amount / original_amount), 2)
+self.unamortized_amount += amount_to_amortize
+# → journal entry posted
+</code></pre>
+
+<h3>Amortization ratio</h3>
+<p>The ratio <code>tendered_amount / original_amount</code> accounts for free credit: if a member bought 1,000 credits for 800 (with 200 free), the ratio is 0.8 — every 1 credit deducted from the paid pool amortizes 0.80 of deferred revenue.</p>
+
+<h3>Other events</h3>
+<table>
+<thead><tr><th>Event</th><th><code>amount</code></th><th><code>unamortized_amount</code></th><th>Notes</th></tr></thead>
+<tbody>
+<tr>
+  <td><code>action_expire()</code></td>
+  <td>—</td>
+  <td>→ 0 (moved to <code>expired_amount</code> + JE)</td>
+  <td>Recognises remaining deferred revenue on expiry</td>
+</tr>
+<tr>
+  <td><code>action_cancel_expiry()</code></td>
+  <td>—</td>
+  <td><code>+= expired_amount</code> + reverse JE</td>
+  <td>Only allowed if today ≤ expiry date</td>
+</tr>
+<tr>
+  <td>Conversion confirm (<code>update_package_confirm</code>)</td>
+  <td>→ 0</td>
+  <td>→ 0</td>
+  <td>Package state set to <em>converted</em>. Snapshot stored in <code>package.conversion.package_unamortized_amount</code> at creation time (via wizard) for later restoration.</td>
+</tr>
+<tr>
+  <td>Conversion cancel (<code>update_package_cancel</code>)</td>
+  <td>restored to <code>package.conversion.package_amount</code> — a snapshot of <code>amount</code> taken when the conversion record was created</td>
+  <td>restored to <code>package.conversion.package_unamortized_amount</code> — a snapshot of <code>unamortized_amount</code> taken when the conversion record was created</td>
+  <td>Package state set back to <em>valid</em></td>
+</tr>
+<tr>
+  <td><code>button_refund()</code></td>
+  <td>→ 0</td>
+  <td>not touched</td>
+  <td>Stores <code>amount_before_refund</code> for restoration</td>
+</tr>
+<tr>
+  <td><code>button_cancel_refund()</code></td>
+  <td>restored to <code>amount_before_refund</code></td>
+  <td>not touched</td>
+  <td>—</td>
+</tr>
+</tbody>
+</table>
+
+<hr>
+
+<h2>service.package</h2>
+
+<h3>Central method: <code>adjust_qty(qty)</code></h3>
+<p>All session deductions and refunds flow through this method in <code>am_operation/models/service_package.py</code>. A negative value is a usage; a positive value is a refund.</p>
+
+<h4>Usage (<code>qty &lt; 0</code>)</h4>
+<pre><code>self.qty += qty   # decrements remaining sessions
+
+amount_to_amortize = round(tendered_amount / purchased_qty, 2) × qty   # negative
+
+if self.qty &gt; 0:
+    # still sessions remaining — partial amortization
+    if self.unamortized_amount &gt;= -amount_to_amortize:
+        self.unamortized_amount += amount_to_amortize
+        # → journal entry posted
+
+else:
+    # last session used — zero out all remaining deferred revenue
+    # → journal entry posted for self.unamortized_amount
+    self.unamortized_amount = 0
+    self.state = 'done'
+</code></pre>
+<blockquote>
+  <p>The per-session amortization rate is fixed: <code>tendered_amount ÷ purchased_qty</code>. It does not change as sessions are consumed.</p>
+</blockquote>
+
+<h4>Refund / top-up (<code>qty &gt; 0</code>)</h4>
+<pre><code>self.qty += qty
+
+amount_to_amortize = round(tendered_amount / purchased_qty, 2) × qty   # positive
+self.unamortized_amount += amount_to_amortize
+# → journal entry posted
+</code></pre>
+
+<h3>Reservations (no amortization)</h3>
+<p>Reserving or unreserving sessions changes <code>qty</code> directly without triggering any amortization or journal entry:</p>
+<pre><code>button_reserve():   self.package_id.qty -= reservation.qty
+button_unreserve(): self.package_id.qty += reservation.qty
+</code></pre>
+
+<h3>Other events</h3>
+<table>
+<thead><tr><th>Event</th><th><code>qty</code></th><th><code>unamortized_amount</code></th><th>Notes</th></tr></thead>
+<tbody>
+<tr>
+  <td><code>action_expire()</code></td>
+  <td>—</td>
+  <td>→ 0 (moved to <code>expired_amount</code> + JE)</td>
+  <td>Recognises remaining deferred revenue on expiry</td>
+</tr>
+<tr>
+  <td><code>action_cancel_expiry()</code></td>
+  <td>—</td>
+  <td><code>+= expired_amount</code> + reverse JE</td>
+  <td>Only allowed if today ≤ expiry date</td>
+</tr>
+<tr>
+  <td>Conversion confirm (<code>update_package_confirm</code>)</td>
+  <td>—</td>
+  <td>→ 0</td>
+  <td>Package state set to <em>converted</em></td>
+</tr>
+<tr>
+  <td>Conversion cancel (<code>update_package_cancel</code>)</td>
+  <td>—</td>
+  <td>restored to <code>package.conversion.package_amount</code> — a snapshot of <code>unamortized_amount</code> taken when the conversion record was created</td>
+  <td>Package state set back to <em>valid</em></td>
+</tr>
+<tr>
+  <td><code>button_refund()</code></td>
+  <td>→ 0</td>
+  <td>not touched</td>
+  <td>Stores <code>refund_qty</code> for restoration</td>
+</tr>
+<tr>
+  <td><code>button_cancel_refund()</code></td>
+  <td>restored to <code>refund_qty</code></td>
+  <td>not touched</td>
+  <td>—</td>
+</tr>
+</tbody>
+</table>
+
+<hr>
+
+<h2>Key Differences Between the Two Models</h2>
+<table>
+<thead><tr><th></th><th>credit.package</th><th>service.package</th></tr></thead>
+<tbody>
+<tr>
+  <td>Balance field</td>
+  <td><code>amount</code> (monetary)</td>
+  <td><code>qty</code> (integer sessions)</td>
+</tr>
+<tr>
+  <td>Amortization rate</td>
+  <td>Proportional: <code>deduction × (tendered / original_amount)</code></td>
+  <td>Flat per-session: <code>tendered / purchased_qty</code></td>
+</tr>
+<tr>
+  <td>Free component</td>
+  <td>Yes — <code>free_credit</code> is deducted last and never amortized</td>
+  <td>No free sessions concept</td>
+</tr>
+<tr>
+  <td>Last-unit behaviour</td>
+  <td>State → <em>done</em> when <code>amount + free_credit ≤ 0</code></td>
+  <td>State → <em>done</em> and <code>unamortized_amount</code> zeroed when <code>qty ≤ 0</code></td>
+</tr>
+<tr>
+  <td>JE on usage</td>
+  <td>Only if <code>unamortized_amount &gt; 0</code> at time of deduction</td>
+  <td>Only if <code>unamortized_amount ≥ amount_to_amortize</code> and <code>qty &gt; 0</code> after</td>
+</tr>
+</tbody>
+</table>
+
+</body>
+</html>

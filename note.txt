@@ -1,0 +1,1 @@
+upgrade am_master,am_operation,am_operation_session,am_loyalty,am_package_conversion,am_sale_discount,am_sale_payment,am_wellness,am_wellness_discount,am_sale_commission,am_fitness,am_fitness_kiosk,am_locker,am_partner_ui,am_sale_ui,am_stock_request,am_stock

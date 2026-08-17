@@ -1,0 +1,27 @@
+<odoo>
+
+    <!-- Both requesting and source company users can see the same request -->
+    <record id="stock_request_multi_company_rule" model="ir.rule">
+        <field name="name">Stock Request: visible to both companies</field>
+        <field name="model_id" ref="model_stock_request"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">
+            ['|',
+              ('requesting_company_id', 'in', company_ids),
+              ('source_company_id', 'in', company_ids)]
+        </field>
+    </record>
+
+    <!-- Both sending and receiving company users can see the same send -->
+    <record id="stock_send_multi_company_rule" model="ir.rule">
+        <field name="name">Stock Send: visible to both companies</field>
+        <field name="model_id" ref="model_stock_send"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">
+            ['|',
+              ('sending_company_id', 'in', company_ids),
+              ('receiving_company_id', 'in', company_ids)]
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,76 @@
+<odoo>
+
+    <record id="package_conversion_simulator_explain_form" model="ir.ui.view">
+        <field name="name">package.conversion.simulator.explain.form</field>
+        <field name="model">package.conversion.simulator</field>
+        <field name="arch" type="xml">
+            <form string="Conversion Calculation" create="false" edit="false">
+                <sheet>
+                    <field name="explain_text" readonly="1" nolabel="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="package_conversion_simulator_sale_view_form" model="ir.ui.view">
+        <field name="name">sale.order.form.package.simulator</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="am_operation.sale_amore_view_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//notebook" position="inside">
+                <page name="package_conversion" string="Conversion" attrs="{'invisible': ['|', ('state', '!=', 'draft'), ('use_conversion', '=', False)]}">
+
+                    <div class="btn-group btn-select-service mb8">
+                        <button name="action_select_member_package" type="object" string="Member Package"/>
+                        <button name="action_select_shared_member_package" type="object" string="Shared Package"/>
+                        <button name="action_convert_package" type="object" string="Convert Package"/>
+                        <button name="action_reverse_conversion" type="object" string="Reverse"/>
+<!--                        <button name="action_remove_conversion" type="object" string="Remove Conversion"/>-->
+                        <button name="action_check_conversion_valid" type="object" string="Apply"/>
+                    </div>
+
+                    <field name="package_simulator_ids">
+                        <tree create="false" edit="false" delete="false">
+                            <field name="credit_package_id" invisible="1"/>
+                            <field name="service_package_id" invisible="1"/>
+                            <field name="package" readonly="1"/>
+                            <field name="product_id" invisible="1"/>
+                            <field name="product_code" readonly="1"/>
+                            <field name="converted_amount" readonly="1"/>
+                            <field name="to_use_with" readonly="1"/>
+                            <field name="converted" readonly="1"/>
+                            <field name="applied_amount" readonly="1"/>
+                            <field name="explain_text" invisible="1"/>
+                            <button name="button_explain" type="object" icon="fa-info-circle" class="oe_inline"
+                                    title="How was this amount calculated?"/>
+                            <button name="button_unlink" type="object" icon="fa-trash-o" class="oe_inline"
+                                    title="Remove row"/>
+                        </tree>
+                    </field>
+
+                    <group>
+                        <group>
+                            <field name="amount_untaxed"/>
+                            <field name="applied_service_converted_amount" readonly="1"
+                                   attrs="{'invisible': [('applied_service_converted_amount', '=', 0)]}"/>
+                            <field name="applied_credit_converted_amount" readonly="1"
+                                      attrs="{'invisible': [('applied_credit_converted_amount', '=', 0)]}"/>
+                            <field name="net_payable_untaxed"/>
+                        </group>
+
+                        <group>
+                            <field name="unapplied_service_converted_amount" readonly="1"
+                                      attrs="{'invisible': [('unapplied_service_converted_amount', '=', 0)]}"/>
+                            <field name="unapplied_credit_converted_amount" readonly="1"
+                                   attrs="{'invisible': [('unapplied_credit_converted_amount', '=', 0)]}"/>
+                        </group>
+
+                    </group>
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

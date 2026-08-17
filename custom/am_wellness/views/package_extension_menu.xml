@@ -1,0 +1,17 @@
+<odoo>
+
+
+    <record id="package_extension_wellness_action" model="ir.actions.act_window">
+        <field name="name">Package Extension</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">package.extension</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'default_division': 'wellness'}</field>
+        <field name="domain">[('division', '=', 'wellness')]</field>
+    </record>
+
+    <menuitem id="menu_package_extension"
+                  name="Package Extension"
+                  action="package_extension_wellness_action"
+                  parent="menu_package_operation" sequence="20"/>
+</odoo>

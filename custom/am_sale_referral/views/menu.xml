@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_referral"
+              name="Referral"
+              parent="am_master.menu_members_loyalty"
+              sequence="60"/>
+
+</odoo>

@@ -1,0 +1,41 @@
+<odoo>
+
+    <record id="view_wiz_select_package_for_suspension_form" model="ir.ui.view">
+        <field name="name">wiz.select.package.for.suspension.form</field>
+        <field name="model">wiz.select.package.for.suspension</field>
+        <field name="arch" type="xml">
+            <form string="Select Package for Suspension">
+                <group>
+                    <field name="past_period" widget="boolean_toggle"/>
+                </group>
+                <group>
+                    <field name="sale_order_id" readonly="1" invisible="1"/>
+                    <field name="partner_id" invisible="1"/>
+                    <group>
+                        <field name="date_from"/>
+                        <field name="number_days" readonly="0"/>
+                    </group>
+                    <group>
+                        <field name="date_to"/>
+                    </group>
+
+                </group>
+
+                <group>
+                    <field name="active_package_id"/>
+                </group>
+
+                <footer>
+                    <button string="Suspend Package" name="suspend_active_package" type="object" class="btn-primary"
+                            attrs="{'invisible': [('past_period', '=', True)]}"/>
+
+                    <button string="Suspend Package (Past)" name="suspend_old_package" type="object" class="btn-primary"
+                            attrs="{'invisible': [('past_period', '=', False)]}"/>
+
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

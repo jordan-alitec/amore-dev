@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="ir_cron_unlink_draft_sale_order" model="ir.cron" forcecreate="True">
+            <field name="name">Amore : Unlink Draft Sale Order</field>
+            <field name="model_id" ref="sale.model_sale_order"/>
+            <field name="state">code</field>
+            <field name="code">model.cron_unlink_sale_order()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">-1</field>
+        </record>
+    </data>
+
+    <record id="ir_cron_update_service_package_state" model="ir.cron">
+        <field name="name">Amore : Update Service Package States</field>
+        <field name="model_id" ref="model_service_package"/>
+        <field name="state">code</field>
+        <field name="code">model.cron_update_state()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="ir_cron_auto_kick_start_fitness_packages" model="ir.cron">
+        <field name="name">Amore : Auto Kick Start Fitness Packages</field>
+        <field name="model_id" ref="model_service_package"/>
+        <field name="state">code</field>
+        <field name="code">model.cron_auto_kick_start_fitness_packages()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="ir_cron_cancel_unpaid_sale_orders" model="ir.cron">
+        <field name="name">Amore : Remove quotations</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="state">code</field>
+        <field name="code">model.cron_cancel_unpaid_orders()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="nextcall" eval="(DateTime.now() + relativedelta(days=1)).strftime('%Y-%m-%d 00:00:00')"/>
+        <field name="numbercall">-1</field>
+        <field name="doall" eval="False"/>
+        <field name="active" eval="True"/>
+    </record>
+
+</odoo>

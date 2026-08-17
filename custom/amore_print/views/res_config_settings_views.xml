@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_amore_print" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.amore.print</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="am_operation.res_config_settings_view_form_am_operation"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='amore_fitness_setting_container']" position="after">
+                <h2>PDF</h2>
+                <div class="row mt16 o_settings_container" name="amore_pdf_setting_container">
+                    <div class="col-12 o_setting_box" id="receipt_terms_setting">
+                        <div class="o_setting_left_pane"/>
+                        <div class="o_setting_right_pane">
+                            <span class="o_form_label">Receipt T&amp;C</span>
+                            <div class="text-muted">
+                                Terms and conditions printed at the bottom of every sale receipt PDF.
+                            </div>
+                            <div class="content-group mt8">
+                                <field name="receipt_terms" widget="text" style="width:100%; min-height:80px;"
+                                       placeholder="e.g. All Products Once Sold Are Not Refundable or Exchangeable..."/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

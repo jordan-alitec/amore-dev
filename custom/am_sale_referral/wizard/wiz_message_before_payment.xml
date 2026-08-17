@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="wiz_message_before_payment_referral_view_form" model="ir.ui.view">
+        <field name="name">wiz.message.before.payment.referral.form</field>
+        <field name="model">wiz.message.before.payment</field>
+        <field name="inherit_id" ref="am_sale_payment.wiz_message_before_payment_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//footer" position="before">
+                <field name="show_referral_warning" invisible="1"/>
+                <field name="multiple_referral_rules" invisible="1"/>
+                <field name="referral_rule_name" invisible="1"/>
+                <p attrs="{'invisible': ['|', ('show_referral_warning', '=', False), ('multiple_referral_rules', '=', True)]}">
+                    The referral rule <strong><field name="referral_rule_name" readonly="1" nolabel="1"/></strong> will be automatically applied.
+                </p>
+                <p attrs="{'invisible': ['|', ('show_referral_warning', '=', False), ('multiple_referral_rules', '=', False)]}">
+                    More than one referral rule detected. The rule: <strong><field name="referral_rule_name" readonly="1" nolabel="1"/></strong> will be applied automatically. Split the sale order if you want to change the default referral rule.
+                </p>
+            </xpath>
+        </field>
+    </record>
+</odoo>

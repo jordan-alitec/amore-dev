@@ -1,0 +1,59 @@
+<odoo>
+
+    <record id="package_conversion_view_tree" model="ir.ui.view">
+        <field name="name">package_conversion_view_form</field>
+        <field name="model">package.conversion</field>
+        <field name="arch" type="xml">
+            <tree string="Package Conversion">
+                <field name="partner_id"/>
+                <field name="date"/>
+                <field name="credit_package_id"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="package_conversion_view_form" model="ir.ui.view">
+        <field name="name">package_conversion_view_form</field>
+        <field name="model">package.conversion</field>
+        <field name="arch" type="xml">
+            <form string="Package Conversion" edit="false">
+                <header>
+                    <button name="button_confirm" type="object" string="Confirm" states="draft" class="btn-primary" groups="base.group_system"/>
+                    <button name="button_cancel" type="object" string="Cancel" states="draft,done" class="btn-primary" groups="base.group_system"/>
+                    <button name="button_draft" type="object" string="Draft" states="cancel" class="btn-primary" groups="base.group_system"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="partner_id" readonly="1"/>
+                            <field name="type" readonly="1"/>
+                            <field name="package_amount" readonly="1"/>
+                            <field name="package_free_credit" readonly="1" attrs="{'invisible': [('package_free_credit', '=', 0)]}"/>
+                            <field name="amount" readonly="1"/>
+                            <field name="top_up" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="date" readonly="1"/>
+                            <field name="credit_package_id" readonly="1" attrs="{'invisible': [('credit_package_id', '=', False)]}"/>
+                            <field name="service_package_id" readonly="1" attrs="{'invisible': [('service_package_id', '=', False)]}"/>
+                            <field name="related_service_package_id" readonly="1" attrs="{'invisible': [('related_service_package_id', '=', False)]}"/>
+                            <field name="to_use_with" readonly="1"/>
+                            <field name="sale_id" readonly="1" attrs="{'invisible': [('sale_id', '=', False)]}"/>
+                            <field name="move_id" readonly="1" attrs="{'invisible': [('move_id', '=', False)]}"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="package_conversion_action" model="ir.actions.act_window">
+        <field name="name">Package Conversion</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">package.conversion</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+</odoo>

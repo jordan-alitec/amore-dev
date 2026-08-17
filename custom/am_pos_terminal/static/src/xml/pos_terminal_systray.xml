@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+<t t-name="am_pos_terminal.PosTerminalSystray" owl="1">
+    <Dropdown class="'o_am_pos_terminal_menu d-none d-md-block'" position="'bottom-end'">
+        <t t-set-slot="toggler">
+            <button type="button" class="btn border-0 rounded-0 o_am_pos_terminal_toggler"
+                t-att-title="label">
+                <i class="fa fa-desktop me-1"/>
+                <span class="oe_topbar_name d-none d-lg-inline" t-esc="label"/>
+            </button>
+        </t>
+        <t t-foreach="visibleTerminals" t-as="term" t-key="term.id">
+            <DropdownItem class="''">
+                <button type="button" class="dropdown-item w-100 text-start"
+                    t-att-class="term.id === currentId ? 'active' : ''"
+                    t-on-click="() => this.selectTerminal(term.id)">
+                    <span t-esc="term.name"/>
+                </button>
+            </DropdownItem>
+        </t>
+    </Dropdown>
+</t>
+
+</templates>

@@ -1,0 +1,20 @@
+<odoo>
+
+    <record id="wiz_package_summary_view_tree" model="ir.ui.view">
+        <field name="name">wiz_package_summary_view_tree</field>
+        <field name="model">wiz.package.summary</field>
+        <field name="arch" type="xml">
+            <tree string="Packages">
+                <field name="src_credit_package_id" invisible="1"/>
+                <field name="src_service_package_id" invisible="1"/>
+                <field name="type"/>
+                <field name="name"/>
+                <field name="target" invisible="1"/>
+                <field name="product_id"/>
+                <field name="balance"/>
+                <field name="conversion_amount"/>
+            </tree>
+        </field>
+    </record>
+
+</odoo>

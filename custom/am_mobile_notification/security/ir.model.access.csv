@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_mobile_notification_config_admin,access_mobile_notification_config_admin,model_am_mobile_notification_config,am_master.group_admin,1,1,1,1
+access_mobile_notification_template_admin,access_mobile_notification_template_admin,model_am_mobile_notification_template,am_master.group_admin,1,1,1,1
+access_mobile_notification_queue_admin,access_mobile_notification_queue_admin,model_am_mobile_notification_queue,am_master.group_admin,1,0,0,0
+

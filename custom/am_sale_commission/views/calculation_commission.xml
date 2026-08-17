@@ -1,0 +1,45 @@
+<odoo>
+
+    <menuitem id="menu_computation_commission"
+              name="Calculate"
+              parent="menu_commission_master"
+              sequence="50"/>
+
+    <record id="wiz_commission_period_action" model="ir.actions.act_window">
+        <field name="name">Calculate Commission</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">wiz.commission.period</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="wiz_branch_achievement_select_period_commission_action" model="ir.actions.act_window">
+        <field name="name">Create Commission</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">wiz.branch.achievement.select.period</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'default_create_commission': True}</field>
+        <field name="target">new</field>
+    </record>
+
+
+    <menuitem id="menu_calculate_commission"
+              parent="menu_computation_commission"
+              action="wiz_branch_achievement_select_period_commission_action"
+              sequence="10"/>
+    <!--              action="am_sale_commission_rule_calculation_server_action_dev"-->
+
+    <record id="wiz_branch_achievement_select_period_action" model="ir.actions.act_window">
+        <field name="name">Calculate Achievement</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">wiz.branch.achievement.select.period</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_calculate_achievement"
+              parent="menu_computation_commission"
+              action="wiz_branch_achievement_select_period_action"
+              sequence="20"/>
+
+</odoo>

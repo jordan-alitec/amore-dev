@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>End User</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 900px; margin: 40px auto; padding: 0 24px; color: #1a1a1a; line-height: 1.6; }
+  h1 { border-bottom: 2px solid #e5e7eb; padding-bottom: 12px; }
+  h2 { border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; margin-top: 2em; }
+  h3 { margin-top: 1.5em; }
+  code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+  pre { background: #f3f4f6; padding: 16px; border-radius: 6px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+  th, td { border: 1px solid #d1d5db; padding: 8px 12px; text-align: left; }
+  th { background: #f9fafb; font-weight: 600; }
+  blockquote { border-left: 4px solid #6366f1; margin: 1em 0; padding: 8px 16px; background: #f5f3ff; color: #4b5563; }
+  hr { border: none; border-top: 1px solid #e5e7eb; margin: 2em 0; }
+  a { color: #4f46e5; }
+</style>
+</head>
+<body>
+<h1 id="referral-user-guide">Referral — User Guide</h1>
+<blockquote>
+<p>This guide covers the referral programme for new members and referrers. For sale order processing, see the <a href="../sale_ui/end_user.md">Sale Orders guide</a>.</p>
+</blockquote>
+<h2 id="overview">Overview</h2>
+<p>The referral programme rewards both the person who introduces a new member (<strong>referrer</strong>) and the new member themselves, depending on the value or duration of their first purchase. When a new member joins and makes a qualifying purchase, both parties may receive free gift products on their sale orders.</p>
+<p>Gifts are determined by <strong>referral rules</strong>, which are configured per division (Fitness or Wellness) and evaluated against the new member's first order.</p>
+<hr />
+<h2 id="roles">Roles</h2>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Responsibilities</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sales Staff</strong></td>
+<td>Redeem referral gifts on sale orders</td>
+</tr>
+<tr>
+<td><strong>Manager / Admin</strong></td>
+<td>Configure referral rules and tiers, view vouchers</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="workflow-summary">Workflow Summary</h2>
+<pre><code>New member qualifies (introducer set, within 30 days, first purchase)
+    │
+    ├── Redeems in same order → &quot;Redeem Referral Gift&quot; button
+    │       └── Gift lines added to order → confirm → Referrer voucher created
+    │
+    └── Does NOT redeem in same order → order confirmed
+            └── System auto-creates:
+                    ├── Referrer voucher (referrer can redeem on their next order)
+                    └── Member gift voucher (new member redeems on a later visit)
+
+Referrer's next order → &quot;Redeem Referral Gift&quot; button → referrer gift lines added
+New member's later visit → &quot;Redeem Gift Voucher&quot; button → member gift lines added
+</code></pre>
+<hr />
+<h2 id="prerequisites">Prerequisites</h2>
+<p>For a new member to be eligible for the referral programme, <strong>all</strong> of the following must be true:</p>
+<ul>
+<li>The member's contact record has an <strong>Introducer</strong> set (the referrer)</li>
+<li>The member's account was created <strong>within the last 30 days</strong></li>
+<li>The member has <strong>no prior qualifying purchases</strong> (trial products and referral gift lines do not count)</li>
+</ul>
+<blockquote>
+<p>If any of these conditions are not met, the referral buttons will not appear and no vouchers will be created automatically.</p>
+</blockquote>
+<hr />
+<h2 id="referral-rules-and-tiers">Referral Rules and Tiers</h2>
+<p>Referral rules define what gifts are given and under what conditions. Each rule is specific to a <strong>division</strong> and evaluates a <strong>qualifying metric</strong> from the new member's order.</p>
+<h3 id="rule-types">Rule Types</h3>
+<table>
+<thead>
+<tr>
+<th>Division</th>
+<th>Rule Type</th>
+<th>Metric used</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Fitness</strong></td>
+<td>By Month</td>
+<td>Total months of fitness products purchased</td>
+</tr>
+<tr>
+<td><strong>Wellness</strong></td>
+<td>By Value</td>
+<td>Total spend on wellness products</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>For Fitness rules, <strong>Min Value is in months</strong>. For example, enter <code>12</code> to require at least 1 year of fitness products.</p>
+</blockquote>
+<h3 id="tiers">Tiers</h3>
+<p>Each rule has one or more tiers. The system finds the <strong>highest tier</strong> whose minimum value is met by the order.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Min Value</strong></td>
+<td>Minimum qualifying amount (months or value) for this tier to apply</td>
+</tr>
+<tr>
+<td><strong>Recipient</strong></td>
+<td>Who receives a gift — <strong>Referrer Only</strong> or <strong>Both</strong></td>
+</tr>
+<tr>
+<td><strong>Referrer Gifts</strong></td>
+<td>Products added to the referrer's order</td>
+</tr>
+<tr>
+<td><strong>New Member Gifts</strong></td>
+<td>Products added to the new member's order (only if recipient is Both)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Example — Fitness rule:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Min Value</th>
+<th>Recipient</th>
+<th>Referrer Gifts</th>
+<th>New Member Gifts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 months</td>
+<td>Referrer Only</td>
+<td>1 month PT session</td>
+<td>—</td>
+</tr>
+<tr>
+<td>12 months</td>
+<td>Both</td>
+<td>1 month PT session</td>
+<td>1 month wellness pass</td>
+</tr>
+</tbody>
+</table>
+<p>A new member buying 6 months of fitness matches the first tier — referrer only. A new member buying 12 months or more matches the second tier — both receive a gift.</p>
+<hr />
+<h2 id="redeeming-a-gift-in-the-same-order-new-member">Redeeming a Gift in the Same Order (New Member)</h2>
+<p>A new member can redeem their referral gift directly on their first qualifying purchase.</p>
+<ol>
+<li>Open the new member's draft sale order and add their products</li>
+<li>Click <strong>Redeem Referral Gift</strong> in the order header</li>
+<li>The system evaluates the order against active rules:</li>
+<li>If the order matches a single rule, the gift is applied automatically</li>
+<li>If multiple rules match, a wizard opens to select the applicable rule</li>
+<li>If the matched tier gives gifts to the new member (<strong>Both</strong>), the gift products are added as free locked lines</li>
+<li>Confirm and pay the order as normal — the system automatically creates a <strong>referrer voucher</strong></li>
+</ol>
+<blockquote>
+<p><strong>Redeem Referral Gift</strong> is only visible when the member is eligible (introducer set, within 30 days, no prior purchases) and the order is in <strong>Draft</strong>.</p>
+</blockquote>
+<hr />
+<h2 id="redeeming-a-gift-on-a-later-visit-new-member">Redeeming a Gift on a Later Visit (New Member)</h2>
+<p>If the new member's first qualifying order was confirmed <strong>without</strong> redeeming the gift, the system automatically creates a <strong>member gift voucher</strong> for later use — provided the tier gives gifts to both parties.</p>
+<ol>
+<li>On a later visit, open a new draft sale order for the member (it can be empty)</li>
+<li>Click <strong>Redeem Gift Voucher</strong> in the order header</li>
+<li>If the member has one voucher, the gift products are added directly</li>
+<li>If the member has multiple vouchers, a wizard opens to select which one to use</li>
+<li>Confirm and pay the order as normal</li>
+</ol>
+<blockquote>
+<p><strong>Redeem Gift Voucher</strong> is only visible when the member has an unclaimed member gift voucher and the order is in <strong>Draft</strong>.</p>
+<p>A blue <strong>"This member has a gift voucher to redeem"</strong> alert appears on the member's contact record when an unclaimed voucher exists.</p>
+</blockquote>
+<hr />
+<h2 id="referrer-redeeming-their-gift">Referrer Redeeming Their Gift</h2>
+<p>Once the new member's qualifying order is confirmed (by either path), a referrer voucher is created. The referrer can claim their gift on any future draft sale order.</p>
+<ol>
+<li>Open a draft sale order for the referrer</li>
+<li>Click <strong>Redeem Referral Gift</strong> in the order header</li>
+<li>If the referrer has one voucher, the gift products are added directly</li>
+<li>If the referrer has multiple vouchers (referred more than one person), a wizard opens to select which voucher to use</li>
+<li>Confirm and pay the order as normal — the voucher is marked as claimed</li>
+</ol>
+<blockquote>
+<p>A yellow <strong>"This member has a referral voucher"</strong> alert appears on the referrer's contact record when an unclaimed voucher exists.</p>
+</blockquote>
+<hr />
+<h2 id="cancellation-behaviour">Cancellation Behaviour</h2>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Effect on vouchers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cancel the new member's qualifying order (referrer voucher not yet claimed)</td>
+<td>Referrer voucher is cancelled</td>
+</tr>
+<tr>
+<td>Cancel the new member's qualifying order (referrer voucher already claimed)</td>
+<td><strong>Blocked</strong> — cannot cancel</td>
+</tr>
+<tr>
+<td>Cancel the new member's qualifying order (member gift voucher not yet claimed)</td>
+<td>Member gift voucher is cancelled</td>
+</tr>
+<tr>
+<td>Cancel the new member's qualifying order (member gift voucher already claimed)</td>
+<td><strong>Blocked</strong> — cannot cancel</td>
+</tr>
+<tr>
+<td>Cancel the referrer's redemption order</td>
+<td>Referrer voucher reverts to <strong>New</strong> and can be reused</td>
+</tr>
+<tr>
+<td>Cancel the new member's gift redemption order</td>
+<td>Member gift voucher reverts to <strong>New</strong> and can be reused</td>
+</tr>
+<tr>
+<td>Delete a referral gift line from an order</td>
+<td>Associated voucher reverts to <strong>New</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="viewing-vouchers">Viewing Vouchers</h2>
+<p>All referral vouchers are accessible under <strong>Master Config &gt; Referral</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Menu</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Referral Rules</strong></td>
+<td>Configure divisions, rule types, and tiers</td>
+</tr>
+<tr>
+<td><strong>Member Gift Vouchers</strong></td>
+<td>View all member gift vouchers and their states</td>
+</tr>
+<tr>
+<td><strong>Referral Vouchers</strong></td>
+<td>View all referrer vouchers and their states</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="status-reference">Status Reference</h2>
+<h3 id="referral-voucher-referrer">Referral Voucher (Referrer)</h3>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>New</strong></td>
+<td>Created; referrer has not yet redeemed their gift</td>
+</tr>
+<tr>
+<td><strong>Claimed</strong></td>
+<td>Referrer has redeemed the gift on a sale order</td>
+</tr>
+<tr>
+<td><strong>Cancelled</strong></td>
+<td>Cancelled because the qualifying order was cancelled</td>
+</tr>
+</tbody>
+</table>
+<h3 id="member-gift-voucher-new-member">Member Gift Voucher (New Member)</h3>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>New</strong></td>
+<td>Created; new member has not yet redeemed their gift</td>
+</tr>
+<tr>
+<td><strong>Claimed</strong></td>
+<td>New member has redeemed the gift on a sale order</td>
+</tr>
+<tr>
+<td><strong>Cancelled</strong></td>
+<td>Cancelled because the qualifying order was cancelled</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="button-visibility-reference">Button Visibility Reference</h2>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Location</th>
+<th>Visible when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Redeem Referral Gift</strong></td>
+<td>Sale order header</td>
+<td>Member is eligible as new member or referrer, order is <strong>Draft</strong></td>
+</tr>
+<tr>
+<td><strong>Redeem Gift Voucher</strong></td>
+<td>Sale order header</td>
+<td>Member has an unclaimed member gift voucher, order is <strong>Draft</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+<p><strong>The "Redeem Referral Gift" button is not visible for the new member — why?</strong>
+One of the eligibility conditions is not met: the member may not have an introducer set, the account may be older than 30 days, or the member may already have a prior qualifying purchase on record.</p>
+<p><strong>The "Redeem Referral Gift" button is not visible for the referrer — why?</strong>
+The referrer has no unclaimed vouchers. Either no new member has confirmed a qualifying order yet, or all vouchers have already been claimed or cancelled.</p>
+<p><strong>No tier matched when clicking "Redeem Referral Gift" — why?</strong>
+The products in the order do not meet the minimum threshold of any tier in the applicable rule. For example, a fitness order may be below the minimum months required. Add more products or check the rule configuration.</p>
+<p><strong>Can the new member redeem their gift on the same order as their purchase?</strong>
+Yes. Click <strong>Redeem Referral Gift</strong> on the draft order before confirming. The gift lines are added to that order and processed as part of the same transaction.</p>
+<p><strong>What if the new member forgets to redeem and the order is already confirmed?</strong>
+If the tier gives gifts to the new member (recipient = Both), a member gift voucher is automatically created at confirmation time. Staff can redeem it on any future order using <strong>Redeem Gift Voucher</strong>.</p>
+<p><strong>Can a member receive more than one referral gift?</strong>
+No. The programme is limited to the first qualifying purchase within 30 days of account creation. Subsequent orders do not generate new vouchers.</p>
+<p><strong>What happens if the same member is referred but has already made a purchase?</strong>
+If qualifying sale order lines already exist for the member, they are no longer eligible as a new member. No vouchers will be created.</p>
+</body>
+</html>

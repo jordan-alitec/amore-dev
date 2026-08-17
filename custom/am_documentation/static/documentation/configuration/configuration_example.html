@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>System Configuration Examples</title>
+<style>
+  :root {
+    --primary-color: #4f46e5;
+    --primary-hover: #4338ca;
+    --bg-color: #f8fafc;
+    --card-bg: #ffffff;
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --border-color: #e2e8f0;
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    --radius-md: 12px;
+    --radius-lg: 16px;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    margin: 0;
+    padding: 0;
+    line-height: 1.5;
+  }
+
+  header {
+    background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+    color: #ffffff;
+    padding: 40px 24px;
+    text-align: center;
+    border-bottom: 4px solid var(--primary-color);
+  }
+
+  .header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  header h1 {
+    font-size: 2.25rem;
+    font-weight: 800;
+    margin: 0 0 12px 0;
+    letter-spacing: -0.025em;
+  }
+
+  header p {
+    font-size: 1.125rem;
+    color: #c7d2fe;
+    margin: 0;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 32px auto;
+    padding: 0 24px;
+  }
+
+  /* Navigation Tabs */
+  .tabs-nav {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+    background: #f1f5f9;
+    padding: 8px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+  }
+
+  .tab-btn {
+    background: transparent;
+    border: none;
+    padding: 10px 20px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-radius: var(--radius-md);
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .tab-btn:hover {
+    color: var(--text-main);
+    background-color: rgba(0, 0, 0, 0.04);
+  }
+
+  .tab-btn.active {
+    background-color: var(--card-bg);
+    color: var(--primary-color);
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* Tabs Content */
+  .tab-content {
+    display: none;
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+  }
+
+  .tab-content.active {
+    display: block;
+    opacity: 1;
+  }
+
+  /* Image Grid Layout */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 24px;
+  }
+
+  /* Configuration Card */
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .image-container {
+    position: relative;
+    background-color: #f1f5f9;
+    padding: 12px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 240px;
+    overflow: hidden;
+  }
+
+  .image-container img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 6px;
+    cursor: zoom-in;
+    transition: transform 0.2s ease;
+  }
+
+  .image-container img:hover {
+    transform: scale(1.02);
+  }
+
+  .card-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+
+  .card-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin: 0 0 8px 0;
+    color: var(--text-main);
+  }
+
+  .card-desc {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin: 0;
+    flex-grow: 1;
+  }
+
+  /* Modal Zoom View */
+  .modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(15, 23, 42, 0.9);
+    align-items: center;
+    justify-content: center;
+    cursor: zoom-out;
+  }
+
+  .modal-img {
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: var(--shadow-lg);
+    background-color: #fff;
+    padding: 8px;
+    animation: zoom 0.25s ease-out;
+  }
+
+  @media (max-width: 768px) {
+    .grid {
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    }
+  }
+
+  @media (max-width: 480px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+    header h1 {
+      font-size: 1.75rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-content">
+    <h1>System Configuration Reference</h1>
+    <p>A visual documentation guide mapping all backend configurations, accounts, fee structures, and device setups in the Amore Fitness platform.</p>
+  </div>
+</header>
+
+<div class="container">
+  <!-- Tab navigation buttons -->
+  <nav class="tabs-nav">
+    <button class="tab-btn active" onclick="switchTab('core')">⚙️ Core Settings</button>
+    <button class="tab-btn" onclick="switchTab('journals')">💳 Financial Journals</button>
+    <button class="tab-btn" onclick="switchTab('products')">📦 Product & Fee Setup</button>
+    <button class="tab-btn" onclick="switchTab('hardware')">🖥️ Devices & Terminals</button>
+  </nav>
+
+  <!-- TAB 1: Core Settings -->
+  <div id="core" class="tab-content active">
+    <div class="grid">
+      <!-- Fitness Configuration -->
+      <div class="card">
+        <div class="image-container">
+          <img src="image/config-fitness.png" alt="Fitness Configuration" onclick="openModal(this.src)">
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Fitness Configuration</h2>
+          <p class="card-desc">Governs basic booking permissions, session restrictions, member classifications, and core operation schedules for center check-ins.</p>
+        </div>
+      </div>
+      <!-- PDF Configuration -->
+      <div class="card">
+        <div class="image-container">
+          <img src="image/config-PDF.png" alt="PDF Configuration" onclick="openModal(this.src)">
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">PDF Document Settings</h2>
+          <p class="card-desc">Defines fonts, layouts, and page parameters for customer contract PDF rendering, avoiding encoding issues on custom printouts.</p>
+        </div>
+      </div>
+      <!-- Miscellaneous Configuration -->
+      <div class="card">
+        <div class="image-container">
+          <img src="image/config-miscellaneous.png" alt="Miscellaneous Configuration" onclick="openModal(this.src)">
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Miscellaneous Settings</h2>
+          <p class="card-desc">Configuration values for standard branch sequences, default parameters, and timeout configs for external API hooks.</p>
+        </div>
+      </div>
+      <!-- Tax Configuration -->
+      <div class="card">
+        <div class="image-container">
+          <img src="image/tax config.png" alt="Tax Configuration" onclick="openModal(this.src)">
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Tax Configuration</h2>
+          <p class="card-desc">Taxes, GST structures, and tax rules associated with standard membership products, session packages, and service charges.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: Financial Journals -->
+  <div id="journals" class="tab-content">
+    <div class="grid">
+      <!-- Deposit Journal -->
+      <div class="card">
+        <div class="image-container">
+          <img src="image/deposit journal.png" alt="Deposit Journal" onclick="openModal(this.src)">
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Deposit Journal</h2>
+          <p class="card-desc">Defines accounting targets and rules for client deposits. Maps accounts for deferred revenue and deposit liability balances.</p>
+        </div>
+      </div>
+      <!-- Interco Journal -->
+      <div class="card">
+        <div class="image-container">
+          <img src="image/interco journal.png" alt="Intercompany Journal" onclick="openModal(this.src)">
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Intercompany Journal</h2>
+          <p class="card-desc">Used for automatic branch balance reconciliation. Ensures correct mapping of debit/credit entries for multi-company transactions.</p>
+        </div>
+      </div>
+      <!-- Package Conversion Journal -->
+      <div class="card">
+        <div class="image-container">
+          <img src="image/package conversion journal.png" alt="Package Conversion Journal" onclick="openModal(this.src)">
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Package Conversion Journal</h2>
+          <p class="card-desc">Manages transfer logs and journal entries when converting from one class of membership package to another.</p>
+        </div>
+      </div>
+      <!-- Payment Voucher Journal -->
+      <div class="card">
+        <div class="image-container">
+          <img src="image/payment voucher journal.png" alt="Payment Voucher Journal" onclick="openModal(this.src)">
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Payment Voucher Journal</h2>
+          <p class="card-desc">Handles journal accounts for gift vouchers, points redemption payments, and voucher liabilities.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: Product & Fee Setup -->
+  <div id="products" class="tab-content">
+    <div class="grid">
+      <!-- Product Discount -->
+      <div class="card">
+        <div class="image-container">
+          <img src="image/prodcut-discount.png" alt="Product Discount Configuration" onclick="openModal(this.src)">
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Discount Product Rules</h2>
+          <p class="card-desc">Configures the discount product type used for line-item discount subtractions in Odoo sale orders.</p>
+        </div>
+      </div>
+      <!-- Product Admin Fee -->
+      <div class="card">
+        <div class="image-container">
+          <img src="image/product-admin fee.png" alt="Product Admin Fee" onclick="openModal(this.src)">
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Admin Fee Product</h2>
+          <p class="card-desc">Determines mapping and tax setup for the standard enrollment administrative fee product.</p>
+        </div>
+      </div>
+      <!-- Product Conversion -->
+      <div class="card">
+        <div class="image-container">
+          <img src="image/product-converrsion.png" alt="Product Conversion Setup" onclick="openModal(this.src)">
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Package Conversion Product</h2>
+          <p class="card-desc">Product template that handles accounting fees incurred during a package conversion.</p>
+        </div>
+      </div>
+      <!-- Product Deposit -->
+      <div class="card">
+        <div class="image-container">
+          <img src="image/product-deposit.png" alt="Product Deposit Setup" onclick="openModal(this.src)">
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Deposit Product</h2>
+          <p class="card-desc">Determines how deposit entries are mapped to customer profiles and general ledger cards.</p>
+        </div>
+      </div>
+      <!-- Product In House Payment -->
+      <div class="card">
+        <div class="image-container">
+          <img src="image/product-in house payment.png" alt="In House Payment Plan Product" onclick="openModal(this.src)">
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">In-House Payment Product</h2>
+          <p class="card-desc">Configures the item structure for split billing or payment installments for premium memberships.</p>
+        </div>
+      </div>
+      <!-- Product Locker -->
+      <div class="card">
+        <div class="image-container">
+          <img src="image/product-locker.png" alt="Locker Product" onclick="openModal(this.src)">
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Locker Rental Product</h2>
+          <p class="card-desc">Service product configuration defining locker hire periods, deposits, and standard locker rules.</p>
+        </div>
+      </div>
+      <!-- Product Loyalty -->
+      <div class="card">
+        <div class="image-container">
+          <img src="image/product-loyalty.png" alt="Loyalty Product" onclick="openModal(this.src)">
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Loyalty Points Product</h2>
+          <p class="card-desc">Defines points conversion rates, loyalty tiers, and accounting parameters for member reward schemes.</p>
+        </div>
+      </div>
+      <!-- Product Suspension Fee -->
+      <div class="card">
+        <div class="image-container">
+          <img src="image/product-suspension fee.png" alt="Suspension Fee Product" onclick="openModal(this.src)">
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Suspension Fee Product</h2>
+          <p class="card-desc">Rules and price lists for membership freeze/suspension administrative fees.</p>
+        </div>
+      </div>
+      <!-- Product Upgrade Admin Fee -->
+      <div class="card">
+        <div class="image-container">
+          <img src="image/product-upgrade admin fee.png" alt="Upgrade Admin Fee Product" onclick="openModal(this.src)">
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Upgrade Admin Fee</h2>
+          <p class="card-desc">Configures the administrative handling fee applied when upgrading a member's package level.</p>
+        </div>
+      </div>
+      <!-- Product Upgrade Fee (Per Month) -->
+      <div class="card">
+        <div class="image-container">
+          <img src="image/product-upgrade fee (per month).png" alt="Monthly Upgrade Fee Product" onclick="openModal(this.src)">
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Monthly Upgrade Fee</h2>
+          <p class="card-desc">Product definitions for recurring monthly cost differences for upgraded package levels.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 4: Devices & Terminals -->
+  <div id="hardware" class="tab-content">
+    <div class="grid">
+      <!-- POS Terminal -->
+      <div class="card">
+        <div class="image-container">
+          <img src="image/POS Terminal.png" alt="POS Terminal Settings" onclick="openModal(this.src)">
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">POS Terminal Config</h2>
+          <p class="card-desc">IP addresses, port parameters, and integration keys for the credit card terminal interface with Odoo POS orders.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Zoom Viewer -->
+<div id="imgModal" class="modal" onclick="closeModal()">
+  <img class="modal-img" id="modalImg" alt="Enlarged screenshot">
+</div>
+
+<script>
+  function switchTab(tabId) {
+    // Hide all contents
+    const contents = document.querySelectorAll('.tab-content');
+    contents.forEach(content => content.classList.remove('active'));
+
+    // Deactivate all buttons
+    const buttons = document.querySelectorAll('.tab-btn');
+    buttons.forEach(btn => btn.classList.remove('active'));
+
+    // Show selected content
+    const targetContent = document.getElementById(tabId);
+    targetContent.classList.add('active');
+    
+    // Activate target button
+    event.currentTarget.classList.add('active');
+  }
+
+  function openModal(imgSrc) {
+    const modal = document.getElementById('imgModal');
+    const modalImg = document.getElementById('modalImg');
+    modal.style.display = 'flex';
+    modalImg.src = imgSrc;
+  }
+
+  function closeModal() {
+    const modal = document.getElementById('imgModal');
+    modal.style.display = 'none';
+  }
+</script>
+
+<footer>
+  <p>Amore Documentation &mdash; am_documentation</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,20 @@
+<odoo>
+    <data>
+        <record id="view_wiz_change_journal_form" model="ir.ui.view">
+            <field name="name">wiz.change.journal.form</field>
+            <field name="model">wiz.change.journal</field>
+            <field name="arch" type="xml">
+                <form string="Change Journal">
+                    <group>
+                        <field name="current_journal_id"/>
+                        <field name="new_journal_id"/>
+                    </group>
+                    <footer>
+                        <button name="button_confirm" string="Confirm" type="object" class="oe_highlight"/>
+                        <button string="Cancel" class="oe_link" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

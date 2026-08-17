@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="report_stock_inventory">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+
+                        <h2>
+                            <span>Stock Inventory - </span>
+                            <span t-field="doc.name"/>
+                        </h2>
+
+                        <div class="row mt-4 mb-4">
+                            <div class="col-6">
+                                <strong>Date:</strong>
+                                <span t-field="doc.date"/>
+                            </div>
+                            <div class="col-6">
+                                <strong>State:</strong>
+                                <span t-field="doc.state"/>
+                            </div>
+                            <div class="col-6 mt-2">
+                                <strong>Company:</strong>
+                                <span t-field="doc.company_id"/>
+                            </div>
+                            <div t-if="doc.responsible_id" class="col-6 mt-2">
+                                <strong>Assigned to:</strong>
+                                <span t-field="doc.responsible_id"/>
+                            </div>
+                        </div>
+
+                        <t t-if="doc.location_ids">
+                            <div class="mb-2">
+                                <strong>Locations:</strong>
+                                <span t-esc="', '.join(doc.location_ids.mapped('display_name'))"/>
+                            </div>
+                        </t>
+
+                        <table class="table table-sm mt-4" style="border-collapse: collapse; width: 100%;">
+                            <thead>
+                                <tr>
+                                    <th style="border: 1px solid #000; padding: 4px 8px; text-align: left;">Product</th>
+                                    <th style="border: 1px solid #000; padding: 4px 8px; text-align: right;">On Hand Qty</th>
+                                    <th style="border: 1px solid #000; padding: 4px 8px; text-align: right;">Counted Qty</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="doc.stock_quant_ids" t-as="quant">
+                                    <tr style="height: 3em;">
+                                        <td style="border: 1px solid #000; padding: 4px 8px;">
+                                            <span t-field="quant.product_id"/>
+                                        </td>
+                                        <td style="border: 1px solid #000; padding: 4px 8px; text-align: right;">
+                                            <span t-field="quant.quantity"/>
+                                        </td>
+                                        <td style="border: 1px solid #000; padding: 4px 8px;">&#160;</td>
+                                    </tr>
+                                </t>
+                                <t t-if="not doc.stock_quant_ids">
+                                    <tr>
+                                        <td colspan="3" style="border: 1px solid #000; padding: 4px 8px; text-align: center;">
+                                            No inventory lines.
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

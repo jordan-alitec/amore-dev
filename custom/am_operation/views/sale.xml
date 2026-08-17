@@ -1,0 +1,336 @@
+<odoo>
+
+    <record id="membership_quotation_view_tree" model="ir.ui.view">
+        <field name="name">membership_quotation_view_tree</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_quotation_tree"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="membership" optional="show"/>
+            </xpath>
+            <xpath expr="//field[@name='user_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+        </field>
+    </record>
+
+    <record id="membership_sale_view_tree" model="ir.ui.view">
+        <field name="name">membership_sale_view_tree</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_tree"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="membership" optional="show"/>
+            </xpath>
+            <xpath expr="//field[@name='user_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+        </field>
+    </record>
+
+    <record id="view_order_search_inherit_hide_salesperson" model="ir.ui.view">
+        <field name="name">sale.order.search.inherit.hide.salesperson</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_sales_order_filter"/>
+        <field name="arch" type="xml">
+            <!-- Remove Salesperson from Group By -->
+            <xpath expr="//filter[@name='salesperson']" position="replace"/>
+        </field>
+    </record>
+
+    <record id="sale_amore_view_form" model="ir.ui.view">
+        <field name="name">sale_amore_view_form</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+
+<!--          1.  Force edit view == form view-->
+            <xpath expr="//page[@name='order_lines']/field[@name='order_line']/tree" position="attributes">
+<!--                <attribute name="editable"></attribute>-->
+                <attribute name="create">false</attribute>
+            </xpath>
+
+<!--         1.1. do not show address-->
+            <xpath expr="//group[@name='partner_details']/field[@name='partner_id']" position="attributes">
+                <attribute name="context">{'res_partner_search_mode': 'customer', 'show_address': 0, 'show_vat': False}</attribute>
+            </xpath>
+
+            <xpath expr="//group[@name='partner_details']/field[@name='partner_id']" position="after">
+                <field name="membership" invisible="1"/>
+            </xpath>
+
+<!--        1.2. show membership in the partner search-->
+            <xpath expr="//field[@name='partner_id']" position="attributes">
+                <attribute name="context">{'with_membership': 1}</attribute>
+            </xpath>
+
+<!--         2.   Hide unnecessary fields-->
+<!--         2.1   Make "customer lead" invisible-->
+            <xpath expr="//page[@name='order_lines']/field[@name='order_line']/form//label[@for='customer_lead']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <xpath expr="//page[@name='order_lines']/field[@name='order_line']/form//div[@name='lead']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+<!--         2.2     Validity date-->
+            <field name="validity_date" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </field>
+<!--        2.3.    Payment term and pricelist-->
+            <field name="payment_term_id" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </field>
+
+            <field name="pricelist_id" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </field>
+            <!-- 2.4 Other info fiscal position and analytic account -->
+            <field name="fiscal_position_id" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </field>
+            <field name="analytic_account_id" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </field>
+            
+
+
+<!--            hide require_signature and require_payment-->
+
+            <xpath expr="//page[@name='other_information']/group/group[@name='sales_person']"  position="replace">
+                <group name="sales_person" string="Sales">
+                    <field name="user_id" widget="many2one_avatar_user" invisible="1"/>
+                    <field name="team_id" kanban_view_ref="512" options="{'no_create': True}" invisible="1"/>
+                    <field name="company_id" options="{'no_create': True}" string="Branch" groups="base.group_multi_company"/>
+
+                    <field name="require_signature" class="oe_inline" invisible="1"/>
+                    <field name="require_payment" class="oe_inline ms-3" invisible="1"/>
+
+<!--                        <label for="require_signature" string="Online confirmation" invisible="1"/>-->
+<!--                        <div invisible="1">-->
+<!--                            <field name="require_signature" class="oe_inline" invisible="1"/>-->
+<!--                            <span>Signature</span>-->
+<!--                            <field name="require_payment" class="oe_inline ms-3" invisible="1"/>-->
+<!--                            <span>Payment</span>-->
+<!--                        </div>-->
+
+                    <field name="reference" readonly="1" attrs="{'invisible': [('reference', '=', False)]}"/>
+                    <field name="client_order_ref" invisible="1"/>
+                    <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color', 'no_create_edit': True}" invisible="1"/>
+                </group>
+            </xpath>
+
+<!--        3.    New Buttons to add package selection-->
+            <xpath expr="//notebook" position="before">
+                <group states="draft">
+                    <group>
+                        <field name="division"/>
+                        <field name="am_type"/>
+
+                    </group>
+                    <group>
+                        <field name="pos_categ_id"/>
+                        <field name="name_search" placeholder="keyword search.."/>
+                    </group>
+                </group>
+
+                <div name="amore_button" class="btn-group btn-select-service">
+                    <button name="action_select_package" type="object" string="Add Package" class="btn-primary"
+                            attrs="{'invisible': ['|', ('state','!=', 'draft'), ('stop_add_package', '=', True)]}"/>
+                    <button name="action_select_product" type="object" string="Add Product" class="btn-primary"
+                            attrs="{'invisible': ['|', ('state','!=', 'draft'), ('stop_add_package', '=', True)]}"/>
+                    <button name="action_admin_fee" type="object" string="Admin Fee" class="btn-primary"
+                            attrs="{'invisible': [('state','!=', 'draft')]}"/>
+                    <field name="product_barcode" placeholder="Scan barcode" style="width:300px;margin-left:5px;"
+                           attrs="{'invisible': ['|', ('state','!=', 'draft'), ('stop_add_package', '=', True)]}"/>
+                </div>
+            </xpath>
+
+            <xpath expr="//page[@name='other_information']//field[@name='company_id']" position="after">
+                <field name="stop_add_package" invisible="1"/>
+                <field name="stop_add_package" groups="base.group_no_one"/>
+                <field name="show_on_hand_quantity" invisible="1"/>
+            </xpath>
+
+
+<!--       4.0 add the sale order line without down payment-->
+            <xpath expr="//notebook/page[@name='order_lines']" position="before">
+                <page name="select_product" string="Select Product" attrs="{'invisible': [('state', '!=', 'draft')]}">
+                    <header>
+                        <button name="action_populate_select_product" type="object" string="Package" class="btn-primary"/>
+                        <button name="action_populate_other_product" type="object" string="Other" class="btn-primary"/>
+                        <button name="action_populate_add_product" type="object" string="Add Product" class="btn-primary"/>
+                        <button name="action_clear_select_product" type="object" string="Clear" class="btn-secondary"
+                                attrs="{'invisible': [('filtered_product_ids', '=', [])]}"/>
+                    </header>
+                    <field name="filtered_product_ids">
+                        <tree editable="bottom" create="false">
+                            <field name="default_code" readonly="1"/>
+                            <field name="name" readonly="1"/>
+                            <field name="product_id" invisible="1"/>
+                            <field name="price" readonly="1"/>
+                            <field name="available_qty" readonly="1" attrs="{'column_invisible': [('parent.show_on_hand_quantity', '=', False)]}"/>
+                            <field name="qty"/>
+                            <field name="usage_branch_ids" widget="many2many_tags" attrs="{'invisible': [('branch_required', '=', False)]}" domain="branch_domain"/>
+                            <field name="branch_required" invisible="1"/>
+                            <field name="branch_domain" invisible="1"/>
+                            <button name="add_product" string="Add" type="object" class="btn-primary"/>
+                        </tree>
+                    </field>
+                </page>
+                <page name="order_lines_only" string="Orders">
+                    <field name="line_no_downpayment_ids" widget="section_and_note_one2many">
+                        <tree editable="bottom" create="false" delete="false" string="Order Lines">
+<!--                            <field name="sequence" widget="handle"/>-->
+                            <field name="display_type" invisible="1"/>
+                            <field name="product_code"/>
+                            <field name="product_id" optional="hide"/>
+                            <field name="product_template_id" optional="hide"/>
+                            <field name="name" widget="text" colspan="2"/>
+                            <field name="product_uom_qty"/>
+                            <field name="show_add_deduct_button" invisible="1"/>
+                            <button name="button_qty_deduct" string="-" class="btn-primary" type="object" attrs="{'invisible': [('show_add_deduct_button', '=', False)]}"/>
+                            <button name="button_qty_add" string="+" class="btn-primary" type="object" attrs="{'invisible': [('show_add_deduct_button', '=', False)]}"/>
+<!--                            <field name="qty_unit"/>-->
+                            <field name="price_unit"/>
+                            <field name="discount" invisible="1"/>
+                            <field name="price_subtotal" readonly="1"/>
+                            <field name="company_id" invisible="1"/>
+                            <button name="button_delete" type="object" string="" icon="fa-trash"
+                                    title="Remove line"/>
+                        </tree>
+                    </field>
+                    <group name="note_group" col="6" class="mt-2 mt-md-0">
+                        <group class="oe_subtotal_footer oe_right" colspan="2" name="sale_total">
+                            <field name="tax_totals" widget="account-tax-totals-field" nolabel="1" colspan="2" readonly="1"/>
+                        </group>
+                        <div class="clearfix"/>
+                    </group>
+                </page>
+            </xpath>
+
+<!--       4.1  Button to adjust the quantity-->
+            <xpath expr="//notebook/page[@name='order_lines']/field[@name='order_line']/tree/field[@name='product_uom_qty']" position="after">
+                <field name="show_add_deduct_button" invisible="1"/>
+                <button name="button_qty_deduct" string="-" class="btn-primary" type="object" attrs="{'invisible': [('show_add_deduct_button', '=', False)]}"/>
+                <button name="button_qty_add" string="+" class="btn-primary" type="object" attrs="{'invisible': [('show_add_deduct_button', '=', False)]}"/>
+            </xpath>
+
+            <xpath expr="//notebook/page[@name='order_lines']/field[@name='order_line']/tree/field[@name='product_uom_qty']" position="attributes">
+                <attribute name="readonly">1</attribute>
+            </xpath>
+
+<!--       4.2 Decoration on the sale line to highlight the negative subtotal-->
+            <xpath expr="//notebook/page[@name='order_lines']/field[@name='order_line']/tree" position="attributes">
+                <attribute name="decoration-info">price_unit &lt;= 0</attribute>
+            </xpath>
+
+<!--       5.1   Custom fields on sale order line     -->
+<!--            <xpath expr="//field[@name='order_line']/form//field[@name='analytic_distribution']" position="after">-->
+            <xpath expr="//field[@name='order_line']/form/group/group[2]" position="before">
+                <field name="am_type" invisible="1"/>
+
+                <group name="amore_service_package" attrs="{'invisible': [('am_type', '!=', 'service')]}">
+                    <div class="o_td_label">
+                        <label for="package_qty"/>
+                    </div>
+                    <div class="d-flex">
+                        <field name="package_qty" readonly="0"/>
+                        <field name="qty_unit"/>
+                    </div>
+                    <div class="o_td_label">
+                        <label for="additional_qty"/>
+                    </div>
+                    <div class="d-flex">
+                        <field name="additional_qty"/>
+                        <field name="qty_unit"/>
+                    </div>
+                </group>
+
+                <group name="amore_credit_package" attrs="{'invisible': [('am_type', '!=', 'credit')]}">
+                    <field name="package_discount" readonly="0"/>
+                </group>
+
+                <group name="amore_reference">
+                    <field name="am_reference"/>
+                </group>
+
+            </xpath>
+
+<!--            5.2 change price unit to readonly-->
+            <xpath expr="//field[@name='order_line']/tree/field[@name='price_unit']" position="attributes">
+                <attribute name="readonly">1</attribute>
+            </xpath>
+
+<!--            6. Add buttons to show the credit and service packages-->
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="show_combo_package" type="object" string="Combo Package" class="oe_stat_button"
+                        attrs="{'invisible': [('combo_package_count', '=', 0)]}" icon="fa-inbox">
+                    <field name="combo_package_count" widget="statinfo" string="Combo Packages"/>
+                </button>
+                <button name="show_service_package" type="object" string="Service Package" class="oe_stat_button"
+                        attrs="{'invisible': [('service_package_count', '=', 0)]}" icon="fa-hand-paper-o">
+                    <field name="service_package_count" widget="statinfo" string="Service Packages"/>
+                </button>
+                <button name="show_credit_package" type="object" string="Credit Package" class="oe_stat_button"
+                        attrs="{'invisible': [('credit_package_count', '=', 0)]}" icon="fa-usd">
+                    <field name="credit_package_count" widget="statinfo" string="Credit Packages"/>
+                </button>
+            </xpath>
+
+<!--            Show the odd cents from the allocation of the discount onto the line items-->
+            <xpath expr="//page[@name='other_information']//group[@name='sale_info']/field[@name='partner_invoice_id']" position="before">
+                <field name="discount_unallocated" groups="base.group_system"/>
+            </xpath>
+
+<!--            7. add default_code only in list view, hide product_id-->
+            <xpath expr="//field[@name='order_line']/tree//field[@name='product_id']" position="before">
+                <field name="product_code"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/tree//field[@name='product_id']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/tree//field[@name='product_template_id']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_quotation_send']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <xpath expr="//page[@name='customer_signature']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            
+            <!-- Hide groups in sale order form -->
+            <xpath expr="//group[@name='sale_shipping']" position="attributes">
+            	<attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//group[@name='sale_reporting']" position="attributes">
+            	<attribute name="invisible">1</attribute>
+            </xpath>
+
+        </field>
+    </record>
+
+<record id="hide_optional_product_view_form" model="ir.ui.view">
+    <field name="name">hide_optional_product_view_form</field>
+    <field name="model">sale.order</field>
+    <field name="inherit_id" ref="sale_management.sale_order_form_quote"/>
+    <field name="arch" type="xml">
+
+<!--        hide the optional products tab-->
+        <xpath expr="//page[@name='optional_products']" position="attributes">
+            <attribute name="invisible">1</attribute>
+        </xpath>
+
+    </field>
+</record>
+
+
+
+</odoo>

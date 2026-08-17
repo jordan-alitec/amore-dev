@@ -1,0 +1,22 @@
+<odoo>
+
+    <data>
+        <record id="am_sale_commission_wiz_commission_period" model="ir.ui.view">
+            <field name="name">am.sale.commission.wiz.commission.period.form</field>
+            <field name="model">wiz.commission.period</field>
+            <field name="arch" type="xml">
+                <form string="Commission Period">
+                    <group>
+                        <field name="month"/>
+                        <field name="year"/>
+                    </group>
+                    <footer>
+                        <button string="Calculate Commission" type="object" name="action_calculate_commission" class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+    </data>
+
+</odoo>

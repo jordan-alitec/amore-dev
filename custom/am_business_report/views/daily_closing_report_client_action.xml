@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_daily_closing_report_client" model="ir.actions.client">
+        <field name="name">Daily Closing</field>
+        <field name="tag">am_business_report.daily_closing_client_action</field>
+    </record>
+
+    <!-- Daily Closing Menu - Moved to Root -->
+    <menuitem id="menu_daily_closing_report"
+              name="Daily Closing"
+              parent="am_business_report.menu_sales_dashboard_root"
+              action="action_daily_closing_report_client"
+              groups="am_master.group_branch_manager"
+              sequence="20"/>
+</odoo>

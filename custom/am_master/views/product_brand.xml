@@ -1,0 +1,24 @@
+<odoo>
+
+    <record id="product_brand_view_tree" model="ir.ui.view">
+        <field name="name">product_brand_view_tree</field>
+        <field name="model">product.brand</field>
+        <field name="arch" type="xml">
+            <tree string="Brand" editable="bottom">
+                <field name="active"/>
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="product_brand_action" model="ir.actions.act_window">
+        <field name="name">Product Brand</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">product.brand</field>
+        <field name="view_mode">tree</field>
+    </record>
+
+    <menuitem id="menu_product_brand" name="Brand" parent="am_master.menu_master_package"
+              action="product_brand_action" sequence="90"/>
+
+</odoo>

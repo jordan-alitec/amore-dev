@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_wiz_generate_referral_form" model="ir.ui.view">
+        <field name="name">wiz.generate.referral.form</field>
+        <field name="model">wiz.generate.referral</field>
+        <field name="arch" type="xml">
+            <form string="Generate Referral">
+                <field name="step" invisible="1"/>
+                <field name="multiple_rules" invisible="1"/>
+                <field name="tier_id" invisible="1"/>
+                <field name="partner_id" invisible="1"/>
+
+                <!-- ── Step 1: select rule ── -->
+                <div attrs="{'invisible': [('step', '!=', 'select_rule')]}">
+                    <p>Qualifying order: <strong><field name="sale_order_id" readonly="1" nolabel="1"/></strong></p>
+                    <p>Select one referral rule to apply:</p>
+                    <field name="rule_line_ids" nolabel="1" mode="kanban">
+                        <kanban create="false" delete="false" group_create="false" can_open="false">
+                            <field name="id"/>
+                            <field name="rule_id"/>
+                            <field name="selected"/>
+                            <field name="rule_division"/>
+                            <field name="rule_type"/>
+                            <templates>
+                                <t t-name="kanban-box">
+                                    <div t-att-class="'o_kanban_record p-3 rounded border ' + (record.selected.raw_value ? 'border-primary bg-light fw-bold' : 'border-secondary')"
+                                         style="cursor: pointer; width: 200px; flex: 0 0 200px;">
+                                        <div class="d-flex align-items-center gap-2">
+                                            <field name="selected" widget="boolean_toggle" nolabel="1"/>
+                                            <div>
+                                                <div><field name="rule_id" readonly="1" nolabel="1"/></div>
+                                                <small class="text-muted">
+                                                    <field name="rule_division" readonly="1" nolabel="1"/>
+                                                    <t t-if="record.rule_type.raw_value"> · <field name="rule_type" readonly="1" nolabel="1"/></t>
+                                                </small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </t>
+                            </templates>
+                        </kanban>
+                    </field>
+                </div>
+
+                <!-- ── Step 2: show tier ── -->
+                <group attrs="{'invisible': [('step', '!=', 'show_tier')]}">
+                    <group string="Rule">
+                        <field name="selected_rule_id" readonly="1"/>
+                        <field name="sale_order_id" readonly="1" string="Qualifying Order"/>
+                    </group>
+                    <group string="Applicable Tier">
+                        <field name="tier_min_value"/>
+                        <field name="tier_recipient"/>
+                        <field name="tier_referrer_product_ids" widget="many2many_tags"
+                               attrs="{'invisible': [('tier_recipient', '=', False)]}"/>
+                        <field name="tier_referrer_qty"
+                               attrs="{'invisible': [('tier_recipient', '=', False)]}"/>
+                        <field name="tier_new_member_product_ids" widget="many2many_tags"
+                               attrs="{'invisible': [('tier_recipient', '!=', 'both')]}"/>
+                        <field name="tier_new_member_qty"
+                               attrs="{'invisible': [('tier_recipient', '!=', 'both')]}"/>
+                    </group>
+                </group>
+
+                <footer>
+                    <button name="action_select_rule" string="Select Rule" type="object"
+                            class="btn-primary"
+                            attrs="{'invisible': [('step', '!=', 'select_rule')]}"/>
+                    <button name="action_generate_referral" string="Generate Referral" type="object"
+                            class="btn-primary"
+                            attrs="{'invisible': ['|', ('step', '!=', 'show_tier'), ('tier_id', '=', False)]}"/>
+                    <button name="action_back" string="Back" type="object"
+                            class="btn-secondary"
+                            attrs="{'invisible': ['|', ('step', '!=', 'show_tier'), ('multiple_rules', '=', False)]}"/>
+                    <button string="Close" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

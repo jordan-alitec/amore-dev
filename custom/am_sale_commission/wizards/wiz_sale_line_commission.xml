@@ -1,0 +1,28 @@
+<odoo>
+    <record id="wiz_sale_line_commission_view_form" model="ir.ui.view">
+        <field name="name">wiz_sale_line_commission_view_form</field>
+        <field name="model">wiz.sale.line.commission</field>
+        <field name="arch" type="xml">
+            <form string="Assign Therapist and Consultants">
+                <group>
+                    <group>
+                        <field name="sale_line_id" invisible="1"/>
+                        <field name="consultant" invisible="1"/>
+                        <field name="consultant_visible" invisible="1"/>
+                        <field name="therapist_visible" invisible="1"/>
+                        <field name="consultant_1_id" domain="[('job_id.is_consultant', '=', 'True')]" attrs="{'invisible': [('consultant_visible', '=', False)]}"/>
+                        <field name="consultant_2_id" domain="[('job_id.is_consultant', '=', 'True')]" attrs="{'invisible': [('consultant_visible', '=', False)]}"/>
+                        <field name="therapist_1_id" domain="['|', ('job_id.is_therapist', '=', 'True'), ('job_id.is_body_therapist', '=', True)]" attrs="{'invisible': [('therapist_visible', '=', False)]}"/>
+                        <field name="therapist_2_id" domain="['|', ('job_id.is_therapist', '=', 'True'), ('job_id.is_body_therapist', '=', True)]" attrs="{'invisible': [('therapist_visible', '=', False)]}"/>
+                    </group>
+
+
+                </group>
+                <footer>
+                    <button name="action_update_commission" string="Update Assignments" type="object" class="btn-primary"/>
+                    <button name="cancel" string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_wiz_cancel_confirm_form" model="ir.ui.view">
+        <field name="name">wiz.cancel.confirm.form</field>
+        <field name="model">wiz.cancel.confirm</field>
+        <field name="arch" type="xml">
+            <form string="Cancel Order">
+                <field name="sale_order_id" invisible="1"/>
+                <div class="alert alert-warning" role="alert">
+                    This order was not created today. Cancelling it will bypass the same-day restriction.
+                    Are you sure you want to proceed?
+                </div>
+                <footer>
+                    <button name="action_confirm" string="Confirm Cancellation" type="object" class="btn-danger"
+                            groups="am_master.group_spa_mship_manager"/>
+                    <button string="Discard" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,31 @@
+<odoo>
+
+    <record id="wiz_book_class_view_form" model="ir.ui.view">
+        <field name="name">wiz_book_class_view_form</field>
+        <field name="model">wiz.book.class</field>
+        <field name="arch" type="xml">
+            <form string="Book a Class">
+
+                <group>
+                    <group>
+                        <field name="class_schedule_id" required="1" readonly="1"/>
+                        <field name="partner_id"/>
+<!--                        <field name="select_spot" attrs="{'invisible': [('is_waiting_list', '=', True)]}"/>-->
+<!--                        Client requested to temporarily hide 'select spot' field ( 25/9/2025 ) Meeting  -->
+                        <field name="select_spot" invisible="1"/>
+                        <field name="is_waiting_list" readonly="1"/>
+                    </group>
+
+                </group>
+                <footer>
+                    <button name="action_book_class" string="Booking" type="object" class="btn-primary"
+                            attrs="{'invisible': [('is_waiting_list', '=', True)]}"/>
+                    <button name="action_book_class" string="Waiting List" type="object" class="btn-primary"
+                            attrs="{'invisible': [('is_waiting_list', '=', False)]}"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="package_extension_reject_reason_no_name_itinerary" model="package.extension.reject.reason">
+            <field name="name">No name indicated on the itinerary</field>
+        </record>
+
+        <record id="package_extension_reject_reason_no_departure_return_info" model="package.extension.reject.reason">
+            <field name="name">No departure or return information provided</field>
+        </record>
+
+        <record id="package_extension_reject_reason_unclear_blurry" model="package.extension.reject.reason">
+            <field name="name">The submitted information is unclear or blurry</field>
+        </record>
+
+        <record id="package_extension_reject_reason_other" model="package.extension.reject.reason">
+            <field name="name">Others</field>
+            <field name="is_other">1</field>
+        </record>
+    </data>
+</odoo>
+

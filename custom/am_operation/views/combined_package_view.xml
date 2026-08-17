@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="view_combined_package_tree" model="ir.ui.view">
+            <field name="name">combined.package.view.tree</field>
+            <field name="model">combined.package.view</field>
+            <field name="arch" type="xml">
+                <tree string="Packages" action="open_related_package" type="object">
+                    <field name="package_id"/>
+                    <field name="type"/>
+                    <field name="date" widget='date'/>
+                    <field name="partner_id"/>
+                    <field name="receipt"/>
+                    <field name="shared"/>
+                    <field name="is_combo" string="Combo"
+                        attrs="{'invisible': [('is_combo', '=', False)]}"/>
+                    <field name="original" widget="integer"/>
+                    <field name="remaining" widget="integer"/>
+                    <field name="expiry"/>
+                    <field name="division"/>
+                    <field name="product_id" string="Package Description" optional="hide"/>
+                    <!-- <field name="product_name"/> -->
+                    <field name="product_code" string="Package Code"/>
+                    <field name="state"/>
+                    <button name="open_related_package" type="object" string="Open" icon="fa-folder-open"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_combined_package_search" model="ir.ui.view">
+            <field name="name">combined.package.view.search</field>
+            <field name="model">combined.package.view</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="partner_id"/>
+                    <field name="package_id"/>
+                    <field name="shared"/>
+                    <filter string="Shared" name="shared_yes"
+                        domain="[('shared', '=', True)]"/>
+                    <filter string="Member" name="member"
+                        domain="[('partner_id', '=', context.get('active_partner_id'))]"/>
+                    <filter string="Others" name="others"
+                        domain="[('partner_id', '!=', context.get('active_partner_id'))]"/>
+                    <filter string="Valid" name="valid"
+                        domain="[('state', 'in', ['new','valid'])]"/>
+                    <group expand="0" string="Group By">
+                        <filter string="Division" name="group_by_division" context="{'group_by': 'division'}"/>
+                        <filter string="Type" name="group_by_type" context="{'group_by': 'type'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_combined_package_view" model="ir.actions.act_window">
+            <field name="name">Packages</field>
+            <field name="res_model">combined.package.view</field>
+            <field name="view_mode">tree</field>
+            <field name="context">{}</field>
+        </record>
+
+    </data>
+</odoo>

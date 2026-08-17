@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <function model="res.partner" name="_am_clear_member_company_id"/>
+</odoo>

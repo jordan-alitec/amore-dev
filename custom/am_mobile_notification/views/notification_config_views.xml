@@ -1,0 +1,51 @@
+<odoo>
+    <record id="view_mobile_notification_config_form" model="ir.ui.view">
+        <field name="name">am.mobile.notification.config.form</field>
+        <field name="model">am.mobile.notification.config</field>
+        <field name="arch" type="xml">
+            <form string="Mobile Notification Configuration">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="bg-danger" attrs="{'invisible': [('active', '=', True)]}"/>
+                    <group>
+                        <field name="name"/>
+                        <field name="active" invisible="1"/>
+                    </group>
+                    <group string="API Settings">
+                        <field name="api_base_url"/>
+                        <field name="api_auth_type"/>
+                        <field name="api_auth_token" attrs="{'invisible': [('api_auth_type', '!=', 'header_token')]}"/>
+                        <field name="api_auth_prefix" attrs="{'invisible': [('api_auth_type', '!=', 'header_token')]}"/>
+                        <field name="api_basic_user" attrs="{'invisible': [('api_auth_type', '!=', 'basic')]}"/>
+                        <field name="api_basic_password" attrs="{'invisible': [('api_auth_type', '!=', 'basic')]}"/>
+                        <field name="api_timeout"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_mobile_notification_config" model="ir.actions.act_window">
+        <field name="name">Mobile Notification Config</field>
+        <field name="res_model">am.mobile.notification.config</field>
+        <field name="view_mode">tree,form</field>
+        
+    </record>
+
+    <menuitem
+        id="menu_mobile_notification_root"
+        name="Notifications"
+        parent="am_master.menu_sys_admin"
+        groups="am_master.group_admin"
+        sequence="30"
+    />
+    <!-- hide first level menu item -->
+    <menuitem
+        id="menu_mobile_notification_config"
+        name="Configuration"
+        parent="menu_mobile_notification_root"
+        action="action_mobile_notification_config"
+        groups="am_master.group_admin"
+        sequence="10"
+    />
+</odoo>
+

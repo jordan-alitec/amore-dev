@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- PDF: package extension workflow only for roles with cap (Branch Manager gets cap via wiring). -->
+    <record id="package_extension_operation_form_access" model="ir.ui.view">
+        <field name="name">package.extension.form.operation.access</field>
+        <field name="model">package.extension</field>
+        <field name="inherit_id" ref="am_operation.package_extension_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='button_reset']" position="attributes">
+                <attribute name="groups">am_view_access.cap_package_extension_manage</attribute>
+            </xpath>
+            <xpath expr="//header/button[@name='button_approve']" position="attributes">
+                <attribute name="groups">am_view_access.cap_package_extension_manage</attribute>
+            </xpath>
+            <xpath expr="//header/button[@name='button_cancel']" position="attributes">
+                <attribute name="groups">am_view_access.cap_package_extension_manage</attribute>
+            </xpath>
+            <xpath expr="//header/button[@name='button_reject']" position="attributes">
+                <attribute name="groups">am_view_access.cap_package_extension_manage</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="package_extension_fitness_form_access" model="ir.ui.view">
+        <field name="name">package.extension.form.fitness.access</field>
+        <field name="model">package.extension</field>
+        <field name="inherit_id" ref="am_fitness.package_extension_fitness_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='button_testing']" position="attributes">
+                <attribute name="groups">am_view_access.cap_package_extension_manage</attribute>
+            </xpath>
+<!--            <xpath expr="//button[@name='button_suspension_sale_order']" position="attributes">-->
+<!--                <attribute name="groups">am_view_access.cap_package_extension_manage</attribute>-->
+<!--            </xpath>-->
+<!--            <xpath expr="//button[@name='button_show_sale']" position="attributes">-->
+<!--                <attribute name="groups">am_view_access.cap_package_extension_manage</attribute>-->
+<!--            </xpath>-->
+        </field>
+    </record>
+
+    <record id="wiz_manual_package_extension_footer_access" model="ir.ui.view">
+        <field name="name">wiz.manual.package.extension.footer.access</field>
+        <field name="model">wiz.manual.package.extension</field>
+        <field name="inherit_id" ref="am_fitness.view_wiz_manual_package_extension"/>
+        <field name="arch" type="xml">
+            <xpath expr="//footer/button[@name='action_extend_package']" position="attributes">
+                <attribute name="groups">am_view_access.cap_package_extension_manage</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="partner_ui_extension_button_access" model="ir.ui.view">
+        <field name="name">res.partner.form.ui.extension.access</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="am_partner_ui.view_partner_form_ui"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_view_package_extension']" position="attributes">
+                <attribute name="groups">am_view_access.cap_package_extension_manage</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="partner_fitness_extension_stat_access" model="ir.ui.view">
+        <field name="name">res.partner.form.fitness.extension.stat.access</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="am_fitness.view_partner_form_inherit_fitness_extension_button"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_view_package_extension']" position="attributes">
+                <attribute name="groups">am_view_access.cap_package_extension_manage</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<data>
+
+    <!-- ============================================================
+         Tree View
+    ============================================================ -->
+    <record id="stock_request_view_tree" model="ir.ui.view">
+        <field name="name">stock.request.tree</field>
+        <field name="model">stock.request</field>
+        <field name="arch" type="xml">
+            <tree string="Stock Requests"
+                  decoration-muted="state in ('rejected', 'cancelled')"
+                  decoration-success="state == 'received'"
+                  decoration-info="state == 'sent'"
+                  decoration-warning="state == 'requested'">
+                <field name="name"/>
+                <field name="date_request"/>
+                <field name="requesting_company_id"/>
+                <field name="source_company_id"/>
+                <field name="date_required"/>
+                <field name="state" widget="badge"
+                       decoration-warning="state == 'requested'"
+                       decoration-info="state == 'sent'"
+                       decoration-success="state == 'received'"
+                       decoration-danger="state in ('rejected', 'cancelled')"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- ============================================================
+         Form View
+    ============================================================ -->
+    <record id="stock_request_view_form" model="ir.ui.view">
+        <field name="name">stock.request.form</field>
+        <field name="model">stock.request</field>
+        <field name="arch" type="xml">
+            <form string="Stock Request">
+                <header>
+                    <field name="is_source_company" invisible="1"/>
+                    <field name="is_requesting_company" invisible="1"/>
+                    <field name="qty_locked" invisible="1"/>
+                    <!-- Company A submits the request -->
+                    <button name="action_request" type="object"
+                            string="SUBMIT REQUEST" class="btn-primary"
+                            attrs="{'invisible': [('state', '!=', 'draft')]}"
+                            groups="am_stock_request.group_stock_request_user"/>
+                    <!-- Company B sends the stock (only visible to the source branch) -->
+                    <button name="action_send" type="object"
+                            string="SEND" class="btn-primary"
+                            attrs="{'invisible': ['|',
+                                ('state', '!=', 'requested'),
+                                ('is_source_company', '=', False)]}"
+                            groups="am_stock_request.group_stock_request_user"/>
+                    <!-- Company A/B cancels before sending -->
+                    <button name="action_cancel" type="object"
+                            string="CANCEL" class="btn-secondary"
+                            attrs="{'invisible': [('state', 'not in', ['draft', 'requested'])]}"
+                            groups="am_stock_request.group_stock_request_user"/>
+                    <!-- Source branch rejects/reverses after sending -->
+                    <button name="action_reject" type="object"
+                            string="REJECT" class="btn-danger"
+                            attrs="{'invisible': ['|',
+                                ('state', '!=', 'sent'),
+                                ('is_source_company', '=', False)]}"
+                            groups="am_stock_request.group_stock_request_user"/>
+                    <!-- Source branch unlocks quantities for editing -->
+                    <button name="action_unlock_qty" type="object"
+                            string="UNLOCK" class="btn-warning"
+                            attrs="{'invisible': ['|', '|',
+                                ('state', '!=', 'sent'),
+                                ('is_source_company', '=', False),
+                                ('qty_locked', '=', False)]}"
+                            groups="am_stock_request.group_stock_request_user"/>
+                    <!-- Source branch pushes updated quantities to the pickings -->
+                    <button name="action_update_qty" type="object"
+                            string="UPDATE QTY" class="btn-warning"
+                            attrs="{'invisible': ['|', '|',
+                                ('state', '!=', 'sent'),
+                                ('is_source_company', '=', False),
+                                ('qty_locked', '=', True)]}"
+                            groups="am_stock_request.group_stock_request_user"/>
+                    <!-- Requesting branch confirms receipt -->
+                    <button name="action_receive" type="object"
+                            string="RECEIVE" class="btn-success"
+                            attrs="{'invisible': ['|',
+                                ('state', '!=', 'sent'),
+                                ('is_requesting_company', '=', False)]}"
+                            groups="am_stock_request.group_stock_request_user"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,requested,sent,received"/>
+                </header>
+                <sheet>
+                    <!-- Smart buttons -->
+                    <div class="oe_button_box" name="button_box">
+                        <field name="picking_b_id" invisible="1"/>
+                        <field name="picking_a_id" invisible="1"/>
+                        <button class="oe_stat_button" type="object"
+                                name="action_view_picking_b"
+                                icon="fa-truck"
+                                attrs="{'invisible': [('picking_b_id', '=', False)]}">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_text">Source Delivery</span>
+                                <field name="picking_b_state" widget="label_selection"
+                                       options="{'classes': {'done': 'success', 'cancel': 'danger'}}"/>
+                            </div>
+                        </button>
+                        <button class="oe_stat_button" type="object"
+                                name="action_view_picking_a"
+                                icon="fa-inbox"
+                                attrs="{'invisible': [('picking_a_id', '=', False)]}">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_text">Receipt</span>
+                                <field name="picking_a_state" widget="label_selection"
+                                       options="{'classes': {'done': 'success', 'cancel': 'danger'}}"/>
+                            </div>
+                        </button>
+                    </div>
+
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+
+                    <group>
+                        <group string="Requesting Branch">
+                            <field name="requesting_company_id"
+                                   attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                            <field name="date_request"
+                                   attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                            <field name="date_required"
+                                   attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                        </group>
+                        <group string="Source Branch">
+                            <field name="source_company_id"
+                                   attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Products">
+                            <field name="line_ids" widget="one2many">
+                                <tree editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="product_id"
+                                           attrs="{'readonly': [('parent.state', '!=', 'draft')]}"/>
+                                    <field name="product_uom_id"
+                                           groups="uom.group_uom"
+                                           attrs="{'readonly': [('parent.state', '!=', 'draft')]}"/>
+                                    <field name="qty_requested"
+                                           attrs="{'readonly': [('parent.state', '!=', 'draft')]}"/>
+                                    <field name="qty_transferred"
+                                           attrs="{
+                                               'column_invisible': [('parent.state', '=', 'draft')],
+                                               'readonly': ['|',
+                                                   ('parent.state', 'not in', ['requested', 'sent']),
+                                                   '&amp;', ('parent.state', '=', 'sent'), ('parent.qty_locked', '=', True)]
+                                           }"/>
+                                    <field name="notes"
+                                           attrs="{'readonly': [('parent.state', '!=', 'draft')]}"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Notes">
+                            <field name="notes"
+                                   attrs="{'readonly': [('state', '!=', 'draft')]}"
+                                   placeholder="Internal notes..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- ============================================================
+         Search View
+    ============================================================ -->
+    <record id="stock_request_view_search" model="ir.ui.view">
+        <field name="name">stock.request.search</field>
+        <field name="model">stock.request</field>
+        <field name="arch" type="xml">
+            <search string="Stock Requests">
+                <field name="name"/>
+                <field name="requesting_company_id"/>
+                <field name="source_company_id"/>
+                <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Requested" name="requested" domain="[('state', '=', 'requested')]"/>
+                <filter string="Sent" name="sent" domain="[('state', '=', 'sent')]"/>
+                <filter string="Received" name="received" domain="[('state', '=', 'received')]"/>
+                <filter string="Rejected" name="rejected" domain="[('state', '=', 'rejected')]"/>
+                <filter string="Cancelled" name="cancelled" domain="[('state', '=', 'cancelled')]"/>
+                <separator/>
+                <filter string="My Branch Requests" name="my_branch"
+                        domain="[('requesting_company_id', '=', allowed_company_ids[0])]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Requesting Branch" name="grp_requesting"
+                            context="{'group_by': 'requesting_company_id'}"/>
+                    <filter string="Source Branch" name="grp_source"
+                            context="{'group_by': 'source_company_id'}"/>
+                    <filter string="Status" name="grp_state"
+                            context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ============================================================
+         Tree View (received — no create)
+    ============================================================ -->
+    <record id="stock_request_view_tree_received" model="ir.ui.view">
+        <field name="name">stock.request.tree.received</field>
+        <field name="model">stock.request</field>
+        <field name="arch" type="xml">
+            <tree string="Requests Received" create="0"
+                  decoration-muted="state in ('rejected', 'cancelled')"
+                  decoration-success="state == 'received'"
+                  decoration-info="state == 'sent'"
+                  decoration-warning="state == 'requested'">
+                <field name="name"/>
+                <field name="date_request"/>
+                <field name="requesting_company_id"/>
+                <field name="source_company_id"/>
+                <field name="date_required"/>
+                <field name="state" widget="badge"
+                       decoration-warning="state == 'requested'"
+                       decoration-info="state == 'sent'"
+                       decoration-success="state == 'received'"
+                       decoration-danger="state in ('rejected', 'cancelled')"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- ============================================================
+         Actions
+    ============================================================ -->
+    <record id="action_stock_request_issued" model="ir.actions.act_window">
+        <field name="name">Requests Issued</field>
+        <field name="res_model">stock.request</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('requesting_company_id', '=', allowed_company_ids[0])]</field>
+        <field name="context">{'default_requesting_company_id': allowed_company_ids[0]}</field>
+    </record>
+
+    <record id="action_stock_request_received" model="ir.actions.act_window">
+        <field name="name">Requests Received</field>
+        <field name="res_model">stock.request</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('source_company_id', 'in', allowed_company_ids)]</field>
+        <field name="context">{'default_requesting_company_id': allowed_company_ids[0]}</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('stock_request_view_tree_received')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('stock_request_view_form')})]"/>
+    </record>
+
+    <!-- ============================================================
+         stock.picking: show request_id on the picking form
+    ============================================================ -->
+    <record id="stock_picking_view_form_inherit_request" model="ir.ui.view">
+        <field name="name">stock.picking.form.inherit.request</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='origin']" position="after">
+                <field name="request_id" readonly="1"
+                       attrs="{'invisible': [('request_id', '=', False)]}"/>
+            </xpath>
+        </field>
+    </record>
+
+</data>
+</odoo>

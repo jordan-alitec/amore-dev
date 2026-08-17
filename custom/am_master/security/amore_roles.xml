@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record model="ir.module.category" id="module_category_amore">
+        <field name="name">Amore</field>
+        <field name="description">Amore Application</field>
+        <field name="sequence">7</field>
+    </record>
+
+    <!-- Job roles: each implies Internal User only so they stay independent checkboxes
+         on Users → Access Rights. Use am_view_access capability groups for fine-grained rights. -->
+
+    <record id="group_wellness_therapist" model="res.groups">
+        <field name="name">Define Therapist</field>
+        <field name="category_id" ref="am_master.module_category_amore"/>
+        <field name="implied_ids" eval="[(6, 0, [ref('base.group_user')])]"/>
+    </record>
+
+    <record id="group_customer_service" model="res.groups">
+        <field name="name">Amore Front Desk</field>
+        <field name="category_id" ref="am_master.module_category_amore"/>
+        <field name="implied_ids" eval="[(6, 0, [ref('base.group_user'), ref('sales_team.group_sale_salesman_all_leads')])]"/>
+    </record>
+
+    <record id="group_supervisor" model="res.groups">
+        <field name="name">Amore Supervisor</field>
+        <field name="category_id" ref="am_master.module_category_amore"/>
+        <field name="implied_ids" eval="[(6, 0, [ref('am_master.group_customer_service'), ref('sales_team.group_sale_salesman_all_leads')])]"/>
+    </record>
+
+    <record id="group_spa_mship_manager" model="res.groups">
+        <field name="name">Amore Spa / Membership Manager</field>
+        <field name="category_id" ref="am_master.module_category_amore"/>
+        <field name="implied_ids" eval="[(6, 0, [ref('am_master.group_supervisor'), ref('sales_team.group_sale_manager')])]"/>
+    </record>
+</odoo>

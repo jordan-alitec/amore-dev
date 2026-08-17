@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- PDF-aligned capabilities live on user templates (data/default_user_template.xml), not on job groups.
+         Remove legacy implied link from older installs (no-op if never set). -->
+    <record id="am_view_access.cap_nric_update" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('am_view_access.cap_nric_view_full'))]"/>
+    </record>
+
+    <record id="am_view_access.cap_wellness_therapy_deduct" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('am_view_access.cap_wellness_therapy_limited_edit'))]"/>
+    </record>
+
+    <record id="am_master.group_branch_manager" model="res.groups">
+        <field name="implied_ids" eval="[(3, ref('am_view_access.cap_package_extension_manage')), (4, ref('am_view_access.cap_locker_block_update_transfer')), (4, ref('am_view_access.cap_locker_rental'))]"/>
+    </record>
+
+    <record id="am_master.group_supervisor" model="res.groups">
+        <field name="implied_ids" eval="[(3, ref('am_view_access.cap_locker_block_update_transfer')), (4, ref('am_view_access.cap_locker_rental'))]"/>
+    </record>
+
+    <record id="am_master.group_spa_mship_manager" model="res.groups">
+        <field name="implied_ids" eval="[(3, ref('am_view_access.cap_locker_block_update_transfer'))]"/>
+    </record>
+
+    <record id="am_master.group_area_manager" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('am_view_access.cap_locker_block_update_transfer')), (4, ref('am_view_access.cap_locker_rental'))]"/>
+    </record>
+
+    <record id="am_master.group_admin" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('am_view_access.cap_locker_block_update_transfer')), (4, ref('am_view_access.cap_locker_rental'))]"/>
+    </record>
+</odoo>

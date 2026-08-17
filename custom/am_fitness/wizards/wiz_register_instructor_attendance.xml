@@ -1,0 +1,36 @@
+<odoo>
+
+    <record id="wiz_register_instructor_attendance_view_form" model="ir.ui.view">
+        <field name="name">wiz_register_instructor_attendance_view_form</field>
+        <field name="model">wiz.register.instructor.attendance</field>
+        <field name="arch" type="xml">
+            <form string="Enter your Staff ID">
+
+                <group>
+                    <group>
+                        <field name="badge"/>
+                        <field name="password"/>
+                    </group>
+                </group>
+
+                <footer>
+                    <button name="action_register" string="Register" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+
+            </form>
+        </field>
+    </record>
+
+    <!-- <record id="wiz_registration_instructor_action" model="ir.actions.act_window">
+        <field name="name">Instructor Check In</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">wiz.register.instructor.attendance</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_wiz_registration_instructor" parent="menu_fitness_instructor"
+              action="wiz_registration_instructor_action" sequence="5"/> -->
+
+</odoo>

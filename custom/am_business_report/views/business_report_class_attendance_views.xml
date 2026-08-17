@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_business_report_class_attendance_tree" model="ir.ui.view">
+        <field name="name">business.report.class.attendance.tree</field>
+        <field name="model">business.report.class.attendance</field>
+        <field name="arch" type="xml">
+            <tree string="Class Attendance" create="false" edit="false" delete="false">
+                <field name="start_datetime"/>
+                <field name="end_datetime"/>
+                <field name="company_id"/>
+                <field name="class_schedule_id"/>
+                <field name="instructor_id"/>
+                <field name="master_schedule_id" optional="hide"/>
+                <field name="attendance_count" sum="Total Attendance"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_business_report_class_attendance_pivot" model="ir.ui.view">
+        <field name="name">business.report.class.attendance.pivot</field>
+        <field name="model">business.report.class.attendance</field>
+        <field name="arch" type="xml">
+            <pivot string="Class Attendance Analysis" disable_linking="True">
+                <field name="company_id" type="row"/>
+                <field name="class_schedule_id" type="row"/>
+                <field name="start_datetime" interval="month" type="col"/>
+                <field name="attendance_count" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_business_report_class_attendance_calendar" model="ir.ui.view">
+        <field name="name">business.report.class.attendance.calendar</field>
+        <field name="model">business.report.class.attendance</field>
+        <field name="arch" type="xml">
+            <!--
+                Use class_date (a pure Date field) for calendar positioning so that
+                all classes on the same day are grouped together, ignoring the
+                specific start/end times. The actual start time is still rendered
+                inside the custom event template.
+            -->
+            <calendar string="Class Attendance" date_start="class_date" date_stop="class_date" color="company_id" mode="month" js_class="class_attendance_calendar">
+                <field name="class_id"/>
+                <field name="instructor_id"/>
+                <field name="instructor_name"/>
+                <field name="attendance_count"/>
+                <field name="attendance_wk_1"/>
+                <field name="attendance_wk_2"/>
+                <field name="attendance_wk_3"/>
+                <field name="attendance_wk_4"/>
+                <field name="company_id"/>
+                <field name="start_datetime"/>
+                <field name="end_datetime"/>
+                <field name="class_date"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="view_business_report_class_attendance_search" model="ir.ui.view">
+        <field name="name">business.report.class.attendance.search</field>
+        <field name="model">business.report.class.attendance</field>
+        <field name="arch" type="xml">
+            <search string="Search Class Attendance">
+                <field name="company_id"/>
+                <field name="class_schedule_id"/>
+                <field name="instructor_id"/>
+                <field name="master_schedule_id"/>
+                <group expand="1" string="Group By">
+                    <filter string="Branch" name="group_by_company" context="{'group_by': 'company_id'}"/>
+                    <filter string="Class Schedule" name="group_by_class_schedule" context="{'group_by': 'class_schedule_id'}"/>
+                    <filter string="Instructor" name="group_by_instructor" context="{'group_by': 'instructor_id'}"/>
+                    <filter string="Date" name="group_by_date" context="{'group_by': 'start_datetime:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_business_report_class_attendance" model="ir.actions.act_window">
+        <field name="name">Class Attendance Analysis</field>
+        <field name="res_model">business.report.class.attendance</field>
+        <field name="groups_id" eval="[(4, ref('am_master.group_branch_manager'))]"/>
+        <field name="view_mode">calendar,pivot,tree</field>
+        <field name="context">{'search_default_group_by_company': 1}</field>
+    </record>
+    <record id="action_business_report_instructor_attendance_detail" model="ir.actions.act_window">
+        <field name="name">Instructor Attendance Detail</field>
+        <field name="res_model">business.report.instructor.attendance.detail</field>
+        <field name="groups_id" eval="[(4, ref('am_master.group_branch_manager'))]"/>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{}</field>
+    </record>
+
+    <menuitem id="menu_business_report_class_attendance"
+              name="Classes Data"
+              parent="menu_business_data_root"
+              action="action_business_report_class_attendance"
+              groups="am_master.group_branch_manager"
+              sequence="20"/>
+
+    <menuitem id="menu_business_report_instructor_attendance_detail"
+              name="Instructor Attendance Detail"
+              parent="menu_business_data_root"
+              action="action_business_report_instructor_attendance_detail"
+              groups="am_master.group_branch_manager"
+              sequence="21"/>
+
+    <!-- Branch Fitness Attendance - Custom Board (manual HTML) -->
+    <record id="action_branch_fitness_attendance_board" model="ir.actions.client">
+        <field name="name">Branch Fitness Attendances</field>
+        <field name="tag">am_business_report.class_attendance_board</field>
+    </record>
+
+    <menuitem id="menu_branch_fitness_attendance"
+              name="Branch Fitness Attendances"
+              parent="menu_attendance_reports_root"
+              action="action_branch_fitness_attendance_board"
+              groups="am_master.group_branch_manager"
+              sequence="20"/>
+
+
+       <!-- Instructor Attendance - Custom Board -->
+    <record id="action_instructor_attendance_board" model="ir.actions.client">
+        <field name="name">Instructor Attendance Report</field>
+        <field name="tag">am_business_report.instructor_attendance_board</field>
+    </record>
+
+    <menuitem id="menu_instructor_attendance"
+              name="Instructor Attendance Report"
+              parent="menu_attendance_reports_root"
+              action="action_instructor_attendance_board"
+              groups="am_master.group_branch_manager"
+              sequence="30"/>
+
+    <!-- Instructor Attendance Detail Views -->
+    <record id="view_business_report_instructor_attendance_detail_tree" model="ir.ui.view">
+        <field name="name">business.report.instructor.attendance.detail.tree</field>
+        <field name="model">business.report.instructor.attendance.detail</field>
+        <field name="arch" type="xml">
+            <tree string="Instructor Attendance Detail" create="false" edit="false" delete="false">
+                <field name="class_date"/>
+                <field name="attendance_count" string="No of Attendees"/>
+                <field name="instructor_name" string="Instructor Name"/>
+                <field name="company_id" string="Branch"/>
+                <field name="class_id" optional="hide"/>
+                <field name="start_datetime" optional="hide"/>
+                <field name="end_datetime" optional="hide"/>
+                <field name="class_schedule_id" invisible="1"/>
+                <button name="action_open_class_schedule" string="Open" type="object" icon="fa-external-link" title="Open Class Schedule"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_business_report_instructor_attendance_detail_form" model="ir.ui.view">
+        <field name="name">business.report.instructor.attendance.detail.form</field>
+        <field name="model">business.report.instructor.attendance.detail</field>
+        <field name="arch" type="xml">
+            <form string="Instructor Attendance Detail" create="false" edit="false" delete="false">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="class_date"/>
+                            <field name="attendance_count" string="No of Attendees"/>
+                            <field name="instructor_name" string="Instructor Name"/>
+                            <field name="company_id" string="Branch"/>
+                        </group>
+                        <group>
+                            <field name="class_id"/>
+                            <field name="start_datetime"/>
+                            <field name="end_datetime"/>
+                            <field name="instructor_id" invisible="1"/>
+                            <field name="replacement_instructor_id" invisible="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_business_report_instructor_attendance_detail_search" model="ir.ui.view">
+        <field name="name">business.report.instructor.attendance.detail.search</field>
+        <field name="model">business.report.instructor.attendance.detail</field>
+        <field name="arch" type="xml">
+            <search string="Search Instructor Attendance Detail">
+                <field name="class_date"/>
+                <field name="instructor_name"/>
+                <field name="company_id"/>
+                <field name="class_id"/>
+                <group expand="1" string="Group By">
+                    <filter string="Date" name="group_by_date" context="{'group_by': 'class_date'}"/>
+                    <filter string="Branch" name="group_by_company" context="{'group_by': 'company_id'}"/>
+                    <filter string="Instructor" name="group_by_instructor" context="{'group_by': 'instructor_name'}"/>
+                    <filter string="Class" name="group_by_class" context="{'group_by': 'class_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+</odoo>

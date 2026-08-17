@@ -1,0 +1,135 @@
+.o_calendar_renderer {
+    .o_calendar_widget {
+        .fc-timeGridWeek-view .fc-axis.fc-time span {
+            max-width: none;
+            margin-top: auto;
+            position: unset;
+            display: unset;
+        }
+
+        .fc-resourceTimeGridDay-view {
+
+            .fc-axis {
+                padding-left: $o-horizontal-padding;
+                position: sticky;
+                left: 0;
+                background: white;
+//                     z-index: 2;
+            }
+            .fc-view {
+                overflow-x: auto;
+                table {
+                    min-width: 100%;
+                    width: 2000px;
+                }
+            }
+            .fc-time-grid .fc-slats {
+                z-index: 4;
+                pointer-events: none;
+            }
+
+            .fc-widget-header.fc-today {
+                border-radius: 25px;
+                background: $o-brand-odoo;
+                color: white;
+            }
+
+            // Reinfornce default border color
+            tbody td {
+                border-top-color: map-get($grays, "400");
+            }
+
+            // Remove dotted borders (half-hours)
+            .fc-time-grid .fc-slats .fc-minor td {
+                border-top-style: none;
+            }
+
+            // Align labels and timelines
+            .fc-axis.fc-time {
+                border-top-color: transparent;
+
+                span {
+                    max-width: none;
+                    margin-top: auto;
+                    position: unset;
+                    display: unset;
+                }
+            }
+
+            // Add a small gap on top to show the first time label (0:00)
+            .fc-scroller .fc-time-grid > .fc-slats,
+            .fc-scroller .fc-time-grid > .fc-bg {
+                padding-top: 15px;
+            }
+
+            // Row containing "all day" events
+            div.fc-day-grid {
+                background-color: $o-view-background-color;
+                box-shadow: 0 6px 12px -6px rgba(black, 0.16);
+                border-left-color: rgba($o-brand-odoo, 0.3);
+                border-right-color: rgba($o-brand-odoo, 0.3);
+
+                + hr.fc-widget-header {
+                    padding: 1px 0 0;
+                    background: map-get($grays, "300");
+                }
+
+                .fc-content-skeleton tr:not(:first-child) .fc-h-event {
+                    margin-top: 3px;
+                }
+            }
+
+            // Create a 'preudo-border' for the first row. The actual border
+            // it's hidden because of border-collapse settings.
+            .fc-slats tr:first-child td.fc-widget-content:last-child {
+                box-shadow: inset 0 1px 0 map-get($grays, "400");
+            }
+
+            .fc-day.fc-widget-content.fc-today:not(.o_calendar_disabled) {
+                border-left-color: rgba($o-brand-odoo, 0.3);
+                border-right-color: rgba($o-brand-odoo, 0.3);
+                background: $o-view-background-color;
+            }
+
+            .fc-event {
+                // Prevent events with similar color to visually overlap each other
+                box-shadow: 0 0 0 1px white;
+
+                &.fc-event:not(.fc-h-event) {
+                    border-width: 3px 0 0;
+
+                    &.fc-not-start {
+                        border-width: 0 0 3px;
+
+                        &.fc-not-end {
+                            border-width: 0;
+                        }
+                    }
+                }
+            }
+
+            // Reset position to keep the "nowIndicator" line visible
+            .fc-content-col {
+                position: initial;
+            }
+        }
+
+        // ====== Day only
+        .fc-resourceTimeGridDay-view .fc-event {
+            padding: 10px;
+            font-size: 14px;
+
+            // Try to avoid showing no title for short event
+            &.fc-short {
+                padding-top: 0;
+                padding-bottom: 0;
+            }
+
+            .fc-content {
+                margin-top: 1px !important;
+            }
+        }
+    }
+}
+
+

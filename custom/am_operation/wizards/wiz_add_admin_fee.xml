@@ -1,0 +1,21 @@
+<odoo>
+
+    <record id="wiz_add_admin_fee_view_form" model="ir.ui.view">
+        <field name="name">wiz.add.admin.fee.form</field>
+        <field name="model">wiz.add.admin.fee</field>
+        <field name="arch" type="xml">
+            <form string="Add Admin Fee">
+                <group>
+                    <field name="sale_id" invisible="1"/>
+                    <field name="description"/>
+                    <field name="amount"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" string="Add" type="object" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

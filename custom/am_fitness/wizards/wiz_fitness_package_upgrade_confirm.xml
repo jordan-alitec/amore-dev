@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_wiz_fitness_package_upgrade_confirm_form" model="ir.ui.view">
+        <field name="name">wiz.fitness.package.upgrade.confirm.form</field>
+        <field name="model">wiz.fitness.package.upgrade.confirm</field>
+        <field name="arch" type="xml">
+            <form string="Confirm Package Upgrade">
+                <group>
+                    <group string="Current Package">
+                        <field name="partner_id"/>
+                        <field name="service_package_id"/>
+                        <field name="current_product_id"/>
+                    </group>
+                    <group string="Upgrade To">
+                        <field name="target_product_id"/>
+                    </group>
+                </group>
+                
+                <!-- Multi-branch upgrade details -->
+                <group string="Upgrade Details">
+                    <group>
+                        <field name="remaining_months"/>
+                        <field name="upgrade_unit_price_per_month"/>
+                        <field name="upgrade_price"/>
+                    </group>
+                    <group>
+                        <field name="admin_fee"/>
+                        <field name="total_price"/>
+                    </group>
+                </group>
+
+                <footer>
+                    <button name="action_confirm_upgrade" string="Confirm Upgrade" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_wiz_fitness_package_upgrade_confirm" model="ir.actions.act_window">
+        <field name="name">Confirm Package Upgrade</field>
+        <field name="res_model">wiz.fitness.package.upgrade.confirm</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

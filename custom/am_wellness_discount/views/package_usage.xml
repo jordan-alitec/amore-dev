@@ -1,0 +1,16 @@
+<odoo>
+
+    <record id="anniversary_category_package_usage_view_form" model="ir.ui.view">
+        <field name="name">anniversary_category_package_usage_view_form</field>
+        <field name="model">package.usage</field>
+        <field name="inherit_id" ref="am_sale_discount.package_usage_birthday_view_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='birthday_promo_claim']" position="after">
+                <field name="benefit_category_id" readonly="1"/>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

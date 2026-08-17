@@ -1,0 +1,14 @@
+<odoo>
+    <data>
+        <record id="view_account_payment_form_inherit" model="ir.ui.view">
+            <field name="name">account.payment.form.inherit.am_operation_session</field>
+            <field name="model">account.payment</field>
+            <field name="inherit_id" ref="account.view_account_payment_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//header" position="inside">
+                    <button name="change_payment_journal" string="Change Journal" type="object"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,56 @@
+<odoo>
+
+    <record id="sale_amore_view_form" model="ir.ui.view">
+        <field name="name">sale_amore_view_form</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+
+<!--            Force edit view == form view-->
+            <xpath expr="//page[@name='order_lines']/field[@name='order_line']/tree" position="attributes">
+                <attribute name="editable"></attribute>
+            </xpath>
+
+<!--            Make "customer lead" invisible-->
+            <xpath expr="//page[@name='order_lines']/field[@name='order_line']/form//label[@for='customer_lead']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <xpath expr="//page[@name='order_lines']/field[@name='order_line']/form//div[@name='lead']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+<!--            Add select credit package-->
+            <xpath expr="//group[@name='sale_header']" position="inside">
+                <group name="credit_package_selection">
+                    <field name="show_use_credit_package" invisible="1"/>
+                    <field name="activity_domain" invisible="1"/>
+
+                    <field name="selected_credit_id"/>
+
+                    <label for="selected_activity_id" attrs="{'invisible': [('selected_credit_id', '=', False)]}"/>
+                    <div class="o_row" attrs="{'invisible': [('selected_credit_id', '=', False)]}">
+                        <field name="selected_activity_id" domain="activity_domain"
+                           options="{'no_quick_create': True, 'no_create_edit': True}"/>
+                        <button name="use_credit_package" type="object" string=" " icon="fa-plus-square"
+                                attrs="{'invisible': [('show_use_credit_package', '=', False)]}"/>
+                    </div>
+
+                </group>
+            </xpath>
+
+<!--            service.booking section-->
+            <xpath expr="//button[@name='action_draft']" position="after">
+                <button name="action_service_booking" type="object" string="Create Booking" class="btn-primary" states="sale,done"/>
+            </xpath>
+
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="show_booking" type="object" class="oe_stat_button" icon="fa-hand-paper-o" attrs="{'invisible': [('booking_count', '=', 0)]}">
+                    <field name="booking_count" widget="statinfo" string="Booking"/>
+                </button>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<templates>
+    <t t-name="ClassBooking.book_class_button" owl="1">
+        <button type="button" class="btn btn-primary o_button_book_class" t-on-click="onClickBookClass">
+            <i class="fa fa-plus"></i>
+            New
+        </button>
+    </t>
+
+    <t t-name="ClassBookingListView.buttons" t-inherit="web.ListView.Buttons" t-inherit-mode="primary" owl="1">
+        <!-- Before the export button -->
+        <xpath expr="//t[contains(@t-if, 'isExportEnable')]" position="before">
+            <t t-call="ClassBooking.book_class_button"/>
+        </xpath>
+    </t>
+
+    <t t-name="ClassBookingKanbanView.buttons" t-inherit="web.KanbanView.Buttons" t-inherit-mode="primary" owl="1">
+        <xpath expr="//div[@t-if='props.showButtons']" position="inside">
+            <t t-call="ClassBooking.book_class_button"/>
+        </xpath>
+    </t>
+</templates>
+

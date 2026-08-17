@@ -1,0 +1,19 @@
+<odoo>
+
+    <template id="portal_my_home_bookings" name="Portal Home Add Bookings" customize_show="True" inherit_id="portal.portal_my_home" priority="30">
+
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="inside">
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="title">Service Bookings</t>
+                <t t-set="url" t-value="'/my/service_bookings'"/>
+                <t t-set="placeholder_count" t-value="'service_booking_count'"/>
+            </t>
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="title">Class Bookings</t>
+                <t t-set="url" t-value="'/my/class_bookings'"/>
+                <t t-set="placeholder_count" t-value="'class_booking_count'"/>
+            </t>
+        </xpath>    
+    </template>
+
+</odoo>

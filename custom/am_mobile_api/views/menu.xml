@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Main API Menu -->
+        <menuitem id="menu_mobile_api_root" 
+                  name="Mobile API" 
+                  sequence="90"
+                  groups="am_mobile_api.group_api_user"/>
+        
+        <!-- API Keys Menu -->
+        <menuitem id="menu_api_keys" 
+                  name="API Keys" 
+                  parent="menu_mobile_api_root"
+                  action="action_api_key"
+                  sequence="10"
+                  groups="am_mobile_api.group_api_manager"/>
+        
+        <!-- My API Keys Menu -->
+        <menuitem id="menu_my_api_keys" 
+                  name="My API Keys" 
+                  parent="menu_mobile_api_root"
+                  action="action_my_api_keys"
+                  sequence="20"
+                  groups="am_mobile_api.group_api_user"/>
+        
+        <!-- API Logs Menu -->
+        <menuitem id="menu_api_logs" 
+                  name="Request Logs" 
+                  parent="menu_mobile_api_root"
+                  action="action_api_request_log"
+                  sequence="30"
+                  groups="am_mobile_api.group_api_manager"/>
+        
+        <!-- My API Usage Menu -->
+        <menuitem id="menu_my_api_usage" 
+                  name="My API Usage" 
+                  parent="menu_mobile_api_root"
+                  action="action_my_api_usage"
+                  sequence="40"
+                  groups="am_mobile_api.group_api_user"/>
+        
+        <!-- Configuration Menu -->
+        <menuitem id="menu_api_config" 
+                  name="Configuration" 
+                  parent="menu_mobile_api_root"
+                  sequence="90"
+                  groups="am_mobile_api.group_api_manager"/>
+        
+    </data>
+</odoo> 

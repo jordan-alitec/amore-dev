@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record model="ir.module.category" id="module_category_amore_capabilities">
+        <field name="name">Amore Capabilities</field>
+        <field name="description">Technical permission flags (assign per user; PDF defaults on archived templates in data/default_user_template.xml)</field>
+        <field name="sequence">6</field>
+    </record>
+
+    <record id="cap_member_create" model="res.groups">
+        <field name="name">Amore: Create member</field>
+        <field name="category_id" ref="am_view_access.module_category_amore_capabilities"/>
+    </record>
+
+    <record id="cap_member_update_sensitive" model="res.groups">
+        <field name="name">Amore: Update sensitive member fields</field>
+        <field name="category_id" ref="am_view_access.module_category_amore_capabilities"/>
+    </record>
+
+    <record id="cap_nric_update" model="res.groups">
+        <field name="name">Amore: Update NRIC/FIN</field>
+        <field name="category_id" ref="am_view_access.module_category_amore_capabilities"/>
+    </record>
+
+    <record id="cap_nric_view_full" model="res.groups">
+        <field name="name">Amore: View full NRIC/FIN</field>
+        <field name="category_id" ref="am_view_access.module_category_amore_capabilities"/>
+    </record>
+
+    <record id="cap_locker_block_update_transfer" model="res.groups">
+        <field name="name">Amore: Locker block / member transfer</field>
+        <field name="category_id" ref="am_view_access.module_category_amore_capabilities"/>
+    </record>
+
+    <record id="cap_locker_rental" model="res.groups">
+        <field name="name">Amore: Locker rental</field>
+        <field name="category_id" ref="am_view_access.module_category_amore_capabilities"/>
+    </record>
+
+    <record id="cap_sale_order_cancel" model="res.groups">
+        <field name="name">Amore: Cancel sale order</field>
+        <field name="category_id" ref="am_view_access.module_category_amore_capabilities"/>
+    </record>
+
+    <record id="cap_pos_commission_lock_month" model="res.groups">
+        <field name="name">Amore: POS commission line edits (locked month)</field>
+        <field name="category_id" ref="am_view_access.module_category_amore_capabilities"/>
+    </record>
+
+    <record id="cap_pos_commission_lock_after_close" model="res.groups">
+        <field name="name">Amore: POS commission lock after month-end</field>
+        <field name="category_id" ref="am_view_access.module_category_amore_capabilities"/>
+    </record>
+
+    <record id="cap_branch_change" model="res.groups">
+        <field name="name">Amore: Change branch</field>
+        <field name="category_id" ref="am_view_access.module_category_amore_capabilities"/>
+    </record>
+
+    <record id="cap_fitness_booking_override" model="res.groups">
+        <field name="name">Amore: Fitness booking authentication override</field>
+        <field name="category_id" ref="am_view_access.module_category_amore_capabilities"/>
+    </record>
+
+    <record id="cap_class_schedule_book" model="res.groups">
+        <field name="name">Amore: Class schedule new booking</field>
+        <field name="category_id" ref="am_view_access.module_category_amore_capabilities"/>
+    </record>
+
+    <record id="cap_class_schedule_edit" model="res.groups">
+        <field name="name">Amore: Class schedule edit</field>
+        <field name="category_id" ref="am_view_access.module_category_amore_capabilities"/>
+    </record>
+
+    <record id="cap_class_booking_manage" model="res.groups">
+        <field name="name">Amore: Class booking cancel / reset</field>
+        <field name="category_id" ref="am_view_access.module_category_amore_capabilities"/>
+    </record>
+
+    <record id="cap_package_extension_manage" model="res.groups">
+        <field name="name">Amore: Package extension (new / approve / cancel / reject)</field>
+        <field name="category_id" ref="am_view_access.module_category_amore_capabilities"/>
+    </record>
+
+    <record id="cap_wellness_therapy_limited_edit" model="res.groups">
+        <field name="name">Amore: Therapy order limited edit</field>
+        <field name="category_id" ref="am_view_access.module_category_amore_capabilities"/>
+    </record>
+
+    <record id="cap_wellness_therapy_deduct" model="res.groups">
+        <field name="name">Amore: Therapy order deduction</field>
+        <field name="category_id" ref="am_view_access.module_category_amore_capabilities"/>
+    </record>
+
+    <record model="ir.module.category" id="module_category_amore_module_visibility">
+        <field name="name">Amore Module Visibility</field>
+        <field name="description">Home page app visibility flags for Amore modules</field>
+        <field name="sequence">7</field>
+    </record>
+
+    <record id="group_module_fitness" model="res.groups">
+        <field name="name">Show module: Fitness</field>
+        <field name="category_id" ref="am_view_access.module_category_amore_module_visibility"/>
+    </record>
+
+    <record id="group_module_trainer" model="res.groups">
+        <field name="name">Show module: Trainer</field>
+        <field name="category_id" ref="am_view_access.module_category_amore_module_visibility"/>
+    </record>
+
+    <record id="group_module_wellness" model="res.groups">
+        <field name="name">Show module: Wellness</field>
+        <field name="category_id" ref="am_view_access.module_category_amore_module_visibility"/>
+    </record>
+
+    <record id="group_module_checkin" model="res.groups">
+        <field name="name">Show module: Check-in</field>
+        <field name="category_id" ref="am_view_access.module_category_amore_module_visibility"/>
+    </record>
+
+    <record id="group_module_checkin_monitor" model="res.groups">
+        <field name="name">Show module: Check-in Monitor</field>
+        <field name="category_id" ref="am_view_access.module_category_amore_module_visibility"/>
+    </record>
+
+    <record id="group_module_crm" model="res.groups">
+        <field name="name">Show module: CRM</field>
+        <field name="category_id" ref="am_view_access.module_category_amore_module_visibility"/>
+    </record>
+
+    <record id="group_module_performance" model="res.groups">
+        <field name="name">Show module: Performance</field>
+        <field name="category_id" ref="am_view_access.module_category_amore_module_visibility"/>
+    </record>
+
+    <record id="group_module_purchase" model="res.groups">
+        <field name="name">Show module: Purchase</field>
+        <field name="category_id" ref="am_view_access.module_category_amore_module_visibility"/>
+    </record>
+</odoo>

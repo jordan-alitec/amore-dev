@@ -1,0 +1,138 @@
+.o_calendar_view .fc-slats table tbody tr{
+    height: 40px;
+}
+.o_calendar_renderer .fc-event .fc-content {
+    white-space: pre !important;
+}
+
+
+
+.o_calendar_renderer .o_calendar_widget .fc-dayGridMonth-view .fc-event .o_event_title {
+    white-space: pre !important;
+}
+
+.o_calendar_renderer .o_calendar_widget .fc-resourceTimeGridDay-view .fc-event{
+    font-size: 0.9em !important;
+    .fc-time{
+        margin-top: 0.5em !important;
+    }
+}
+
+.fc-time-grid .fc-event-container {
+    z-index: 10 !important;
+}
+
+.fc-day-grid-event .fc-time{
+
+    font-weight: 500 !important;
+}
+
+.fc-time-grid .fc-slats {
+    z-index: 3 !important;
+}
+
+.controller-calendar-checkbox .form-check-input{
+    width: 20px !important;
+    height: 20px !important;
+}
+
+
+.calendar-color-box .o_calendar_color_cancelled.color-box {
+    background: #deb887;
+}
+
+.calendar-color-box .o_calendar_color_confirmed.color-box {
+    background: #95abf0;
+}
+
+.calendar-color-box .o_calendar_color_waiting_list.color-box {
+    background: #e6db17;
+}
+
+.calendar-color-box .o_calendar_color_absent.color-box {
+    background: #f98f90;
+}
+
+.calendar-color-box .o_calendar_color_checked_in.color-box {
+    background: #dea520;
+}
+
+.calendar-color-box .o_calendar_color_checked_out.color-box {
+    background: #e07ecd;
+}
+
+.calendar-color-box .o_calendar_color_pending.color-box {
+    background: #bddab3;
+}
+
+.o_calendar_container {
+    .fc-event {
+        &.highlighted .fc-bg {
+            background: pink !important;
+            background-color: pink !important;
+            border-color: pink !important;
+            transition: background-color 0.2s ease;
+            opacity: 1;
+        }
+    }
+}
+
+.o_calendar_renderer .fc-event .fc-bg {
+    background-color: unset !important;
+}
+
+.o_calendar_renderer .fc-event {
+    border-style: unset !important;
+    border-width: 0 !important;
+}
+
+.o_calendar_renderer .o_calendar_widget .fc-resourceTimeGridDay-view {
+    .fc-time-grid .fc-slats td {
+        transition: background-color 0.3s ease;
+    }
+}
+
+.o_calendar_renderer .o_calendar_widget .fc-resourceTimeGridDay-view .fc-resource-cell .o_service_calendar_availability_time,
+.o_calendar_renderer .o_calendar_widget .fc-resourceTimeGridDay-view .fc-col-header-cell .o_service_calendar_availability_time {
+    color: #5f6368;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.2;
+    margin-top: 2px;
+    white-space: normal;
+}
+
+.o_calendar_renderer .fc-time-grid-event {
+    z-index: 1;
+    position: relative;
+}
+
+.o_calendar_renderer .o_calendar_widget .fc-resourceTimeGridDay-view .fc-day:not([data-resource-id="false"]) {
+    background: #bdbdbd !important;
+}
+
+.o_calendar_container {
+    .o_calendar_sidebar_container {
+        &.sidebar-hidden {
+            display: none !important;
+            width: 0;
+            padding: 0;
+            border: none;
+        }
+    }
+}
+
+.o_calendar_renderer .o_calendar_widget .fc-resourceTimeGridDay-view .fc-axis {
+    vertical-align: top !important;
+    font-weight: 0;
+}
+
+.o_calendar_renderer .o_calendar_widget .fc-dayGridMonth-view .fc-event .fc-content {
+    flex-direction: column !important;
+    font-weight: 0
+}
+
+.o_calendar_renderer .o_calendar_widget .fc-dayGridMonth-view .fc-event {
+    border-radius: 4px !important;
+    font-weight: 0;
+}

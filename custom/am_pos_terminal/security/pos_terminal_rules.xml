@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- noupdate=0 so domain updates apply when the module is upgraded -->
+    <data noupdate="0">
+        <record id="am_pos_terminal_rule_multi_company" model="ir.rule">
+            <field name="name">POS Terminal: all companies or active companies</field>
+            <field name="model_id" ref="model_am_pos_terminal"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+            <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        </record>
+    </data>
+</odoo>

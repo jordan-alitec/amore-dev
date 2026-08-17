@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="seq_member_checkin_sync" model="ir.sequence">
+        <field name="name">Member Check-In Monitor Sync</field>
+        <field name="code">member.checkin.sync</field>
+        <field name="implementation">standard</field>
+        <field name="company_id" eval="False"/>
+        <field name="padding">1</field>
+        <field name="number_increment">1</field>
+    </record>
+    <function model="ir.sequence" name="write">
+        <value eval="[ref('seq_member_checkin_sync')]"/>
+        <value eval="{'company_id': False}"/>
+    </function>
+</odoo>

@@ -1,0 +1,25 @@
+<odoo>
+
+    <record id="wiz_sale_branch_select_view_form" model="ir.ui.view">
+        <field name="name">wiz.sale.branch.select.form</field>
+        <field name="model">wiz.sale.branch.select</field>
+        <field name="arch" type="xml">
+            <form string="Select Branch">
+                <group>
+                    <field name="filtered_product_id" invisible="1"/>
+                    <field name="branch_domain" invisible="1"/>
+                    <field name="branch_max_select" invisible="1"/>
+                    <field name="usage_branch_ids"
+                           widget="many2many_tags"
+                           string="Branch(es)"
+                           domain="branch_domain"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" string="Add" type="object" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

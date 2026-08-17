@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_daily_closing_report_wizard_form" model="ir.ui.view">
+        <field name="name">am.daily.closing.report.wizard.form</field>
+        <field name="model">am.daily.closing.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Daily Closing Report">
+                <group>
+                    <group>
+                        <field name="date_start"/>
+                        <field name="date_end"/>
+                    </group>
+                    <group>
+                        <field name="company_id"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_print_report" string="Print" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_daily_closing_report_wizard" model="ir.actions.act_window">
+        <field name="name">Daily Closing</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">am.daily.closing.report.wizard</field>
+        <field name="groups_id" eval="[(4, ref('am_master.group_branch_manager'))]"/>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Point of Sales Menu -->
+    <menuitem id="menu_point_of_sales_root"
+              name="Point of Sales"
+              parent="am_business_report.menu_sales_dashboard_root"
+              groups="am_master.group_branch_manager"
+              sequence="30"/>
+
+    <menuitem id="menu_daily_closing_report"
+              name="Daily Closing"
+              parent="menu_point_of_sales_root"
+              action="action_daily_closing_report_wizard"
+              groups="am_master.group_branch_manager"
+              sequence="10"/>
+</odoo>

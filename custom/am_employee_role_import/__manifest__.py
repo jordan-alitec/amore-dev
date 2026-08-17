@@ -1,0 +1,35 @@
+# -*- coding: utf-8 -*-
+
+{
+    "name": "Amore Employee Role Import",
+    "version": "16.0.1.0.2",
+    "category": "Amore",
+    "summary": "Strict access roles and Excel user import for Amore employees",
+    "author": "Alitec Pte Ltd",
+    "website": "www.alitec.sg",
+    "depends": [
+        "base",
+        "hr",
+        "account",
+        "stock",
+        "am_master",
+        "am_operation",
+        "am_partner_ui",
+        "am_customer_voice",
+        "am_sale_ui",
+        "am_sale_commission",
+        "am_business_report",
+        "am_stock_request",
+        "am_view_access",
+    ],
+    "data": [
+        "security/role_groups.xml",
+        "security/ir.model.access.csv",
+        "security/strict_acl_overrides.xml",
+        "views/res_users_views.xml",
+        "views/menu_access.xml",
+    ],
+    "installable": True,
+    "application": False,
+    "license": "LGPL-3",
+}

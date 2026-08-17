@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_wiz_print_receipt_form" model="ir.ui.view">
+        <field name="name">wiz.print.receipt.form</field>
+        <field name="model">wiz.print.receipt</field>
+        <field name="arch" type="xml">
+            <form string="Print Receipt">
+                <field name="sale_order_id" invisible="1"/>
+                <group>
+                    <field name="partner_email" readonly="1"/>
+                </group>
+                <field name="line_ids" readonly="1" nolabel="1">
+                    <tree string="Invoices" create="false" edit="false" delete="false">
+                        <field name="name" string="Invoice"/>
+                        <field name="invoice_date" string="Date"/>
+                        <field name="amount_total" string="Total" widget="monetary"/>
+                        <field name="amount_residual" string="Balance Due" widget="monetary"/>
+                        <field name="payment_state" string="Payment Status" widget="badge"
+                               decoration-success="payment_state == 'paid'"
+                               decoration-warning="payment_state == 'partial'"
+                               decoration-info="payment_state == 'in_payment'"/>
+                        <field name="currency_id" invisible="1"/>
+                        <field name="partner_email" invisible="1"/>
+                        <button name="action_print" type="object"
+                                string="Print" icon="fa-print" class="btn-primary"/>
+                        <button name="action_email" type="object"
+                                string="Email" icon="fa-envelope" class="btn-primary"
+                                attrs="{'invisible': [('partner_email', '=', False)]}"/>
+                    </tree>
+                </field>
+                <footer>
+                    <button string="Close" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

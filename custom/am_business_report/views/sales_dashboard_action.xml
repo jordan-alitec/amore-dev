@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_sales_dashboard_html" model="ir.actions.client">
+        <field name="name">Income Analysis</field>
+        <field name="tag">am_business_report.dashboard</field>
+    </record>
+
+    <menuitem id="menu_sales_dashboard_html"
+              name="Income Analysis"
+              parent="menu_business_reports_root"
+              action="action_sales_dashboard_html"
+              groups="am_master.group_spa_mship_manager,am_master.group_branch_manager"
+              sequence="10"/>
+
+    <record id="action_sales_ranking_leaderboard" model="ir.actions.client">
+        <field name="name">Sales Ranking</field>
+        <field name="tag">am_business_report.sales_ranking_leaderboard</field>
+    </record>
+
+    <menuitem id="menu_sales_ranking_leaderboard"
+              name="Sales Ranking"
+              parent="menu_business_reports_root"
+              action="action_sales_ranking_leaderboard"
+              groups="am_master.group_branch_manager"
+              sequence="20"/>
+</odoo>

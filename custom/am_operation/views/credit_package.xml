@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="credit_package_view_tree" model="ir.ui.view">
+            <field name="name">credit_package_view_tree</field>
+            <field name="model">credit.package</field>
+            <field name="arch" type="xml">
+                <tree string="Credit Package">
+                    <field name="combo_package_id" string="Combo" optional="show"/>
+                    <field name="purchase_date"/>
+                    <field name="id"/>
+                    <field name="partner_id"/>
+                    <field name="membership"/>
+                    <field name="product_id"/>
+                    <field name="state"/>
+                    <field name="amount"/>
+                    <field name="free_credit"/>
+                    <field name="expiry_date"/>
+                    <field name="extended_date"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="credit_package_view_tree2" model="ir.ui.view">
+            <field name="name">credit_package_view_tree2</field>
+            <field name="model">credit.package</field>
+            <field name="arch" type="xml">
+                <tree string="Credit Package">
+                    <field name="combo_package_id" string="Combo" optional="show"/>
+                    <field name="sale_id" string="Receipt No"/>
+                    <field name="purchase_date"/>
+                    <field name="id"/>
+                    <field name="product_code"/>
+                    <field name="product_description"/>
+                    <field name="state"/>
+                    <field name="amount"/>
+                    <field name="free_credit"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="credit_package_view_form" model="ir.ui.view">
+            <field name="name">credit_package_view_form</field>
+            <field name="model">credit.package</field>
+            <field name="arch" type="xml">
+                <form string="Credit Package">
+                    <header>
+                        <button name="action_validate" type="object" string="Set Valid" class="btn-success"
+                                states="new" groups="base.group_system"/>
+                        <button name="action_expire" type="object" string="Set Expired" class="btn-danger"
+                                attrs="{'invisible': ['|', ('state', 'not in', ['new', 'valid']), ('refunded', '=', True)]}" groups="am_master.group_branch_manager"/>
+                        <button name="action_cancel_expiry" type="object" string="Cancel Expiry" class="btn-secondary"
+                                states="expired" groups="am_master.group_branch_manager"/>
+                        <button name="button_extend_expiry" type="object" string="Extend" class="btn-primary"
+                                attrs="{'invisible': [('refunded', '=', True)]}" groups="am_master.group_branch_manager"/>
+                        <button name="button_refund" type="object" string="Refund" class="btn-warning"
+                                attrs="{'invisible': [('refunded', '=', True)]}" groups="base.group_system"/>
+                        <button name="button_cancel_refund" type="object" string="Cancel Refund" class="btn-secondary"
+                                attrs="{'invisible': [('refunded', '=', False)]}" groups="base.group_system"/>
+                        <field name="state" widget="statusbar"/>
+                    </header>
+                    <sheet>
+
+                        <div class="oe_button_box" name="button_box">
+                            <field name="sale_line_id" invisible="1"/>
+                            <button name="action_view_sale_order" type="object" class="oe_stat_button"
+                                    icon="fa-shopping-cart"
+                                    attrs="{'invisible': [('sale_line_id', '=', False)]}">
+                                <div class="o_stat_info">
+                                    <span class="o_stat_text">Sale Order</span>
+                                </div>
+                            </button>
+                        </div>
+
+                        <div class="oe_title">
+                            <h1>
+                                <field name="id"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group name="left_group">
+                                <label for="partner_id"/>
+                                <div style="display: flex; gap:10px;">
+                                    <field name="partner_id" class="w-auto" readonly="1"/>
+                                    <span>(</span>
+                                    <field name="membership" class="w-auto"/>
+                                    <span>)</span>
+                                </div>
+
+                                <label for="origin"/>
+                                <div style="display: flex; gap:10px;">
+                                    <field name="origin" readonly="1" help="e.g. Bill number" class="w-auto"/>
+                                    <span>( Purchase Date: </span>
+                                    <field name="purchase_date" readonly="1" class="w-auto"/>
+                                    <span>)</span>
+                                </div>
+
+                                <field name="combo_package_id" attrs="{'invisible': [('combo_package_id', '=', False)]}" readonly="1"/>
+                                <field name="allowed_shared_partner_ids" invisible="1"/>
+                                <field name="shared_partner_ids" 
+                                       widget="many2many_tags"
+                                       help="Select friends and family members to share this package with. Only partners defined in the package owner's Friends and Family list can be selected."/>
+                                <field name="note"/>
+                                <field name="show_cancelled_usage" widget="boolean_toggle"/>
+                            </group>
+
+                            <div class="o_group">
+                                <group name="product_right_2_columns">
+                                    <group name="right_column_1">
+                                        <field name="product_id" string="Package" readonly="1"/>
+
+                                    </group>
+                                    <group name="right_column_2">
+                                        <field name="package_discount" string="Discount (%)" readonly="1"/>
+
+                                    </group>
+
+                                </group>
+
+                                <group name="date_right_2_columns">
+                                    <group>
+                                        <field name="start_date" string="Validity From" readonly="1"/>
+                                    </group>
+                                    <group>
+                                        <field name="expiry_date" string="To" readonly="1"/>
+                                    </group>
+                                </group>
+
+                                <group>
+                                    <field name="extended_date" readonly="1"/>
+                                </group>
+
+                                <group>
+                                    <field name="refunded"/>
+                                </group>
+
+                                <group name="right_full_width">
+
+                                    <!--                                Remaining Credit section-->
+                                    <div class="o_td_label">
+                                        <label for="original_amount" string="Credit"/>
+                                    </div>
+                                    <div class="d-flex flex-row align-items-start">
+                                        <field name="amount" class="w-auto" style="margin-left: 5px; margin-right: 5px;"
+                                               help="Remaining Credit" readonly="1"/>
+                                        <span>/</span>
+                                        <field name="original_amount" class="oe_inline text-start"
+                                               style="margin-left: 5px; margin-right: 5px;" readonly="1"
+                                               help="Original Credit"/>
+                                    </div>
+
+                                    <div class="o_td_label">
+                                        <label for="free_credit" string="Free Credit"/>
+                                    </div>
+                                    <div class="d-flex flex-row align-items-start">
+                                        <field name="free_credit" class="w-auto" style="margin-left: 5px; margin-right: 5px;"
+                                               help="Remaining Free Credit" readonly="1"/>
+                                        <span>/</span>
+                                        <field name="original_free_credit" class="oe_inline text-start"
+                                               style="margin-left: 5px; margin-right: 5px;" readonly="1"
+                                               help="Original Free Credit"/>
+                                    </div>
+
+                                </group>
+                            </div>
+                        </group>
+
+                        <notebook>
+                            <page string="Usage History">
+
+                                <field name="usage_ids_display" invisible="1"/>
+                                <field name="usage_ids" readonly="1">
+                                    <tree create="false">
+                                        <field name="usage_date"/>
+                                        <field name="product_activity_id" optional="show"/>
+                                        <field name="employee_id" optional="show"/>
+                                        <field name="base_amount" string="Base Credit" optional="hide"/>
+                                        <field name="discount_amount" string="Disc. Credit" optional="hide"/>
+                                        <field name="amount" string="Used Credit"/>
+                                        <field name="state"/>
+                                    </tree>
+                                </field>
+
+                            </page>
+
+                            <page name="admin_info" string="Administration">
+                                <group>
+                                    <group>
+                                        <field name="tendered_amount" readonly="1"/>
+                                        <field name="unamortized_amount" readonly="1"/>
+                                        <field name="expired_amount" readonly="1" />
+<!--                                        attrs="{'invisible': [('expired_amount', '=', 0)]}"/>-->
+                                        <field name="legacy_ID" readonly="1"/>
+                                    </group>
+                                    <group>
+                                        <field name="checked"/>
+                                        <field name="refund_date" attrs="{'invisible': [('refunded', '=', False)]}"/>
+                                        <field name="refund_amount" attrs="{'invisible': [('refunded', '=', False)]}"/>
+                                        <field name="amount_before_refund" readonly="1" attrs="{'invisible': [('refunded', '=', False)]}"/>
+                                        <field name="status_before_refund" readonly="1" attrs="{'invisible': [('refunded', '=', False)]}"/>
+                                    </group>
+                                </group>
+                            </page>
+
+                            <page name="extension_history" string="Extension History">
+                                <field name="extension_ids" readonly="1">
+                                    <tree create="false">
+                                        <field name="extension_date"/>
+                                        <field name="old_date"/>
+                                        <field name="new_date"/>
+                                        <field name="days"/>
+                                        <field name="reason"/>
+                                    </tree>
+                                </field>
+                            </page>
+
+                        </notebook>
+
+
+                    </sheet>
+
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+
+                </form>
+            </field>
+        </record>
+
+        <record id="credit_package_view_search" model="ir.ui.view">
+            <field name="name">credit_package_view_search</field>
+            <field name="model">credit.package</field>
+            <field name="arch" type="xml">
+                <search string="Credit Package Search">
+                    <field name="id"/>
+                    <field name="partner_id"/>
+                    <filter name="valid_packages" string="Valid" domain="[('extended_date', '>=', context_today())]"/>
+                    <filter name="expired_packages" string="Expired" domain="[('extended_date', '&lt;', context_today())]"/>
+                    <group expand="0" name="group_by" string="Group By">
+                        <filter name='group_by_partner' string="Member" domain="[]" context="{'group_by':'partner_id'}"/>
+                        <filter name='group_by_partner' string="Start Date" domain="[]" context="{'group_by':'start_date'}"/>
+                        <filter name="group_by_extended_date" string="Extended Date" domain="[]" context="{'group_by':'extended_date'}"/>
+                        <filter name='group_by_state' string="State" domain="[]" context="{'group_by':'state'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="credit_package_action" model="ir.actions.act_window">
+            <field name="name">Credit Package</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">credit.package</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+    </data>
+</odoo>

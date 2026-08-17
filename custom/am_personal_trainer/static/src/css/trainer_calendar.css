@@ -1,0 +1,7 @@
+.o_calendar_renderer .fc-time-grid-event.o_pt_calendar_event_locked {
+    cursor: default;
+}
+
+.o_calendar_renderer .fc-time-grid-event.o_pt_calendar_event_locked .fc-content {
+    cursor: default;
+}

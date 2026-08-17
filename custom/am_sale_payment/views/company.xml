@@ -1,0 +1,21 @@
+<odoo>
+
+    <record id="interco_company_view_form" model="ir.ui.view">
+        <field name="name">interco_company_view_form</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="am_master.res_company_branch_view_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//page[@name='amore_accounting']" position="inside">
+                <group>
+                    <group string="Inter-Company">
+                        <field name="interco_account_id"/>
+                        <field name="interco_journal_id"/>
+                    </group>
+                </group>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

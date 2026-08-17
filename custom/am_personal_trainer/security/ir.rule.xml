@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <!-- Record rule for trainer.booking: users can only see records from their company -->
+        <record id="trainer_booking_company_rule" model="ir.rule">
+            <field name="name">Trainer Booking: multi-company</field>
+            <field name="model_id" ref="model_trainer_booking"/>
+            <field name="domain_force">['|',('company_id','=',False),('company_id','in',company_ids)]</field>
+            <field name="global" eval="True"/>
+        </record>
+        
+    </data>
+</odoo> 

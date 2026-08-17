@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="am_operation.ConfirmationDialog" owl="1">
+        <Dialog title="props.title" size="'md'">
+            <p><t t-esc="props.body"/></p>
+            <t t-set-slot="footer">
+                <button class="btn btn-primary" t-on-click="() => { this.props.confirm(); this.props.close(); }">
+                    Confirm
+                </button>
+                <button class="btn btn-secondary" t-on-click="() => { this.props.cancel(); this.props.close(); }">
+                    Cancel
+                </button>
+            </t>
+        </Dialog>
+    </t>
+
+    <t t-name="am_operation.AlertDialog" owl="1">
+        <Dialog title="props.title" size="'md'">
+            <p><t t-esc="props.body"/></p>
+            <t t-set-slot="footer">
+                <button class="btn btn-primary" t-on-click="() => this.props.close()">
+                    OK
+                </button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

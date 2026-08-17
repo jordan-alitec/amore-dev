@@ -1,0 +1,20 @@
+<h2>Usage</h2>
+<p>When package conversions are applied to a sales order, when "confirming and paying", with this module,</p>
+<ul>
+    <li>
+        Each package conversion will be added as a "cash" voucher"
+    </li>
+    <li>
+        Upon confirmation of the payment wizard, a "payment record" is created for each voucher
+    </li>
+    <li>
+        The amount of the package conversion is considered as before tax. Hence the amount of the voucher will be increased
+        to take into account the tax
+    </li>
+</ul>
+
+<h2>Configuration</h2>
+<p>
+Note: it is necessary to configure a journal for cash voucher (in the company settings: Voucher Journal),
+    and to indicate that it is a "voucher" - Meaning that it should not be reported as a sales
+</p>

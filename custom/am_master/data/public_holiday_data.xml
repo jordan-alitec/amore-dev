@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <!-- Singapore Public Holidays 2024 -->
+        <record id="holiday_new_year_2024" model="public.holiday">
+            <field name="name">New Year's Day</field>
+            <field name="date">2024-01-01</field>
+            <field name="description">New Year's Day - Public Holiday</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="active">True</field>
+        </record>
+
+        <record id="holiday_chinese_new_year_2024" model="public.holiday">
+            <field name="name">Chinese New Year</field>
+            <field name="date">2024-02-10</field>
+            <field name="description">Chinese New Year - First Day</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="active">True</field>
+        </record>
+
+        <record id="holiday_chinese_new_year_2_2024" model="public.holiday">
+            <field name="name">Chinese New Year (Day 2)</field>
+            <field name="date">2024-02-11</field>
+            <field name="description">Chinese New Year - Second Day</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="active">True</field>
+        </record>
+
+        <record id="holiday_good_friday_2024" model="public.holiday">
+            <field name="name">Good Friday</field>
+            <field name="date">2024-03-29</field>
+            <field name="description">Good Friday - Christian Holiday</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="active">True</field>
+        </record>
+
+        <record id="holiday_labour_day_2024" model="public.holiday">
+            <field name="name">Labour Day</field>
+            <field name="date">2024-05-01</field>
+            <field name="description">Labour Day - Workers' Day</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="active">True</field>
+        </record>
+
+        <record id="holiday_vesak_day_2024" model="public.holiday">
+            <field name="name">Vesak Day</field>
+            <field name="date">2024-05-22</field>
+            <field name="description">Vesak Day - Buddhist Holiday</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="active">True</field>
+        </record>
+
+        <record id="holiday_hari_raya_puasa_2024" model="public.holiday">
+            <field name="name">Hari Raya Puasa</field>
+            <field name="date">2024-04-10</field>
+            <field name="description">Hari Raya Puasa - End of Ramadan</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="active">True</field>
+        </record>
+
+        <record id="holiday_national_day_2024" model="public.holiday">
+            <field name="name">National Day</field>
+            <field name="date">2024-08-09</field>
+            <field name="description">Singapore National Day</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="active">True</field>
+        </record>
+
+        <record id="holiday_hari_raya_haji_2024" model="public.holiday">
+            <field name="name">Hari Raya Haji</field>
+            <field name="date">2024-06-17</field>
+            <field name="description">Hari Raya Haji - Festival of Sacrifice</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="active">True</field>
+        </record>
+
+        <record id="holiday_deepavali_2024" model="public.holiday">
+            <field name="name">Deepavali</field>
+            <field name="date">2024-10-31</field>
+            <field name="description">Deepavali - Festival of Lights</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="active">True</field>
+        </record>
+
+        <record id="holiday_christmas_2024" model="public.holiday">
+            <field name="name">Christmas Day</field>
+            <field name="date">2024-12-25</field>
+            <field name="description">Christmas Day - Christian Holiday</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="active">True</field>
+        </record>
+
+        <!-- Singapore Public Holidays 2025 -->
+        <record id="holiday_new_year_2025" model="public.holiday">
+            <field name="name">New Year's Day</field>
+            <field name="date">2025-01-01</field>
+            <field name="description">New Year's Day - Public Holiday</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="active">True</field>
+        </record>
+
+        <record id="holiday_chinese_new_year_2025" model="public.holiday">
+            <field name="name">Chinese New Year</field>
+            <field name="date">2025-01-29</field>
+            <field name="description">Chinese New Year - First Day</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="active">True</field>
+        </record>
+
+        <record id="holiday_chinese_new_year_2_2025" model="public.holiday">
+            <field name="name">Chinese New Year (Day 2)</field>
+            <field name="date">2025-01-30</field>
+            <field name="description">Chinese New Year - Second Day</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="active">True</field>
+        </record>
+
+        <record id="holiday_good_friday_2025" model="public.holiday">
+            <field name="name">Good Friday</field>
+            <field name="date">2025-04-18</field>
+            <field name="description">Good Friday - Christian Holiday</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="active">True</field>
+        </record>
+
+        <record id="holiday_labour_day_2025" model="public.holiday">
+            <field name="name">Labour Day</field>
+            <field name="date">2025-05-01</field>
+            <field name="description">Labour Day - Workers' Day</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="active">True</field>
+        </record>
+
+        <record id="holiday_vesak_day_2025" model="public.holiday">
+            <field name="name">Vesak Day</field>
+            <field name="date">2025-05-12</field>
+            <field name="description">Vesak Day - Buddhist Holiday</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="active">True</field>
+        </record>
+
+        <record id="holiday_hari_raya_puasa_2025" model="public.holiday">
+            <field name="name">Hari Raya Puasa</field>
+            <field name="date">2025-03-30</field>
+            <field name="description">Hari Raya Puasa - End of Ramadan</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="active">True</field>
+        </record>
+
+        <record id="holiday_national_day_2025" model="public.holiday">
+            <field name="name">National Day</field>
+            <field name="date">2025-08-09</field>
+            <field name="description">Singapore National Day</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="active">True</field>
+        </record>
+
+        <record id="holiday_hari_raya_haji_2025" model="public.holiday">
+            <field name="name">Hari Raya Haji</field>
+            <field name="date">2025-06-07</field>
+            <field name="description">Hari Raya Haji - Festival of Sacrifice</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="active">True</field>
+        </record>
+
+        <record id="holiday_deepavali_2025" model="public.holiday">
+            <field name="name">Deepavali</field>
+            <field name="date">2025-10-20</field>
+            <field name="description">Deepavali - Festival of Lights</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="active">True</field>
+        </record>
+
+        <record id="holiday_christmas_2025" model="public.holiday">
+            <field name="name">Christmas Day</field>
+            <field name="date">2025-12-25</field>
+            <field name="description">Christmas Day - Christian Holiday</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="active">True</field>
+        </record>
+
+    </data>
+</odoo>

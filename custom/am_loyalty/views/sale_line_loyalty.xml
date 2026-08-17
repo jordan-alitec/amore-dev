@@ -1,0 +1,47 @@
+<odoo>
+
+    <record id="sale_line_loyalty_view_tree" model="ir.ui.view">
+        <field name="name">sale.line.loyalty.view.tree</field>
+        <field name="model">sale.line.loyalty</field>
+        <field name="arch" type="xml">
+            <tree string="Sale Line Loyalty">
+                <field name="id"/>
+                <field name="sale_line_id"/>
+                <field name="loyalty_id"/>
+                <field name="loyalty"/>
+                <field name="point_used"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="sale_line_loyalty_view_form" model="ir.ui.view">
+        <field name="name">sale.line.loyalty.view.form</field>
+        <field name="model">sale.line.loyalty</field>
+        <field name="arch" type="xml">
+            <form string="Sale Line Loyalty">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="sale_line_id"/>
+                            <field name="loyalty_id"/>
+                        </group>
+                        <group>
+                            <field name="point_used"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_sale_line_loyalty" model="ir.actions.act_window">
+        <field name="name">Sale Line Loyalty</field>
+        <field name="res_model">sale.line.loyalty</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="sale_line_loyalty_menu" name="Sale Line Loyalty"
+              parent="am_master.menu_members_loyalty_sub" action="action_sale_line_loyalty"
+              sequence="11"/>
+
+</odoo>

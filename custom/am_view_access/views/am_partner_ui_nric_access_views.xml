@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="partner_ui_nric_access_view_form" model="ir.ui.view">
+        <field name="name">res.partner.form.ui.nric.access</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="am_partner_ui.view_partner_form_ui"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='nric_short']" position="before">
+                <field name="nric_full" groups="am_view_access.cap_nric_view_full"/>
+            </xpath>
+            <xpath expr="//field[@name='nric_short']" position="attributes">
+                <attribute name="groups">!am_view_access.cap_nric_view_full</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

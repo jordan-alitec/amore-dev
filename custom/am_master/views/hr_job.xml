@@ -1,0 +1,36 @@
+<odoo>
+
+    <record id="view_hr_job_form_view_form_inherited" model="ir.ui.view">
+        <field name="name">view_hr_job_form_view_form</field>
+        <field name="model">hr.job</field>
+        <field name="inherit_id" ref="hr.view_hr_job_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('oe_title')]" position="inside">
+                <group>
+                    <group>
+                        <field name="code"/>
+                        <field name="user_template_id"
+                               domain="[('active', '=', False)]"
+                               context="{'active_test': False}"
+                               options="{'no_create': True}"/>
+                    </group>
+                </group>
+
+            </xpath>
+            <xpath expr="//page[@name='job_description_page']" position="after">
+                <page name="amore_categories" string="Amore Categories">
+                    <group>
+                        <group>
+                            <field name="is_therapist"/>
+                            <field name="is_body_therapist"/>
+                            <field name="is_consultant"/>
+                            <field name="is_personal_trainer"/>
+                            <field name="is_instructor"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

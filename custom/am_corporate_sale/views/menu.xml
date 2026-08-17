@@ -1,0 +1,6 @@
+<odoo>
+
+    <menuitem id="menu_corporate_sale" name="Corporate Sale" web_icon="am_corporate_sale,static/description/icon_sale.png"
+              sequence="1000"/>
+
+</odoo>

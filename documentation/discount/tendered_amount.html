@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tendered Amount — Computation and Explain Mode</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 900px; margin: 40px auto; padding: 0 24px; color: #1a1a1a; line-height: 1.6; }
+  h1 { border-bottom: 2px solid #e5e7eb; padding-bottom: 12px; }
+  h2 { border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; margin-top: 2em; }
+  h3 { margin-top: 1.5em; }
+  code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+  pre { background: #f3f4f6; padding: 16px; border-radius: 6px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+  th, td { border: 1px solid #d1d5db; padding: 8px 12px; text-align: left; }
+  th { background: #f9fafb; font-weight: 600; }
+  blockquote { border-left: 4px solid #6366f1; margin: 1em 0; padding: 8px 16px; background: #f5f3ff; color: #4b5563; }
+  hr { border: none; border-top: 1px solid #e5e7eb; margin: 2em 0; }
+  a { color: #4f46e5; }
+</style>
+</head>
+<body>
+
+<h1>Tendered Amount — Computation and Explain Mode</h1>
+
+<blockquote>
+<p>This document covers how the system calculates the tendered amount per order line and how Explain Mode exposes that calculation to sales staff. For the end-user discount workflow, see the <a href="end_user.html">Discount User Guide</a>.</p>
+</blockquote>
+
+<hr>
+
+<h2>Overview</h2>
+<p>The <strong>tendered amount</strong> is the effective amount the customer pays for a given order line, after all applicable discounts have been allocated to it. It is computed once at order confirmation and stored on each line. It drives package valuation, commission calculations, and business reports.</p>
+<p>The computation is split across two modules:</p>
+<table>
+<thead><tr><th>Module</th><th>Responsibility</th></tr></thead>
+<tbody>
+<tr><td><code>am_operation</code></td><td>Base allocation — simple proportional spread</td></tr>
+<tr><td><code>am_sale_discount</code></td><td>Override — layered allocation respecting line, category, and order discounts</td></tr>
+</tbody>
+</table>
+
+<hr>
+
+<h2>When It Is Computed</h2>
+<p><code>_calculate_line_tendered_amount()</code> is called inside <code>action_confirm()</code> in <code>am_operation</code>, immediately after the order is confirmed and before packages are created. At that point all discount lines are already present on the order.</p>
+
+<hr>
+
+<h2>Inputs</h2>
+<table>
+<thead><tr><th>Input</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td><code>amount_untaxed</code></td><td>Sale order total before tax</td></tr>
+<tr><td>Lines with <code>price_subtotal &lt; 0</code></td><td>Discount lines (item, category, order)</td></tr>
+<tr><td>Lines with <code>price_subtotal &gt;= 0</code></td><td>Sale lines to receive allocation</td></tr>
+</tbody>
+</table>
+
+<hr>
+
+<h2>Base Allocation (am_operation)</h2>
+<p>When no discount module is installed, the discount is spread proportionally across all positive lines:</p>
+<pre><code>tendered_amount = line.price_subtotal
+                + (line.price_subtotal / total_without_discount × total_discount)
+</code></pre>
+<p><code>total_without_discount</code> = <code>amount_untaxed</code> − <code>total_discount</code> (subtracting negatives removes them from the base).</p>
+
+<hr>
+
+<h2>Layered Allocation (am_sale_discount override)</h2>
+<p><code>am_sale_discount</code> replaces the base spread with a three-layer allocation that respects the structure of the discounts applied. The layers are applied in order: <strong>line discount → category discount → order discount</strong>.</p>
+
+<h3>Step 1 — Identify discount layers</h3>
+<table>
+<thead><tr><th>Layer</th><th>How identified</th><th>Scope</th></tr></thead>
+<tbody>
+<tr>
+  <td><strong>Line discount</strong></td>
+  <td>Lines where <code>sale_line_origin_id</code> is set and <code>price_subtotal &lt; 0</code></td>
+  <td>Linked to a specific origin line</td>
+</tr>
+<tr>
+  <td><strong>Category discount</strong></td>
+  <td>Lines where <code>categ_discount_type</code> is set</td>
+  <td>Grouped by category (Wellness, Fitness, PT, Product)</td>
+</tr>
+<tr>
+  <td><strong>Order discount</strong></td>
+  <td>Remainder: <code>total_discount − total_line_discount − total_category_discount</code></td>
+  <td>Spread across all lines proportionally</td>
+</tr>
+</tbody>
+</table>
+
+<h3>Step 2 — Compute per-line tendered amount</h3>
+<p>For each positive line (non-section, <code>price_subtotal ≥ 0</code>):</p>
+
+<p><strong>a. Start with the line subtotal</strong></p>
+<pre><code>residual = line.price_subtotal
+</code></pre>
+
+<p><strong>b. Apply line discount (if any)</strong></p>
+<p>If this line has a directly linked item discount line:</p>
+<pre><code>residual = residual + line_discount.price_subtotal   # line_discount.price_subtotal is negative
+</code></pre>
+
+<p><strong>c. Apply category discount (if any for this line's category)</strong></p>
+<p>The category discount is applied to the <em>post-line-discount</em> residual, not the original subtotal:</p>
+<pre><code>residual = residual + (categ_discount_total / categ_sale_total × residual)
+</code></pre>
+<p><code>categ_sale_total</code> is the sum of <code>price_subtotal</code> for all lines in that category (original subtotals, before any line discount). The ratio prorates the category discount across all lines in the category based on their original share, then applies it to the already-reduced residual.</p>
+
+<p><strong>d. Apply order discount (if any)</strong></p>
+<pre><code>residual = residual + (global_discount / total_before_global_discount × residual)
+</code></pre>
+<p><code>total_before_global_discount</code> = <code>total_without_discount + total_line_discount + total_category_discount</code></p>
+
+<p><strong>e. Store results</strong></p>
+<pre><code>line.tendered_amount = residual
+line.discount_amount = line.price_subtotal − residual   (computed from tendered_amount)
+line.discount_formula = step-by-step log text
+</code></pre>
+
+<h3>Example</h3>
+<p>An order has two lines:</p>
+<table>
+<thead><tr><th>Line</th><th>Subtotal</th><th>Category</th></tr></thead>
+<tbody>
+<tr><td>Wellness Package</td><td>1,000</td><td>Wellness</td></tr>
+<tr><td>Fitness Package</td><td>500</td><td>Fitness</td></tr>
+</tbody>
+</table>
+<p>Discounts applied:</p>
+<ul>
+  <li>Item discount on Wellness Package: −100</li>
+  <li>Category discount on Wellness: −50 (applied to the 900 remaining after item discount)</li>
+  <li>Order discount: −60</li>
+</ul>
+<table>
+<thead><tr><th>Step</th><th>Wellness</th><th>Fitness</th></tr></thead>
+<tbody>
+<tr><td>Start</td><td>1,000</td><td>500</td></tr>
+<tr><td>After line discount</td><td>1,000 + (−100) = <strong>900</strong></td><td>500</td></tr>
+<tr><td>After category discount</td><td>900 + (−50/1,000 × 900) = 900 − 45 = <strong>855</strong></td><td>500 (no categ discount)</td></tr>
+<tr><td><code>total_before_global_discount</code> = 1,500 − 100 − 50 = <strong>1,350</strong></td><td></td><td></td></tr>
+<tr><td>After order discount</td><td>855 + (−60/1,350 × 855) = 855 − 38.00 = <strong>817.00</strong></td><td>500 + (−60/1,350 × 500) = 500 − 22.22 = <strong>477.78</strong></td></tr>
+<tr><td><strong>Tendered amount</strong></td><td><strong>817.00</strong></td><td><strong>477.78</strong></td></tr>
+</tbody>
+</table>
+<blockquote>
+<p>The category discount is applied to the <em>post-item-discount</em> residual (900), not the original subtotal (1,000). This means a line that already received an item discount gets its category share calculated on the reduced base. The order discount is then applied to the further-reduced residual at each line.</p>
+</blockquote>
+
+<h3>Odd-cent handling</h3>
+<p>The sum of all allocations may differ from the total discount by a rounding penny. The difference is stored on the order as <code>discount_unallocated</code> and does not affect any line.</p>
+
+<hr>
+
+<h2>Explain Mode</h2>
+<p><strong>Explain Mode</strong> is a diagnostic toggle on the sale order that makes the tendered amount calculation visible to sales staff on a confirmed order.</p>
+
+<h3>Activating Explain Mode</h3>
+<ol>
+  <li>Open a confirmed sale order (state: <strong>Sale</strong> or <strong>Locked</strong>)</li>
+  <li>In the <strong>Member Info</strong> section, toggle <strong>Explain</strong> to on</li>
+  <li>The order line view switches to show: <strong>Qty</strong>, <strong>Unit Price</strong>, <strong>Tendered Amount</strong>, and an <strong>Explain</strong> button on lines that carry a discount</li>
+</ol>
+
+<h3>What the Explain button shows</h3>
+<p>Clicking <strong>Explain</strong> on a line opens a popup with <code>discount_formula</code> — a step-by-step text log built during <code>_spread_discount_to_lines()</code>. The log shows:</p>
+<pre><code>Order Total Before Discount = 1,500.00
+Total of Line Discount(s) = -100.00
+Wellness Service Discount = -50.00 (Category Sales = 1,000.00)
+Order Total Before Order Discount = 1,350.00
+
+Order discount = -60.00
+Total Discount = -210.00
+
+Line before Line Discount = 1,000.00
+Line Discount = -100.00
+Line after Line Discount = 900.00
+Category Discount (wellness) = -45.00 = -50.00 / 1,000.00 * 900.00
+Line after Category Discount = 855.00
+Order Discount = -38.00 = -60.00 / 1,350.00 * 855.00
+
+Discount = -183.00
+Amount After Discount = 817.00
+
+------ Order ------
+Before GST = 1,295.00
+GST = 103.60
+After GST = 1,398.60
+</code></pre>
+<p>The order-level GST summary at the end is appended by <code>_additional_explain_mode_msg()</code> and can be extended by other modules.</p>
+
+<h3>Fields involved</h3>
+<table>
+<thead><tr><th>Field</th><th>Model</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>explain_mode</code></td><td><code>sale.order</code></td><td>Boolean toggle; visible only on confirmed orders</td></tr>
+<tr><td><code>tendered_amount</code></td><td><code>sale.order.line</code></td><td>Effective amount after discount allocation; set at order confirmation</td></tr>
+<tr><td><code>discount_amount</code></td><td><code>sale.order.line</code></td><td>Computed: <code>−(price_subtotal − tendered_amount)</code> when <code>tendered_amount &gt; 0</code>, else 0</td></tr>
+<tr><td><code>am_subtotal</code></td><td><code>sale.order.line</code></td><td>Computed: equals <code>price_subtotal</code> when <code>tendered_amount &gt; 0</code>, else 0 — used for display</td></tr>
+<tr><td><code>discount_formula</code></td><td><code>sale.order.line</code></td><td>Full step-by-step allocation log text; populated at confirmation</td></tr>
+</tbody>
+</table>
+<blockquote>
+<p><code>discount_formula</code> is only populated at the moment of order confirmation. If the order is reset to draft and re-confirmed, the formula is recalculated from scratch.</p>
+</blockquote>
+
+</body>
+</html>

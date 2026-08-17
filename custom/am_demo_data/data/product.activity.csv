@@ -1,0 +1,6 @@
+id,name,code,service_type_id/id
+product_activity_01,Aromatherapy,AROM,product_activity_type_bm
+product_activity_02,Therapeutic Body Massage,TBM,product_activity_type_bm
+product_activity_03,Aromatherapy Therapy w Body Wrap,ATBW,product_activity_type_bm
+product_activity_04,Tree Release Back Therapy,TRBM,product_activity_type_bm
+product_activity_05,Harmony Massage,HM,product_activity_type_bm

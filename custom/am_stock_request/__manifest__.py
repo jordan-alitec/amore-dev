@@ -1,0 +1,21 @@
+{
+    'name': 'Amore Stock Request',
+    'version': '16.0.1.0.1',
+    'category': 'Amore',
+    'author': 'Alitec Pte Ltd',
+    'summary': 'Inter-branch stock transfer: request and send flows',
+    'depends': ['am_master', 'stock'],
+    'data': [
+        'data/ir_sequence_data.xml',
+        'security/am_stock_request_groups.xml',
+        'security/ir.model.access.csv',
+        'security/security_rule.xml',
+        'views/stock_request_views.xml',
+        'views/stock_send_views.xml',
+        'views/menu.xml',
+        'wizard/internal_transfer_wizard_view.xml',
+    ],
+    'installable': True,
+    'auto_install': False,
+    'license': 'LGPL-3',
+}

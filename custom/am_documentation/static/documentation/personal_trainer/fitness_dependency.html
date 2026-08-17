@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fitness Dependency</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 900px; margin: 40px auto; padding: 0 24px; color: #1a1a1a; line-height: 1.6; }
+  h1 { border-bottom: 2px solid #e5e7eb; padding-bottom: 12px; }
+  h2 { border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; margin-top: 2em; }
+  h3 { margin-top: 1.5em; }
+  code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+  pre { background: #f3f4f6; padding: 16px; border-radius: 6px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+  th, td { border: 1px solid #d1d5db; padding: 8px 12px; text-align: left; }
+  th { background: #f9fafb; font-weight: 600; }
+  blockquote { border-left: 4px solid #6366f1; margin: 1em 0; padding: 8px 16px; background: #f5f3ff; color: #4b5563; }
+  hr { border: none; border-top: 1px solid #e5e7eb; margin: 2em 0; }
+  a { color: #4f46e5; }
+</style>
+</head>
+<body>
+<h1 id="personal-trainer-fitness-package-dependency-technical-documentation">Personal Trainer Fitness Package Dependency - Technical Documentation</h1>
+<h2 id="overview">Overview</h2>
+<p>This document describes how <code>am_personal_trainer</code> enforces fitness package requirements
+for PT sessions.</p>
+<p>The dependency is conditional:</p>
+<ul>
+<li>If PT product requires fitness package (<code>required_fitness_package=True</code>), member must
+  have a valid fitness package.</li>
+<li>If not required, PT flow continues with PT package checks only.</li>
+</ul>
+<h2 id="configuration-source">Configuration Source</h2>
+<p>Fitness dependency is driven by PT product template setting:</p>
+<ul>
+<li>Field: <code>required_fitness_package</code></li>
+<li>Evaluated from PT package product template in booking/check-in flows.</li>
+</ul>
+<h2 id="core-fitness-validator">Core Fitness Validator</h2>
+<p>PT module reuses the shared fitness validator from <code>am_fitness</code>:</p>
+<ul>
+<li><code>custom/am_fitness/models/partner.py</code></li>
+<li><code>res.partner.has_valid_gym_package(booking_date=None, peak_periods=False)</code></li>
+</ul>
+<p>In PT flows, it is called with:</p>
+<ul>
+<li><code>peak_periods=False</code></li>
+</ul>
+<p>This means PT requires a valid fitness package but does not apply peak-class restriction logic.</p>
+<h2 id="enforcement-points-in-am_personal_trainer">Enforcement Points in <code>am_personal_trainer</code></h2>
+<h3 id="1-trainer-booking-createupdate">1) Trainer booking create/update</h3>
+<p>File:</p>
+<ul>
+<li><code>custom/am_personal_trainer/models/trainer_booking.py</code></li>
+</ul>
+<p>Behavior:</p>
+<ul>
+<li>During create/update validations, system checks PT package validity first.</li>
+<li>If PT product requires fitness, it calls:</li>
+<li><code>partner.has_valid_gym_package(booking_date=start_dt.date(), peak_periods=False)</code></li>
+<li>If invalid, raises <code>ValidationError</code> and blocks booking.</li>
+</ul>
+<h3 id="2-trainer-package-reservation-booking">2) Trainer package reservation booking</h3>
+<p>File:</p>
+<ul>
+<li><code>custom/am_personal_trainer/models/trainer_package.py</code></li>
+</ul>
+<p>Behavior:</p>
+<ul>
+<li>In <code>button_trainer_book</code>, when PT product requires fitness, it calls:</li>
+<li><code>partner.has_valid_gym_package(booking_date=self.booking_id.datetime_start.date(), peak_periods=False)</code></li>
+<li>If invalid, raises <code>UserError</code>.</li>
+</ul>
+<h3 id="3-pt-slot-check-in">3) PT slot check-in</h3>
+<p>File:</p>
+<ul>
+<li><code>custom/am_personal_trainer/models/trainer_booking.py</code></li>
+</ul>
+<p>Behavior:</p>
+<ul>
+<li>In <code>action_checkin_pt_slot</code>, system validates fitness package again when required.</li>
+<li>If invalid, check-in response returns failure message and blocks fitness-dependent flow.</li>
+</ul>
+<h2 id="related-usage-and-penalty-logic">Related Usage and Penalty Logic</h2>
+<p>When PT product requires fitness and check-in/no-show paths continue:</p>
+<ul>
+<li>PT package usage is created as normal PT consumption.</li>
+<li>Additional fitness package usage or penalty-day logic may also be applied for the
+  linked member fitness package (depending on package type and flow).</li>
+</ul>
+<h2 id="functional-summary">Functional Summary</h2>
+<p>For PT products with fitness dependency enabled:</p>
+<ol>
+<li>Member must have a valid PT package.</li>
+<li>Member must also have a valid fitness package.</li>
+<li>Validation is enforced at booking and check-in related points.</li>
+</ol>
+<p>This ensures PT sessions that require general gym eligibility cannot proceed without
+an active eligible fitness package.</p>
+</body>
+</html>

@@ -1,0 +1,79 @@
+/* Hide time slots outside 10am-10pm for class schedule calendar */
+.o_calendar_view .fc-slats tr[data-time] {
+    display: none;
+}
+
+/* Show only time slots from 10:00 to 22:00 */
+.o_calendar_view .fc-slats tr[data-time="10:00:00"],
+.o_calendar_view .fc-slats tr[data-time="10:15:00"],
+.o_calendar_view .fc-slats tr[data-time="10:30:00"],
+.o_calendar_view .fc-slats tr[data-time="10:45:00"],
+.o_calendar_view .fc-slats tr[data-time="11:00:00"],
+.o_calendar_view .fc-slats tr[data-time="11:15:00"],
+.o_calendar_view .fc-slats tr[data-time="11:30:00"],
+.o_calendar_view .fc-slats tr[data-time="11:45:00"],
+.o_calendar_view .fc-slats tr[data-time="12:00:00"],
+.o_calendar_view .fc-slats tr[data-time="12:15:00"],
+.o_calendar_view .fc-slats tr[data-time="12:30:00"],
+.o_calendar_view .fc-slats tr[data-time="12:45:00"],
+.o_calendar_view .fc-slats tr[data-time="13:00:00"],
+.o_calendar_view .fc-slats tr[data-time="13:15:00"],
+.o_calendar_view .fc-slats tr[data-time="13:30:00"],
+.o_calendar_view .fc-slats tr[data-time="13:45:00"],
+.o_calendar_view .fc-slats tr[data-time="14:00:00"],
+.o_calendar_view .fc-slats tr[data-time="14:15:00"],
+.o_calendar_view .fc-slats tr[data-time="14:30:00"],
+.o_calendar_view .fc-slats tr[data-time="14:45:00"],
+.o_calendar_view .fc-slats tr[data-time="15:00:00"],
+.o_calendar_view .fc-slats tr[data-time="15:15:00"],
+.o_calendar_view .fc-slats tr[data-time="15:30:00"],
+.o_calendar_view .fc-slats tr[data-time="15:45:00"],
+.o_calendar_view .fc-slats tr[data-time="16:00:00"],
+.o_calendar_view .fc-slats tr[data-time="16:15:00"],
+.o_calendar_view .fc-slats tr[data-time="16:30:00"],
+.o_calendar_view .fc-slats tr[data-time="16:45:00"],
+.o_calendar_view .fc-slats tr[data-time="17:00:00"],
+.o_calendar_view .fc-slats tr[data-time="17:15:00"],
+.o_calendar_view .fc-slats tr[data-time="17:30:00"],
+.o_calendar_view .fc-slats tr[data-time="17:45:00"],
+.o_calendar_view .fc-slats tr[data-time="18:00:00"],
+.o_calendar_view .fc-slats tr[data-time="18:15:00"],
+.o_calendar_view .fc-slats tr[data-time="18:30:00"],
+.o_calendar_view .fc-slats tr[data-time="18:45:00"],
+.o_calendar_view .fc-slats tr[data-time="19:00:00"],
+.o_calendar_view .fc-slats tr[data-time="19:15:00"],
+.o_calendar_view .fc-slats tr[data-time="19:30:00"],
+.o_calendar_view .fc-slats tr[data-time="19:45:00"],
+.o_calendar_view .fc-slats tr[data-time="20:00:00"],
+.o_calendar_view .fc-slats tr[data-time="20:15:00"],
+.o_calendar_view .fc-slats tr[data-time="20:30:00"],
+.o_calendar_view .fc-slats tr[data-time="20:45:00"],
+.o_calendar_view .fc-slats tr[data-time="21:00:00"],
+.o_calendar_view .fc-slats tr[data-time="21:15:00"],
+.o_calendar_view .fc-slats tr[data-time="21:30:00"],
+.o_calendar_view .fc-slats tr[data-time="21:45:00"],
+.o_calendar_view .fc-slats tr[data-time="22:00:00"] {
+    display: table-row !important;
+}
+
+/* Hide time labels outside 10am-10pm */
+.o_calendar_view .fc-axis .fc-time {
+    display: none;
+}
+
+/* Show only time labels from 10am to 10pm */
+.o_calendar_view .fc-axis .fc-time[data-time*="10:"],
+.o_calendar_view .fc-axis .fc-time[data-time*="11:"],
+.o_calendar_view .fc-axis .fc-time[data-time*="12:"],
+.o_calendar_view .fc-axis .fc-time[data-time*="13:"],
+.o_calendar_view .fc-axis .fc-time[data-time*="14:"],
+.o_calendar_view .fc-axis .fc-time[data-time*="15:"],
+.o_calendar_view .fc-axis .fc-time[data-time*="16:"],
+.o_calendar_view .fc-axis .fc-time[data-time*="17:"],
+.o_calendar_view .fc-axis .fc-time[data-time*="18:"],
+.o_calendar_view .fc-axis .fc-time[data-time*="19:"],
+.o_calendar_view .fc-axis .fc-time[data-time*="20:"],
+.o_calendar_view .fc-axis .fc-time[data-time*="21:"],
+.o_calendar_view .fc-axis .fc-time[data-time*="22:"] {
+    display: block !important;
+}

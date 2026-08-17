@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+      Archived users: one per PDF column. Each template has job group + Amore capabilities
+      explicitly set from Odoo Access Right.pdf (not inherited from res.groups).
+
+      Partner records do not set active=False (avoids upgrade error if a template user was activated).
+      User records stay active=False; Odoo syncs partner.active from the user on create.
+
+      Wellness Therapist: am_master.group_wellness_therapist implies sales_team.group_sale_salesman_all_leads and account.group_account_invoice (see security/base_user_implied_sale.xml).
+
+      Install / upgrade: odoo-bin -u am_view_access. Find: search login "amore_tpl" or filter Inactive Users.
+      Duplicate → new login / name / email / password → Activate.
+    -->
+    <data noupdate="1">
+        <record id="amore_tpl_partner_therapist" model="res.partner">
+            <field name="name">Amore template (Therapist)</field>
+            <field name="email">amore.template.therapist@invalid</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+        <record id="amore_tpl_user_therapist" model="res.users">
+            <field name="name">(Template) Therapist</field>
+            <field name="login">amore_tpl_therapist</field>
+            <field name="password">template-admin-try</field>
+            <field name="active" eval="False"/>
+            <field name="partner_id" ref="amore_tpl_partner_therapist"/>
+            <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+            <field name="company_id" ref="base.main_company"/>
+            <!-- PDF: Create member / update sensitive / NRIC / locker / POS commission / fitness override / class / extension = Not for Therapist -->
+            <field name="groups_id" eval="[(6, 0, [ref('base.group_user'), ref('am_master.group_wellness_therapist'), ref('am_view_access.cap_wellness_therapy_limited_edit')])]"/>
+        </record>
+
+        <record id="amore_tpl_partner_customer_service" model="res.partner">
+            <field name="name">Amore template (Customer Service)</field>
+            <field name="email">amore.template.cs@invalid</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+        <record id="amore_tpl_user_customer_service" model="res.users">
+            <field name="name">(Template) Customer Service</field>
+            <field name="login">amore_tpl_customer_service</field>
+            <field name="password">template-admin-try</field>
+            <field name="active" eval="False"/>
+            <field name="partner_id" ref="amore_tpl_partner_customer_service"/>
+            <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+            <field name="company_id" ref="base.main_company"/>
+            <!-- PDF: Create New Member Granted; other caps not until Spa+ -->
+            <field name="groups_id" eval="[(6, 0, [ref('base.group_user'), ref('am_master.group_customer_service'), ref('am_view_access.cap_member_create'), ref('am_view_access.cap_locker_rental'), ref('am_view_access.cap_wellness_therapy_limited_edit'), ref('am_view_access.cap_wellness_therapy_deduct')])]"/>
+        </record>
+
+        <record id="amore_tpl_partner_sale_consultant" model="res.partner">
+            <field name="name">Amore template (Sale Consultant)</field>
+            <field name="email">amore.template.sales@invalid</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+        <record id="amore_tpl_user_sale_consultant" model="res.users">
+            <field name="name">(Template) Sale Consultant</field>
+            <field name="login">amore_tpl_sale_consultant</field>
+            <field name="password">template-admin-try</field>
+            <field name="active" eval="False"/>
+            <field name="partner_id" ref="amore_tpl_partner_sale_consultant"/>
+            <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="groups_id" eval="[(6, 0, [ref('base.group_user'), ref('am_operation.group_sales'), ref('am_view_access.cap_member_create'), ref('am_view_access.cap_locker_rental'), ref('am_view_access.cap_class_schedule_edit'), ref('am_view_access.cap_wellness_therapy_limited_edit'), ref('am_view_access.cap_wellness_therapy_deduct')])]"/>
+        </record>
+
+        <record id="amore_tpl_partner_supervisor" model="res.partner">
+            <field name="name">Amore template (Supervisor)</field>
+            <field name="email">amore.template.supervisor@invalid</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+        <record id="amore_tpl_user_supervisor" model="res.users">
+            <field name="name">(Template) Supervisor</field>
+            <field name="login">amore_tpl_supervisor</field>
+            <field name="password">template-admin-try</field>
+            <field name="active" eval="False"/>
+            <field name="partner_id" ref="amore_tpl_partner_supervisor"/>
+            <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+            <field name="company_id" ref="base.main_company"/>
+            <!-- PDF: Create member + POS commission within month from Supervisor -->
+            <field name="groups_id" eval="[(6, 0, [ref('base.group_user'), ref('am_master.group_supervisor'), ref('am_view_access.cap_member_create'), ref('am_view_access.cap_locker_rental'), ref('am_view_access.cap_class_schedule_edit'), ref('am_view_access.cap_pos_commission_lock_month'), ref('am_view_access.cap_wellness_therapy_limited_edit'), ref('am_view_access.cap_wellness_therapy_deduct')])]"/>
+        </record>
+
+        <record id="amore_tpl_partner_spa_mship_mgr" model="res.partner">
+            <field name="name">Amore template (Spa / Membership Manager)</field>
+            <field name="email">amore.template.spa.mship@invalid</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+        <record id="amore_tpl_user_spa_mship_mgr" model="res.users">
+            <field name="name">(Template) Spa Service Mgr / Mship Mgr</field>
+            <field name="login">amore_tpl_spa_mship_mgr</field>
+            <field name="password">template-admin-try</field>
+            <field name="active" eval="False"/>
+            <field name="partner_id" ref="amore_tpl_partner_spa_mship_mgr"/>
+            <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+            <field name="company_id" ref="base.main_company"/>
+            <!-- PDF: Create + update sensitive + NRIC + POS commission from Spa/Mship row -->
+            <field name="groups_id" eval="[(6, 0, [ref('base.group_user'), ref('am_master.group_spa_mship_manager'), ref('am_view_access.cap_member_create'), ref('am_view_access.cap_member_update_sensitive'), ref('am_view_access.cap_nric_update'), ref('am_view_access.cap_sale_order_cancel'), ref('am_view_access.cap_pos_commission_lock_month'), ref('am_view_access.cap_wellness_therapy_limited_edit'), ref('am_view_access.cap_wellness_therapy_deduct')])]"/>
+        </record>
+
+        <record id="amore_tpl_partner_branch_manager" model="res.partner">
+            <field name="name">Amore template (Branch Manager)</field>
+            <field name="email">amore.template.branch@invalid</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+        <record id="amore_tpl_user_branch_manager" model="res.users">
+            <field name="name">(Template) Branch Manager</field>
+            <field name="login">amore_tpl_branch_manager</field>
+            <field name="password">template-admin-try</field>
+            <field name="active" eval="False"/>
+            <field name="partner_id" ref="amore_tpl_partner_branch_manager"/>
+            <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+            <field name="company_id" ref="base.main_company"/>
+            <!-- PDF: all eight capabilities granted for Branch -->
+            <field name="groups_id" eval="[(6, 0, [ref('base.group_user'), ref('am_master.group_branch_manager'), ref('am_view_access.cap_member_create'), ref('am_view_access.cap_member_update_sensitive'), ref('am_view_access.cap_nric_update'), ref('am_view_access.cap_sale_order_cancel'), ref('am_view_access.cap_locker_rental'), ref('am_view_access.cap_locker_block_update_transfer'), ref('am_view_access.cap_pos_commission_lock_month'), ref('am_view_access.cap_fitness_booking_override'), ref('am_view_access.cap_class_schedule_edit'), ref('am_view_access.cap_class_booking_manage'), ref('am_view_access.cap_package_extension_manage'), ref('am_view_access.cap_wellness_therapy_limited_edit'), ref('am_view_access.cap_wellness_therapy_deduct')])]"/>
+        </record>
+
+        <record id="amore_tpl_partner_area_manager" model="res.partner">
+            <field name="name">Amore template (Area Manager)</field>
+            <field name="email">amore.template.area@invalid</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+        <record id="amore_tpl_user_area_manager" model="res.users">
+            <field name="name">(Template) Area Manager</field>
+            <field name="login">amore_tpl_area_manager</field>
+            <field name="password">template-admin-try</field>
+            <field name="active" eval="False"/>
+            <field name="partner_id" ref="amore_tpl_partner_area_manager"/>
+            <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+            <field name="company_id" ref="base.main_company"/>
+            <!-- PDF: same capability set as Branch for listed rows -->
+            <field name="groups_id" eval="[(6, 0, [ref('base.group_user'), ref('am_master.group_area_manager'), ref('am_view_access.cap_member_create'), ref('am_view_access.cap_member_update_sensitive'), ref('am_view_access.cap_nric_update'), ref('am_view_access.cap_sale_order_cancel'), ref('am_view_access.cap_locker_rental'), ref('am_view_access.cap_locker_block_update_transfer'), ref('am_view_access.cap_pos_commission_lock_month'), ref('am_view_access.cap_pos_commission_lock_after_close'), ref('am_view_access.cap_branch_change'), ref('am_view_access.cap_fitness_booking_override'), ref('am_view_access.cap_class_schedule_edit'), ref('am_view_access.cap_class_booking_manage'), ref('am_view_access.cap_package_extension_manage'), ref('am_view_access.cap_wellness_therapy_limited_edit'), ref('am_view_access.cap_wellness_therapy_deduct')])]"/>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,46 @@
+<odoo>
+
+    <record id="view_loyalty_expiry_report_tree" model="ir.ui.view">
+        <field name="name">amore.loyalty.expiry.report.tree</field>
+        <field name="model">amore.loyalty.expiry.report</field>
+        <field name="arch" type="xml">
+            <tree string="Loyalty Expiry Report" create="false" edit="false">
+                <field name="partner_id"/>
+                <field name="expiry_year"/>
+                <field name="expired_points" sum="Total Expired Points"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_loyalty_expiry_report_search" model="ir.ui.view">
+        <field name="name">amore.loyalty.expiry.report.search</field>
+        <field name="model">amore.loyalty.expiry.report</field>
+        <field name="arch" type="xml">
+            <search string="Loyalty Expiry">
+                <field name="partner_id"/>
+                <field name="expiry_year"/>
+                <filter name="year_2024" string="2024" domain="[('expiry_year', '=', 2024)]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_partner" string="Partner" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_expiry_year" string="Expiry Year"
+                            context="{'group_by': 'expiry_year'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_loyalty_expiry_report" model="ir.actions.act_window">
+        <field name="name">Loyalty Expiry Report</field>
+        <field name="res_model">amore.loyalty.expiry.report</field>
+        <field name="view_mode">tree,pivot</field>
+        <field name="context">{'search_default_group_expiry_year': 1}</field>
+    </record>
+
+    <menuitem id="menu_loyalty_expiry_report"
+              name="Loyalty Expiry Report"
+              parent="am_master.menu_members_loyalty_sub"
+              action="action_loyalty_expiry_report"
+              sequence="20"/>
+
+</odoo>
+

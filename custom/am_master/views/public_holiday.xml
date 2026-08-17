@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Public Holiday Tree View -->
+    <record id="view_public_holiday_tree" model="ir.ui.view">
+        <field name="name">public.holiday.tree</field>
+        <field name="model">public.holiday</field>
+        <field name="arch" type="xml">
+            <tree string="Public Holidays" decoration-muted="not active">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="company_id"/>
+                <field name="is_closed_full_day"/>
+                <field name="open_from"/>
+                <field name="open_to"/>
+                <field name="year" invisible="1"/>
+                <field name="month" invisible="1"/>
+                <field name="active" invisible="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Public Holiday Form View -->
+    <record id="view_public_holiday_form" model="ir.ui.view">
+        <field name="name">public.holiday.form</field>
+        <field name="model">public.holiday</field>
+        <field name="arch" type="xml">
+            <form string="Public Holiday">
+                <sheet>
+                    <!-- <div class="oe_button_box" name="button_box">
+                        <button name="toggle_active" type="object" class="oe_stat_button" icon="fa-archive">
+                            <field name="active" widget="boolean_button" options='{"terminology": "archive"}'/>
+                        </button>
+                    </div> -->
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Enter holiday name..."/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="date" required="1"/>
+                            <field name="company_id" required="1"/>
+                        </group>
+                        <group>
+                            <field name="year" readonly="1"/>
+                            <field name="month" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="Operating Hours">
+                        <group>
+                            <field name="is_closed_full_day"/>
+                        </group>
+                        <group attrs="{'invisible': [('is_closed_full_day', '=', True)]}">
+                            <field name="open_from" widget="float_time" attrs="{'required': [('is_closed_full_day', '=', False)]}"/>
+                            <field name="open_to" widget="float_time" attrs="{'required': [('is_closed_full_day', '=', False)]}"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="description" placeholder="Enter holiday description (optional)..."/>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Public Holiday Search View -->
+    <record id="view_public_holiday_search" model="ir.ui.view">
+        <field name="name">public.holiday.search</field>
+        <field name="model">public.holiday</field>
+        <field name="arch" type="xml">
+            <search string="Search Public Holidays">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="company_id"/>
+                <field name="description"/>
+                <separator/>
+                <filter string="Active" name="active" domain="[('active', '=', True)]"/>
+                <filter string="Archived" name="archived" domain="[('active', '=', False)]"/>
+                <separator/>
+                <filter string="This Year" name="this_year" domain="[('year', '=', context_today().year)]"/>
+                <filter string="Next Year" name="next_year" domain="[('year', '=', context_today().year + 1)]"/>
+                <separator/>
+                <group expand="0" string="Group By">
+                    <filter string="Company" name="group_company" context="{'group_by': 'company_id'}"/>
+                    <filter string="Year" name="group_year" context="{'group_by': 'year'}"/>
+                    <filter string="Month" name="group_month" context="{'group_by': 'month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Public Holiday Calendar View -->
+    <record id="view_public_holiday_calendar" model="ir.ui.view">
+        <field name="name">public.holiday.calendar</field>
+        <field name="model">public.holiday</field>
+        <field name="arch" type="xml">
+            <calendar string="Public Holidays" date_start="date" color="company_id">
+                <field name="name"/>
+                <field name="company_id"/>
+                <field name="description"/>
+            </calendar>
+        </field>
+    </record>
+
+    <!-- Public Holiday Kanban View -->
+    <record id="view_public_holiday_kanban" model="ir.ui.view">
+        <field name="name">public.holiday.kanban</field>
+        <field name="model">public.holiday</field>
+        <field name="arch" type="xml">
+            <kanban string="Public Holidays" class="o_kanban_small_column">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="company_id"/>
+                <field name="active"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_card oe_kanban_global_click">
+                            <div class="oe_kanban_content">
+                                <div class="o_kanban_record_top">
+                                    <div class="o_kanban_record_headings">
+                                        <strong class="o_kanban_record_title">
+                                            <field name="name"/>
+                                        </strong>
+                                    </div>
+                                    <div class="o_kanban_record_body">
+                                        <div class="text-muted">
+                                            <i class="fa fa-calendar" title="Calendar"/> <field name="date"/>
+                                        </div>
+                                        <div class="text-muted">
+                                            <i class="fa fa-building" title="Branch"/> <field name="company_id"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Public Holiday Action -->
+    <record id="action_public_holiday" model="ir.actions.act_window">
+        <field name="name">Public Holidays</field>
+        <field name="res_model">public.holiday</field>
+        <field name="view_mode">tree,form,calendar,kanban</field>
+        <field name="search_view_id" ref="view_public_holiday_search"/>
+        <field name="context">{'search_default_active': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first public holiday!
+            </p>
+            <p>
+                Public holidays are used to automatically skip class generation on specific dates.
+                Each company can have its own set of holidays.
+            </p>
+        </field>
+    </record>
+<!-- Menu -->
+    <menuitem id="menu_public_holidays" name="Public Holidays" parent="am_master.menu_config_general" sequence="50" action="action_public_holiday"/>
+
+
+</odoo>

@@ -1,0 +1,58 @@
+<odoo>
+
+    <record id="view_job_filter" model="ir.ui.view">
+        <field name="name">hr.job.search</field>
+        <field name="model">hr.job</field>
+        <field name="inherit_id" ref="hr.view_job_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <filter string="Consultants" name="consultants"
+                        domain="[('is_consultant', '=', True)]"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_hr_job_form_view_form_inherited" model="ir.ui.view">
+        <field name="name">view_hr_job_form_view_form</field>
+        <field name="model">hr.job</field>
+        <field name="inherit_id" ref="hr.view_hr_job_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='job_description_page']" position="after">
+                <page name="commission" string="Commission">
+                    <group>
+
+                        <group>
+                            
+                            <field name="is_therapist"/>
+                            <field name="is_body_therapist"/>
+
+                            <field name="is_senior" attrs="{'invisible': [('is_therapist', '=', False),('is_body_therapist', '=', False)]}"/>
+                            <field name="additional_commission_therapist" attrs="{'invisible': [('is_therapist', '=', False),('is_body_therapist', '=', False)]}"/>
+                        </group>
+                    </group>
+
+                    <field name="therapist_referral_range_ids" attrs="{'invisible': [('is_therapist', '=', False),('is_body_therapist', '=', False)]}">
+                        <tree>
+                            <field name="sequence"/>
+                            <field name="min_amount"/>
+                            <field name="max_amount"/>
+                            <field name="commission_percent"/>
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_hr_job_view_tree_inherited" model="ir.ui.view">
+        <field name="name">view_hr_job_view_tree</field>
+        <field name="model">hr.job</field>
+        <field name="inherit_id" ref="hr.view_hr_job_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="is_therapist"/>
+                <field name="is_body_therapist"/>
+                <field name="is_consultant"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

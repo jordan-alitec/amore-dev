@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="report_stock_list">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+
+                    <h2 style="text-align: center; margin-bottom: 16px;">Stock List</h2>
+
+                    <p style="margin-bottom: 4px;">
+                        <strong>Active Company:</strong>
+                        <span t-esc="company.name"/>
+                    </p>
+                    <p style="margin-bottom: 16px;">
+                        <strong>Date:</strong>
+                        <span t-esc="print_date"/>
+                    </p>
+
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <thead>
+                            <tr>
+                                <th style="border: 1px solid #000; padding: 6px; text-align: left;">Internal Reference</th>
+                                <th style="border: 1px solid #000; padding: 6px; text-align: left;">Product Name</th>
+                                <th style="border: 1px solid #000; padding: 6px; text-align: left;">Brand</th>
+                                <th style="border: 1px solid #000; padding: 6px; text-align: left;">Color</th>
+                                <th style="border: 1px solid #000; padding: 6px; text-align: left;">Size</th>
+                                <th style="border: 1px solid #000; padding: 6px; text-align: right;">Qty On Hand</th>
+                                <th style="border: 1px solid #000; padding: 6px; text-align: left;">Manual count</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="docs" t-as="product">
+                                <tr>
+                                    <td style="border: 1px solid #000; padding: 6px;">
+                                        <span t-esc="product.default_code or ''"/>
+                                    </td>
+                                    <td style="border: 1px solid #000; padding: 6px;">
+                                        <span t-field="product.name"/>
+                                    </td>
+                                    <td style="border: 1px solid #000; padding: 6px;">
+                                        <span t-esc="product.brand_id.name or ''"/>
+                                    </td>
+                                    <td style="border: 1px solid #000; padding: 6px;">
+                                        <span t-esc="product.color or ''"/>
+                                    </td>
+                                    <td style="border: 1px solid #000; padding: 6px;">
+                                        <span t-esc="product.size or ''"/>
+                                    </td>
+                                    <td style="border: 1px solid #000; padding: 6px; text-align: right;">
+                                        <span t-esc="'{:,.0f}'.format(product.qty_available or 0)"/>
+                                    </td>
+                                    <td style="border: 1px solid #000; padding: 6px;">&#160;</td>
+                                </tr>
+                            </t>
+                            <t t-if="not docs">
+                                <tr>
+                                    <td colspan="7" style="border: 1px solid #000; padding: 6px; text-align: center;">
+                                        No products selected.
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_stock_list" model="ir.actions.report">
+        <field name="name">Stock List</field>
+        <field name="model">product.template</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">am_stock.report_stock_list</field>
+        <field name="report_file">am_stock.report_stock_list</field>
+        <field name="print_report_name">'Stock List'</field>
+    </record>
+
+</odoo>

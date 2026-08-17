@@ -1,0 +1,90 @@
+<odoo>
+    <record id="view_commission_report_form" model="ir.ui.view">
+        <field name="name">commission.report.form</field>
+        <field name="model">commission.report</field>
+        <field name="arch" type="xml">
+            <form string="Employee Commission">
+                <header>
+                    <button name="button_compute_commission" type="object"
+                            string="Compute Commission"
+                            class="oe_highlight"/>
+                    <button name="button_excel_commission" type="object"
+                            string="Excel"
+                            class="oe_highlight"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                        </group>
+                        <group>
+                            <field name="company_id"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Staff">
+                            <field name="commission_ids">
+                                <tree>
+                                    <field name="employee_id"/>
+                                    <field name="job_id"/>
+                                    <field name="commission_amount"/>
+                                </tree>
+                                <form>
+                                    <group>
+                                        <field name="employee_id"/>
+                                        <field name="commission_amount"/>
+                                        <field name="calculation_detail" readonly="1" invisible="0"/>
+                                    </group>
+                                    <label for="note"/>
+                                    <field name="note" placeholder="e.g. calculation details"/>
+                                </form>
+                            </field>
+                        </page>
+
+                        <page string="Branch">
+                            <group>
+                                <field name="branch_achievement"/>
+                            </group>
+                        </page>
+
+                    </notebook>
+
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_commission_report_tree" model="ir.ui.view">
+        <field name="name">commission.report.tree</field>
+        <field name="model">commission.report</field>
+        <field name="arch" type="xml">
+            <tree string="Commission Report">
+                <field name="name"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="company_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_commission_report" model="ir.actions.act_window">
+        <field name="name">Employee Commissions</field>
+        <field name="res_model">commission.report</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_employee_commission"
+              name="Employee Commissions"
+              parent="menu_commission_master"
+              action="action_commission_report"
+              sequence="50"/>
+
+</odoo>

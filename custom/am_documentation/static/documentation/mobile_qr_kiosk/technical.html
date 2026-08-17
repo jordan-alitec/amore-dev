@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Technical</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 900px; margin: 40px auto; padding: 0 24px; color: #1a1a1a; line-height: 1.6; }
+  h1 { border-bottom: 2px solid #e5e7eb; padding-bottom: 12px; }
+  h2 { border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; margin-top: 2em; }
+  h3 { margin-top: 1.5em; }
+  code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+  pre { background: #f3f4f6; padding: 16px; border-radius: 6px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+  th, td { border: 1px solid #d1d5db; padding: 8px 12px; text-align: left; }
+  th { background: #f9fafb; font-weight: 600; }
+  blockquote { border-left: 4px solid #6366f1; margin: 1em 0; padding: 8px 16px; background: #f5f3ff; color: #4b5563; }
+  hr { border: none; border-top: 1px solid #e5e7eb; margin: 2em 0; }
+  a { color: #4f46e5; }
+</style>
+</head>
+<body>
+<h1 id="mobile-qr-kiosk-redis-token-technical-documentation">Mobile QR Kiosk (Redis Token) - Technical Documentation</h1>
+<h2 id="overview">Overview</h2>
+<p>This flow uses a short Redis-backed token for kiosk QR scanning:</p>
+<ol>
+<li>Mobile app calls <code>POST /amore/api/qr/generate</code></li>
+<li>Backend stores compact payload in Redis</li>
+<li>Backend returns short token (example: <code>kq.AbCdEf12345</code>)</li>
+<li>Kiosk scans token, resolves payload from Redis, and consumes token</li>
+</ol>
+<p>The payload and token strategy is designed to keep QR content short and scanning fast.</p>
+<h2 id="request-payload-compact">Request Payload (Compact)</h2>
+<p>The API accepts compact keys:</p>
+<pre><code class="language-json">{
+  &quot;m&quot;: &quot;BJ107795&quot;,
+  &quot;lo&quot;: 103.73981,
+  &quot;la&quot;: 1.334743,
+  &quot;bc&quot;: &quot;BJ&quot;,
+  &quot;exp&quot;: 1776312345
+}
+</code></pre>
+<p>Field meaning:</p>
+<ul>
+<li><code>m</code>: membership id (required; also accepts <code>membership_id</code>)</li>
+<li><code>lo</code>: longitude (optional; also accepts <code>longitude</code>)</li>
+<li><code>la</code>: latitude (optional; also accepts <code>latitude</code>)</li>
+<li><code>bc</code>: branch code (optional; also accepts <code>branch_code</code>)</li>
+<li><code>exp</code>: UNIX timestamp expiry (optional)</li>
+</ul>
+<h2 id="ttl-expiry-behavior">TTL / Expiry Behavior</h2>
+<ul>
+<li>If <code>exp</code> is provided:</li>
+<li>TTL is calculated as <code>exp - now</code></li>
+<li>Request is rejected if TTL is <code>&lt;= 0</code></li>
+<li>TTL is capped to max <code>330</code> seconds in bridge implementation</li>
+<li>If <code>exp</code> is not provided:</li>
+<li>Fallback to <code>am_kiosk_qr.ttl_seconds</code> from settings</li>
+<li>Value is clamped to <code>[10, 600]</code></li>
+</ul>
+<h2 id="redis-keys">Redis Keys</h2>
+<h3 id="1-token-payload-key">1) Token payload key</h3>
+<ul>
+<li>Format: <code>am_kiosk_qr:&lt;token_id&gt;</code></li>
+<li>Value: JSON payload (<code>m</code>, <code>lo</code>, <code>la</code>, <code>bc</code>, <code>exp</code>)</li>
+<li>TTL: calculated as above</li>
+</ul>
+<h3 id="2-member-index-key-token-reuse">2) Member index key (token reuse)</h3>
+<ul>
+<li>Format: <code>am_kiosk_qr:idx:&lt;member_hash&gt;</code></li>
+<li>Value: <code>&lt;token_id&gt;</code></li>
+<li>TTL: same as payload key</li>
+</ul>
+<p><code>member_hash</code> is derived from SHA1 of member id and truncated for short key length.</p>
+<h2 id="same-member-token-reuse">Same-Member Token Reuse</h2>
+<p>To reduce spam and keep response stable:</p>
+<ol>
+<li>On generation request, backend checks <code>am_kiosk_qr:idx:&lt;member_hash&gt;</code></li>
+<li>If index points to an existing unexpired payload key, backend returns the same token</li>
+<li>If index is stale, backend removes index and creates a new token</li>
+<li>New token creation stores both payload key and member index key</li>
+</ol>
+<p>This keeps token string short while avoiding repeated token creation for rapid repeated requests.</p>
+<h2 id="scanconsume-behavior">Scan/Consume Behavior</h2>
+<p>On kiosk side:</p>
+<ul>
+<li>Token with prefix <code>kq.</code> is resolved from Redis using one-time consume logic (<code>GETDEL</code> when available)</li>
+<li>If token is missing/expired/consumed, request fails as invalid or expired</li>
+<li>Compact keys are normalized internally:</li>
+<li><code>m -&gt; member_id</code></li>
+<li><code>lo -&gt; longitude</code></li>
+<li><code>la -&gt; latitude</code></li>
+<li><code>bc -&gt; branch_code</code></li>
+<li>Expiry validation:</li>
+<li>Uses <code>exp</code> when present</li>
+<li>Falls back to legacy <code>time_generated</code> validation for backward compatibility</li>
+</ul>
+<h2 id="backward-compatibility">Backward Compatibility</h2>
+<p>Kiosk decrypt flow still supports:</p>
+<ul>
+<li><code>kq.</code> Redis token (new)</li>
+<li><code>v3.</code> compact AES token</li>
+<li><code>v2.</code> compressed AES token</li>
+<li>legacy Fernet token</li>
+</ul>
+<h2 id="relevant-code-locations">Relevant Code Locations</h2>
+<ul>
+<li>API issue endpoint:</li>
+<li><code>custom/am_mobile_qr_kiosk/controllers/fitness.py</code></li>
+<li>Redis token creation + reuse:</li>
+<li><code>custom/am_mobile_qr_kiosk/models/res_partner.py</code></li>
+<li>Token consume + decrypt validation:</li>
+<li><code>custom/am_fitness_kiosk/models/res_partner.py</code></li>
+<li>API collection example:</li>
+<li><code>custom/am_mobile_api/amore-api-documentation.json</code></li>
+</ul>
+</body>
+</html>

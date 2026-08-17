@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_partner_referral_voucher_form" model="ir.ui.view">
+        <field name="name">res.partner.referral.voucher.form</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <field name="gift_voucher_count" invisible="1"/>
+                <field name="has_referral_as_new_member" invisible="1"/>
+                <button name="button_generate_referral"
+                        string="Generate Referral"
+                        type="object"
+                        class="btn-primary"
+                        attrs="{'invisible': ['|', ('gift_voucher_count', '&gt;', 0), ('has_referral_as_new_member', '=', True)]}"/>
+            </xpath>
+            <xpath expr="//sheet" position="before">
+                <field name="has_referral_voucher" invisible="1"/>
+                <field name="has_member_gift_voucher" invisible="1"/>
+                <div class="alert alert-warning mb-0"
+                     role="alert"
+                     attrs="{'invisible': [('has_referral_voucher', '=', False)]}">
+                    This member has a referral voucher.
+                </div>
+                <div class="alert alert-info mb-0"
+                     role="alert"
+                     attrs="{'invisible': [('has_member_gift_voucher', '=', False)]}">
+                    This member has a gift voucher to redeem.
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+
+</odoo>

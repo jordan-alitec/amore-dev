@@ -1,0 +1,30 @@
+# -*- coding: utf-8 -*-
+
+{
+    'name': 'Amore Package Conversion',
+    'version': '16.0.0.0.0.1',
+    'category': 'Amore',
+    'author': 'Alitec Pte Ltd',
+    'website': 'www.alitec.sg',
+    'summary': 'Amore Package Conversion',
+    'sequence': 0,
+    'description': """Package conversion module""",
+    'depends' : ["am_sale_discount"],
+    'data': [
+        'security/ir.model.access.csv',
+        'data/ir_config.xml',
+        'views/sale.xml',
+        'views/service_package.xml',
+        'views/credit_package.xml',
+        'views/res_config_setting.xml',
+        'views/package_conversion.xml',
+        'views/sale_simulator.xml',
+        'wizards/wiz_package_conversion_type.xml',
+        'wizards/wiz_apply_package_conversion.xml',
+        'wizards/wiz_package_summary.xml',
+        'wizards/wiz_select_member_package.xml',
+    ],
+    'installable': True,
+    'auto_install': False,
+    'license': 'LGPL-3',
+}

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record model="ir.module.category" id="module_category_employee_role_import">
+        <field name="name">Amore Imported Roles</field>
+        <field name="description">Strict access groups used by Employee role Excel import</field>
+        <field name="sequence">8</field>
+    </record>
+
+    <record id="group_member_viewer" model="res.groups">
+        <field name="name">Amore: Member Viewer</field>
+        <field name="category_id" ref="module_category_employee_role_import"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="group_sales_reporting_viewer" model="res.groups">
+        <field name="name">Amore: Sales Reporting Viewer</field>
+        <field name="category_id" ref="module_category_employee_role_import"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="group_stock_balance_viewer" model="res.groups">
+        <field name="name">Amore: Stock Balance Viewer</field>
+        <field name="category_id" ref="module_category_employee_role_import"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="group_employee_viewer" model="res.groups">
+        <field name="name">Amore: Employee Viewer</field>
+        <field name="category_id" ref="module_category_employee_role_import"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="group_staff_performance_viewer" model="res.groups">
+        <field name="name">Amore: Staff Performance Viewer</field>
+        <field name="category_id" ref="module_category_employee_role_import"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="group_customer_voice_user" model="res.groups">
+        <field name="name">Amore: Customer Voice User</field>
+        <field name="category_id" ref="module_category_employee_role_import"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="group_invoice_creator" model="res.groups">
+        <field name="name">Amore: Invoice Creator</field>
+        <field name="category_id" ref="module_category_employee_role_import"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user')), (4, ref('account.group_account_invoice'))]"/>
+    </record>
+
+    <record id="group_class_attendance_viewer" model="res.groups">
+        <field name="name">Amore: Class Attendance Viewer</field>
+        <field name="category_id" ref="module_category_employee_role_import"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="group_master_schedule_manager" model="res.groups">
+        <field name="name">Amore: Master Class Schedule Manager</field>
+        <field name="category_id" ref="module_category_employee_role_import"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+</odoo>

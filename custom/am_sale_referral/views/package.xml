@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="service_package_referral_gift_form" model="ir.ui.view">
+        <field name="name">service.package.referral.gift.form</field>
+        <field name="model">service.package</field>
+        <field name="inherit_id" ref="am_operation.service_package_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='note']" position="after">
+                <field name="is_referral_gift" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="credit_package_referral_gift_form" model="ir.ui.view">
+        <field name="name">credit.package.referral.gift.form</field>
+        <field name="model">credit.package</field>
+        <field name="inherit_id" ref="am_operation.credit_package_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='note']" position="after">
+                <field name="is_referral_gift" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+
+
+    <record id="combined_package_referral_gift_tree" model="ir.ui.view">
+        <field name="name">combined.package.referral.gift.tree</field>
+        <field name="model">combined.package.view</field>
+        <field name="inherit_id" ref="am_operation.view_combined_package_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='receipt']" position="after">
+                <field name="is_referral_gift" invisible="1"/>
+                <button name="open_related_package"
+                        type="object"
+                        icon="fa-gift"
+                        string=""
+                        attrs="{'invisible': [('is_referral_gift', '=', False)]}"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

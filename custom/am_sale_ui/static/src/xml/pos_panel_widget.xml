@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="am_sale_ui.PosPanelWidget" owl="1">
+        <div class="o_pos_panel_widget d-flex flex-column mt-2" style="gap: 6px;">
+            <t t-foreach="options" t-as="opt" t-key="opt.value">
+                <button type="button"
+                    t-if="opt.visible"
+                    t-att-class="'w-100 text-start ' + (state.currentSection === opt.value ? 'text-decoration-underline text-primary fw-bold' : 'text-muted fw-bold')"
+                    t-att-style="'background: none; border: none; padding: 4px 2px; cursor: pointer;'"
+                    t-on-click="() => this.onSelect(opt.value)">
+                    <t t-esc="opt.label"/>
+                </button>
+            </t>
+        </div>
+    </t>
+</templates>

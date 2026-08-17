@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="binary_attachment_preview.BinaryFieldPreview" t-inherit="web.BinaryField" owl="1">
+        <xpath expr="//button[hasclass('o_clear_file_button')]" position="after">
+            <t t-if="state.isPreview and props.record.resId and !props.record.isDirty">
+                <button
+                    class="btn btn-link btn-sm lh-1 fa fa-file o_preview_file_button"
+                    data-tooltip="Preview File"
+                    aria-label="Preview File"
+                    t-on-click="previewAttachment">
+                </button>
+            </t>
+        </xpath>
+    </t>
+</templates>

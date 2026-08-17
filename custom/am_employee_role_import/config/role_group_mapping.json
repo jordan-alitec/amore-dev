@@ -1,0 +1,190 @@
+{
+  "essential_group_xmlids": [
+    "base.group_user",
+    "am_operation.group_sales",
+    "am_employee_role_import.group_invoice_creator"
+  ],
+  "roles": {
+    "Therapist": [
+      "am_master.group_wellness_therapist",
+      "am_view_access.group_module_wellness"
+    ],
+    "Sale Consultant": [
+      "am_view_access.cap_member_create",
+      "am_view_access.group_module_fitness",
+      "am_view_access.group_module_trainer",
+      "am_view_access.group_module_wellness",
+      "am_view_access.group_module_crm",
+      "am_view_access.group_module_performance",
+      "am_view_access.group_module_purchase"
+    ],
+    "Customer Service": [
+      "am_master.group_customer_service",
+      "am_view_access.cap_member_create",
+      "am_view_access.group_module_fitness",
+      "am_view_access.group_module_trainer",
+      "am_view_access.group_module_wellness",
+      "am_view_access.group_module_crm",
+      "am_view_access.group_module_performance",
+      "am_view_access.group_module_purchase"
+    ],
+    "Front Desk": [
+      "am_master.group_customer_service",
+      "am_view_access.cap_member_create",
+      "am_view_access.group_module_fitness",
+      "am_view_access.group_module_trainer",
+      "am_view_access.group_module_wellness",
+      "am_view_access.group_module_crm",
+      "am_view_access.group_module_performance",
+      "am_view_access.group_module_purchase"
+    ],
+    "Supervisor": [
+      "am_master.group_supervisor",
+      "am_view_access.cap_member_create",
+      "am_view_access.cap_pos_commission_lock_month",
+      "am_view_access.group_module_fitness",
+      "am_view_access.group_module_trainer",
+      "am_view_access.group_module_wellness",
+      "am_view_access.group_module_crm",
+      "am_view_access.group_module_performance",
+      "am_view_access.group_module_purchase"
+    ],
+    "Spa Service Manager": [
+      "am_master.group_spa_mship_manager",
+      "am_view_access.cap_member_create",
+      "am_view_access.cap_member_update_sensitive",
+      "am_view_access.cap_nric_update",
+      "am_view_access.cap_pos_commission_lock_month",
+      "am_view_access.group_module_wellness",
+      "am_view_access.group_module_performance"
+    ],
+    "Membership Manager": [
+      "am_master.group_spa_mship_manager",
+      "am_view_access.cap_member_create",
+      "am_view_access.cap_member_update_sensitive",
+      "am_view_access.cap_nric_update",
+      "am_view_access.cap_pos_commission_lock_month",
+      "am_view_access.group_module_fitness",
+      "am_view_access.group_module_trainer",
+      "am_view_access.group_module_wellness",
+      "am_view_access.group_module_crm",
+      "am_view_access.group_module_performance",
+      "am_view_access.group_module_purchase"
+    ],
+    "Branch Manager": [
+      "am_master.group_branch_manager",
+      "am_view_access.cap_member_create",
+      "am_view_access.cap_member_update_sensitive",
+      "am_view_access.cap_nric_update",
+      "am_view_access.cap_locker_block_update_transfer",
+      "am_view_access.cap_pos_commission_lock_month",
+      "am_view_access.cap_fitness_booking_override",
+      "am_view_access.cap_class_booking_manage",
+      "am_view_access.cap_package_extension_manage",
+      "am_view_access.group_module_fitness",
+      "am_view_access.group_module_trainer",
+      "am_view_access.group_module_wellness",
+      "am_view_access.group_module_crm",
+      "am_view_access.group_module_performance",
+      "am_view_access.group_module_purchase"
+    ],
+    "Area Manager": [
+      "am_master.group_area_manager",
+      "am_view_access.cap_member_create",
+      "am_view_access.cap_member_update_sensitive",
+      "am_view_access.cap_nric_update",
+      "am_view_access.cap_locker_block_update_transfer",
+      "am_view_access.cap_pos_commission_lock_month",
+      "am_view_access.cap_fitness_booking_override",
+      "am_view_access.cap_class_booking_manage",
+      "am_view_access.cap_package_extension_manage",
+      "am_view_access.group_module_fitness",
+      "am_view_access.group_module_trainer",
+      "am_view_access.group_module_wellness",
+      "am_view_access.group_module_crm",
+      "am_view_access.group_module_performance",
+      "am_view_access.group_module_purchase"
+    ],
+    "Admin": [
+      "am_master.group_admin",
+      "base.group_system",
+      "am_view_access.group_module_fitness",
+      "am_view_access.group_module_trainer",
+      "am_view_access.group_module_wellness",
+      "am_view_access.group_module_crm",
+      "am_view_access.group_module_performance",
+      "am_view_access.group_module_purchase"
+    ],
+    "Member": [
+      "am_employee_role_import.group_member_viewer",
+      "am_view_access.group_module_fitness",
+      "am_view_access.group_module_trainer",
+      "am_view_access.group_module_wellness",
+      "am_view_access.group_module_crm",
+      "am_view_access.group_module_performance",
+      "am_view_access.group_module_purchase"
+    ],
+    "Sales reporting/ Member/ View Stock Balance": [
+      "am_employee_role_import.group_member_viewer",
+      "am_employee_role_import.group_sales_reporting_viewer",
+      "am_employee_role_import.group_stock_balance_viewer",
+      "am_view_access.group_module_fitness",
+      "am_view_access.group_module_trainer",
+      "am_view_access.group_module_wellness",
+      "am_view_access.group_module_crm",
+      "am_view_access.group_module_performance",
+      "am_view_access.group_module_purchase"
+    ],
+    "Employee/Performance": [
+      "am_employee_role_import.group_employee_viewer",
+      "am_employee_role_import.group_staff_performance_viewer",
+      "am_view_access.group_module_fitness",
+      "am_view_access.group_module_trainer",
+      "am_view_access.group_module_wellness",
+      "am_view_access.group_module_crm",
+      "am_view_access.group_module_performance",
+      "am_view_access.group_module_purchase"
+    ],
+    "Inventory": [
+      "stock.group_stock_user",
+      "am_stock_request.group_stock_request_user",
+      "am_view_access.group_module_fitness",
+      "am_view_access.group_module_trainer",
+      "am_view_access.group_module_wellness",
+      "am_view_access.group_module_crm",
+      "am_view_access.group_module_performance",
+      "am_view_access.group_module_purchase"
+    ],
+    "Member/ Customer Voice": [
+      "am_employee_role_import.group_member_viewer",
+      "am_employee_role_import.group_customer_voice_user",
+      "am_view_access.group_module_fitness",
+      "am_view_access.group_module_trainer",
+      "am_view_access.group_module_wellness",
+      "am_view_access.group_module_crm",
+      "am_view_access.group_module_performance",
+      "am_view_access.group_module_purchase"
+    ],
+    "View stock Balance, class attendance report Master Class Schedule Set up": [
+      "am_employee_role_import.group_stock_balance_viewer",
+      "am_employee_role_import.group_class_attendance_viewer",
+      "am_employee_role_import.group_master_schedule_manager",
+      "am_view_access.group_module_fitness",
+      "am_view_access.group_module_trainer",
+      "am_view_access.group_module_wellness",
+      "am_view_access.group_module_crm",
+      "am_view_access.group_module_performance",
+      "am_view_access.group_module_purchase"
+    ],
+    "View Class attendance report, Staff performance": [
+      "am_employee_role_import.group_class_attendance_viewer",
+      "am_employee_role_import.group_staff_performance_viewer",
+      "am_view_access.group_module_fitness",
+      "am_view_access.group_module_trainer",
+      "am_view_access.group_module_wellness",
+      "am_view_access.group_module_crm",
+      "am_view_access.group_module_performance",
+      "am_view_access.group_module_purchase"
+    ]
+  }
+}

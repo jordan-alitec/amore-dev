@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="trainer_booking.TrainerCalendarRenderer.event" owl="1">
+        <div class="fc-content">
+           <t t-if="!isTimeHidden">
+               <div class="fc-time">
+                   <t t-esc="startTime" /> - <t t-esc="endTime" />
+               </div>
+            </t>
+        
+            <div class="o_event_title" t-esc="title"/>
+        </div>
+    </t>
+</templates>

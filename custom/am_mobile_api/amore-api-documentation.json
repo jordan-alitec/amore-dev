@@ -1,0 +1,2805 @@
+{
+  "info": {
+      "name": "Amore Fitness Member API",
+    "description": "Comprehensive Mobile API for Amore Fitness Management System - Refined based on actual implementation",
+      "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+      {
+          "name": "Member Management",
+      "description": "Endpoints for member registration, profile management, and member-related operations",
+          "item": [
+              {
+                  "name": "Register New Member",
+          "description": "Register a new member with minimal required fields: name, mobile, birthdate, branch_code. Email is optional in code but commonly sent.\n\nOptional referral: introducer's membership_id (same as the existing member's membership code on res.partner). Sets introducer_id on the new member.\n- String: \"referral\": \"NMC00099\"\n- Object: \"referral\": { \"membership_id\": \"NMC00099\" }\nIf provided and non-empty, the value must match an existing member; otherwise the API returns an error.",
+                  "request": {
+                      "method": "POST",
+                      "header": [
+                          {
+                              "key": "Authorization",
+                              "value": "Basic {{api_key}}",
+                              "type": "string"
+                          },
+                          {
+                              "key": "Content-Type",
+                              "value": "application/json",
+                              "type": "string"
+                          }
+                      ],
+                              "body": {
+                                  "mode": "raw",
+                                  "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"mobile\": \"12345678\",\n  \"birthdate\": \"1990-01-01\",\n  \"branch_code\": \"BJ\",\n  \"referral\": \"NMC00099\"\n}",
+                                  "options": {
+                                      "raw": {
+                                          "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/amore/api/members",
+              "path": ["amore", "api", "members"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Member registered successfully\",\n  \"member\": {\n    \"id\": 1,\n    \"membership\": \"M123456\",\n    \"name\": \"JOHN DOE\"\n  }\n}"
+            }
+          ]
+              },
+              {
+                  "name": "Get Member Profile",
+          "description": "Get member profile information by membership_id (query parameter)",
+                  "request": {
+                      "method": "GET",
+                      "header": [
+                          {
+                              "key": "Authorization",
+                              "value": "Basic {{api_key}}",
+                              "type": "string"
+                          },
+                          {
+                              "key": "Accept",
+                              "value": "application/json",
+                              "type": "string"
+                          }
+                      ],
+                      "url": {
+              "raw": "{{baseUrl}}/amore/api/members/profile?membership_id={{membership_id}}",
+              "path": ["amore", "api", "members", "profile"],
+                          "query": [
+                              {
+                                  "key": "membership_id",
+                                  "value": "{{membership_id}}",
+                  "description": "Member's unique membership code"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"member\": {\n    \"membership_id\": \"M123456\",\n    \"name\": \"JOHN DOE\",\n    \"email\": \"john@example.com\",\n    \"mobile\": \"12345678\",\n    \"birthdate\": \"1990-01-01\",\n    \"gender\": \"m\",\n    \"nric_fin\": null,\n    \"emergency_contact\": \"Jane Doe\",\n    \"emergency_contact_no\": \"87654321\",\n    \"marital_status\": \"single\",\n    \"profile_picture\": true,\n    \"street\": \"123 Orchard Road\",\n    \"street2\": \"#05-01\",\n    \"city\": \"Singapore\",\n    \"zip\": \"238888\",\n    \"country_id\": 188,\n    \"country_code\": \"SG\",\n    \"country_name\": \"Singapore\",\n    \"state_id\": null,\n    \"state_code\": null,\n    \"state_name\": null,\n    \"introducer_membership_id\": \"NMC00001\"\n  }\n}"
+            }
+          ]
+              },
+              {
+                  "name": "Update Member Profile",
+          "description": "Update member profile information. Requires membership_id in request body.\n\nOptional referral (introducer's membership_id): same as register — string \"NMC00099\" or object { \"membership_id\": \"NMC00099\" }. Sets introducer_id only if the member does not already have an introducer; if introducer is already set, referral in the request is ignored (no error). Response member object includes introducer_membership_id when present.\n\nAddress fields: street, street2, city, zip. Country can be sent as country_id, country_code, or country_name. State can be sent as state_id, state_code, or state_name.",
+                  "request": {
+                      "method": "POST",
+                      "header": [
+                          {
+                              "key": "Authorization",
+                              "value": "Basic {{api_key}}",
+                              "type": "string"
+                          },
+                          {
+                              "key": "Content-Type",
+                              "value": "application/json",
+                              "type": "string"
+                          }
+                      ],
+                              "body": {
+                                  "mode": "raw",
+                                  "raw": "{\n  \"membership_id\": \"{{membership_id}}\",\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"mobile\": \"12345678\",\n  \"birthdate\": \"1990-01-01\",\n  \"gender\": \"m\",\n  \"emergency_contact\": \"Jane Doe\",\n  \"emergency_contact_no\": \"87654321\",\n  \"marital_status\": \"single\",\n  \"street\": \"123 Orchard Road\",\n  \"street2\": \"#05-01\",\n  \"city\": \"Singapore\",\n  \"zip\": \"238888\",\n  \"country_code\": \"SG\",\n  \"state_code\": \"\",\n  \"referral\": \"NMC00099\"\n}",
+                                  "options": {
+                                      "raw": {
+                                          "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/amore/api/members/profile",
+              "path": ["amore", "api", "members", "profile"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"member\": {\n    \"membership_id\": \"M123456\",\n    \"name\": \"JOHN DOE\",\n    \"email\": \"john@example.com\",\n    \"mobile\": \"12345678\",\n    \"birthdate\": \"1990-01-01\",\n    \"gender\": \"m\",\n    \"nric_fin\": null,\n    \"card_name\": null,\n    \"branch_code\": null,\n    \"emergency_contact\": \"Jane Doe\",\n    \"emergency_contact_no\": \"87654321\",\n    \"marital_status\": \"single\",\n    \"is_singaporean\": true,\n    \"country_name\": \"Singapore\",\n    \"office_phone\": null,\n    \"alt_email\": null,\n    \"signup_date\": null,\n    \"profile_picture\": false,\n    \"street\": \"123 Orchard Road\",\n    \"street2\": \"#05-01\",\n    \"city\": \"Singapore\",\n    \"zip\": \"238888\",\n    \"country_id\": 188,\n    \"country_code\": \"SG\",\n    \"state_id\": null,\n    \"state_code\": null,\n    \"state_name\": null,\n    \"introducer_membership_id\": \"NMC00099\"\n  },\n  \"message\": \"Profile updated successfully\"\n}"
+            }
+          ]
+              },
+              {
+                  "name": "Upload Profile Picture",
+          "description": "Upload member profile picture as base64 encoded data",
+                  "request": {
+                      "method": "POST",
+                      "header": [
+                          {
+                              "key": "Authorization",
+                              "value": "Basic {{api_key}}",
+                              "type": "string"
+                          },
+                          {
+                              "key": "Content-Type",
+                              "value": "application/json",
+                              "type": "string"
+                          }
+                      ],
+                              "body": {
+                                  "mode": "raw",
+                                  "raw": "{\n  \"membership_id\": \"{{membership_id}}\",\n  \"profile_picture_base64\": \"data:image/jpeg;base64,/9j/4AAQSkZJRg...\"\n}",
+                                  "options": {
+                                      "raw": {
+                                          "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/amore/api/members/profile-picture",
+              "path": ["amore", "api", "members", "profile-picture"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Profile picture updated successfully\"\n}"
+            }
+          ]
+              },
+              {
+                  "name": "Get Profile Picture",
+          "description": "Get member profile picture by membership_id. Returns profile_picture_base64 (or null if no picture).",
+                  "request": {
+                      "method": "GET",
+                      "header": [
+                          {
+                              "key": "Authorization",
+                              "value": "Basic {{api_key}}",
+                              "type": "string"
+                          },
+                          {
+                              "key": "Accept",
+                              "value": "application/json",
+                              "type": "string"
+                          }
+                      ],
+                      "url": {
+                          "raw": "{{baseUrl}}/amore/api/members/profile-picture?membership_id={{membership_id}}",
+                          "path": ["amore", "api", "members", "profile-picture"],
+                          "query": [
+                              {
+                                  "key": "membership_id",
+                                  "value": "{{membership_id}}",
+                                  "description": "Member's unique membership code (required)"
+                              }
+                          ]
+                      }
+                  },
+                  "response": [
+            {
+              "name": "Success",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"membership_id\": \"M123456\",\n  \"profile_picture_base64\": \"iVBORw0KGgoAAAANSUhEUgAA...\"\n}"
+            }
+          ]
+              },
+              {
+                  "name": "Get Member Packages",
+          "description": "Retrieve all active packages (service and credit) owned by a member. Returns packages in 'new', 'valid', or 'extended' states",
+                  "request": {
+                      "method": "GET",
+                      "header": [
+                          {
+                              "key": "Authorization",
+                              "value": "Basic {{api_key}}",
+                              "type": "string"
+                          },
+                          {
+                              "key": "Accept",
+                              "value": "application/json",
+                              "type": "string"
+                          }
+                      ],
+                      "url": {
+              "raw": "{{baseUrl}}/amore/api/member/package?membership_id={{membership_id}}",
+              "path": ["amore", "api", "member", "package"],
+                          "query": [
+                              {
+                                  "key": "membership_id",
+                                  "value": "{{membership_id}}",
+                                  "description": "Member's unique membership code",
+                  "required": true
+                              }
+              ]
+                      }
+                  },
+          "response": [
+            {
+              "name": "Success",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"member\": { \"id\": 1, \"membership\": \"M123456\", \"name\": \"JOHN DOE\" },\n  \"service_packages\": [],\n  \"credit_packages\": [],\n  \"summary\": { \"total_service_packages\": 0, \"total_credit_packages\": 0 }\n}"
+            }
+          ]
+        },
+                      {
+          "name": "Get Member Packages (Detailed)",
+          "description": "Get all packages available to member with detailed information including service and credit packages separately",
+          "request": {
+                              "method": "GET",
+                              "header": [
+                                  {
+                                      "key": "Authorization",
+                                      "value": "Basic {{api_key}}",
+                "type": "string"
+                                  },
+                                  {
+                                      "key": "Accept",
+                                      "value": "application/json",
+                "type": "string"
+                                  }
+                              ],
+                              "url": {
+              "raw": "{{baseUrl}}/amore/api/members/packages?membership_id={{membership_id}}&package_type=all&division=all&state=valid",
+              "path": ["amore", "api", "members", "packages"],
+                                  "query": [
+                                      {
+                                          "key": "membership_id",
+                                          "value": "{{membership_id}}",
+                  "description": "Member's unique membership code",
+                  "required": true
+                },
+                {
+                  "key": "package_type",
+                  "value": "all",
+                  "description": "Filter by package type: all, service, credit"
+                },
+                {
+                  "key": "division",
+                  "value": "all",
+                  "description": "Filter by division: all, fitness, wellness"
+                },
+                {
+                  "key": "state",
+                  "value": "valid",
+                  "description": "Filter by state: all, valid, new, extended"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"member\": { \"id\": 1, \"membership\": \"M123456\", \"name\": \"JOHN DOE\" },\n  \"service_packages\": [{ \"id\": 1, \"name\": \"10 Sessions\", \"state\": \"valid\", \"product_code\": \"PKG10\" }],\n  \"credit_packages\": [],\n  \"summary\": { \"total_service_packages\": 1, \"total_credit_packages\": 0, \"active_service_packages\": 1, \"active_credit_packages\": 0, \"total_remaining_sessions\": 8, \"total_remaining_credits\": 0, \"expiring_soon\": 0 }\n}"
+            }
+          ]
+              },
+              {
+                  "name": "Get Allowed Extension Packages",
+                  "description": "Get active fitness service packages that are allowed to be extended. Use returned service_package_id in Create Package Extension Request.",
+                  "request": {
+                      "method": "GET",
+                      "header": [
+                          {
+                              "key": "Authorization",
+                              "value": "Basic {{api_key}}",
+                              "type": "string"
+                          },
+                          {
+                              "key": "Accept",
+                              "value": "application/json",
+                              "type": "string"
+                          }
+                      ],
+                      "url": {
+                          "raw": "{{baseUrl}}/amore/api/package-extension/allowed-packages?membership_id={{membership_id}}",
+                          "path": ["amore", "api", "package-extension", "allowed-packages"],
+                          "query": [
+                              {
+                                  "key": "membership_id",
+                                  "value": "{{membership_id}}",
+                                  "description": "Member's unique membership code",
+                                  "required": true
+                              }
+                          ]
+                      }
+                  },
+                  "response": [
+                      {
+                          "name": "Success",
+                          "status": "OK",
+                          "code": 200,
+                          "_postman_previewlanguage": "json",
+                          "header": [
+                              {
+                                  "key": "Content-Type",
+                                  "value": "application/json"
+                              }
+                          ],
+                          "cookie": [],
+                          "body": "{\n  \"success\": true,\n  \"member\": {\n    \"id\": 1,\n    \"membership\": \"M123456\",\n    \"name\": \"JOHN DOE\"\n  },\n  \"allowed_packages\": [\n    {\n      \"service_package_id\": 55,\n      \"name\": \"FIT-00055\",\n      \"product_id\": 123,\n      \"product_name\": \"Gym Package 30 Days\",\n      \"state\": \"valid\",\n      \"start_date\": \"2025-02-01\",\n      \"extended_date\": \"2025-03-02\",\n      \"remaining_qty\": 20\n    }\n  ],\n  \"total_count\": 1\n}"
+                      }
+                  ]
+              },
+              {
+                  "name": "Create Package Extension Request",
+                  "description": "Create a package extension request from the mobile app (type: mobile_request). Required: membership_id, service_package_id (from allowed-packages), missed_period_date_start (YYYY-MM-DD), missed_period_date_end (YYYY-MM-DD), reason. Optional: attachment_base64 (when provided, send attachment_filename e.g. medical.pdf/photo.jpg OR file_extension e.g. pdf, jpg, png)",
+                  "request": {
+                      "method": "POST",
+                      "header": [
+                          {
+                              "key": "Authorization",
+                              "value": "Basic {{api_key}}",
+                              "type": "string"
+                          },
+                          {
+                              "key": "Content-Type",
+                              "value": "application/json",
+                              "type": "string"
+                          }
+                      ],
+                      "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"membership_id\": \"{{membership_id}}\",\n  \"service_package_id\": 55,\n  \"missed_period_date_start\": \"2025-02-01\",\n  \"missed_period_date_end\": \"2025-02-07\",\n  \"reason\": \"Medical leave with doctor's note\",\n  \"attachments\": [\n    {\n      \"attachment_base64\": \"<base64-encoded-file-1>\",\n      \"attachment_filename\": \"medical_cert_1.jpg\"\n    },\n    {\n      \"attachment_base64\": \"<base64-encoded-file-2>\",\n      \"attachment_filename\": \"medical_cert_2.jpg\"\n    }\n  ]\n}",
+                          "options": {
+                              "raw": {
+                                  "language": "json"
+                              }
+                          }
+                      },
+                      "url": {
+                          "raw": "{{baseUrl}}/amore/api/package-extension/create",
+                          "path": ["amore", "api", "package-extension", "create"]
+                      }
+                  },
+                  "response": [
+                      {
+                          "name": "Success",
+                          "status": "OK",
+                          "code": 200,
+                          "_postman_previewlanguage": "json",
+                          "header": [
+                              {
+                                  "key": "Content-Type",
+                                  "value": "application/json"
+                              }
+                          ],
+                          "cookie": [],
+                          "body": "{\n  \"success\": true,\n  \"message\": \"Package extension request created successfully\",\n  \"extension\": {\n    \"id\": 123,\n    \"state\": \"new\",\n    \"extension_type\": \"mobile_request\",\n    \"reason\": \"Medical leave with doctor's note\"\n  },\n  \"timestamp\": 1707123456.789\n}"
+                      }
+                  ]
+              },
+              {
+                  "name": "Get Booking History",
+          "description": "Get member booking history filtered by call_type (All, Future, Past) within ±2 months. Optional booking_type: service, trainer, or class (omit for all). Optional status=waitlist returns only waitlisted bookings. For service bookings only, state in the response is normalized to pending, confirmed, completed, or cancelled unless status=waitlist is used, where waiting list bookings return state=waitlist.",
+                  "request": {
+                      "method": "GET",
+                      "header": [
+                          {
+                              "key": "Authorization",
+                              "value": "Basic {{api_key}}",
+                              "type": "string"
+                          },
+                          {
+                              "key": "Accept",
+                              "value": "application/json",
+                              "type": "string"
+                          }
+                      ],
+                      "url": {
+              "raw": "{{baseUrl}}/amore/api/members/booking?membership_id={{membership_id}}&call_type=Past&booking_type=service&status=waitlist",
+              "path": ["amore", "api", "members", "booking"],
+                          "query": [
+                              {
+                                  "key": "membership_id",
+                                  "value": "{{membership_id}}",
+                  "description": "Member's unique membership code",
+                  "required": true
+                },
+                {
+                  "key": "call_type",
+                  "value": "Past",
+                  "description": "Filter by time: All, Future, Past",
+                  "required": true
+                },
+                {
+                  "key": "booking_type",
+                  "value": "service",
+                  "description": "Optional. One of: service, trainer, class. Omit for all booking types."
+                },
+                {
+                  "key": "status",
+                  "value": "waitlist",
+                  "description": "Optional. Use waitlist to return only waiting-list bookings. Omit for all statuses."
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"bookings\": [\n    { \"id\": 1, \"class_name\": \"Yoga\", \"start_datetime\": \"2025-02-05T10:00:00\", \"state\": \"booked\", \"spot\": 3 }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Member Attendance",
+          "description": "Return member attendance: class bookings with state 'attended' and trainer bookings with state 'complete'. Optional date_from and date_to (YYYY-MM-DD) filter by session date.",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Basic {{api_key}}",
+                "type": "string"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "string"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/amore/api/member/attendance?membership_id={{membership_id}}",
+              "path": ["amore", "api", "member", "attendance"],
+              "query": [
+                {
+                  "key": "membership_id",
+                  "value": "{{membership_id}}",
+                  "description": "Member's unique membership code",
+                  "required": true
+                },
+                {
+                  "key": "date_from",
+                  "value": "2025-01-01",
+                  "description": "Optional. Filter from date (YYYY-MM-DD)"
+                },
+                {
+                  "key": "date_to",
+                  "value": "2025-01-31",
+                  "description": "Optional. Filter to date (YYYY-MM-DD)"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"membership_id\": \"M12345\",\n  \"class_attendance\": [\n    {\n      \"id\": 101,\n      \"type\": \"class\",\n      \"class_name\": \"Yoga\",\n      \"start_datetime\": \"2025-02-20 10:00:00\",\n      \"end_datetime\": \"2025-02-20 11:00:00\",\n      \"instructor\": \"Jane Doe\",\n      \"location\": \"Studio A\",\n      \"state\": \"attended\",\n      \"branch\": \"Main Branch\"\n    }\n  ],\n  \"trainer_attendance\": [\n    {\n      \"id\": 201,\n      \"type\": \"trainer\",\n      \"trainer_name\": \"John Smith\",\n      \"start_datetime\": \"2025-02-19 14:00:00\",\n      \"end_datetime\": \"2025-02-19 15:00:00\",\n      \"activity_type\": \"\",\n      \"location\": \"\",\n      \"state\": \"complete\",\n      \"branch\": \"Main Branch\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Member Segments",
+          "description": "Return all active member segments with their members. Each segment has a name and an array of contacts (res.partner) matching the segment filter.",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Basic {{api_key}}",
+                "type": "string"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "string"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/amore/api/member/segments",
+              "path": ["amore", "api", "member", "segments"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"segments\": [\n    {\n      \"name\": \"Active Members\",\n      \"members\": [\n        {\n          \"id\": 1,\n          \"name\": \"JOHN DOE\",\n          \"membership\": \"NMC001\",\n          \"mobile\": \"+65 9123 4567\",\n          \"email\": \"john@example.com\"\n        }\n      ]\n    },\n    {\n      \"name\": \"NMC Branch\",\n      \"members\": []\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Check Declaration Form Status",
+          "description": "Check if member has signed the declaration form",
+          "request": {
+                              "method": "GET",
+                              "header": [
+                                  {
+                                      "key": "Authorization",
+                                      "value": "Basic {{api_key}}",
+                "type": "string"
+                                  }
+                              ],
+                              "url": {
+              "raw": "{{baseUrl}}/amore/api/members/declaration-form-check?membership_id={{membership_id}}",
+              "path": ["amore", "api", "members", "declaration-form-check"],
+                                  "query": [
+                                      {
+                                          "key": "membership_id",
+                                          "value": "{{membership_id}}",
+                  "description": "Member's unique membership code"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Success\",\n  \"data\": {}\n}"
+            }
+          ]
+        },
+        {
+          "name": "Upload Declaration Form",
+          "description": "Upload a signed declaration form document as base64 encoded PDF",
+                  "request": {
+            "method": "POST",
+                      "header": [
+                          {
+                              "key": "Authorization",
+                              "value": "Basic {{api_key}}",
+                              "type": "string"
+                          },
+                          {
+                "key": "Content-Type",
+                              "value": "application/json",
+                              "type": "string"
+                          }
+                      ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"membership_id\": \"{{membership_id}}\",\n  \"declaration_form_base64\": \"data:application/pdf;base64,JVBERi0xLjQ...\",\n  \"declaration_remarks\": \"Member declared no existing medical conditions\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+                      "url": {
+              "raw": "{{baseUrl}}/amore/api/members/declaration-form",
+              "path": ["amore", "api", "members", "declaration-form"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Success\",\n  \"data\": {}\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Loyalty Points",
+      "description": "Endpoints for managing member loyalty points",
+      "item": [
+        {
+          "name": "Get Loyalty Points",
+          "description": "Get member loyalty points information including total points, next expiry date, and next expiring amount",
+          "request": {
+                              "method": "GET",
+                              "header": [
+                                  {
+                                      "key": "Authorization",
+                                      "value": "Basic {{api_key}}",
+                "type": "string"
+                                  },
+                                  {
+                                      "key": "Accept",
+                                      "value": "application/json",
+                "type": "string"
+                                  }
+                              ],
+                              "url": {
+              "raw": "{{baseUrl}}/amore/api/members/loyalty?membership_id={{membership_id}}",
+              "path": ["amore", "api", "members", "loyalty"],
+                                  "query": [
+                                      {
+                                          "key": "membership_id",
+                                          "value": "{{membership_id}}",
+                  "description": "Member's unique membership code",
+                  "required": true
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Success\",\n  \"data\": {}\n}"
+            }
+          ]
+              },
+              {
+                  "name": "Add Loyalty Points",
+          "description": "Add loyalty points to member account. Amount must be positive integer. Expiry date defaults to 1 year from now if not provided",
+                  "request": {
+                      "method": "POST",
+                      "header": [
+                          {
+                              "key": "Authorization",
+                              "value": "Basic {{api_key}}",
+                              "type": "string"
+                          },
+                          {
+                              "key": "Content-Type",
+                              "value": "application/json",
+                              "type": "string"
+                          },
+                          {
+                              "key": "Accept",
+                              "value": "application/json",
+                              "type": "string"
+                          }
+                      ],
+                              "body": {
+                                  "mode": "raw",
+                                  "raw": "{\n  \"membership_id\": \"{{membership_id}}\",\n  \"amount\": 100,\n  \"note\": \"Sale bonus\",\n  \"expiry_date\": \"2025-12-31\"\n}",
+                                  "options": {
+                                      "raw": {
+                                          "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/amore/api/members/loyalty/add",
+              "path": ["amore", "api", "members", "loyalty", "add"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Success\",\n  \"data\": {}\n}"
+            }
+          ]
+        }
+      ]
+      },
+      {
+          "name": "Kiosk QR",
+      "description": "Endpoints for Redis-backed kiosk QR token generation",
+          "item": [
+              {
+                  "name": "Generate Kiosk QR Token",
+          "description": "Generate a short-lived QR token for kiosk scanning. Mobile app sends compact payload keys (m/lo/la/bc) and optional exp unix timestamp. Backend stores payload in Redis and returns token. If exp is provided, Redis TTL is calculated from exp - current timestamp.",
+                  "request": {
+                      "method": "POST",
+                      "header": [
+                          {
+                              "key": "Authorization",
+                              "value": "Basic {{api_key}}",
+                              "type": "string"
+                          },
+                          {
+                              "key": "Content-Type",
+                              "value": "application/json",
+                              "type": "string"
+                          }
+                      ],
+                              "body": {
+                                  "mode": "raw",
+                                  "raw": "{\n  \"m\": \"BJ107795\",\n  \"lo\": 103.73981,\n  \"la\": 1.334743,\n  \"bc\": \"BJ\",\n  \"exp\": 1776312345\n}",
+                                  "options": {
+                                      "raw": {
+                                          "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/amore/api/qr/generate",
+              "path": ["amore", "api", "qr", "generate"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"token\": \"kq.8M7Qf_BrF16tPw\"\n}"
+            },
+            {
+              "name": "Validation Error",
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"error\": \"membership_id is required\",\n  \"code\": 400\n}\n\nor\n\n{\n  \"success\": false,\n  \"error\": \"Invalid exp format\",\n  \"code\": 400\n}"
+            }
+          ]
+              }
+          ]
+      },
+      {
+          "name": "Fitness Classes",
+      "description": "Endpoints for fitness class management, booking, and spot selection",
+          "item": [
+              {
+                  "name": "Get Class Types",
+          "description": "Get all available fitness class types",
+                  "request": {
+                      "method": "GET",
+                      "header": [
+                          {
+                              "key": "Authorization",
+                              "value": "Basic {{api_key}}",
+                              "type": "string"
+                          },
+                          {
+                              "key": "Accept",
+                              "value": "application/json",
+                              "type": "string"
+                          }
+                      ],
+                      "url": {
+                          "raw": "{{baseUrl}}/amore/api/fitness-classes/class-type",
+              "path": ["amore", "api", "fitness-classes", "class-type"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Success\",\n  \"data\": {}\n}"
+            }
+          ]
+              },
+              {
+                  "name": "Get Studios By Branch",
+          "description": "Get studios for a given branch code. branch_code is required unless studio_id is provided",
+                  "request": {
+                      "method": "GET",
+                      "header": [
+                          {
+                              "key": "Authorization",
+                              "value": "Basic {{api_key}}",
+                              "type": "string"
+                          },
+                          {
+                              "key": "Accept",
+                              "value": "application/json",
+                              "type": "string"
+                          }
+                      ],
+                      "url": {
+              "raw": "{{baseUrl}}/amore/api/fitness-classes/studio?branch_code=BJ",
+              "path": ["amore", "api", "fitness-classes", "studio"],
+                          "query": [
+                              {
+                                  "key": "branch_code",
+                                  "value": "BJ",
+                  "description": "Branch code (company_registry)",
+                  "required": true
+                },
+                {
+                  "key": "studio_id",
+                  "value": "",
+                  "description": "Optional: Get specific studio by ID"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Success\",\n  \"data\": {}\n}"
+            }
+          ]
+              },
+              {
+                  "name": "Get Fitness Classes",
+          "description": "Get available fitness classes with comprehensive filtering. date_from is required and must be today or in the future",
+                  "request": {
+                      "method": "GET",
+                      "header": [
+                          {
+                              "key": "Authorization",
+                              "value": "Basic {{api_key}}",
+                              "type": "string"
+                          },
+                          {
+                              "key": "Accept",
+                              "value": "application/json",
+                              "type": "string"
+                          }
+                      ],
+                      "url": {
+              "raw": "{{baseUrl}}/amore/api/fitness-classes?date_from=2024-07-01&branch_id=1&instructor_id=1&class_name=Yoga&studio_name=Studio A&state=registration&is_free=false&booking_required=true&time_from=09:00:00&time_to=18:00:00&difficulty_level=intermediate&class_category=Yoga&limit=20&offset=0&sort_by=start_datetime&sort_order=asc",
+              "path": ["amore", "api", "fitness-classes"],
+                          "query": [
+                              {
+                                  "key": "date_from",
+                                  "value": "2024-07-01",
+                  "description": "Start date (YYYY-MM-DD) - REQUIRED, must be today or future",
+                  "required": true
+                              },
+                              {
+                                  "key": "date_to",
+                  "value": "",
+                  "description": "End date (YYYY-MM-DD) - optional"
+                              },
+                              {
+                                  "key": "branch_id",
+                                  "value": "1",
+                  "description": "Filter by branch/company ID"
+                              },
+                              {
+                                  "key": "instructor_id",
+                                  "value": "1",
+                  "description": "Filter by instructor ID"
+                              },
+                              {
+                                  "key": "class_name",
+                                  "value": "Yoga",
+                  "description": "Filter by class name (partial match)"
+                              },
+                              {
+                                  "key": "studio_name",
+                                  "value": "Studio A",
+                  "description": "Filter by studio name (partial match)"
+                              },
+                              {
+                                  "key": "state",
+                                  "value": "registration",
+                  "description": "Filter by class state"
+                              },
+                              {
+                                  "key": "is_free",
+                                  "value": "false",
+                  "description": "Filter by free status (true/false)"
+                              },
+                              {
+                                  "key": "booking_required",
+                                  "value": "true",
+                  "description": "Filter by booking requirement (true/false)"
+                              },
+                              {
+                                  "key": "time_from",
+                                  "value": "09:00:00",
+                  "description": "Filter by start time (HH:MM:SS)"
+                              },
+                              {
+                                  "key": "time_to",
+                                  "value": "18:00:00",
+                  "description": "Filter by end time (HH:MM:SS)"
+                              },
+                              {
+                                  "key": "difficulty_level",
+                                  "value": "intermediate",
+                  "description": "Filter by difficulty level"
+                              },
+                              {
+                                  "key": "class_category",
+                                  "value": "Yoga",
+                  "description": "Filter by class category"
+                              },
+                              {
+                                  "key": "limit",
+                                  "value": "20",
+                  "description": "Max records per page (max 100)"
+                              },
+                              {
+                                  "key": "offset",
+                                  "value": "0",
+                  "description": "Pagination offset"
+                              },
+                              {
+                                  "key": "sort_by",
+                                  "value": "start_datetime",
+                  "description": "Sort field: start_datetime, class_name, instructor_name, studio_name"
+                              },
+                              {
+                                  "key": "sort_order",
+                                  "value": "asc",
+                  "description": "Sort order: asc, desc"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"fitness_classes\": [\n    { \"id\": 42, \"class_name\": \"Yoga\", \"instructor_name\": \"Jane\", \"start_datetime\": \"2025-02-05T10:00:00\", \"class_limit\": 20, \"booked_count\": 15, \"available\": 5, \"state\": \"registration\" }\n  ],\n  \"pagination\": { \"total_count\": 1, \"limit\": 20, \"offset\": 0, \"has_more\": false }\n}"
+            }
+          ]
+              },
+              {
+                  "name": "Book Fitness Class",
+          "description": "Book a fitness class for a member. Respects booking limits and class limits. May place member on waiting list if limits exceeded",
+                  "request": {
+                      "method": "POST",
+                      "header": [
+                          {
+                              "key": "Authorization",
+                              "value": "Basic {{api_key}}",
+                              "type": "string"
+                          },
+                          {
+                              "key": "Content-Type",
+                              "value": "application/json",
+                              "type": "string"
+                          }
+                      ],
+                              "body": {
+                                  "mode": "raw",
+                                  "raw": "{\n  \"class_id\": 123,\n  \"membership_id\": \"{{membership_id}}\"\n}",
+                                  "options": {
+                                      "raw": {
+                                          "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/amore/api/fitness-classes/book",
+              "path": ["amore", "api", "fitness-classes", "book"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Booking confirmed\",\n  \"booking\": { \"id\": 101, \"class_schedule_id\": 42, \"state\": \"booked\", \"spot\": 5 }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Available Spots",
+          "description": "Get available spots for a specific class. Returns total spots, booked spots, blocked spots, and available spots",
+                  "request": {
+                      "method": "POST",
+                      "header": [
+                          {
+                              "key": "Authorization",
+                              "value": "Basic {{api_key}}",
+                              "type": "string"
+                          },
+                          {
+                              "key": "Content-Type",
+                              "value": "application/json",
+                              "type": "string"
+                          }
+                      ],
+                              "body": {
+                                  "mode": "raw",
+              "raw": "{\n  \"class_id\": 123\n}",
+                                  "options": {
+                                      "raw": {
+                                          "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/amore/api/fitness-classes/available-spots",
+              "path": ["amore", "api", "fitness-classes", "available-spots"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Success\",\n  \"data\": {}\n}"
+            }
+          ]
+        },
+        {
+          "name": "Select Class Spot",
+          "description": "Select a specific spot for a booked class. Spot must be available and within valid range",
+                  "request": {
+                      "method": "POST",
+                      "header": [
+                          {
+                              "key": "Authorization",
+                              "value": "Basic {{api_key}}",
+                              "type": "string"
+                          },
+                          {
+                              "key": "Content-Type",
+                              "value": "application/json",
+                              "type": "string"
+                          }
+                      ],
+                              "body": {
+                                  "mode": "raw",
+              "raw": "{\n  \"booking_id\": \"B123\",\n  \"spot\": 10\n}",
+                                  "options": {
+                                      "raw": {
+                                          "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/amore/api/fitness-classes/select-spot",
+              "path": ["amore", "api", "fitness-classes", "select-spot"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Success\",\n  \"data\": {}\n}"
+            }
+          ]
+        },
+        {
+          "name": "Cancel Class Booking",
+          "description": "Cancel a fitness class booking. Only bookings in 'booked' or 'waiting_list' state can be cancelled. Cannot cancel if class has already started",
+                  "request": {
+                      "method": "POST",
+                      "header": [
+                          {
+                              "key": "Authorization",
+                              "value": "Basic {{api_key}}",
+                              "type": "string"
+                          },
+                          {
+                              "key": "Content-Type",
+                              "value": "application/json",
+                              "type": "string"
+                          }
+                      ],
+                              "body": {
+                                  "mode": "raw",
+              "raw": "{\n  \"booking_id\": \"B123\"\n}",
+                                  "options": {
+                                      "raw": {
+                                          "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/amore/api/fitness-classes/cancel",
+              "path": ["amore", "api", "fitness-classes", "cancel"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Success\",\n  \"data\": {}\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Waiting List",
+          "description": "Get the waiting queue for a specific class schedule. Returns class bookings in waiting_list state, ordered by queue (waiting_no = 1 is first). Response: class_info, waiting_list (waiting_no, member_name), total.",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Basic {{api_key}}",
+                "type": "string"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "string"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/amore/api/fitness-classes/waiting-list?class_schedule_id={{class_schedule_id}}",
+              "path": ["amore", "api", "fitness-classes", "waiting-list"],
+              "query": [
+                {
+                  "key": "class_schedule_id",
+                  "value": "{{class_schedule_id}}",
+                  "description": "Class schedule ID (required)"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"class_info\": { \"class_name\": \"Yoga\", \"start_datetime\": \"2025-02-05T10:00:00\", \"end_datetime\": \"2025-02-05T11:00:00\" },\n  \"waiting_list\": [\n    { \"waiting_no\": 1, \"member_name\": \"JANE DOE\" },\n    { \"waiting_no\": 2, \"member_name\": \"JOHN SMITH\" }\n  ],\n  \"total\": 2\n}"
+            }
+          ]
+        }
+      ]
+      },
+      {
+          "name": "Wellness Services",
+      "description": "Endpoints for wellness service booking and management",
+          "item": [
+              {
+"name": "Get Available Therapists",
+          "description": "Get available therapists for wellness services. Requires branch_code (company branch code, e.g. BJ); returns employees who are therapists or body therapists for that branch.",
+                  "request": {
+                      "method": "GET",
+                      "header": [
+                          {
+                              "key": "Authorization",
+                              "value": "Basic {{api_key}}",
+                              "type": "string"
+                          }
+                      ],
+                      "url": {
+              "raw": "{{baseUrl}}/amore/api/wellness-services/available-therapists?branch_code=BJ",
+              "path": ["amore", "api", "wellness-services", "available-therapists"],
+                          "query": [
+                              {
+                                  "key": "branch_code",
+                                  "value": "BJ",
+                  "description": "Branch code (company_registry, e.g. BJ)"
+                                }
+                          ]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"available_therapists\": [\n    { \"id\": 1, \"name\": \"Jane Doe\" },\n    { \"id\": 2, \"name\": \"John Smith\" }\n  ]\n}"
+            }
+          ]
+              },
+              {
+                  "name": "Get Available Services",
+          "description": "Get available wellness service categories (product.activity.type)",
+                  "request": {
+                      "method": "GET",
+                      "header": [
+                          {
+                              "key": "Authorization",
+                              "value": "Basic {{api_key}}",
+                              "type": "string"
+                          }
+                      ],
+                      "url": {
+                          "raw": "{{baseUrl}}/amore/api/wellness-services/available-service",
+              "path": ["amore", "api", "wellness-services", "available-service"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Success\",\n  \"data\": {}\n}"
+            }
+          ]
+              },
+              {
+                  "name": "Get Therapist Timeslots",
+                  "description": "Return available timeslots for a therapist on a given date for a service type. Availability considers roster (employee.calendar.available), class.schedule, trainer.booking, and service.booking; optional branch_code (company_registry, same as branch_list) restricts therapist branch.",
+                  "request": {
+                      "method": "GET",
+                      "header": [
+                          {
+                              "key": "Authorization",
+                              "value": "Basic {{api_key}}",
+                              "type": "string"
+                          }
+                      ],
+                      "url": {
+                          "raw": "{{baseUrl}}/amore/api/wellness/therapist_timeslots?service_type=BD&therapist_id=1&date=2025-02-26&branch_code=BJ",
+                          "path": ["amore", "api", "wellness", "therapist_timeslots"],
+                          "query": [
+                              {
+                                  "key": "service_type",
+                                  "value": "BD",
+                                  "description": "product.activity.type code (required) – used to resolve service type and duration"
+                              },
+                              {
+                                  "key": "therapist_id",
+                                  "value": "1",
+                                  "description": "hr.employee id (required) – therapist"
+                              },
+                              {
+                                  "key": "date",
+                                  "value": "2025-02-26",
+                                  "description": "Booking date (required) – YYYY-MM-DD"
+                              },
+                              {
+                                  "key": "branch_code",
+                                  "value": "BJ",
+                                  "description": "Optional branch code (company_registry, same as branch_list)"
+                              }
+                          ]
+                      }
+                  },
+                  "response": [
+                      {
+                          "name": "Success",
+                          "status": "OK",
+                          "code": 200,
+                          "_postman_previewlanguage": "json",
+                          "header": [
+                              {
+                                  "key": "Content-Type",
+                                  "value": "application/json"
+                              }
+                          ],
+                          "cookie": [],
+                          "body": "{\n  \"success\": true,\n  \"therapist_id\": 1,\n  \"service_type\": \"BD\",\n  \"duration_hours\": 1.0,\n  \"tz\": \"Asia/Singapore\",\n  \"timeslots\": [\n    { \"start\": \"2025-02-26T09:00:00+08:00\", \"end\": \"2025-02-26T10:00:00+08:00\" },\n    { \"start\": \"2025-02-26T10:00:00+08:00\", \"end\": \"2025-02-26T11:00:00+08:00\" }\n  ]\n}"
+                      }
+                  ]
+              },
+              {
+                  "name": "Book Wellness Service",
+          "description": "Book a wellness service. Requires membership_id, therapist_id, date_start, date_end, and service_id",
+                  "request": {
+                      "method": "POST",
+                      "header": [
+                          {
+                              "key": "Authorization",
+                              "value": "Basic {{api_key}}",
+                              "type": "string"
+                          },
+                          {
+                              "key": "Content-Type",
+                              "value": "application/json",
+                              "type": "string"
+                          }
+                      ],
+                              "body": {
+                                  "mode": "raw",
+                                  "raw": "{\n  \"membership_id\": \"{{membership_id}}\",\n  \"therapist_id\": 1,\n  \"date_start\": \"2024-07-01T10:00:00\",\n  \"remarks\": \"Extra towel\",\n  \"service_id\": 1\n}",
+                                  "options": {
+                                      "raw": {
+                                          "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/amore/api/wellness-services/book",
+              "path": ["amore", "api", "wellness-services", "book"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Success\",\n  \"data\": {}\n}"
+            }
+          ]
+              },
+              {
+                  "name": "Cancel Wellness Booking",
+          "description": "Cancel a wellness service booking. Only bookings in 'pending' or 'waiting_list' state can be cancelled",
+                  "request": {
+                      "method": "POST",
+                      "header": [
+                          {
+                              "key": "Authorization",
+                              "value": "Basic {{api_key}}",
+                              "type": "string"
+                          },
+                          {
+                              "key": "Content-Type",
+                              "value": "application/json",
+                              "type": "string"
+                          }
+                      ],
+                              "body": {
+                                  "mode": "raw",
+                                  "raw": "{\n  \"booking_id\": \"WB123\"\n}",
+                                  "options": {
+                                      "raw": {
+                                          "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/amore/api/wellness-services/cancel",
+              "path": ["amore", "api", "wellness-services", "cancel"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Success\",\n  \"data\": {}\n}"
+            }
+          ]
+        }
+      ]
+      },
+      {
+          "name": "Sales",
+      "description": "Endpoints for package and product sales, order creation, and payment processing. Packages use detailed_type 'service'; products use detailed_type 'product' or 'consu'.",
+          "item": [
+              {
+                  "name": "Get Available Packages",
+          "description": "Get available packages for sale. Requires package_type and division unless id is provided. The response returns package duration in days via the `duration` field.",
+                  "request": {
+                      "method": "GET",
+                      "header": [
+                          {
+                              "key": "Authorization",
+                              "value": "Basic {{api_key}}",
+                              "type": "string"
+                          }
+                      ],
+                      "url": {
+              "raw": "{{baseUrl}}/amore/api/sales/packages?package_type=service&division=fitness&id=",
+              "path": ["amore", "api", "sales", "packages"],
+                          "query": [
+                              {
+                                  "key": "package_type",
+                                  "value": "service",
+                  "description": "Package type: service, credit, etc. (required unless id provided)"
+                              },
+                              {
+                                  "key": "division",
+                                  "value": "fitness",
+                  "description": "Division: wellness, fitness, pt (required unless id provided)"
+                },
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "Optional: Get specific package by product ID"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"packages\": [\n    {\n      \"id\": 123,\n      \"name\": \"10 Sessions\",\n      \"product_code\": \"PKG10\",\n      \"division\": \"fitness\",\n      \"sale_date\": \"2025-01-01\",\n      \"expiry_date\": \"2025-12-31\",\n      \"state\": \"valid\",\n      \"price\": 500.0,\n      \"amount\": 10,\n      \"duration\": 30,\n      \"is_purchasable\": true\n    }\n  ],\n  \"total_count\": 1\n}"
+            }
+          ]
+              },
+              {
+                  "name": "Get Available Products",
+          "description": "Get storable/consumable products (detailed_type 'product' or 'consu') by division. Requires branch_code so on_hand (quantity on hand) is computed only for that branch (res.company.company_registry matching stock warehouses for that company), not across all companies. Use for selling physical/consumable products; packages are for service/credit (detailed_type 'service').",
+                  "request": {
+                      "method": "GET",
+                      "header": [
+                          {
+                              "key": "Authorization",
+                              "value": "Basic {{api_key}}",
+                              "type": "string"
+                          },
+                          {
+                              "key": "Accept",
+                              "value": "application/json",
+                              "type": "string"
+                          }
+                      ],
+                      "url": {
+              "raw": "{{baseUrl}}/amore/api/sales/products?division=fitness&branch_code=BJ",
+              "path": ["amore", "api", "sales", "products"],
+                          "query": [
+                              {
+                                  "key": "division",
+                                  "value": "fitness",
+                  "description": "Division: wellness, fitness, pt (required unless id provided)"
+                              },
+                              {
+                                  "key": "branch_code",
+                                  "value": "BJ",
+                  "description": "Required. Branch code = res.company.company_registry (same as create-order). Unknown code returns an error."
+                              },
+                              {
+                                  "key": "id",
+                                  "value": "",
+                  "description": "Optional: Get specific product by product ID"
+                              }
+                          ]
+                      }
+                  },
+          "response": [
+            {
+              "name": "Success",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"products\": [\n    {\n      \"id\": 456,\n      \"name\": \"Product Name\",\n      \"product_code\": \"PRD001\",\n      \"product_description\": \"Description\",\n      \"division\": \"fitness\",\n      \"price\": 29.90,\n      \"list_price\": 25.00,\n      \"on_hand\": 12.0\n    }\n  ],\n  \"total_count\": 1\n}"
+            }
+          ]
+              },
+              {
+                  "name": "Get Event Products",
+          "description": "Get all products flagged as events (is_event=true on product template). Returns product variants with id, name, list_price, sale_date, expiry_date, and state.",
+                  "request": {
+                      "method": "GET",
+                      "header": [
+                          {
+                              "key": "Authorization",
+                              "value": "Basic {{api_key}}",
+                              "type": "string"
+                          },
+                          {
+                              "key": "Accept",
+                              "value": "application/json",
+                              "type": "string"
+                          }
+                      ],
+                      "url": {
+              "raw": "{{baseUrl}}/amore/api/events/products",
+              "path": ["amore", "api", "events", "products"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"products\": [\n    {\n      \"id\": 123,\n      \"product_tmpl_id\": 45,\n      \"name\": \"Event Product Name\",\n      \"product_code\": \"EVT001\",\n      \"list_price\": 99.0,\n      \"sale_date\": \"2025-01-01\",\n      \"expiry_date\": \"2025-12-31\",\n      \"state\": \"valid\"\n    }\n  ],\n  \"total_count\": 1\n}"
+            }
+          ]
+              },
+              {
+                  "name": "Create Sales Order",
+          "description": "Create a sales order with packages (detailed_type service) and/or products (detailed_type product/consu). At least one of packages or products must be non-empty. Optional branch_code, discount array (description + amount), and loyalty points.",
+                  "request": {
+                      "method": "POST",
+                      "header": [
+                          {
+                              "key": "Authorization",
+                              "value": "Basic {{api_key}}",
+                              "type": "string"
+                          },
+                          {
+                              "key": "Content-Type",
+                              "value": "application/json",
+                              "type": "string"
+                          }
+                      ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"membership_id\": \"{{membership_id}}\",\n  \"branch_code\": \"BJ\",\n  \"packages\": [\n    {\n      \"package_id\": 123,\n      \"quantity\": 1,\n      \"package_type\": \"service\"\n    }\n  ],\n  \"products\": [\n    {\n      \"product_id\": 456,\n      \"quantity\": 2\n    }\n  ],\n  \"discount\": [\n    {\n      \"description\": \"Discount for Applying Coupon Code\",\n      \"amount\": 200\n    }\n  ],\n  \"use_loyalty_points\": false,\n  \"loyalty_points_amount\": 0,\n  \"notes\": \"First-time purchase\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+                      "url": {
+                          "raw": "{{baseUrl}}/amore/api/sales/create-order",
+              "path": ["amore", "api", "sales", "create-order"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"order\": {\n    \"id\": 1,\n    \"name\": \"S00042\",\n    \"partner_id\": 1,\n    \"membership\": \"M123456\",\n    \"date_order\": \"2025-02-24T10:00:00\",\n    \"amount_total\": 800,\n    \"state\": \"draft\",\n    \"order_line\": []\n  },\n  \"order_reference\": \"S00042\",\n  \"total_amount\": 1000,\n  \"order_discount_applied\": 200,\n  \"loyalty_points_used\": 0,\n  \"final_amount\": 800,\n  \"payment_required\": true,\n  \"message\": \"Sale order created successfully\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Claim Trial Package",
+          "description": "Claim a trial package for a member. $0 trial: claim any time, once only. >$0 trial: claim only when member has no existing packages, once only. Package must be type 'service' or 'credit'.",
+          "request": {
+                              "method": "POST",
+                              "header": [
+                                  {
+                                      "key": "Authorization",
+                                      "value": "Basic {{api_key}}",
+                "type": "string"
+                                  },
+                                  {
+                                      "key": "Content-Type",
+                                      "value": "application/json",
+                "type": "string"
+              }
+            ],
+                              "body": {
+                                  "mode": "raw",
+              "raw": "{\n  \"membership_id\": \"{{membership_id}}\",\n  \"package_id\": 123\n}",
+                                  "options": {
+                                      "raw": {
+                                          "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/amore/api/claim-trial-package",
+              "path": ["amore", "api", "claim-trial-package"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Trial package claimed successfully\",\n  \"package\": { \"id\": 1, \"type\": \"service\", \"reference\": \"PKG-001\", \"member\": \"M123456\" }\n}"
+            }
+          ]
+              },
+              {
+                  "name": "Process Payment",
+              "description": "Process payment for a sales order/quotation. Preferred lookup is by numeric sale.order id in order_id (works even while quotation is draft/NEW). Backward compatible with order name string. When is_custom_payment is false or omitted, the API uses the invoice company's configured Mobile API Default Payment Journal.",
+                  "request": {
+                      "method": "POST",
+                      "header": [
+                          {
+                              "key": "Authorization",
+                              "value": "Basic {{api_key}}",
+                              "type": "string"
+                          },
+                          {
+                              "key": "Content-Type",
+                              "value": "application/json",
+                              "type": "string"
+                          }
+                      ],
+                              "body": {
+                                  "mode": "raw",
+              "raw": "{\n  \"order_id\": 1,\n  \"membership_id\": \"{{membership_id}}\",\n  \"is_custom_payment\": false,\n  \"payments\": [\n    {\n      \"amount\": 300.0,\n      \"payment_category\": \"Membership Fee\",\n      \"payment_method\": \"Bank Transfer\",\n      \"approval_code\": \"AP1234567890\",\n      \"reference\": \"TRX1234567890123456\"\n    }\n  ]\n}",
+                                  "options": {
+                                      "raw": {
+                                          "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/amore/api/sales/process-payment",
+              "path": ["amore", "api", "sales", "process-payment"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"payment_status\": \"completed\",\n  \"order_status\": \"sale\",\n  \"order_id\": 1,\n  \"order_name\": \"S00042\",\n  \"invoice_id\": 55,\n  \"invoice_name\": \"INV/2026/00055\",\n  \"total_paid\": 300.0,\n  \"remaining_amount\": 0.0,\n  \"payments_created\": [88],\n  \"message\": \"Payment processed successfully\"\n}"
+            }
+          ]
+              },
+              {
+          "name": "Get Delivery Status",
+          "description": "Get delivery order status for a sales order by order_id (sale.order id preferred, order name supported). Returns outgoing DO records only.",
+          "request": {
+                              "method": "POST",
+                              "header": [
+                                  {
+                                      "key": "Authorization",
+                                      "value": "Basic {{api_key}}",
+                                      "type": "string"
+                                  },
+                                  {
+                                      "key": "Content-Type",
+                                      "value": "application/json",
+                                      "type": "string"
+                                  }
+                              ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"order_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/amore/api/sales/get-delivery-status",
+              "path": ["amore", "api", "sales", "get-delivery-status"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success (with DO)",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"order_id\": 1,\n  \"order_name\": \"S00042\",\n  \"has_delivery_order\": true,\n  \"delivery_orders\": [\n    {\n      \"name\": \"BUGIS/OUT/00394\",\n      \"state\": \"pending\"\n    }\n  ]\n}"
+            }
+          ]
+              },
+              {
+                  "name": "Send Invoice",
+          "description": "Send invoice for a completed sale (placeholder endpoint)",
+                  "request": {
+                      "method": "POST",
+                      "header": [
+                          {
+                              "key": "Authorization",
+                              "value": "Basic {{api_key}}",
+                              "type": "string"
+                          },
+                          {
+                              "key": "Content-Type",
+                              "value": "application/json",
+                              "type": "string"
+                          }
+                      ],
+                              "body": {
+                                  "mode": "raw",
+                                  "raw": "{\n  \"order_id\": \"SO123456\"\n}",
+                                  "options": {
+                                      "raw": {
+                                          "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/amore/api/sales/send-invoice",
+              "path": ["amore", "api", "sales", "send-invoice"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Success\",\n  \"data\": {}\n}"
+            }
+          ]
+        }
+      ]
+      },
+      {
+          "name": "Personal Training",
+      "description": "Endpoints for personal trainer booking, management, and session operations",
+          "item": [
+              {
+          "name": "Get Available Slots",
+          "description": "Get available personal trainer slots. Optional filters: trainer_id, start_date, end_date",
+                  "request": {
+                      "method": "POST",
+                      "header": [
+                          {
+                              "key": "Authorization",
+                              "value": "Basic {{api_key}}",
+                              "type": "string"
+                          },
+                          {
+                              "key": "Content-Type",
+                              "value": "application/json",
+                              "type": "string"
+                          }
+                      ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"trainer_id\": 1,\n  \"start_date\": \"2024-01-01T00:00:00Z\",\n  \"end_date\": \"2024-12-31T23:59:59Z\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+                      "url": {
+              "raw": "{{baseUrl}}/amore/api/personal-training/available-slots",
+              "path": ["amore", "api", "personal-training", "available-slots"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Success\",\n  \"data\": {}\n}"
+            }
+          ]
+        },
+        {
+          "name": "Book Personal Training",
+          "description": "Book a personal training session. Option 1: Use booking_id for existing slot. Option 2: Use membership_id + trainer_id + datetime_start + datetime_end + branch to create new booking",
+          "request": {
+                              "method": "POST",
+                              "header": [
+                                  {
+                                      "key": "Authorization",
+                                      "value": "Basic {{api_key}}",
+                "type": "string"
+                                  },
+                                  {
+                                      "key": "Content-Type",
+                                      "value": "application/json",
+                "type": "string"
+              }
+            ],
+                              "body": {
+                                  "mode": "raw",
+              "raw": "{\n  \"membership_id\": \"{{membership_id}}\",\n  \"trainer_id\": 1,\n  \"datetime_start\": \"2024-07-01T09:00:00\",\n  \"datetime_end\": \"2024-07-01T10:00:00\",\n  \"branch\": \"BJ\",\n  \"special_requests\": \"Extra towel\"\n}",
+                                  "options": {
+                                      "raw": {
+                                          "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/amore/api/personal-training/book",
+              "path": ["amore", "api", "personal-training", "book"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Success\",\n  \"data\": {}\n}"
+            }
+          ]
+              },
+              {
+                  "name": "Edit Personal Training Booking",
+          "description": "Edit an existing personal training booking (reschedule to a different slot). Requires booking_id, new_booking_id, and either member_id or membership_number",
+                  "request": {
+                      "method": "POST",
+                      "header": [
+                          {
+                              "key": "Authorization",
+                              "value": "Basic {{api_key}}",
+                              "type": "string"
+                          },
+                          {
+                              "key": "Content-Type",
+                              "value": "application/json",
+                              "type": "string"
+                          }
+                      ],
+                              "body": {
+                                  "mode": "raw",
+              "raw": "{\n  \"booking_id\": \"PTB123456\",\n  \"new_booking_id\": 124,\n  \"member_id\": 67,\n  \"membership_number\": \"{{membership_id}}\"\n}",
+                                  "options": {
+                                      "raw": {
+                                          "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/amore/api/personal-training/edit-booking",
+              "path": ["amore", "api", "personal-training", "edit-booking"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Success\",\n  \"data\": {}\n}"
+            }
+          ]
+              },
+              {
+                  "name": "Cancel Personal Training",
+          "description": "Cancel a personal training booking. Requires booking_id and either member_id or membership_number",
+                  "request": {
+                      "method": "POST",
+                      "header": [
+                          {
+                              "key": "Authorization",
+                              "value": "Basic {{api_key}}",
+                              "type": "string"
+                          },
+                          {
+                              "key": "Content-Type",
+                              "value": "application/json",
+                              "type": "string"
+                          }
+                      ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"booking_id\": \"PTB123456\",\n  \"membership_id\": \"{{membership_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+                      "url": {
+                          "raw": "{{baseUrl}}/amore/api/personal-training/cancel",
+              "path": ["amore", "api", "personal-training", "cancel"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Success\",\n  \"data\": {}\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Member Bookings",
+          "description": "Get all bookings for a specific member. Optional filters: start_date, end_date, state",
+          "request": {
+                              "method": "POST",
+                              "header": [
+                                  {
+                                      "key": "Authorization",
+                                      "value": "Basic {{api_key}}",
+                "type": "string"
+                                  },
+                                  {
+                                      "key": "Content-Type",
+                                      "value": "application/json",
+                "type": "string"
+              }
+            ],
+                              "body": {
+                                  "mode": "raw",
+              "raw": "{\n  \"member_id\": 67,\n  \"membership_number\": \"{{membership_id}}\",\n  \"start_date\": \"2024-01-01T00:00:00Z\",\n  \"end_date\": \"2024-12-31T23:59:59Z\",\n  \"state\": \"book\"\n}",
+                                  "options": {
+                                      "raw": {
+                                          "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/amore/api/personal-training/member-bookings",
+              "path": ["amore", "api", "personal-training", "member-bookings"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Success\",\n  \"data\": {}\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Trainers",
+          "description": "Get list of all available personal trainers (active employees with is_personal_trainer=True)",
+                  "request": {
+            "method": "POST",
+                      "header": [
+                          {
+                              "key": "Authorization",
+                              "value": "Basic {{api_key}}",
+                              "type": "string"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                                  "type": "string"
+                              }
+                          ],
+                      "body": {
+                          "mode": "raw",
+              "raw": "{}",
+                          "options": {
+                              "raw": {
+                                  "language": "json"
+                              }
+                          }
+                      },
+                      "url": {
+              "raw": "{{baseUrl}}/amore/api/personal-training/trainers",
+              "path": ["amore", "api", "personal-training", "trainers"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Success\",\n  \"data\": {}\n}"
+            }
+          ]
+        },
+        {
+          "name": "Check In Member",
+          "description": "Check in a member for their personal trainer session. Requires booking_id and either member_id or membership_number",
+          "request": {
+                              "method": "POST",
+                              "header": [
+                                  {
+                                      "key": "Authorization",
+                                      "value": "Basic {{api_key}}",
+                "type": "string"
+                                  },
+                                  {
+                                      "key": "Content-Type",
+                                      "value": "application/json",
+                "type": "string"
+              }
+            ],
+                              "body": {
+                                  "mode": "raw",
+              "raw": "{\n  \"booking_id\": 123,\n  \"member_id\": 67,\n  \"membership_number\": \"{{membership_id}}\"\n}",
+                                  "options": {
+                                      "raw": {
+                                          "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/amore/api/personal-training/check-in",
+              "path": ["amore", "api", "personal-training", "check-in"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Success\",\n  \"data\": {}\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Sessions",
+          "description": "Get all personal trainer sessions (booked and/or not booked). Date range limited to ±30 days from today. Optional filters: booked_status, trainer_id, state, company_id",
+                  "request": {
+                      "method": "GET",
+                      "header": [
+                          {
+                              "key": "Authorization",
+                              "value": "Basic {{api_key}}",
+                              "type": "string"
+                          },
+                          {
+                              "key": "Accept",
+                              "value": "application/json",
+                              "type": "string"
+                          }
+                      ],
+                      "url": {
+              "raw": "{{baseUrl}}/amore/api/personal-training/sessions?booked_status=all&trainer_id=1&date_from=2024-01-01T00:00:00Z&date_to=2024-12-31T23:59:59Z&state=book&company_id=1",
+              "path": ["amore", "api", "personal-training", "sessions"],
+              "query": [
+                {
+                  "key": "booked_status",
+                  "value": "all",
+                  "description": "Filter: booked, not_booked, all"
+                },
+                {
+                  "key": "trainer_id",
+                  "value": "1",
+                  "description": "Filter by trainer ID"
+                },
+                {
+                  "key": "date_from",
+                  "value": "2024-01-01T00:00:00Z",
+                  "description": "Start date (ISO format) - REQUIRED",
+                  "required": true
+                },
+                {
+                  "key": "date_to",
+                  "value": "2024-12-31T23:59:59Z",
+                  "description": "End date (ISO format) - REQUIRED",
+                  "required": true
+                },
+                {
+                  "key": "state",
+                  "value": "book",
+                  "description": "Filter by state: open, book, absent, checked_in, complete, cancelled"
+                },
+                {
+                  "key": "company_id",
+                  "value": "1",
+                  "description": "Filter by company/branch ID"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Success\",\n  \"data\": {}\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Miscellaneous",
+      "description": "General utility endpoints for branches, job positions, employees, and availability",
+          "item": [
+              {
+          "name": "Get Branch List",
+          "description": "Get all branches (res.company). Each item includes id, name, branch_code (company_registry), and flags is_fitness_branch, is_wellness_branch, is_pt_branch indicating which verticals the branch offers.",
+                  "request": {
+            "method": "GET",
+                      "header": [
+                          {
+                              "key": "Authorization",
+                              "value": "Basic {{api_key}}",
+                              "type": "string"
+                          },
+                          {
+                              "key": "Accept",
+                              "value": "application/json",
+                              "type": "string"
+                          }
+                      ],
+                      "url": {
+              "raw": "{{baseUrl}}/amore/api/branch_list",
+              "path": ["amore", "api", "branch_list"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"branches\": [\n    {\n      \"id\": 1,\n      \"name\": \"Example Branch\",\n      \"branch_code\": \"BR01\",\n      \"is_fitness_branch\": true,\n      \"is_wellness_branch\": true,\n      \"is_pt_branch\": false\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Job Positions",
+          "description": "Get all job positions (hr.job records)",
+          "request": {
+            "method": "GET",
+                              "header": [
+                                  {
+                                      "key": "Authorization",
+                                      "value": "Basic {{api_key}}",
+                "type": "string"
+                                  },
+                                  {
+                                      "key": "Accept",
+                                      "value": "application/json",
+                "type": "string"
+                                  }
+                              ],
+                              "url": {
+              "raw": "{{baseUrl}}/amore/api/job_position",
+              "path": ["amore", "api", "job_position"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Success\",\n  \"data\": {}\n}"
+            }
+          ]
+              },
+              {
+                  "name": "Get Employee List",
+          "description": "Get employees with optional filters: roles (instructor, therapist, personal_trainer), employee_id (CSV), branch_code",
+                  "request": {
+                      "method": "GET",
+                      "header": [
+                          {
+                              "key": "Authorization",
+                              "value": "Basic {{api_key}}",
+                              "type": "string"
+                          },
+                          {
+                              "key": "Accept",
+                              "value": "application/json",
+                              "type": "string"
+                          }
+                      ],
+                      "url": {
+              "raw": "{{baseUrl}}/amore/api/employee_list?roles=instructor,therapist&employee_id=1,2&branch_code=BJ",
+              "path": ["amore", "api", "employee_list"],
+                          "query": [
+                              {
+                  "key": "roles",
+                  "value": "instructor,therapist",
+                  "description": "Filter by roles (CSV): instructor, therapist, personal_trainer"
+                },
+                {
+                  "key": "employee_id",
+                  "value": "1,2",
+                  "description": "Filter by employee IDs (CSV)"
+                              },
+                              {
+                                  "key": "branch_code",
+                                  "value": "BJ",
+                  "description": "Filter by branch code"
+                              }
+              ]
+                      }
+                  },
+          "response": [
+            {
+              "name": "Success",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Success\",\n  \"data\": {}\n}"
+            }
+          ]
+        },
+                      {
+          "name": "Get Employee",
+          "description": "Get employee details by employee_id",
+          "request": {
+                              "method": "GET",
+                              "header": [
+                                  {
+                                      "key": "Authorization",
+                                      "value": "Basic {{api_key}}",
+                "type": "string"
+                                  },
+                                  {
+                                      "key": "Accept",
+                                      "value": "application/json",
+                "type": "string"
+                                  }
+                              ],
+                              "url": {
+              "raw": "{{baseUrl}}/amore/api/get_employee?employee_id=1",
+              "path": ["amore", "api", "get_employee"],
+                                  "query": [
+                                      {
+                  "key": "employee_id",
+                                          "value": "1",
+                  "description": "Employee ID (required)",
+                  "required": true
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Success\",\n  \"data\": {}\n}"
+            }
+          ]
+              },
+              {
+                  "name": "Get Employee Availability",
+          "description": "Get availability slots per employee. Supports range (days forward, max 60) or date_from/date_to. Optional filters: employee_id (CSV), job (therapist, personal_trainer, instructor), branch_code (company_registry, same as branch_list), roster_only (true/false)",
+                  "request": {
+                      "method": "GET",
+                      "header": [
+                          {
+                              "key": "Authorization",
+                              "value": "Basic {{api_key}}",
+                              "type": "string"
+                          },
+                          {
+                              "key": "Accept",
+                              "value": "application/json",
+                              "type": "string"
+                          }
+                      ],
+                      "url": {
+              "raw": "{{baseUrl}}/amore/api/employee_availability?employee_id=1,2&job=therapist,personal_trainer&branch_code=BJ&range=14&date_from=2024-12-01&date_to=2024-12-07&roster_only=true",
+              "path": ["amore", "api", "employee_availability"],
+                          "query": [
+                              {
+                                  "key": "employee_id",
+                                  "value": "1,2",
+                  "description": "Optional comma-separated employee IDs"
+                              },
+                              {
+                                  "key": "job",
+                                  "value": "therapist,personal_trainer",
+                  "description": "Optional job filter (CSV): therapist, personal_trainer, instructor"
+                              },
+                              {
+                                  "key": "branch_code",
+                                  "value": "BJ",
+                  "description": "Optional branch code (company_registry, same as branch_list)"
+                              },
+                              {
+                                  "key": "range",
+                                  "value": "14",
+                  "description": "Number of days forward from today (max 60). Mutually exclusive with date_from/date_to"
+                              },
+                              {
+                                  "key": "date_from",
+                                  "value": "2024-12-01",
+                  "description": "Start date (YYYY-MM-DD). Required when range is omitted"
+                              },
+                              {
+                                  "key": "date_to",
+                                  "value": "2024-12-07",
+                  "description": "End date (YYYY-MM-DD). Required when date_from is provided"
+                              },
+                              {
+                                  "key": "roster_only",
+                                  "value": "true",
+                  "description": "true = return only employee.calendar.available records, false = exclude class schedules & trainer bookings"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"start_date\": \"2024-12-01\",\n  \"end_date\": \"2024-12-07\",\n  \"days\": 7,\n  \"roster_only\": false,\n  \"slots_by_employee\": {\n    \"1\": { \"2024-12-01\": [{ \"start\": \"09:00:00\", \"end\": \"12:00:00\" }] },\n    \"2\": { \"2024-12-01\": [{ \"start\": \"14:00:00\", \"end\": \"18:00:00\" }] }\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Create Employee Availability",
+          "description": "Create one or more employee availability records. Expects body with data[] where each item has employee_id and roster[]. If dayoff is true, no availability row is created for that roster item.",
+          "request": {
+            "method": "POST",
+                              "header": [
+                                  {
+                                      "key": "Authorization",
+                                      "value": "Basic {{api_key}}",
+                "type": "string"
+                                  },
+                                  {
+                "key": "Content-Type",
+                                      "value": "application/json",
+                "type": "string"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "string"
+              }
+            ],
+                      "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"data\": [\n    {\n      \"employee_id\": 1,\n      \"roster\": [\n        {\n          \"date\": \"2025-01-15\",\n          \"timestart\": \"09:00:00\",\n          \"timeend\": \"12:00:00\",\n          \"dayoff\": false\n        },\n        {\n          \"date\": \"2025-01-16\",\n          \"dayoff\": true\n        }\n      ]\n    },\n    {\n      \"employee_id\": 2,\n      \"roster\": [\n        {\n          \"date\": \"2025-01-15\",\n          \"timestart\": \"14:00:00\",\n          \"timeend\": \"18:00:00\",\n          \"dayoff\": false\n        }\n      ]\n    }\n  ]\n}",
+                          "options": {
+                              "raw": {
+                                  "language": "json"
+                              }
+                          }
+                      },
+                      "url": {
+              "raw": "{{baseUrl}}/amore/api/employee_availability",
+              "path": ["amore", "api", "employee_availability"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"created_count\": 2,\n  \"skipped_dayoff_count\": 1,\n  \"failed_count\": 0,\n  \"results\": [\n    {\n      \"availability_id\": 101,\n      \"employee_id\": 55,\n      \"date\": \"2025-01-15\",\n      \"start\": \"2025-01-15 09:00:00\",\n      \"end\": \"2025-01-15 12:00:00\",\n      \"dayoff\": false\n    },\n    {\n      \"availability_id\": 102,\n      \"employee_id\": 56,\n      \"date\": \"2025-01-15\",\n      \"start\": \"2025-01-15 14:00:00\",\n      \"end\": \"2025-01-15 18:00:00\",\n      \"dayoff\": false\n    }\n  ],\n  \"errors\": []\n}"
+            }
+          ]
+        },
+        {
+          "name": "Create Employee",
+          "description": "Create a new employee from branch code, department code, job code, and barcode. company_id is branch code (res.company.company_registry, e.g. BJ). Department is looked up by department_code for the company, created if missing. Job is looked up by job_code (cross-company), created if missing. barcode is Staff ID; must be unique. Required: name, company_id (branch code). Optional: short_code, department_code, department_desc, job_code, job_description, barcode, active",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Basic {{api_key}}",
+                "type": "string"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "string"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "string"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Thaw Bo Bo\",\n  \"company_id\": \"BJ\",\n  \"short_code\": \"Bobo\",\n  \"department_desc\": \"Fitness\",\n  \"department_code\": \"FIT\",\n  \"job_code\": \"CLR\",\n  \"job_description\": \"Cleaner\",\n  \"barcode\": 3340,\n  \"active\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/amore/api/create_employee",
+              "path": ["amore", "api", "create_employee"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"employee_id\": 42,\n  \"message\": \"Employee created successfully\",\n  \"employee\": {\n    \"id\": 42,\n    \"name\": \"Thaw Bo Bo\",\n    \"short_code\": \"Bobo\",\n    \"barcode\": \"3340\",\n    \"company_id\": 1,\n    \"company_name\": \"Branch Name\",\n    \"company_registry\": \"BJ\",\n    \"department_id\": 5,\n    \"department_name\": \"Fitness\",\n    \"department_code\": \"FIT\",\n    \"job_id\": 3,\n    \"job_name\": \"Cleaner\",\n    \"job_code\": \"CLR\",\n    \"active\": true\n  }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Leads",
+      "description": "Endpoints for creating and managing CRM leads",
+      "item": [
+        {
+          "name": "Create Lead",
+          "description": "Create a new lead or opportunity. Required: name. Optional: partner_name, email_from, phone, mobile, description, type, team_id, user_id, company_id, branch_code, source_id, date_deadline, tag_ids",
+          "request": {
+                              "method": "POST",
+                              "header": [
+                                  {
+                                      "key": "Authorization",
+                                      "value": "Basic {{api_key}}",
+                "type": "string"
+                                  },
+                                  {
+                                      "key": "Content-Type",
+                                      "value": "application/json",
+                "type": "string"
+              }
+            ],
+                              "body": {
+                                  "mode": "raw",
+              "raw": "{\n  \"name\": \"New Lead\",\n  \"partner_name\": \"John Doe\",\n  \"email_from\": \"john@example.com\",\n  \"phone\": \"12345678\",\n  \"mobile\": \"87654321\",\n  \"description\": \"Interested in fitness packages\",\n  \"type\": \"lead\",\n  \"branch_code\": \"CENTRAL\",\n  \"date_deadline\": \"2024-12-31\",\n  \"tag_ids\": [\"Fitness\", \"Premium\", \"New Customer\"]\n}",
+                                  "options": {
+                                      "raw": {
+                                          "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/amore/api/leads/create",
+              "path": ["amore", "api", "leads", "create"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Success\",\n  \"data\": {}\n}"
+            }
+          ]
+        }
+      ]
+      }
+  ],
+  "variable": [],
+  "event": [],
+  "auth": {}
+}

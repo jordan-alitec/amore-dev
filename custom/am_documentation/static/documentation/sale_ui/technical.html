@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Technical</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 900px; margin: 40px auto; padding: 0 24px; color: #1a1a1a; line-height: 1.6; }
+  h1 { border-bottom: 2px solid #e5e7eb; padding-bottom: 12px; }
+  h2 { border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; margin-top: 2em; }
+  h3 { margin-top: 1.5em; }
+  code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+  pre { background: #f3f4f6; padding: 16px; border-radius: 6px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+  th, td { border: 1px solid #d1d5db; padding: 8px 12px; text-align: left; }
+  th { background: #f9fafb; font-weight: 600; }
+  blockquote { border-left: 4px solid #6366f1; margin: 1em 0; padding: 8px 16px; background: #f5f3ff; color: #4b5563; }
+  hr { border: none; border-top: 1px solid #e5e7eb; margin: 2em 0; }
+  a { color: #4f46e5; }
+</style>
+</head>
+<body>
+<h1 id="am_sale_ui-technical-documentation">am_sale_ui — Technical Documentation</h1>
+<h2 id="module-info">Module Info</h2>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Technical Name</strong></td>
+<td><code>am_sale_ui</code></td>
+</tr>
+<tr>
+<td><strong>Version</strong></td>
+<td>16.0.0.0.0.0</td>
+</tr>
+<tr>
+<td><strong>Author</strong></td>
+<td>ALITEC PTE. LTD.</td>
+</tr>
+<tr>
+<td><strong>License</strong></td>
+<td>LGPL-3</td>
+</tr>
+<tr>
+<td><strong>Category</strong></td>
+<td>Alitec</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Dependencies:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>am_sale_cancel</code></td>
+<td>Cancellation logic and downstream cancel workflows</td>
+</tr>
+<tr>
+<td><code>account</code></td>
+<td>Invoicing and monetary field currency resolution</td>
+</tr>
+<tr>
+<td><code>am_loyalty</code></td>
+<td>Loyalty points fields on <code>sale.order</code></td>
+</tr>
+<tr>
+<td><code>am_operation_session</code></td>
+<td>Session/shift management and session closing action</td>
+</tr>
+<tr>
+<td><code>am_sale_discount</code></td>
+<td>Discount computation, lock fields, and discount actions</td>
+</tr>
+<tr>
+<td><code>am_sale_referral</code></td>
+<td>Referral gift eligibility and redemption</td>
+</tr>
+<tr>
+<td><code>am_locker</code></td>
+<td>Locker branch assignment and expiry fields</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="architecture-overview">Architecture Overview</h2>
+<p><code>am_sale_ui</code> is a <strong>pure UI layer</strong>. It adds no standalone business logic — all core workflows (discount calculation, payment processing, package conversion, commission computation) are implemented in the dependency modules. This module's responsibilities are:</p>
+<ol>
+<li>Adding the <code>pos_panel_section</code> navigation state to <code>sale.order</code></li>
+<li>Adding the <code>pos_display</code> computed field to <code>sale.order.line</code> for POS-formatted display</li>
+<li>Providing the complete form and tree views for POS-style order management</li>
+<li>Registering the custom OWL <code>PosPanelWidget</code> field widget</li>
+<li>Adjusting company-level record rules for cross-branch order visibility</li>
+</ol>
+<hr />
+<h2 id="models">Models</h2>
+<h3 id="saleorder-modelssale_orderpy"><code>sale.order</code> — <code>models/sale_order.py</code></h3>
+<p>Inherits <code>sale.order</code>. Adds several fields and utility methods.</p>
+<h4 id="fields">Fields</h4>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Default / Store</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pos_panel_section</code></td>
+<td><code>Selection</code></td>
+<td><code>'products'</code></td>
+<td>Controls which left-panel section is active in the form view</td>
+</tr>
+<tr>
+<td><code>can_delete</code></td>
+<td><code>Boolean</code></td>
+<td>compute, store=False</td>
+<td>True if the order is deletable (draft, or cancelled with no packages/invoices/conversions)</td>
+</tr>
+<tr>
+<td><code>posted_invoice_count</code></td>
+<td><code>Integer</code></td>
+<td>compute</td>
+<td>Count of invoices in <code>posted</code> state linked to this order</td>
+</tr>
+<tr>
+<td><code>has_deposit_line</code></td>
+<td><code>Boolean</code></td>
+<td>compute, store=False</td>
+<td>True if any order line has <code>product.default_code == 'DEPOSIT'</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Selection values for <code>pos_panel_section</code>:</strong> <code>products</code>, <code>payment</code>, <code>locker</code>, <code>conversion</code></p>
+<p><code>pos_panel_section</code> is a <strong>UI state field only</strong> — it is stored but has no downstream business effect beyond controlling view rendering.</p>
+<h4 id="methods">Methods</h4>
+<pre><code class="language-python">def button_print_receipt(self)   # opens wiz.print.receipt wizard pre-filled with posted invoices
+def action_open_pos_form(self)   # returns window action opening this order in view_sale_order_pos_form
+def action_delete_order(self)    # deletes the order (guards via can_delete); returns list action
+</code></pre>
+<p>There are no <code>action_pos_view_*()</code> methods — the <code>PosPanelWidget</code> JS component writes the panel section directly via <code>props.update(value)</code>.</p>
+<p><code>account.move</code> is also inherited to override <code>action_view_source_sale_orders()</code>, injecting <code>view_sale_order_pos_form</code> as the form view when opening source sale orders from an invoice.</p>
+<hr />
+<h3 id="saleorderline-modelssale_order_linepy"><code>sale.order.line</code> — <code>models/sale_order_line.py</code></h3>
+<p>Inherits <code>sale.order.line</code>. Adds one computed field.</p>
+<h4 id="field_1">Field</h4>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Store</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pos_display</code></td>
+<td><code>Text</code></td>
+<td>No</td>
+<td>Formatted string for display in the POS order lines tree</td>
+</tr>
+</tbody>
+</table>
+<p>A second computed field <code>line_commission_display</code> is also defined on this model (for the Commission tab). Its dependencies include <code>consultant_1_id</code> and <code>consultant_2_id</code> in addition to the product/qty/price fields.</p>
+<h4 id="compute-_compute_pos_display">Compute: <code>_compute_pos_display()</code></h4>
+<p><strong>Dependencies:</strong> <code>product_id.default_code</code>, <code>product_id.name</code>, <code>product_uom_qty</code>, <code>price_unit</code>, <code>display_type</code>, <code>name</code></p>
+<p><strong>Logic:</strong>
+- If <code>display_type == 'line_section'</code>: output is the raw <code>name</code> (section header row)
+- Otherwise: outputs a multi-line string:
+  - Line 1: <code>"{qty} x ({code}) - {name}"</code> — omits the code parentheses if no <code>default_code</code>
+  - Optional Line 2: the sale line description (<code>name</code>) if it differs from the product name/code combinations
+  - Last line: <code>"     Unit Price: {symbol} {price:,.2f}"</code></p>
+<hr />
+<h2 id="views-viewssale_order_viewsxml">Views — <code>views/sale_order_views.xml</code></h2>
+<h3 id="tree-view-view_sale_order_pos_tree">Tree View (<code>view_sale_order_pos_tree</code>)</h3>
+<p>Replaces the standard sale order list for POS navigation. Columns:</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Widget / Decoration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>Order number</td>
+</tr>
+<tr>
+<td><code>date_order</code></td>
+<td><code>date</code> widget</td>
+</tr>
+<tr>
+<td><code>partner_id</code></td>
+<td>Member</td>
+</tr>
+<tr>
+<td><code>membership</code></td>
+<td>Membership</td>
+</tr>
+<tr>
+<td><code>company_id</code></td>
+<td>Hidden unless multi-company; optional</td>
+</tr>
+<tr>
+<td><code>amount_total</code></td>
+<td><code>monetary</code>, sum, <code>fw-bold</code></td>
+</tr>
+<tr>
+<td><code>state</code></td>
+<td><code>badge</code> — success: sale/done; info: draft/sent</td>
+</tr>
+<tr>
+<td><code>invoice_status</code></td>
+<td><code>badge</code> — success: invoiced; info: to invoice; warning: upselling</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="form-view-view_sale_order_pos_form">Form View (<code>view_sale_order_pos_form</code>)</h3>
+<p>Three-column layout using inline flex widths (not Bootstrap <code>col-X</code> classes):</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Width</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Left</td>
+<td>15%</td>
+<td>Section navigation + ADD buttons + Filters</td>
+</tr>
+<tr>
+<td>Centre</td>
+<td>55%</td>
+<td>Member info + section-specific content (packages, conversion, payment, locker)</td>
+</tr>
+<tr>
+<td>Right</td>
+<td>30%</td>
+<td>Order lines notebook (Items + Commission tabs)</td>
+</tr>
+</tbody>
+</table>
+<p>Columns are separated by <code>border-right: 1px solid #e6e6e6</code>. The left and centre columns use <code>pe-3</code>/<code>px-3</code> padding. A thick horizontal rule (<code>border-top: 3px solid #c0c0c0</code>) separates the section navigation buttons from the ADD / Filter content below.</p>
+<h4 id="header-buttons">Header Buttons</h4>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>States / Conditions</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Confirm and Pay</strong></td>
+<td>draft, sent</td>
+<td>Primary action</td>
+</tr>
+<tr>
+<td><strong>Redeem Referral Gift</strong></td>
+<td>draft + partner eligible + not False</td>
+<td>Hidden when partner_id is empty or partner_eligible_referral_gift is False</td>
+</tr>
+<tr>
+<td><strong>Redeem Gift Voucher</strong></td>
+<td>draft + has_member_gift_voucher</td>
+<td>New member gift voucher redemption</td>
+</tr>
+<tr>
+<td><strong>Item Discount</strong></td>
+<td>draft + not item_discount_lock</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Category Discount</strong></td>
+<td>draft + not category_discount_lock + not has_deposit_line</td>
+<td>Hidden when order has a deposit line</td>
+</tr>
+<tr>
+<td><strong>Order Discount</strong></td>
+<td>draft + not order_discount_lock + not has_deposit_line</td>
+<td>Hidden when order has a deposit line</td>
+</tr>
+<tr>
+<td><strong>Cancel</strong></td>
+<td>All except cancelled</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Delete</strong></td>
+<td>can_delete = True</td>
+<td>Danger button; prompts confirmation</td>
+</tr>
+<tr>
+<td><strong>Reset to Draft</strong></td>
+<td>cancel</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Commission Lock</strong></td>
+<td>commission_locked = False</td>
+<td>Toggles with Unlock</td>
+</tr>
+<tr>
+<td><strong>Commission Unlock</strong></td>
+<td>commission_locked = True</td>
+<td>Toggles with Lock</td>
+</tr>
+<tr>
+<td><strong>Print Receipt</strong></td>
+<td>posted_invoice_count &gt; 0</td>
+<td>Opens wiz.print.receipt</td>
+</tr>
+</tbody>
+</table>
+<p>Status bar progression: <code>draft</code> → <code>sent</code> → <code>sale</code></p>
+<h4 id="left-column-section-navigation-add-filters">Left Column — Section Navigation + ADD + Filters</h4>
+<p><strong>Top area:</strong> <code>PosPanelWidget</code> renders section navigation buttons. A thick <code>&lt;hr&gt;</code> separates the navigation from the contextual content below.</p>
+<p><strong>Bottom area</strong> (visible only when <code>pos_panel_section == 'products'</code>):</p>
+<ul>
+<li><strong>ADD</strong> header separator</li>
+<li>Buttons: <code>action_admin_fee</code> ("Admin Fee"), <code>action_use_loyalty</code> ("Loyalty"), <code>button_pay_deposit</code> ("Pay Deposit" — hidden when order already has lines)</li>
+<li><strong>Filters</strong> group: <code>division</code>, <code>am_type</code> (labelled "Type"), <code>pos_categ_id</code> (labelled "Category"), <code>name_search</code> (labelled "Keyword"), followed by inline <strong>Package</strong> and <strong>Product</strong> buttons inside the group, then a full-width <strong>Other</strong> button (<code>action_populate_other_product</code>) below the group</li>
+</ul>
+<h4 id="centre-column-member-info-sections">Centre Column — Member Info + Sections</h4>
+<p><strong>Always visible:</strong>
+- <code>oe_title</code> with order <code>name</code> (read-only)
+- <strong>Member Info</strong> group: <code>partner_id</code>, <code>loyalty_point</code>, <code>expiring_loyalty_point</code>, <code>explain_mode</code> toggle (visible after sale/locked state)</p>
+<p><strong>Products section</strong> (<code>pos_panel_section == 'products'</code>):
+- <strong>Packages</strong> separator + <code>filtered_product_ids</code> editable tree — shows matching packages; columns: <code>default_code</code>, <code>name</code>, <code>price</code>, <code>loyalty_point</code>, <code>qty</code>; buttons: Birthday (conditional), Add, Redeem (conditional)
+- Branch selection is handled by the <code>wiz.sale.branch.select</code> wizard in <code>am_operation</code> (see below)</p>
+<p><strong>Conversion section</strong> (<code>pos_panel_section == 'conversion'</code>):
+- <code>use_conversion</code> toggle
+- Action buttons (Member Package, Convert, Reverse, Apply) — visible in draft with use_conversion
+- <code>package_simulator_ids</code> read-only tree
+- Conversion amount summary (applied/unapplied service and credit amounts)</p>
+<p><strong>Payment section</strong> (<code>pos_panel_section == 'payment'</code>):
+- Apply Deposit button, <code>applied_deposit_ids</code> tags, <code>in_house_payment</code>, <code>ihp_id</code>
+- Technical fields under <code>group_no_one</code>: <code>stop_add_package</code>, <code>discount_unallocated</code>, discount lock fields</p>
+<p><strong>Locker section</strong> (<code>pos_panel_section == 'locker'</code>, only when <code>locker_branch_id</code> is set):
+- <code>locker_branch_id</code>, <code>old_expiry_date</code>, <code>new_expiry_date</code>, <code>old_rental_partner_id</code> — all read-only</p>
+<h4 id="right-column-order-lines">Right Column — Order Lines</h4>
+<p><strong>Items tab</strong> — tree of <code>line_no_downpayment_ids</code> with class <code>o_sale_ui_lines</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pos_display</code></td>
+<td>Description</td>
+</tr>
+<tr>
+<td><code>product_uom_qty</code></td>
+<td>Conditionally visible (explain mode)</td>
+</tr>
+<tr>
+<td><code>price_unit</code></td>
+<td>Conditionally visible (explain mode)</td>
+</tr>
+<tr>
+<td><code>price_subtotal</code></td>
+<td>Monetary; visible when not in explain mode</td>
+</tr>
+<tr>
+<td><code>tendered_amount</code></td>
+<td>Monetary; visible in explain mode</td>
+</tr>
+<tr>
+<td>Explain button</td>
+<td>Opens discount detail for the line (explain mode only)</td>
+</tr>
+<tr>
+<td>+/− buttons</td>
+<td>Quantity adjust (conditional)</td>
+</tr>
+<tr>
+<td>Delete</td>
+<td>Remove line (draft + non-section rows)</td>
+</tr>
+<tr>
+<td>Remove (order)</td>
+<td>Remove applied order discount</td>
+</tr>
+<tr>
+<td>Remove (category)</td>
+<td>Remove applied category discount</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Commission tab</strong> — visible to <code>base.group_system</code> only. Shows <code>order_line</code> with commission breakdown and an update button per line.</p>
+<p>Both tabs show Total and Tax totals at the bottom.</p>
+<hr />
+<h2 id="custom-owl-widget-pospanelwidget">Custom OWL Widget: <code>PosPanelWidget</code></h2>
+<h3 id="files">Files</h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>static/src/js/pos_panel_widget.js</code></td>
+<td>Component definition and registry registration</td>
+</tr>
+<tr>
+<td><code>static/src/xml/pos_panel_widget.xml</code></td>
+<td>OWL template</td>
+</tr>
+</tbody>
+</table>
+<h3 id="registration">Registration</h3>
+<pre><code class="language-javascript">registry.category(&quot;fields&quot;).add(&quot;pos_panel_widget&quot;, PosPanelWidget);
+</code></pre>
+<p>Used in views as:</p>
+<pre><code class="language-xml">&lt;field name=&quot;pos_panel_section&quot; widget=&quot;pos_panel_widget&quot;/&gt;
+</code></pre>
+<h3 id="component-pospanelwidget">Component: <code>PosPanelWidget</code></h3>
+<p><strong>Props:</strong> standard <code>standardFieldProps</code> (includes <code>record</code>, <code>name</code>, <code>update</code>)</p>
+<p><strong>Options array</strong> (rendered as buttons):</p>
+<pre><code class="language-javascript">[
+    { value: 'products',   label: 'PACKAGE / PRODUCT', visible: true },
+    { value: 'conversion', label: 'CONVERSION',         visible: true },
+    { value: 'payment',    label: 'PAYMENT OPTIONS',    visible: true },
+    { value: 'locker',     label: 'LOCKER',             visible: hasLocker },
+]
+</code></pre>
+<p>All sections are always visible (including PACKAGE / PRODUCT after confirm). LOCKER is only shown when <code>locker_branch_id</code> is set on the record.</p>
+<p><strong>State management:</strong> the widget uses <code>useState</code> (not <code>useEffect</code>) — there is no automatic section switching on state change. In <code>setup()</code>, the stored value from the record is read for existing records and defaults to <code>'products'</code> for new records. <code>onSelect(value)</code> sets <code>state.currentSection</code> and calls <code>props.update(value)</code> to persist the new value.</p>
+<p><strong>Selection:</strong> clicking a button calls <code>onSelect(value)</code>, which writes the new value to <code>pos_panel_section</code> via <code>props.update()</code>.</p>
+<h3 id="template-am_sale_uipospanelwidget">Template (<code>am_sale_ui.PosPanelWidget</code>)</h3>
+<p>Renders a vertical flex column of link-style buttons. Buttons have no border or background (<code>background: none; border: none</code>). All labels are <strong>bold</strong> (<code>fw-bold</code>). The <strong>active</strong> section is additionally <code>text-primary</code> with <code>text-decoration-underline</code>. Inactive sections are <code>text-muted</code>.</p>
+<pre><code class="language-xml">&lt;button
+    t-att-class=&quot;'w-100 text-start ' +
+        (active ? 'text-decoration-underline text-primary fw-bold'
+                : 'text-muted fw-bold')&quot;
+    style=&quot;background: none; border: none; padding: 4px 2px; cursor: pointer;&quot;&gt;
+</code></pre>
+<hr />
+<h2 id="branch-selection-wizard-am_operation">Branch Selection Wizard — <code>am_operation</code></h2>
+<p>Branch selection for <code>sale.filtered.product</code> rows has been moved out of the inline tree and into a dedicated wizard: <code>wiz.sale.branch.select</code> in <code>am_operation/wizards/wiz_sale_branch_select.py</code>.</p>
+<p><strong>Trigger:</strong> when <code>sale.filtered.product.add_product()</code> is called and <code>branch_required = True</code> with no <code>usage_branch_ids</code> set, the method returns a window action opening the wizard in <code>target: 'new'</code>.</p>
+<p><strong>Wizard fields:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>filtered_product_id</code></td>
+<td>Link to the <code>sale.filtered.product</code> row (invisible in form)</td>
+</tr>
+<tr>
+<td><code>usage_branch_ids</code></td>
+<td>Many2many to <code>res.company</code>; filtered by <code>branch_domain</code></td>
+</tr>
+<tr>
+<td><code>branch_domain</code></td>
+<td>Related from <code>filtered_product_id.branch_domain</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Confirm action (<code>action_confirm</code>):</strong> writes <code>usage_branch_ids</code> back to the <code>filtered_product</code> record and calls <code>add_product()</code> again (which now has branches set and proceeds to create the order line).</p>
+<hr />
+<h2 id="css-staticsrccsssale_ordercss">CSS — <code>static/src/css/sale_order.css</code></h2>
+<pre><code class="language-css">.o_sale_ui_lines tr.o_data_row.fw-bold td {
+    background-color: #DDDDDD;
+}
+</code></pre>
+<p>Applied to the order lines tree (class <code>o_sale_ui_lines</code>). Section header rows rendered by Odoo with <code>fw-bold</code> get a light grey background to visually separate package groups from their product lines.</p>
+<hr />
+<h2 id="security-securityir_rulexml">Security — <code>security/ir_rule.xml</code></h2>
+<pre><code class="language-xml">&lt;record id=&quot;sale.sale_order_comp_rule&quot; model=&quot;ir.rule&quot;&gt;
+    &lt;field name=&quot;perm_read&quot; eval=&quot;False&quot;/&gt;
+&lt;/record&gt;
+</code></pre>
+<p><strong>Effect:</strong> Disables the <code>perm_read</code> flag on Odoo's built-in <code>sale_order_comp_rule</code> (the rule that restricts reading sale orders to the user's own company). Cross-branch visibility is re-applied by rules in <code>am_operation</code>.</p>
+<blockquote>
+<p>This is a global change affecting all users.</p>
+</blockquote>
+<hr />
+<h2 id="session-closing-menu-viewssession_closingxml">Session Closing Menu — <code>views/session_closing.xml</code></h2>
+<p>Adds a <strong>Session Closing</strong> menu item under the POS root menu:</p>
+<pre><code class="language-xml">&lt;menuitem id=&quot;menu_pos_amore_sale_session&quot;
+          name=&quot;Session Closing&quot;
+          parent=&quot;am_sale_ui.menu_point_of_sale_root&quot;
+          action=&quot;am_operation_session.action_amore_sale_session&quot;
+          sequence=&quot;20&quot;/&gt;
+</code></pre>
+<hr />
+<h2 id="extending-this-module">Extending This Module</h2>
+<h3 id="adding-a-new-panel-section">Adding a New Panel Section</h3>
+<ol>
+<li>Add a new selection value to <code>pos_panel_section</code> in <code>models/sale_order.py</code></li>
+<li>Add a corresponding <code>action_pos_view_&lt;name&gt;()</code> method</li>
+<li>Add the new option to the <code>options</code> getter in <code>static/src/js/pos_panel_widget.js</code></li>
+<li>Add a new <code>&lt;div&gt;</code> block in the form view with <code>attrs="{'invisible': [('pos_panel_section', '!=', 'your_value')]}"</code> inside the centre column</li>
+</ol>
+<h3 id="extending-the-order-lines-tree">Extending the Order Lines Tree</h3>
+<p>The order lines tree uses <code>line_no_downpayment_ids</code> (a filtered many2many defined in a dependency). To add columns, inherit <code>view_sale_order_pos_form</code> and add <code>&lt;field&gt;</code> elements to the <code>o_sale_ui_lines</code> tree using <code>xpath</code>.</p>
+<h3 id="adding-header-buttons">Adding Header Buttons</h3>
+<p>Inherit <code>view_sale_order_pos_form</code> and use <code>xpath</code> targeting the <code>&lt;header&gt;</code> element. Follow the existing pattern of <code>attrs</code>-based visibility using <code>state</code> and lock field combinations.</p>
+</body>
+</html>

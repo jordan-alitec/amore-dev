@@ -1,0 +1,65 @@
+<odoo>
+
+    <record id="wiz_check_in_form_view_form" model="ir.ui.view">
+        <field name="name">wiz_check_in_form_view_form</field>
+        <field name="model">wiz.check.in.form</field>
+        <field name="arch" type="xml">
+            <form string="Wellness In Form">
+
+                <group>
+                    <group>
+                        <field name="partner_id"/>
+                        <field name="service_booking_id" readonly="1"/>
+                        <field name="check_in_datetime"/>
+                    </group>
+                    <group>
+                        <field name="nric"/>
+                        <field name="nationality"/>
+                        <field name="citizenship_country_id"
+                               attrs="{'invisible': [('nationality', '=', 'Singaporean')],
+                                       'required': [('nationality', '!=', 'Singaporean')]}"/>
+<!--                        <field name="country_name"-->
+<!--                               attrs="{'invisible': [('nationality', '=', 'Singaporean')],-->
+<!--                                       'required': [('nationality', '!=', 'Singaporean')]}"/>-->
+                    </group>
+                </group>
+
+                <br/>
+                <span>In compliance with Singapore Police Licensing and Regulatory Department, please assist us by taking a moment to answer the questions below</span>
+                <br/>
+                <span>Do you have any of the following that may affect your SPA treatment today ?</span>
+                <br/>
+                <br/>
+
+                <group>
+                    <field name="injury_pregnant"/>
+                    <field name="injury_pregnant_details" attrs="{'invisible': [('injury_pregnant', '=', False)]}"/>
+                    <field name="allergies_skin_disease"/>
+                    <field name="allergies_skin_disease_details" attrs="{'invisible': [('allergies_skin_disease', '=', False)]}"/>
+                    <field name="heart_disease"/>
+                    <field name="heart_disease_details" attrs="{'invisible': [('heart_disease', '=', False)]}"/>
+
+                    <field name="diabetes"/>
+                    <field name="diabetes_details" attrs="{'invisible': [('diabetes', '=', False)]}"/>
+
+                    <field name="high_blood_pressure"/>
+                    <field name="high_blood_pressure_details" attrs="{'invisible': [('high_blood_pressure', '=', False)]}"/>
+
+                    <field name="running_nose_cough_asthma"/>
+                    <field name="running_nose_cough_asthma_details" attrs="{'invisible': [('running_nose_cough_asthma', '=', False)]}"/>
+
+                    <field name="visited_last_14_days"/>
+                    <field name="last_visited_country_id" attrs="{'invisible': [('visited_last_14_days', '=', False)]}"/>
+                </group>
+
+                <footer>
+                    <button name="action_submit" type="object" string="Submit" class="btn-primary"/>
+
+                    <button name="cancel" string="Cancel" special="cancel"/>
+                </footer>
+
+            </form>
+        </field>
+    </record>
+
+</odoo>

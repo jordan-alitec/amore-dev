@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>End User</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 900px; margin: 40px auto; padding: 0 24px; color: #1a1a1a; line-height: 1.6; }
+  h1 { border-bottom: 2px solid #e5e7eb; padding-bottom: 12px; }
+  h2 { border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; margin-top: 2em; }
+  h3 { margin-top: 1.5em; }
+  code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+  pre { background: #f3f4f6; padding: 16px; border-radius: 6px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+  th, td { border: 1px solid #d1d5db; padding: 8px 12px; text-align: left; }
+  th { background: #f9fafb; font-weight: 600; }
+  blockquote { border-left: 4px solid #6366f1; margin: 1em 0; padding: 8px 16px; background: #f5f3ff; color: #4b5563; }
+  hr { border: none; border-top: 1px solid #e5e7eb; margin: 2em 0; }
+  a { color: #4f46e5; }
+</style>
+</head>
+<body>
+<h1 id="refunds-user-guide">Refunds — User Guide</h1>
+<h2 id="overview">Overview</h2>
+<p>The refund process allows a system administrator to close a member's service or credit package and record the refund details for audit purposes.</p>
+<ul>
+<li><strong>Service package</strong> — the remaining session quantity is recorded and the package is zeroed</li>
+<li><strong>Credit package</strong> — the refundable amount is calculated based on how much of the tendered amount has already been consumed at catalogue rates; the package is then zeroed</li>
+</ul>
+<p>Refunds can be cancelled to fully restore the package to its state before the refund was processed.</p>
+<p>Individual usage records can also be cancelled separately, reversing the qty or amount consumed by a single session or transaction, without closing the package.</p>
+<hr />
+<h2 id="roles">Roles</h2>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Responsibilities</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>System Admin</strong></td>
+<td>Process refunds, cancel refunds, cancel usage records</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Refund buttons are only visible to <strong>System Administrators</strong>. Regular staff and managers cannot see or trigger refunds.</p>
+</blockquote>
+<hr />
+<h2 id="refunding-a-service-package">Refunding a Service Package</h2>
+<p>A service package refund records the remaining session quantity and sets it to zero.</p>
+<ol>
+<li>Open the member's <strong>Service Package</strong> record</li>
+<li>Click <strong>Refund</strong> in the header</li>
+<li>The system immediately:</li>
+<li>Saves the current <strong>Qty</strong> in the <strong>Refund Qty</strong> field</li>
+<li>Sets the remaining <strong>Qty</strong> to <code>0</code></li>
+<li>Records the <strong>Refund Date</strong> (today)</li>
+<li>Saves the package state before refund in <strong>Status Before Refund</strong></li>
+<li>Moves the package state to <strong>Done</strong></li>
+</ol>
+<blockquote>
+<p>The <strong>Refund</strong> button is only visible when the package has not already been refunded.</p>
+</blockquote>
+<hr />
+<h2 id="refunding-a-credit-package">Refunding a Credit Package</h2>
+<p>A credit package refund computes the refundable amount and zeroes the remaining credit.</p>
+<ol>
+<li>Open the member's <strong>Credit Package</strong> record</li>
+<li>Click <strong>Refund</strong> in the header</li>
+<li>The system immediately:</li>
+<li>Calculates the <strong>Refund Amount</strong> (see calculation below)</li>
+<li>Saves the current credit balance in <strong>Credit Before Refund</strong></li>
+<li>Sets the remaining <strong>Amount</strong> to <code>0.00</code></li>
+<li>Records the <strong>Refund Date</strong> (today)</li>
+<li>Saves the package state before refund in <strong>Status Before Refund</strong></li>
+<li>Moves the package state to <strong>Done</strong></li>
+</ol>
+<blockquote>
+<p>The <strong>Refund</strong> button is only visible when the package has not already been refunded.</p>
+</blockquote>
+<h3 id="refund-amount-calculation">Refund Amount Calculation</h3>
+<p>The refund amount is not the remaining credit balance. It is calculated by reconstructing how much of the <strong>tendered amount</strong> (what the member actually paid) has already been consumed, valuing each used session at the <strong>catalogue rate</strong> — without any member discount:</p>
+<pre><code>used_at_catalogue = Σ (activity catalogue price × qty)  for all sessions in state &quot;used&quot;
+refund_amount     = max(0, tendered_amount − used_at_catalogue)
+</code></pre>
+<p><strong>Why catalogue price?</strong>
+A member who purchased a discounted package cannot carry the discount benefit into a refund. Sessions already consumed are valued at the standard catalogue rate, which may result in a refund amount lower than the remaining credit balance.</p>
+<p><strong>Example:</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Amount paid (tendered)</td>
+<td>800</td>
+</tr>
+<tr>
+<td>Original credit (with 20% discount)</td>
+<td>1,000</td>
+</tr>
+<tr>
+<td>Remaining credit balance</td>
+<td>400</td>
+</tr>
+<tr>
+<td>Sessions used — catalogue value</td>
+<td>600</td>
+</tr>
+<tr>
+<td><strong>Refund amount</strong></td>
+<td><strong>max(0, 800 − 600) = 200</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The member has 400 remaining credit but receives only 200 as a refund, because 600 worth of sessions were consumed at catalogue rates.</p>
+<p>If the sessions consumed at catalogue rates exceed or equal the tendered amount, the refund amount is <strong>zero</strong>.</p>
+<hr />
+<h2 id="cancelling-a-refund">Cancelling a Refund</h2>
+<p>A refund can be reversed if it was processed in error. This fully restores the package to its state before the refund.</p>
+<ol>
+<li>Open the refunded <strong>Service Package</strong> or <strong>Credit Package</strong> record</li>
+<li>Click <strong>Cancel Refund</strong> in the header</li>
+<li>The system restores:</li>
+<li>The original <strong>Qty</strong> (service packages) from the <strong>Refund Qty</strong> field</li>
+<li>The original credit balance (credit packages) from the <strong>Credit Before Refund</strong> field</li>
+<li>The <strong>State</strong> to what it was before the refund</li>
+<li>Clears all refund fields: <strong>Refund Date</strong>, <strong>Refund Amount</strong> / <strong>Refund Qty</strong>, <strong>Credit Before Refund</strong>, and <strong>Status Before Refund</strong></li>
+</ol>
+<blockquote>
+<p>The <strong>Cancel Refund</strong> button is only visible when the package is currently in a refunded state.</p>
+</blockquote>
+<hr />
+<h2 id="cancelling-a-usage-record">Cancelling a Usage Record</h2>
+<p>Individual usage records can be cancelled to reverse a specific session or transaction without refunding the entire package.</p>
+<ol>
+<li>Open the <strong>Package Usage</strong> record to cancel</li>
+<li>Click <strong>Cancel</strong> on the usage line</li>
+<li>The system reverses the qty or amount deducted from the linked package and marks the usage as <strong>Cancelled</strong></li>
+</ol>
+<blockquote>
+<p>Cancelling a usage record adds the consumed qty or amount back to the package. It does not affect the package's refunded status.</p>
+</blockquote>
+<hr />
+<h2 id="viewing-refund-details">Viewing Refund Details</h2>
+<p>Refund information is stored on the <strong>Administration</strong> tab of the package form and is only visible once the package has been refunded:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Package Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Refund Date</strong></td>
+<td>Both</td>
+<td>Date the refund was processed</td>
+</tr>
+<tr>
+<td><strong>Refund Qty</strong></td>
+<td>Service</td>
+<td>Session quantity at the time of refund</td>
+</tr>
+<tr>
+<td><strong>Refund Amount</strong></td>
+<td>Credit</td>
+<td>Computed refundable amount (tendered amount minus catalogue-priced usage)</td>
+</tr>
+<tr>
+<td><strong>Credit Before Refund</strong></td>
+<td>Credit</td>
+<td>Actual remaining credit balance at the time of refund — stored to restore the package if the refund is cancelled</td>
+</tr>
+<tr>
+<td><strong>Status Before Refund</strong></td>
+<td>Both</td>
+<td>Package state immediately before the refund was applied</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="status-reference">Status Reference</h2>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>New</strong></td>
+<td>Package created, not yet validated</td>
+</tr>
+<tr>
+<td><strong>Valid</strong></td>
+<td>Package is active and available for use</td>
+</tr>
+<tr>
+<td><strong>Expired</strong></td>
+<td>Package has passed its expiry date</td>
+</tr>
+<tr>
+<td><strong>Extended</strong></td>
+<td>Package expiry has been extended</td>
+</tr>
+<tr>
+<td><strong>Done</strong></td>
+<td>Package is fully consumed or refunded</td>
+</tr>
+<tr>
+<td><strong>Cancelled</strong></td>
+<td>Package was cancelled</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>A refunded package is moved to <strong>Done</strong> state. The <strong>Refund Date</strong> field confirms whether Done was reached via refund or normal consumption.</p>
+</blockquote>
+<hr />
+<h2 id="button-visibility-reference">Button Visibility Reference</h2>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Visible when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Refund</strong></td>
+<td>Package has not been refunded — System Admin only</td>
+</tr>
+<tr>
+<td><strong>Cancel Refund</strong></td>
+<td>Package has been refunded — System Admin only</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+<p><strong>Can a package be refunded more than once?</strong>
+No. Once a package is refunded, the <strong>Refund</strong> button is hidden. Use <strong>Cancel Refund</strong> first to reverse the refund before taking any further action.</p>
+<p><strong>Why is the refund amount for a credit package lower than the remaining credit balance?</strong>
+The refund is calculated on the <strong>tendered amount</strong> (what was paid), not the credit balance. Sessions already consumed are valued at catalogue rates — without the discount applied when the package was purchased. This means a discounted package may show a lower refund than the remaining balance implies.</p>
+<p><strong>Can a refunded package be reactivated for use?</strong>
+Yes, by clicking <strong>Cancel Refund</strong>. This fully restores the original qty or credit balance and returns the package to its previous state.</p>
+<p><strong>Does refunding a package affect the member's invoice?</strong>
+No. Refunding a package zeroes the balance and closes it, but does not modify the original invoice or automatically issue a credit note. Any financial adjustment to the invoice must be handled separately in accounting.</p>
+<p><strong>Who can process a refund?</strong>
+Only System Administrators. The Refund and Cancel Refund buttons are hidden for all other user groups.</p>
+<p><strong>What is the difference between cancelling a usage record and refunding a package?</strong>
+Cancelling a usage record reverses a single session or transaction — the package remains active and the reversed qty or amount is returned to it. Refunding a package zeroes the entire remaining balance and closes the package.</p>
+<p><strong>What if the member's sessions at catalogue price already exceed what they paid?</strong>
+The refund amount is capped at zero — it cannot be negative. In this case there is nothing to refund.</p>
+</body>
+</html>

@@ -1,0 +1,12 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_therapy_order_all,access_therapy_order_all,model_therapy_order,base.group_user,1,1,1,1
+access_therapy_order_admin,access_therapy_order_admin,model_therapy_order,base.group_system,1,1,1,1
+access_therapy_order_line_all,access_therapy_order_line_all,model_therapy_order_line,base.group_user,1,1,1,0
+access_therapy_order_line_admin,access_therapy_order_line_admin,model_therapy_order_line,base.group_system,1,1,1,1
+access_therapy_deduction_line_all,access_therapy_deduction_line_all,model_therapy_deduction_line,base.group_user,1,1,1,0
+access_therapy_deduction_line_admin,access_therapy_deduction_line_admin,model_therapy_deduction_line,base.group_system,1,1,1,1
+access_wellness_equiment_admin,access_wellness_equiment_admin,model_wellness_equipment,base.group_system,1,1,1,1
+access_wellness_equiment_all,access_wellness_equiment_all,model_wellness_equipment,base.group_user,1,0,0,0
+access_wellness_in_form_all,access_wellness_in_form_all,model_wellness_in_form,base.group_user,1,1,1,0
+access_wiz_booking_edit_note_all,access_wiz_booking_edit_note_all,model_wiz_booking_edit_note,base.group_user,1,1,1,1
+

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_fitness_main_menu" model="ir.actions.client">
+        <field name="name">Fitness Check-in</field>
+        <field name="tag">fitness_main_menu</field>
+        <field name="target">fullscreen</field>
+    </record>
+
+    <record id="action_fitness_kiosk_mode" model="ir.actions.client">
+        <field name="name">Fitness Check-in</field>
+        <field name="tag">fitness_main_menu</field>
+        <field name="target">fullscreen</field>
+    </record>
+
+    <record id="action_fitness_checkin_results" model="ir.actions.client">
+        <field name="name">Check-in Results</field>
+        <field name="tag">fitness_checkin_results</field>
+        <field name="target">fullscreen</field>
+    </record>
+
+    <record id="action_fitness_checkin_success" model="ir.actions.client">
+        <field name="name">Check-in Success</field>
+        <field name="tag">fitness_checkin_success</field>
+        <field name="target">fullscreen</field>
+    </record>
+
+    <menuitem
+        id="menu_fitness_kiosk_root"
+        name="Check-in"
+        web_icon="am_fitness_kiosk,static/description/fitness-checkin.png"
+        sequence="51"/>
+
+    <menuitem
+        id="menu_fitness_checkin"
+        name="Check In"
+        parent="menu_fitness_kiosk_root"
+        action="action_fitness_main_menu"
+        sequence="10"/>
+</odoo>

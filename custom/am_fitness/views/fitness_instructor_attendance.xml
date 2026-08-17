@@ -1,0 +1,33 @@
+<odoo>
+
+    <record id="fitness_instructor_attendance_action" model="ir.actions.act_window">
+        <field name="name">Instructor Attendance</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">fitness.instructor.attendance</field>
+        <field name="view_mode">tree</field>
+    </record>
+
+    <record id="fitness_instructor_attendance_view_tree" model="ir.ui.view">
+        <field name="name">fitness_instructor_attendance_view_tree</field>
+        <field name="model">fitness.instructor.attendance</field>
+        <field name="arch" type="xml">
+            <tree string="Instructor Attendance" editable="top" create="0" delete="0">
+<!--                  js_class="button_in_tree">-->
+                <field name="employee_id" readonly="1"/>
+                <field name="class_schedule_id" widget="many2many_tags" readonly="1"/>
+                <field name="check_in"/>
+                <field name="create_uid" string="Check In By"  readonly="1" optional="hide"/>
+                <field name="company_id" optional="show" readonly="1"/>
+      
+
+                <button name="open_class_schedule" string="View Class Schedule" type="object" />
+            </tree>
+        </field>
+    </record>
+
+    <menuitem id="menu_fitness_instructor" name="Instructor" parent="menu_fitness_root" sequence="30"/>
+
+    <menuitem id="menu_fitness_instructor_attendance" parent="menu_fitness_instructor"
+              action="fitness_instructor_attendance_action" sequence="10"/>
+
+</odoo>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Active Package Business Rules</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 900px; margin: 40px auto; padding: 0 24px; color: #1a1a1a; line-height: 1.6; }
+  h1 { border-bottom: 2px solid #e5e7eb; padding-bottom: 12px; }
+  h2 { border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; margin-top: 2em; }
+  h3 { margin-top: 1.5em; }
+  code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+  pre { background: #f3f4f6; padding: 16px; border-radius: 6px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+  th, td { border: 1px solid #d1d5db; padding: 8px 12px; text-align: left; }
+  th { background: #f9fafb; font-weight: 600; }
+  blockquote { border-left: 4px solid #6366f1; margin: 1em 0; padding: 8px 16px; background: #f5f3ff; color: #4b5563; }
+  hr { border: none; border-top: 1px solid #e5e7eb; margin: 2em 0; }
+  a { color: #4f46e5; }
+</style>
+</head>
+<body>
+<h1 id="fitness-package-business-rules">Fitness Package — Business Rules</h1>
+<h2 id="what-is-an-active-package">What is an Active Package?</h2>
+<p>A member's <strong>active package</strong> is the fitness service package that is currently valid and has remaining entries. Only one active package can exist per member at any given time.</p>
+<p>For a package to be considered active, all of the following must be true:</p>
+<ul>
+<li>It belongs to the <strong>Fitness</strong> division</li>
+<li>Its status is <strong>Valid</strong> or <strong>Extended</strong></li>
+<li>Its <strong>Used by Date</strong> is today or in the future</li>
+<li>It has a <strong>remaining quantity greater than zero</strong></li>
+</ul>
+<p>When multiple packages meet these conditions (which should not normally occur), the system selects the one with the earliest Used by Date.</p>
+<h3 id="package-dates">Package Dates</h3>
+<p>Each package has two key dates:</p>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Expiry Date</strong></td>
+<td>The original end date of the package as sold</td>
+</tr>
+<tr>
+<td><strong>Used by Date</strong></td>
+<td>The effective end date after extensions and penalty adjustments</td>
+</tr>
+</tbody>
+</table>
+<p>The Used by Date is always what the system checks for validity. It can be pushed further into the future through extensions, or pulled earlier through no-show penalties.</p>
+<hr />
+<h2 id="how-deductions-work">How Deductions Work</h2>
+<p>A deduction reduces the remaining quantity on a package by 1 entry. Deductions are linked to a <strong>Package Usage</strong> record that groups all class attendance on the same calendar day into a single deduction.</p>
+<h3 id="when-a-deduction-occurs">When a Deduction Occurs</h3>
+<p>A deduction is triggered when a member is marked as <strong>Attended</strong> for a class. This happens when:</p>
+<ol>
+<li>The booking is in <strong>Booked</strong> state</li>
+<li>Staff marks the member as <strong>Show Up</strong> at the desk</li>
+<li>The class is closed out — the booking moves to <strong>Attended</strong> and the package is deducted</li>
+</ol>
+<p>No deduction happens at the time of booking. The entries are only committed when attendance is confirmed.</p>
+<h3 id="one-deduction-per-day">One Deduction per Day</h3>
+<p>Regardless of how many classes a member attends on the same day, only <strong>one entry is deducted</strong> per day from the package. If a member attends two classes on the same day, both bookings share the same Package Usage record, and the package is deducted only once.</p>
+<h3 id="no-show-forfeited-behaviour">No-Show (Forfeited) Behaviour</h3>
+<p>If a member books a class and does not show up, the booking is marked <strong>No Show</strong> (Forfeited).</p>
+<p>The consequence depends on the package type:</p>
+<table>
+<thead>
+<tr>
+<th>Package Type</th>
+<th>No-Show Consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Entry/Unit</strong> (counted entries)</td>
+<td>1 entry is deducted from the package</td>
+</tr>
+<tr>
+<td><strong>Unlimited</strong> (time-based)</td>
+<td>1 <strong>penalty day</strong> is deducted from the Used by Date</td>
+</tr>
+</tbody>
+</table>
+<p>For unlimited packages, penalty days shorten the effective validity of the package rather than reducing a count.</p>
+<h3 id="cancellation">Cancellation</h3>
+<p>If a booking is cancelled before the class (state: Booked, Waiting List, or Show Up), <strong>no deduction is made</strong>. The package is not affected.</p>
+<p>If a booking is cancelled after it was marked Attended, the Package Usage is reversed and the entry is returned to the package.</p>
+<hr />
+<h2 id="booking-eligibility">Booking Eligibility</h2>
+<p>When a member tries to book a class, the system checks whether they have a valid package for the booking date. The check considers:</p>
+<ul>
+<li>The package must cover the booking date (start date ≤ booking date ≤ Used by Date)</li>
+<li>The remaining quantity after accounting for all existing confirmed bookings must be greater than zero</li>
+<li>The member must not be under a suspension during the booking date</li>
+<li>For <strong>peak-period</strong> classes, only packages flagged as <strong>Normal</strong> class period type are accepted (Non-Peak packages cannot be used for peak classes)</li>
+</ul>
+<hr />
+<h2 id="package-suspension">Package Suspension</h2>
+<p>If a member's package is suspended, the suspension period is tracked separately as a <strong>Suspension History</strong> record. During a suspension, the member cannot book classes. The package validity is normally extended to compensate for the suspension period, handled separately through the Package Extension process.</p>
+<hr />
+<h2 id="package-extension">Package Extension</h2>
+<p>A Package Extension record is used to push the Used by Date forward to compensate for a period during which the member could not use their package. Extensions are reviewed and approved by management before they take effect.</p>
+<p>Once approved, both the package active at the time of the missed period and the member's current active package (if different) are extended by the same number of missed days.</p>
+<p>Extensions can be cancelled, which reverses the date adjustment and restores the original Used by Date.</p>
+</body>
+</html>

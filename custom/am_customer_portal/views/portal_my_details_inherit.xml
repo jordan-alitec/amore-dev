@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_my_details_fields_inherit"
+              inherit_id="portal.portal_my_details_fields">
+
+        <xpath expr="//input[@name='name']" position="attributes">
+            <attribute name="readonly">1</attribute>  
+        </xpath>
+
+        <xpath expr="//input[@name='company_name']" position="replace"/>
+
+        <xpath expr="//input[@name='vat']" position="replace"/>
+
+        <xpath expr="//label[@for='company_name']" position="replace"/>
+
+        <xpath expr="//label[@for='vat']" position="replace"/>
+        <xpath expr="//div[hasclass('d-none', 'd-xl-block')]" position="replace"/>
+
+        <xpath expr="//input[@name='phone']/ancestor::div[1]" position="before">
+            <div class="mb-3 col-xl-6">
+                <label class="col-form-label">Birthdate</label>
+                <input type="date" name="birthdate"
+                       t-att-value="birthdate or partner.birthdate"
+                       class="form-control" readonly="readonly"/>
+            </div>
+        </xpath>
+
+        <xpath expr="//input[@name='phone']/ancestor::div[1]" position="before">
+            <div class="mb-3 col-xl-6">
+                <label class="col-form-label">Membership</label>
+                <input type="text" t-att-value="membership or partner.membership"
+                       class="form-control" readonly="readonly"/>
+            </div>
+        </xpath>
+
+        <xpath expr="//input[@name='phone']/ancestor::div[1]" position="after">
+            <div class="mb-3 col-xl-6">
+                <label class="col-form-label">Mobile</label>
+                <input type="tel" name="mobile"
+                       t-att-value="mobile or partner.mobile"
+                       class="form-control"/>
+            </div>
+        </xpath>
+
+    </template>
+</odoo>

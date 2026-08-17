@@ -1,0 +1,138 @@
+<odoo>
+
+    <record id="sale_discount_view_form" model="ir.ui.view">
+        <field name="name">sale_discount_view_form</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+
+            <field name="partner_id" position="before">
+                <field name="explain_mode" widget="boolean_toggle"/>
+                <field name="birthday_period"/>
+            </field>
+
+
+            <!-- draft state Confirm button (no id attribute) -->
+            <xpath expr="//button[@name='action_confirm'][not(@id)]" position="attributes">
+                <attribute name="context">{'validate_analytic': True, 'check_discount': True}</attribute>
+            </xpath>
+            <!-- sent state Confirm button (has id="action_confirm") -->
+            <xpath expr="//button[@id='action_confirm']" position="attributes">
+                <attribute name="context">{'validate_analytic': True, 'check_discount': True}</attribute>
+            </xpath>
+
+            <xpath expr="//header/button[@id='action_confirm']" position="before">
+                <field name="item_discount_lock" invisible="1"/>
+                <field name="category_discount_lock" invisible="1"/>
+                <field name="order_discount_lock" invisible="1"/>
+
+                <button name="button_line_discount" type="object" string="Item Discount"
+                        attrs="{'invisible': ['|', ('state', '!=', 'draft'), ('item_discount_lock', '=', True)]}"/>
+
+                <button name="button_category_discount" type="object" string="Category Discount"
+                        attrs="{'invisible': ['|', ('state', '!=', 'draft'), ('category_discount_lock', '=', True)]}"/>
+<!--                <button name="button_remove_category_discount" type="object" string="Remove Category Discount"-->
+<!--                        attrs="{'invisible': ['|', ('state', '!=', 'draft'), '|', ('category_discount_lock', '=', False), ('order_discount_lock', '=', True)]}"/>-->
+
+                <button name="button_order_discount" type="object" string="Order Discount"
+                        attrs="{'invisible': ['|', ('state', '!=', 'draft'), ('order_discount_lock', '=', True)]}"/>
+<!--                <button name="button_remove_order_discount" type="object" string="Remove Order Discount"-->
+<!--                        attrs="{'invisible': ['|', ('state', '!=', 'draft'), ('order_discount_lock', '=', False)]}"/>-->
+            </xpath>
+
+        </field>
+    </record>
+
+    <record id="sale_order_line_tendered_view_form" model="ir.ui.view">
+        <field name="name">sale_order_line_tendered_view_form</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="am_operation.sale_amore_view_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='line_no_downpayment_ids']/tree/field[@name='discount']" position="after">
+                <field name="tendered_amount" attrs="{'column_invisible':[('parent.explain_mode', '=', False)]}" sum="Tendered"/>
+                <button name="button_show_discount_formula" type="object" string="Explain"
+                        class="oe_highlight" attrs="{'invisible': ['|', ('tendered_amount', '=', 0), ('parent.explain_mode', '=', False)]}"/>
+            </xpath>
+
+        </field>
+    </record>
+    <record id="view_order_form_inherit" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.discount</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='order_line']/tree/field[@name='discount']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='order_line']/tree/field[@name='discount']" position="after">
+                <field name="am_subtotal" string="Subtotal" attrs="{'column_invisible':[('parent.explain_mode', '=', False)]}" sum="Subtotal"/>
+                <field name="discount_amount" string="Disc." attrs="{'column_invisible':[('parent.explain_mode', '=', False)]}" sum="Discount"/>
+                <field name="tendered_amount" attrs="{'column_invisible':[('parent.explain_mode', '=', False)]}" sum="Tendered"/>
+                <button name="button_show_discount_formula" type="object" string="Explain"
+                        class="oe_highlight" attrs="{'invisible': ['|', ('tendered_amount', '=', 0), ('parent.explain_mode', '=', False)]}"/>
+            </xpath>
+
+            <xpath expr="//field[@name='order_line']/tree/field[@name='price_subtotal']" position="attributes">
+                <attribute name="attrs">{'invisible': [('is_downpayment', '=', True)], 'column_invisible': [('parent.explain_mode', '=', True)]}</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='order_line']/tree/field[@name='tax_id']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='order_line']" position="attributes">
+                <attribute name="widget">section_and_note_one2many_custom</attribute>
+            </xpath>
+
+            <xpath expr="//page[@name='order_lines']/field[@name='order_line']/tree/field[@name='product_id']" position="after">
+                <button name="action_remove_order_discount" type="object" string="Remove" class="oe_highlight" attrs="{'invisible': [('show_remove_discount_button', '=', False)]}"/>
+                <field name="show_remove_discount_button" invisible="1"/>
+                <button name="action_remove_category_discount" type="object" string="Remove" class="oe_highlight" attrs="{'invisible': [('show_remove_category_discount', '=', False)]}"/>
+                <field name="show_remove_category_discount" invisible="1"/>
+            </xpath>
+
+            <xpath expr="//field[@name='line_no_downpayment_ids']" position="attributes">
+                <attribute name="widget">section_and_note_one2many_custom</attribute>
+            </xpath>
+
+            <xpath expr="//page[@name='order_lines_only']/field[@name='line_no_downpayment_ids']/tree/field[@name='product_id']" position="after">
+                <button name="action_remove_order_discount" type="object" string="Remove" class="oe_highlight" attrs="{'invisible': [('show_remove_discount_button', '=', False)]}"/>
+                <field name="show_remove_discount_button" invisible="1"/>
+                <button name="action_remove_category_discount" type="object" string="Remove" class="oe_highlight" attrs="{'invisible': [('show_remove_category_discount', '=', False)]}"/>
+                <field name="show_remove_category_discount" invisible="1"/>
+            </xpath>
+
+<!--            Hide unnecessary fields-->
+            <xpath expr="//field[@name='order_line']/tree/field[@name='qty_delivered']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='order_line']/tree/field[@name='qty_invoiced']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='order_line']/tree/field[@name='analytic_distribution']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+        </field>
+    </record>
+
+    <record id="sale_filtered_product_birthday_view_form" model="ir.ui.view">
+        <field name="name">sale_filtered_product_birthday_view_form</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="am_operation.sale_amore_view_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='filtered_product_ids']/tree/button[@name='add_product']" position="before">
+                <field name="birthday_promo_available" invisible="1"/>
+                <button name="apply_birthday_promo" string="Birthday Promo" type="object" class="btn-primary"
+                        attrs="{'invisible': [('birthday_promo_available', '=', False)]}"/>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

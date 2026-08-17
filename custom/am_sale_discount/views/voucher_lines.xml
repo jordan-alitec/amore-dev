@@ -1,0 +1,31 @@
+<odoo>
+
+    <record id="view_voucher_lines_tree" model="ir.ui.view">
+        <field name="name">sale.order.line.voucher.tree</field>
+        <field name="model">sale.order.line</field>
+        <field name="arch" type="xml">
+            <tree string="Voucher Lines" create="false" edit="false" delete="false">
+                <field name="order_id"/>
+                <field name="order_date"/>
+                <field name="am_reference" string="Reference"/>
+                <field name="order_partner_id" string="Customer"/>
+                <field name="state" string="Order Status"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_voucher_lines" model="ir.actions.act_window">
+        <field name="name">Voucher Lines</field>
+        <field name="res_model">sale.order.line</field>
+        <field name="view_mode">tree</field>
+        <field name="domain">[('am_reference', '!=', False), ('am_reference', '!=', '')]</field>
+        <field name="view_id" ref="view_voucher_lines_tree"/>
+    </record>
+
+    <menuitem id="menu_voucher_lines"
+        name="Voucher Lines"
+        parent="sale.sale_order_menu"
+        action="action_voucher_lines"
+        sequence="25"/>
+
+</odoo>

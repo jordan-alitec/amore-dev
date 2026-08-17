@@ -1,0 +1,26 @@
+<odoo>
+
+    <record id="sale_order_payment_view_form" model="ir.ui.view">
+        <field name="name">sale_order_payment_view_form</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//header/field[@name='state']" position="before">
+                <field name="show_payment_button" invisible="1"/>
+                <button name="button_payment" string="Confirm and Pay" type="object" class="btn-primary"
+                        attrs="{'invisible': [('show_payment_button', '=', False)]}"/>
+                <button name="button_pay_deposit" string="Pay Deposit" type="object" class="btn-secondary"
+                        attrs="{'invisible': [('state', '!=', 'draft')]}"/>
+            </xpath>
+
+            <xpath expr="//field[@name='user_id']" position="before">
+                <field name="in_house_payment" attrs="{'readonly': [('state', 'in', ['sale', 'done'])]}"/>
+                <field name="ihp_id" attrs="{'invisible': [('in_house_payment', '=', False)],
+                                             'readonly': [('state', 'in', ['sale', 'done'])]}"/>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_wiz_user_booking_authenticate" model="ir.ui.view">
+        <field name="name">wiz.user.booking.authenticate.form</field>
+        <field name="model">wiz.user.booking.authenticate</field>
+        <field name="arch" type="xml">
+            <form string="Booking Authenticate">
+                <group>
+                    <field name="badge" required="1"/>
+                    <field name="pwd" password="True" required="1"/>
+                </group>
+                <footer>
+                    <button name="action_authenticate" string="OK" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

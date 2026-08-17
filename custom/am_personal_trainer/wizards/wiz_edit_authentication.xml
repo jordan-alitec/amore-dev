@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_wiz_edit_authentication" model="ir.ui.view">
+        <field name="name">wiz.edit.authentication.form</field>
+        <field name="model">wiz.edit.authentication</field>
+        <field name="arch" type="xml">
+            <form string="Authentication Required">
+                <group>
+                    <field name="booking_id" invisible="1"/>
+                    <field name="badge" required="1" placeholder="Enter Staff ID"/>
+                    <field name="password" password="True" required="1" placeholder="Enter Password"/>
+                </group>
+                <footer>
+                    <button name="action_authenticate_and_edit" string="Authenticate" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>
+
+
+

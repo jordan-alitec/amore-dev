@@ -1,0 +1,16 @@
+<odoo>
+
+    <record id="data_migration_credit_package_view_form" model="ir.ui.view">
+        <field name="name">data_migration_credit_package_view_form</field>
+        <field name="model">credit.package</field>
+        <field name="inherit_id" ref="am_operation.credit_package_view_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//header" position="inside">
+                <button name="button_migration_recompute" type="object" string="Migration Recompute" class="btn-danger" groups="base.group_no_one"/>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

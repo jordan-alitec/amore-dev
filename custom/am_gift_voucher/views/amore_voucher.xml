@@ -1,0 +1,64 @@
+<odoo>
+
+    <record id="amore_voucher_view_form" model="ir.ui.view">
+        <field name="name">amore_voucher_view_form</field>
+        <field name="model">amore.voucher</field>
+        <field name="arch" type="xml">
+            <form string="amore_voucher_form">
+                <header>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+<!--                        <h2>-->
+<!--                            <field name="name"/>-->
+<!--                        </h2>-->
+                    </div>
+                    <group>
+                        <group>
+                            <field name="origin_credit_package_id" attrs="{'invisible': [('origin_credit_package_id', '=', False)]}"/>
+                            <field name="origin_service_package_id" attrs="{'invisible': [('origin_service_package_id', '=', False)]}"/>
+                            <field name="amount" attrs="{'invisible': [('origin_credit_package_id', '=', False)]}"/>
+                            <field name="discount" attrs="{'invisible': [('origin_credit_package_id', '=', False)]}"/>/>
+                            <field name="origin_partner_id"/>
+                            <field name="expiry_date"/>
+                            <field name="partner_id"/>
+                            <field name="usage_date"/>
+                        </group>
+
+                    </group>
+                    <label for="name"/>
+                    <field name="name"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="gift_voucher_view_tree" model="ir.ui.view">
+        <field name="name">gift_voucher_view_tre</field>
+        <field name="model">amore.voucher</field>
+        <field name="arch" type="xml">
+            <tree string="Gift Voucher">
+                <field name="origin_partner_id"/>
+                <field name="name"/>
+                <field name="expiry_date"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="amore_voucher_action" model="ir.actions.act_window">
+        <field name="name">Voucher and Gift Cards</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">amore.voucher</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_amore_voucher" name="Vouchers and Gift Cards"
+              parent="am_wellness.menu_customer_request"
+              action="amore_voucher_action" sequence="50"/>
+
+
+
+
+</odoo>

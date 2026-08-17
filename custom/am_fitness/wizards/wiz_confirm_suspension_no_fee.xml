@@ -1,0 +1,24 @@
+<odoo>
+    <record id="view_wiz_confirm_suspension_no_fee" model="ir.ui.view">
+        <field name="name">wiz.confirm.suspension.no.fee.form</field>
+        <field name="model">wiz.confirm.suspension.no.fee</field>
+        <field name="arch" type="xml">
+            <form string="Confirm Suspension">
+                <field name="package_suspension_id" invisible="1"/>
+                <div class="o_field_widget p-3">
+                    <p>
+                        <strong>This will create a suspension without any fee.</strong>
+                    </p>
+                    <p class="text-muted">
+                        No sale order will be generated. The member's package will be extended
+                        by the suspension duration at no charge.
+                    </p>
+                </div>
+                <footer>
+                    <button name="action_confirm" type="object" string="Confirm" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

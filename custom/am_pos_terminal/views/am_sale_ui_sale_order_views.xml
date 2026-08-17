@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sale_order_pos_form_terminal_inherit" model="ir.ui.view">
+        <field name="name">sale.order.pos.form.terminal.inherit</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="am_sale_ui.view_sale_order_pos_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='order_discount_lock']" position="after">
+                <field name="terminal_id" readonly="1" options="{'no_open': True}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

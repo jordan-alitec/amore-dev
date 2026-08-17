@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_wiz_redeem_member_gift_form" model="ir.ui.view">
+        <field name="name">wiz.redeem.member.gift.form</field>
+        <field name="model">wiz.redeem.member.gift</field>
+        <field name="arch" type="xml">
+            <form string="Redeem Gift Voucher">
+                <field name="sale_order_id" invisible="1"/>
+                <field name="available_voucher_ids" invisible="1"/>
+                <group>
+                    <field name="voucher_id" options="{'no_create': True}"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" string="Redeem" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

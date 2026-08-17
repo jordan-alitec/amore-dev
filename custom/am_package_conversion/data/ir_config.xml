@@ -1,0 +1,17 @@
+<odoo>
+
+    <data noupdate="1">
+
+        <record id="conversion_top_up_max" model="ir.config_parameter" forcecreate="True">
+            <field name="key">conversion.top.up.max</field>
+            <field name="value">80</field>
+        </record>
+
+        <record id="ir_config_parameter_package_conversion_min" model="ir.config_parameter" forcecreate="True">
+            <field name="key">package.conversion.min</field>
+            <field name="value">500</field>
+        </record>
+
+    </data>
+
+</odoo>

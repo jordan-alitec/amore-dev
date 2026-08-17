@@ -1,0 +1,47 @@
+<odoo>
+
+    <record id="wiz_sale_payment_view_form_inherit_pkg_conversion" model="ir.ui.view">
+        <field name="name">wiz.sale.payment.view.form.inherit.pkg.conversion</field>
+        <field name="model">wiz.sale.payment</field>
+        <field name="inherit_id" ref="am_sale_payment.wiz_sale_payment_view_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='line_ids']/tree" position="attributes">
+                <attribute name="editable">bottom</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='line_ids']/tree/field[@name='journal_category_id']" position="attributes">
+                <attribute name="attrs">{'readonly': [('ref','=','Package Conversion')]}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='line_ids']/tree/field[@name='journal_id']" position="attributes">
+                <attribute name="attrs">{'readonly': [('ref','=','Package Conversion')]}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='line_ids']/tree/field[@name='ref']" position="attributes">
+                <attribute name="attrs">{'readonly': [('ref','=','Package Conversion')]}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='line_ids']/tree/field[@name='last_digit']" position="attributes">
+                <attribute name="attrs">{'readonly': [('ref','=','Package Conversion')]}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='line_ids']/tree/field[@name='amount']" position="attributes">
+                <attribute name="attrs">{'readonly': [('ref','=','Package Conversion')]}</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='line_ids']" position="after">
+                <!-- <group string="Converted Packages" > -->
+                    <field name="package_conversion_ids" readonly="1">
+                        <tree create="false" edit="false" delete="false">
+                            <field name="package"/>
+                            <field name="product_code"/>
+                            <field name="converted_amount"/>
+                            <field name="to_use_with"/>
+                            <field name="converted"/>
+                            <field name="applied_amount"/>
+                        </tree>
+                    </field>
+                <!-- </group> -->
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

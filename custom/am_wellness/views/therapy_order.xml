@@ -1,0 +1,203 @@
+<odoo>
+
+    <record id="therapy_order_view_form" model="ir.ui.view">
+        <field name="name">therapy_order_view_form</field>
+        <field name="model">therapy.order</field>
+        <field name="arch" type="xml">
+            <form string="therapy_order_form">
+                <header>
+                    <button name="action_confirm" string="Deduct" type="object" class="btn-primary" states="draft"/>
+                    <button name="action_cancel" string="Cancel" type="object" class="btn-primary" states="draft,confirm"/>
+                    <button name="action_draft" string="Draft" type="object" class="btn-primary" states="cancel"/>
+                    <button name="button_sign" string="Sign" type="object" class="btn-primary"
+                            attrs="{'invisible': ['|', ('state', '!=', 'confirm'), ('signed_form', '!=', False)]}"/>
+                    <button name="action_update_deduction" string="Update Deduction" type="object" class="btn-primary"
+                            attrs="{'invisible': [('show_update_deduction', '=', False)]}"/>
+
+                    <field name="state" widget="statusbar" statusbar_visible="confirm,cancel"/>
+                </header>
+
+                <sheet>
+
+                    <div class="oe_button_box" name="button_box">
+                        <button name="show_usage" type="object" class="oe_stat_button" icon="fa-pencil-square-o"
+                                string="Package Usage" title="Package Usage">
+<!--                            <field name="invoice_count" widget="statinfo" string="Invoices"/>-->
+                        </button>
+                        <button name="action_open_service_booking" type="object" class="oe_stat_button"
+                                icon="fa-calendar"
+                                attrs="{'invisible': [('service_booking_count', '=', 0)]}">
+                            <field name="service_booking_count" widget="statinfo" string="Booking(s)"/>
+                        </button>
+                    </div>
+
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="partner_id"/>
+                            <field name="membership"/>
+                            <field name="default_therapist_id"/>
+                        </group>
+                        <group>
+                            <field name="date" attrs="{'readonly': [('state', '=', 'confirm')]}"/>
+                            <field name="company_id"/>
+                            <field name="ready_for_deduction" widget="boolean_toggle"/>
+                            <field name="filename" invisible="1"/>
+                    <field name="show_update_deduction" invisible="1"/>
+                            <field name="signed_form" widget="binary_preview"  filename="filename" readonly="1"/>
+                            <field name="deductor_id" attrs="{'invisible': [('deductor_id', '=', False)]}" readonly="1"/>
+                            <field name="deduction_date" attrs="{'invisible': [('deduction_date', '=', False)]}" readonly="1"/>
+                        </group>
+                    </group>
+                    <br/>
+                    <strong>Therapist Section</strong>
+                    <field name="note" placeholder="Notes ..." attrs="{'readonly': [('state', '!=', 'draft')]}" />
+                    <button name="button_add_service" string="Add Service" type="object" attrs="{'invisible': [('state', '!=', 'draft')]}" class="btn-primary mb16"/>
+                    <field name="line_ids" attrs="{'readonly': [('state', '!=', 'draft')]}">
+                        <tree string="Therapy Lines" create="false" editable="bottom" delete="false" class="custom_tree">
+                            <field name="product_activity_id" readonly="1"/>
+                            <field name="qty" attrs="{'readonly': [('deduction_line_id', '!=', False)]}"/>
+                            <field name="therapist_id" attrs="{'readonly': [('deduction_line_id', '!=', False)]}"/>
+                            <field name="note" attrs="{'readonly': [('deduction_line_id', '!=', False)]}"/>
+                            <button name="button_deduction_line" type="object" icon="fa-pencil" string=""
+                                    class="btn-sm btn-secondary"
+                                    title="Assign package"
+                                    attrs="{'invisible': [('deduction_line_id', '!=', False)]}"/>
+                            <field name="deduction_line_id" invisible="1"/>
+                            <field name="package_ref"/>
+                            <button name="button_remove_deduction"
+                                    type="object"
+                                    icon="fa-rotate-left"
+                                    string=""
+                                    class="btn-sm btn-secondary"
+                                    title="Remove package link"
+                                    attrs="{'invisible': ['|', ('parent.state', '!=', 'draft'), ('deduction_line_id', '=', False)]}"/>
+                            <button name="button_delete" type="object" icon="fa-trash" string=""
+                                    class="btn-sm btn-secondary"
+                                    title="Remove service line"
+                                    attrs="{'invisible': ['|', ('parent.state', '!=', 'draft'), ('deduction_line_id', '!=', False)]}"/>
+                        </tree>
+                    </field>
+                    <br/>
+                    <strong>Package Section</strong>
+<!--                    <div>-->
+<!--                        <button name="button_add_all_package" string="Add Packages" type="object"-->
+<!--                                class="btn-primary" states="draft"/>-->
+<!--                        <button name="button_remove_unassigned" string="Remove Unassigned"-->
+<!--                                states="draft" type="object"/>-->
+<!--                    </div>-->
+                    <group>
+                        <field name="simplified_view" widget="boolean_toggle"/>
+                    </group>
+
+                    <field name="deduction_line_ids" attrs="{'readonly': [('state', '!=', 'draft')]}">
+                        <tree string="Deduction Lines" create="false" delete="false" editable="bottom">
+                            <field name="type" readonly="1"/>
+                            <field name="combo_package_id" string="Combo" readonly="1"/>
+                            <field name="package_ref" readonly="1" string="Package #"/>
+                            <field name="credit_package_id" invisible="1"/>
+                            <field name="service_package_id" invisible="1"/>
+                            <field name="product_id" invisible="1"/>
+                            <field name="description" string="Package Description" readonly="1" attrs="{'column_invisible': [('parent.simplified_view', '=', True)]}"/>
+                            <field name="purchase_date" readonly="1" attrs="{'column_invisible': [('parent.simplified_view', '=', True)]}"/>
+                            <field name="expiry_date" readonly="1" attrs="{'column_invisible': [('parent.simplified_view', '=', True)]}"/>
+                            <field name="product_activity_id" readonly="1" invisible="1"/>
+                            <field name="therapist_id" optional="show" readonly="1"/>
+                            <field name="activity_description" readonly="1"/>
+<!--                            <button name="button_select" type="object" icon="fa-pencil" string="" attrs="{'invisible': [('parent.state', '!=', 'draft')]}"/>-->
+                            <field name="note" optional="hide" readonly="1"/>
+                            <field name="qty" readonly="1"/>
+                            <field name="base_amount" optional="show" attrs="{'column_invisible': [('parent.simplified_view', '=', True)]}" readonly="1"/>
+                            <field name="amount" readonly="1"/>
+                            <field name="remaining" readonly="1" optional="hide" attrs="{'column_invisible': [('parent.simplified_view', '=', True)]}"/>
+                            <field name="free_credit" readonly="1" optional="hide" attrs="{'column_invisible': [('parent.simplified_view', '=', True)]}"/>
+                            <field name="remaining_estimate" readonly="1" optional="show" attrs="{'column_invisible': [('parent.state', '!=', 'draft')]}"/>
+                        </tree>
+                    </field>
+
+                </sheet>
+
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+
+            </form>
+        </field>
+    </record>
+
+    <record id="therapy_order_view_tree" model="ir.ui.view">
+        <field name="name">therapy_order_view_form</field>
+        <field name="model">therapy.order</field>
+        <field name="arch" type="xml">
+            <tree string="Therapy Order">
+                <field name="date"/>
+                <field name="partner_id"/>
+                <field name="membership"/>
+                <field name="name"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="therapy_order_view_search" model="ir.ui.view">
+        <field name="name">therapy.order.search</field>
+        <field name="model">therapy.order</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="membership"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="therapy_order_line_view_tree" model="ir.ui.view">
+        <field name="name">therapy.order.line.tree</field>
+        <field name="model">therapy.order.line</field>
+        <field name="arch" type="xml">
+            <tree string="Therapist Activities">
+                <field name="order_id"/>
+                <field name="order_date"/>
+                <field name="product_activity_id"/>
+                <field name="qty"/>
+                <field name="therapist_id"/>
+                <field name="order_state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="therapy_order_line_view_search" model="ir.ui.view">
+        <field name="name">therapy.order.line.search</field>
+        <field name="model">therapy.order.line</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="order_id"/>
+                <field name="product_activity_id"/>
+                <field name="therapist_id"/>
+                <field name="order_state"/>
+                <filter name="filter_confirmed" string="Confirmed" domain="[('order_state', '=', 'confirm')]"/>
+                <filter name="filter_new" string="New" domain="[('order_state', '=', 'draft')]"/>
+                <filter name="filter_cancelled" string="Cancelled" domain="[('order_state', '=', 'cancel')]"/>
+                <separator/>
+                <filter name="group_by_therapist" string="Therapist" context="{'group_by': 'therapist_id'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="therapy_order_line_action" model="ir.actions.act_window">
+        <field name="name">Therapist Activities</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">therapy.order.line</field>
+        <field name="view_mode">tree</field>
+    </record>
+
+    <record id="therapy_order_action" model="ir.actions.act_window">
+        <field name="name">Therapy Orders</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">therapy.order</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+</odoo>

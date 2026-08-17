@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="combo_package_view_tree" model="ir.ui.view">
+            <field name="name">combo_package_view_tree</field>
+            <field name="model">combo.package</field>
+            <field name="arch" type="xml">
+                <tree string="combo Package" create="false">
+                    <field name="name"/>
+                    <field name="partner_id"/>
+                    <field name="purchase_date"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="combo_package_view_form" model="ir.ui.view">
+            <field name="name">combo_package_view_form</field>
+            <field name="model">combo.package</field>
+            <field name="arch" type="xml">
+                <form string="combo Package">
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                        </div>
+
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="partner_id"/>
+                                <field name="purchase_date"/>
+                                <field name="origin" help="e.g. Bill number"/>
+                            </group>
+                            <group>
+                                <field name="start_date"/>
+                            </group>
+                        </group>
+
+                        <group>
+                            <field name="note"/>
+                        </group>
+
+                        <label for="service_package_ids" string="Service Package"/>
+                        <field name="service_package_ids" readonly="1">
+                            <tree string="Service Package">
+                                <field name="name"/>
+                                <field name="product_id"/>
+                                <field name="start_date"/>
+                                <field name="expiry_date"/>
+                                <field name="qty"/>
+                            </tree>
+                        </field>
+
+                        <label for="credit_package_ids" string="Credit Package"/>
+                        <field name="credit_package_ids" readonly="1">
+                            <tree string="Credit Package">
+                                <field name="name"/>
+                                <field name="product_id"/>
+                                <field name="start_date"/>
+                                <field name="expiry_date"/>
+                                <field name="amount"/>
+                            </tree>
+                        </field>
+
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+
+                </form>
+            </field>
+        </record>
+
+        <record id="combo_package_action" model="ir.actions.act_window">
+            <field name="name">Combo Package</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">combo.package</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+<!--        <menuitem id="menu_service_package"-->
+<!--                  name="Service Package"-->
+<!--                  action="service_package_action"-->
+<!--                  parent="menu_package" sequence="10"/>-->
+
+    </data>
+</odoo>

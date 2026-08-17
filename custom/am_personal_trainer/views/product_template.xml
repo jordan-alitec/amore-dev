@@ -1,0 +1,19 @@
+<odoo>
+
+    <!-- Add PT fitness-package requirement flag on product template -->
+    <record id="view_product_template_form_pt_fitness_flag" model="ir.ui.view">
+        <field name="name">product.template.form.pt.fitness.flag</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="am_master.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='package_info']//field[@name='class_period_type']/ancestor::group[2]" position="after">
+                <group string="Personal Training" attrs="{'invisible': [('division', '!=', 'pt')]}">
+                    <group>
+                        <field name="required_fitness_package"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

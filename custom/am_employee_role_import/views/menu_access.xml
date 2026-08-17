@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="am_partner_ui.menu_partner_ui_root" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [
+            ref('am_employee_role_import.group_member_viewer'),
+            ref('am_master.group_customer_service'),
+            ref('am_operation.group_sales'),
+            ref('am_master.group_supervisor'),
+            ref('am_master.group_spa_mship_manager'),
+            ref('am_master.group_branch_manager'),
+            ref('am_master.group_area_manager'),
+            ref('am_master.group_admin'),
+            ref('base.group_system')
+        ])]"/>
+    </record>
+
+    <record id="am_business_report.menu_sales_dashboard_root" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [
+            ref('am_employee_role_import.group_sales_reporting_viewer'),
+            ref('am_employee_role_import.group_class_attendance_viewer'),
+            ref('am_employee_role_import.group_staff_performance_viewer'),
+            ref('am_master.group_branch_manager'),
+            ref('am_master.group_area_manager'),
+            ref('am_master.group_admin'),
+            ref('base.group_system')
+        ])]"/>
+    </record>
+    <record id="am_business_report.menu_business_reports_root" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [
+            ref('am_employee_role_import.group_sales_reporting_viewer'),
+            ref('am_master.group_branch_manager'),
+            ref('am_master.group_area_manager'),
+            ref('am_master.group_admin'),
+            ref('base.group_system')
+        ])]"/>
+    </record>
+    <record id="am_business_report.menu_attendance_reports_root" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [
+            ref('am_employee_role_import.group_class_attendance_viewer'),
+            ref('am_master.group_branch_manager'),
+            ref('am_master.group_area_manager'),
+            ref('am_master.group_admin'),
+            ref('base.group_system')
+        ])]"/>
+    </record>
+    <record id="am_business_report.menu_business_data_root" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [
+            ref('am_employee_role_import.group_sales_reporting_viewer'),
+            ref('am_employee_role_import.group_class_attendance_viewer'),
+            ref('am_employee_role_import.group_staff_performance_viewer'),
+            ref('base.group_system')
+        ])]"/>
+    </record>
+
+    <record id="am_sale_commission.menu_commission_master" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [
+            ref('am_view_access.group_module_performance'),
+            ref('am_employee_role_import.group_staff_performance_viewer'),
+            ref('am_master.group_supervisor'),
+            ref('am_master.group_spa_mship_manager'),
+            ref('am_master.group_branch_manager'),
+            ref('am_master.group_area_manager'),
+            ref('am_master.group_admin'),
+            ref('base.group_system')
+        ])]"/>
+    </record>
+
+    <record id="hr.menu_hr_root" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [
+            ref('am_employee_role_import.group_employee_viewer'),
+            ref('hr.group_hr_user'),
+            ref('hr.group_hr_manager'),
+            ref('am_master.group_admin'),
+            ref('base.group_system')
+        ])]"/>
+    </record>
+
+    <menuitem id="menu_employee_viewer_root"
+              name="Employees"
+              sequence="61"
+              groups="am_employee_role_import.group_employee_viewer"
+              web_icon="hr,static/description/icon.svg"/>
+
+    <menuitem id="menu_employee_viewer_list"
+              name="Employee List"
+              parent="menu_employee_viewer_root"
+              action="hr.open_view_employee_list_my"
+              sequence="10"
+              groups="am_employee_role_import.group_employee_viewer"/>
+
+    <record id="am_customer_voice.menu_am_customer_voice_root" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [
+            ref('am_employee_role_import.group_customer_voice_user'),
+            ref('am_master.group_admin'),
+            ref('base.group_system')
+        ])]"/>
+    </record>
+
+    <record id="am_fitness.menu_master_schedule" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [
+            ref('am_employee_role_import.group_master_schedule_manager'),
+            ref('am_master.group_admin'),
+            ref('base.group_system')
+        ])]"/>
+    </record>
+
+    <record id="action_stock_balance_readonly" model="ir.actions.act_window">
+        <field name="name">Stock Balance</field>
+        <field name="res_model">stock.quant</field>
+        <field name="view_mode">tree,pivot,graph</field>
+        <field name="domain">[('location_id.usage', '=', 'internal')]</field>
+        <field name="context">{'search_default_internal_loc': 1}</field>
+    </record>
+
+    <menuitem id="menu_stock_balance_readonly_root"
+              name="Stock Balance"
+              sequence="31"
+              groups="am_employee_role_import.group_stock_balance_viewer,stock.group_stock_user,base.group_system"/>
+
+    <menuitem id="menu_stock_balance_readonly"
+              name="Stock Balance"
+              parent="menu_stock_balance_readonly_root"
+              action="action_stock_balance_readonly"
+              sequence="10"
+              groups="am_employee_role_import.group_stock_balance_viewer,stock.group_stock_user,base.group_system"/>
+</odoo>

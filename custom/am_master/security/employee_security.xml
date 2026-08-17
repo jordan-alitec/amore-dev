@@ -1,0 +1,5 @@
+<odoo>
+    <record id="hr.hr_employee_comp_rule" model="ir.rule">
+        <field name="perm_read" eval="False"/>
+    </record>
+</odoo>

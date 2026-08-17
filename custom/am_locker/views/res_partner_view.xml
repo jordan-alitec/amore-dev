@@ -1,0 +1,17 @@
+<odoo>
+    <record id="locker_partner_view_form" model="ir.ui.view">
+        <field name="name">locker_partner_view_form</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="am_operation.partner_package_form_inherit"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_create_sale_order']" position="after">
+                <field name="locker_count" invisible="1"/>
+                <field name="locker_status_color" invisible="1"/>
+                <button name="action_show_locker" type="object" string="Show Locker" class="btn-primary"
+                        attrs="{'invisible': ['|',('locker_count', '=', 0),('locker_status_color','=','btn-danger')]}"/>
+                <button name="action_show_locker" type="object" string="Show Locker" class="btn-danger"
+                        attrs="{'invisible': ['|',('locker_count', '=', 0),('locker_status_color','=','btn-primary')]}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

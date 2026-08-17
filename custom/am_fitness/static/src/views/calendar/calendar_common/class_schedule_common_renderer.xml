@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="class_schedule.CalendarCommonRenderer.event" owl="1">
+        <div class="fc-content">
+            <t t-if="!isTimeHidden">
+                <span class="fc-time">
+                    <t t-esc="startTime" /> - <t t-esc="endTime" />
+                </span>
+                <t> </t>
+            </t>
+            <div class="o_event_title" t-esc="title"/>
+            <div class="o_event_subtitle">
+                <t t-esc="booked_slot"/> / <t t-esc="class_limit"/>
+            </div>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_wiz_apply_deposit_form" model="ir.ui.view">
+        <field name="name">wiz.apply.deposit.form</field>
+        <field name="model">wiz.apply.deposit</field>
+        <field name="arch" type="xml">
+            <form string="Apply Deposit">
+                <group>
+                    <field name="sale_order_id" invisible="1"/>
+                    <field name="partner_id" invisible="1"/>
+                    <field name="deposit_id" options="{'no_create': True}" context="{'show_name_for_selection': True}"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" string="Apply" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

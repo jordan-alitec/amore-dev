@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="partner_unsigned_order_form_inherit" model="ir.ui.view">
+            <field name="name">partner_unsigned_order_form_inherit.form</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="am_operation.partner_package_form_inherit"/>
+            <field name="priority" eval="8"/>
+            <field name="arch" type="xml">
+                <xpath expr="//button[@name='action_create_sale_order']" position="after">
+                    <button name="action_open_unsigned_therapy_order"
+                                type="object"
+                                string="To Sign"
+                                class="btn-primary"
+                                icon="fa-pencil"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

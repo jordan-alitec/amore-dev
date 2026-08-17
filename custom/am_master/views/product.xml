@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="product_template_form_view" model="ir.ui.view">
+            <field name="name">product_template_form_view</field>
+            <field name="model">product.template</field>
+            <field name="inherit_id" ref="product.product_template_form_view"/>
+            <field name="priority" eval="8"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@name='options']" position="inside">
+                 <span class="d-inline-block">
+                    <field name="is_event"/>
+                    <label for="is_event"/>
+                 </span>
+                 <span class="d-inline-block">
+                    <field name="earn_commission"/>
+                    <label for="earn_commission"/>
+                 </span>
+                </xpath>
+                <xpath expr="//page[@name='general_information']//group[@name='group_general']/field[@name='detailed_type']" position="after">
+                    <field name="am_type" attrs="{'invisible': [('detailed_type', '!=', 'service')]}"/>
+                    <field name="brand_id" attrs="{'invisible': [('detailed_type', 'not in', ['product', 'consu'])]}"/>
+                    <field name="color" attrs="{'invisible': [('detailed_type', 'not in', ['product', 'consu'])]}"/>
+                    <field name="size" attrs="{'invisible': [('detailed_type', 'not in', ['product', 'consu'])]}"/>
+                    <field name="product_activity_id" readonly="1" attrs="{'invisible':[('product_activity_id', '=', False)]}"/>
+                </xpath>
+
+                <xpath expr="//notebook/page[1]" position="after">
+                    <page name="allowed_services" string="Services"
+                          attrs="{'invisible':['|', ('detailed_type', '!=', 'service'), ('am_type', 'not in', ['service', 'credit'])]}">
+                        <group>
+                            <group>
+                                <field name="conversion_base_price"/>
+                                <field name="package_qty" string="Credit Qty" attrs="{'invisible': [('am_type', '!=', 'credit')]}"/>
+                                <field name="unlimited" attrs="{'invisible': [('am_type', '!=', 'service')]}"/>
+                                <field name="package_qty" string="Package Qty"
+                                       attrs="{'invisible': ['|',('am_type', '!=', 'service'), ('unlimited', '=', True)]}"/>
+                                <field name="qty_unit" attrs="{'invisible': [('am_type', '=', 'credit')]}"/>
+                                <field name="package_discount" attrs="{'invisible': [('am_type', '!=', 'credit')]}"/>
+                                <field name="sub_service_package_id" attrs="{'invisible': [('am_type', '!=', 'service')]}"/>
+                            </group>
+                        </group>
+
+                        <field name="service_ids">
+                            <tree editable="bottom">
+                                <field name="code" readonly="1"/>
+                                <field name="name" readonly="1"/>
+                                <field name="service_type_id" readonly="1"/>
+                            </tree>
+                        </field>
+                    </page>
+
+                    <page name="combined_package" string="Combo Package" attrs="{'invisible': [('am_type', '!=', 'combined')]}">
+                        <field name="package_ids">
+                            <tree editable="bottom">
+                                <field name="package_id" required="1"/>
+                                <field name="qty"/>
+                            </tree>
+                        </field>
+                    </page>
+
+                    <page name="package_info" string="Package Info">
+                        <group string="Generic">
+                            <group>
+                                <field name="am_type" attrs="{'invisible': [('detailed_type', '!=', 'service')]}"/>
+                                <field name="division"/>
+                                <field name="pos_categ_id" attrs="{'invisible':[('am_type', 'not in', ['service', 'credit'])]}"/>
+                                <field name="legacy_categ_name"/>
+                            </group>
+                            <group>
+                                <label for="duration" string="Validity"/>
+                                <div class="o_row">
+                                    <field name="duration" nolabel="1" attrs="{'invisible':['|', ('detailed_type', '!=', 'service'), ('am_type', 'not in', ['service', 'credit'])]}"/>
+                                    <field name="duration_unit" nolabel="1" attrs="{'invisible':['|', ('detailed_type', '!=', 'service'), ('am_type', 'not in', ['service', 'credit'])]}"/>
+                                </div>
+                                <field name="free_credit" attrs="{'invisible':[('am_type', '!=', 'credit')]}"/>
+                            </group>
+                        </group>
+                        <group name="fitness_section" string="Fitness" attrs="{'invisible': [('division', '!=', 'fitness')]}">
+                            <group>
+                                <field name="class_period_type"/>
+                            </group>
+                            <group>
+                                <field name="is_trial"/>
+                                <field name="student_package"/>
+<!--                                <field name="package_day" attrs="{'invisible': [('am_type', '!=', 'service')]}"/>-->
+                                <field name="free_session" attrs="{'invisible': [('am_type', '!=', 'service')]}"/>
+<!--                                <field name="free_duration_unit" attrs="{'invisible': [('am_type', '!=', 'service')]}"/>-->
+<!--                                <field name="free_duration" attrs="{'invisible': [('am_type', '!=', 'service')]}"/>-->
+<!--                                <field name="free_credit" attrs="{'invisible': [('am_type', '!=', 'credit')]}"/>-->
+                            </group>
+                        </group>
+                    </page>
+
+                    <page name="restriction" string="Restrictions">
+                        <group>
+                            <group>
+                                <field name="start_date"/>
+                                <field name="end_date"/>
+                                <field name="not_extendable" attrs="{'invisible': [('am_type', '!=', 'service')]}"/>
+                                <field name="upgradable" attrs="{'invisible': [('am_type', '!=', 'credit')]}"/>
+                                <field name="no_conversion_allowed"/>
+                            </group>
+                            <group>
+                                <field name="sale_company_ids" widget="many2many_tags"/>
+                                <field name="use_company_ids" widget="many2many_tags" attrs="{'invisible': [('am_type', '!=', 'service')]}"/>
+                                <field name="branch_max_select" attrs="{'invisible': [('am_type', '!=', 'service')]}"/>
+                                <field name="multi_branch_product_tmpl_id" domain="[('division', '=', 'fitness')]"/>
+
+                            </group>
+
+                        </group>
+                    </page>
+
+
+                    <page name="loyalty_points" string="Loyalty / Birthday">
+                        <group>
+                            <group>
+                                <field name="no_earn_loyalty"/>
+                                <field name="birthday_promo"/>
+                            </group>
+
+                        </group>
+                    </page>
+
+                    <page name="help" string="Help">
+                        <span>
+                            A "product" is a catalog item, that can be selected in a Sales Order. There are two types
+                            of products: Physical Products and Services.<br/>
+                            <br/>
+                            Services are further subdivided into:
+                            <ul>
+                                <li>Session Booking: Single session of a service</li>
+                                <li>Service Packages</li>
+                                <li>Credit Packages</li>
+                            </ul>
+                            <p><strong>Session Booking:</strong><br/>
+                                Each session product is linked to a single service, and represent the current standard
+                                price for the service.</p>
+
+                            <p><strong>Service Package:</strong><br/>
+                                For the price indicated on the catalog item, the customer will receive a package of services.
+                                The package has a quantity. Each usage will be counted against the purchased quantity.
+                            </p>
+
+                            <p><strong>Credit Package:</strong><br/>
+                                For the price indicated on the catalog item, the customer will receive a credit for
+                                the amount paid, together with a predefined discount. After a session is booked, the
+                                nominal session price reduced by the discount, is deducted from the credit amount</p>
+
+                            <p><strong>Allowed Services / Restriction on sales / usage</strong><br/>
+                                <ul>
+                                    <li>Each package (service or credit) can only be used on a selected list of services</li>
+                                    <li>Packages can be sold only on selected branches</li>
+                                    <li>Packages can be used only on selected branches</li>
+                                </ul>
+                            </p>
+                        </span>
+                    </page>
+
+                </xpath>
+
+            </field>
+        </record>
+
+        <record id="product_template_search_view" model="ir.ui.view">
+            <field name="name">product_template_search_view</field>
+            <field name="model">product.template</field>
+            <field name="inherit_id" ref="product.product_template_search_view"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//filter[@name='services']" position="before">
+                    <filter name="credit_package" string="Credit Package" domain="[('am_type','=','credit')]"/>
+                    <filter name="service_package" string="Service Package" domain="[('am_type','=','service')]"/>
+                    <filter name="session" string="Session" domain="[('am_type','=','booking')]"/>
+                    <separator/>
+                </xpath>
+
+                <xpath expr="//filter[@name='type']" position="after">
+                    <filter name="am_type" string="Package Type" context="{'group_by':'am_type'}"/>
+                    <filter name="division" string="Division" context="{'group_by':'division'}"/>
+                </xpath>
+
+            </field>
+        </record>
+
+        <!-- Inherit Form View to Modify it -->
+        <record id="amore_product_view_tree" model="ir.ui.view">
+            <field name="name">amore_product_view_tree</field>
+            <field name="model">product.template</field>
+            <field name="inherit_id" ref="product.product_template_tree_view"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//field[@name='list_price']" position="after">
+                    <field name="free_credit" optional="show"/>
+                </xpath>
+
+            </field>
+        </record>
+
+    </data>
+</odoo>

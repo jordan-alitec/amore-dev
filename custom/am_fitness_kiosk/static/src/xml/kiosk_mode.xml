@@ -1,0 +1,504 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    DEPRECATED: This file has been replaced by modular XML files:
+    - fitness_common.xml (shared templates)
+    - fitness_main_menu.xml
+    - fitness_kiosk_mode.xml
+    - fitness_checkin_results.xml
+    - fitness_booking_list.xml (legacy)
+    - fitness_checkin_success.xml (legacy)
+    This file is kept for reference only and is no longer loaded.
+    Please use the new modular XML files instead.
+-->
+<templates xml:space="preserve">
+    <t t-name="FitnessCardLayout">
+        <div class="o_fitness_kiosk_mode_container o_home_menu_background d-flex flex-column align-items-center justify-content-center text-center" style="min-height: auto; height: auto;">
+            <span class="o_fitness_kiosk_mode_backdrop position-absolute top-0 start-0 end-0" style="bottom: auto; height: 100%;"/>
+            <div t-attf-class="o_fitness_kiosk_mode flex-grow-1 flex-md-grow-0 card px-0 px-lg-5 {{kioskModeClasses ? kioskModeClasses : '' }}" style="width: 102vw;height:auto;padding-bottom:4rem;">
+                <div class="d-flex flex-column p-0 p-md-4" style="padding-bottom: 4rem !important;padding: 0 !important;">
+                    <div class="o_qr_backdrop_blur d-none"></div>
+                    <t t-out="bodyContent"/>
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="FitnessUserBadge">
+        <div class="o_fitness_kiosk_mode_user_badge o_home_menu_background d-flex align-items-end justify-content-center flex-grow-1 pt-5 pt-md-4 bg-odoo">
+            <img class="img rounded-circle mb-n5" t-attf-src="/web/image?model=res.partner&amp;field=avatar_128&amp;id=#{userId}" t-att-title="userName" height="80" t-att-alt="userName" style="width: I 96px; height: 96px; object-fit: cover;"/>
+        </div>
+    </t>
+
+    <t t-name="FitnessCheckInOutButtons">
+        <div class="flex-grow-1">
+            <button class="o_fitness_sign_in_out_icon btn btn-success align-self-center px-5 py-3 mt-4 mb-2">
+                <span class="align-middle fs-2 me-3 text-white">KIOSK Mode</span>
+                <i class="fa fa-4x fa-sign-in align-middle"/>
+            </button>
+        </div>
+    </t>
+
+    <t t-name="FitnessMainMenu">
+        <t t-call="FitnessCardLayout">
+            <t t-set="bodyContent">
+                <div class="flex-grow-1">
+                    <t t-if="widget.partner">
+                        <t t-call="FitnessUserBadge">
+                            <t t-set="userId" t-value="widget.partner.id"/>
+                            <t t-set="userName" t-value="widget.partner.name"/>
+                        </t>
+                        <h1 class="mt-5" t-esc="widget.partner.name"/>
+                        <h3>Welcome to fitness check-in!</h3>
+                        <t t-call="FitnessCheckInOutButtons"/>
+                    </t>
+                    <div class="alert alert-warning" t-else="">
+                        <b>Warning</b>: Your user should be linked to a partner to use fitness check-in.
+                        <br/>
+                        Please contact your administrator.
+                    </div>
+                </div>
+            </t>
+        </t>
+    </t>
+
+    <t t-name="FitnessKioskMode">
+        <t t-call="FitnessCardLayout">
+            <t t-set="bodyContent">
+                <button class="o_fitness_back_button o_fitness_back_button_md btn btn-secondary position-absolute top-0 start-0 border-0" style="display:none">
+                    <i class="fa fa-2x fa-fw fa-chevron-left me-1" role="img" aria-label="Go back" title="Go back"/>
+                </button>
+
+                <!-- Amore Logo and Slogan Section -->
+                <div class="text-center mb-4 mt-5">
+                    <img t-if="widget.company_image_url" t-att-src="widget.company_image_url" alt="Company Logo" class="o_hr_attendance_kiosk_company_image align-self-center img img-fluid mb-3" style="max-height: 150px;"/>
+                    <!--                        <div class="o_amore_logo">-->
+                    <!--                            <span class="o_amore_logo_text">-->
+                    <!--                                <span class="o_amore_logo_a">a</span>-->
+                    <!--                                <span class="o_amore_logo_m">m</span>-->
+                    <!--                                <span class="o_amore_logo_o">o</span>-->
+                    <!--                                <span class="o_amore_logo_r">r</span>-->
+                    <!--                                <span class="o_amore_logo_e">e</span>-->
+                    <!--                            </span>-->
+                    <!--                        </div>-->
+                    <!--                        <div class="o_amore_slogan">fitness • define</div>-->
+                </div>
+
+                <!-- Welcome Message Section -->
+                <div class=" text-center mb-4">
+                    <h1 class="o_amore_welcome_text">Welcome</h1>
+                    <!--                        <h1 class="o_amore_user_name"><t t-esc="widget.company_name"/></h1>-->
+                </div>
+
+                <!-- Check-in Instruction -->
+                <div class="o_amore_instruction text-center mb-4">
+                    <h6 class="o_amore_instruction_text">Please scan your QR code to check in</h6>
+                </div>
+
+                <!-- QR Code Scanner Section -->
+                <div class="o_amore_qr_scanner_container" >
+                    <div class="o_amore_qr_scanner" style="background:#E1E000 !important;">
+                        <div class="o_amore_qr_frame" style="margin:10px 30px;">
+                            <div id="fitness-qr-reader" style="width:350px;height:370px;border-radius:8px;margin:0 auto;"></div>
+                            <div class="o_qr_blur_overlay d-none" style="width:350px;height:370px;"></div>
+                        </div>
+
+                        <!-- QR Scanner Status Indicator -->
+                        <div class="o_amore_scanner_status mt-3" style='display:none'>
+                            <div class="o_amore_scanner_indicator">
+                                <i class="fa fa-circle fa-sm o_scanner_status_icon"></i>
+                                <span class="o_scanner_status_text">QR Scanner Active</span>
+                            </div>
+                            <small class="d-block text-muted mt-1">Ready to scan QR codes</small>
+                        </div>
+
+                        <!-- Scanner Controls -->
+                        <div class="d-flex gap-2 justify-content-center mb-2 mt-3" style="display:none !important">
+                            <button type="button" class="btn btn-primary o_kiosk_start_scan">
+                                <i class="fa fa-camera me-2"></i>Start Scan
+                            </button>
+                            <button type="button" class="btn btn-secondary o_kiosk_stop_scan" disabled="disabled">
+                                <i class="fa fa-stop me-2"></i>Stop Scan
+                            </button>
+                        </div>
+                        <div class="text-center mb-3" style="display:none">
+                            <span class="o_kiosk_status text-muted">Click "Start Scan" to begin</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ambiguous Match: Portrait Selector Modal -->
+                <div class="modal fade o_ambig_member_modal" tabindex="-1" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered modal-lg">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">Select Your Profile</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="o_member_grid row g-3">
+                                    <!-- filled dynamically by JS -->
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary o_ambig_cancel" data-bs-dismiss="modal">Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Test Buttons -->
+                <div class="o_amore_test_scan">
+                    <button type="button" class="btn btn-secondary o_test_qr_scan">
+                            Test QR Scan
+                    </button>
+                    <button type="button" class="btn btn-info o_test_event_listener">
+                            Test Event Listener
+                    </button>
+                    <button type="button" class="btn btn-warning o_test_data_cleaning">
+                            Test Data Cleaning
+                    </button>
+                    <button type="button" class="btn btn-danger o_test_decryption">
+                            Test Decryption
+                    </button>
+                    <button type="button" class="btn btn-success o_test_your_qr">
+                            Test Your QR
+                    </button>
+                </div>
+
+                <!-- Hidden form elements for functionality -->
+                <div class="flex-grow-1 d-none">
+                    <div class="o_fitness_kiosk_welcome_row d-flex flex-column pb-4 mt-3">
+                        <div class="col-md-12">
+                            <input type="text" class="o_fitness_member_number form-control form-control-lg text-center d-none" readonly="readonly"/>
+
+                            <div class="mt-2 d-none">
+                                <input type="text" class="latitude-input form-control form-control-lg" placeholder="Enter latitude"/>
+                                <input type="text" class="longitude-input form-control form-control-lg mt-2" placeholder="Enter longitude"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Invalid QR Code Modal -->
+                <div class="modal fade o_invalid_qr_modal" id="invalidQrModal" tabindex="-1" role="dialog" aria-labelledby="invalidQrModalLabel" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header bg-danger text-white">
+                                <h5 class="modal-title" id="invalidQrModalLabel">
+                                    <i class="fa fa-exclamation-triangle me-2"></i>Invalid QR Code
+                                </h5>
+                                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="text-center">
+                                    <i class="fa fa-qrcode fa-3x text-muted mb-3"></i>
+                                    <h6 class="text-danger">Invalid QR Code Detected</h6>
+                                    <p class="text-muted">Please scan a valid fitness center QR code.</p>
+                                    <div class="alert alert-info">
+                                        <small>
+                                            <strong>Expected Format:</strong>
+                                            <br/>
+                                                • Encrypted fitness center QR code
+                                            <br/>
+                                                • Contains member ID, time, and location data
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                <button type="button" class="btn btn-primary o_retry_scan">Scan Again</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </t>
+        </t>
+
+    </t>
+
+    <t t-name="FitnessCheckinResultsLegacy">
+        <t t-call="FitnessCardLayout">
+            <t t-set="bodyContent">
+            
+<t t-if="widget.results" class="fitness-checkin-container">
+   <!-- Logo centered -->
+        <div class="text-center mt-5 mb-3">
+            <img t-if="widget.company_image_url"
+                 t-att-src="widget.company_image_url"
+                 alt="Company Logo"
+                 class="o_company_logo img-fluid"
+                 style="max-height: 200px;"/>
+        </div>
+    <div class="fitness-results-page">
+
+        <!-- Profile + Check-in status -->
+        <div class="results-header d-flex justify-content-between align-items-center mx-3 mb-2">
+
+            <!-- User section -->
+            <div class="d-flex align-items-center">
+                <img t-if="widget.results.partner_id"
+                     t-attf-src="/web/image?model=res.partner&amp;field=avatar_128&amp;id=#{widget.results.partner_id}"
+                     class="rounded-circle me-3 user-avatar"
+                     style="width: 75px; height: 75px; object-fit: cover;"/>
+                <div>
+                    <div class="amore-member-name" t-esc="widget.results.member_name"/>
+                    <div class="amore-membership-id">
+                        MEMBERSHIP ID: <t t-esc="widget.results.membership_id"/>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Check-in pill on the right -->
+            <div class="amore-checkin-pill d-flex align-items-center">
+                <i class="fa fa-check-circle me-2"></i>
+                <div>
+                    <div class="fw-bold">Checked In</div>
+                    <div class="text-muted small" t-esc="widget.checkinTimestamp"/>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Activities grid (unchanged except for classes on the card & spot) -->
+        <div class="row g-3 px-3" style="margin-top: 1rem" t-if="widget.results.activities and widget.results.activities.length">
+            <t t-foreach="widget.results.activities" t-as="activity">
+                <div class="col-12 col-md-6">
+                    <div t-attf-class="activity-card class-{{activity.type}} d-flex justify-content-between align-items-center">
+
+                        <div>
+                            <div class="activity-name" t-esc="activity.name"/>
+                            <div class="activity-sub" t-if="activity.instructor">
+                                With <t t-esc="activity.instructor"/>
+                            </div>
+                            <div class="activity-time" t-if="activity.start_time and activity.end_time">
+                                <t t-esc="activity.start_time"/> – <t t-esc="activity.end_time"/>
+                            </div>
+                        </div>
+
+                        <div t-if="activity.spot" class="spot-circle d-flex flex-column align-items-center justify-content-center rounded-circle">
+                            <div class="spot-label">Spot:</div>
+                            <div class="spot-number" t-esc="activity.spot"/>
+                        </div>
+
+                    </div>
+                </div>
+            </t>
+        </div>
+        
+
+        <div class="alert alert-info mx-3" t-if="!widget.results.activities or !widget.results.activities.length">
+            No activities found for this time period.
+        </div>
+
+
+    </div> <!-- /.fitness-results-page -->
+
+  <div class="text-center mt-4 mb-1">
+            <button class="o_fitness_button_dismiss btn btn-dark btn-lg px-5 py-3 rounded-pill fw-bold fs-4">
+                Done
+            </button>
+        </div>
+
+</t>
+
+<!-- Declaration reminder modal -->
+<div class="modal fade o_declaration_modal" id="declarationReminderModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content declaration-modal-content">
+            <div class="modal-header border-0 justify-content-center">
+
+                <h5 class="modal-title fw-bold d-flex align-items-center">
+                    <i class="fa fa-bell-o me-2"></i>
+                    Reminder
+                </h5>
+                <button type="button" class="btn-close d-none" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-left px-4 mb-2">
+                <p class="mb-0 declaration-msg">
+                  Hi there! We noticed your declaration form is still pending. You can easily complete it in the mobile app — and if you’d prefer, feel free to drop by the front desk anytime, we’re here to help you get it sorted quickly!
+                </p>
+            </div>
+            <div class="modal-footer border-0 justify-content-center pb-4">
+                <button type="button" class="btn btn-dark btn-lg px-5 py-3 rounded-pill fw-bold fs-4 o_declaration_ack">Got It</button>
+            </div>
+        </div>
+    </div>
+    </div>
+
+            </t>
+        </t>
+    </t>
+
+
+
+        <t t-name="FitnessCheckinSuccess">
+            <t t-call="FitnessCardLayout">
+                <t t-set="bodyContent">
+                    <t t-if="widget.member">
+                        <t t-call="FitnessUserBadge">
+                            <t t-set="userId" t-value="widget.member.partner_id"/>
+                            <t t-set="userName" t-value="widget.member.name"/>
+                        </t>
+
+                        <div class="flex-grow-1">
+                            <h1 class="mt-5">Welcome <t t-esc="widget.member.name"/>
+!</h1>
+                            <h2 class="mt-4 mb-4">Check-in Successful</h2>
+                            <div class="alert alert-success fs-2 mx-3" role="status">
+                                <h3>You are checked in for your class</h3>
+                                <p t-if="widget.booking">Booking: <t t-esc="widget.booking.name"/>
+                                </p>
+                            </div>
+                        </div>
+                        <button class="o_fitness_button_dismiss btn btn-primary btn-lg px-5 py-3 mt-4 align-self-center">
+                            <span class="fs-2">OK</span>
+                        </button>
+                    </t>
+                </t>
+            </t>
+        </t>
+
+
+
+
+        <t t-name="FitnessBookingList">
+            <t t-call="FitnessCardLayout">
+                <t t-set="bodyContent">
+
+                    <button class="o_fitness_back_button o_fitness_back_button_md btn btn-secondary position-absolute top-0 start-0 border-0" style="display:none">
+                        <i class="fa fa-2x fa-fw fa-chevron-left me-1" role="img" aria-label="Go back" title="Go back"/>
+                    </button>
+
+                    <t t-if="widget.partner">
+                        <t t-call="FitnessUserBadge">
+                            <t t-set="userId" t-value="widget.partner.id"/>
+                            <t t-set="userName" t-value="widget.partner.name || ''"/>
+                        </t>
+
+                        <div class="flex-grow-1">
+                            <h1 class="mt-5" t-esc="widget.partner.name || ''"/>
+                            <div class="d-flex justify-content-between align-items-center mt-4" t-if="widget.bookings">
+                                <h3 style="text-align: left; margin-bottom: 0;">Class Booking</h3>
+                                <t t-if="widget.bookings and widget.bookings.length">
+                                    <button class="btn btn-danger o_fitness_checkin_all" style="width: 108px;margin-right: 9px;">
+                                    ALL
+                                    </button>
+                                </t>
+                            </div>
+                            <div class="o_fitness_booking_list_row d-flex flex-column pb-3">
+                                <div class="col-md-12 mt-2">
+                                    <t t-if="widget.bookings and widget.bookings.length">
+                                        <table class="table table-bordered" style="vertical-align: middle;">
+                                            <thead>
+                                                <tr>
+                                                    <th>Date &amp; Time</th>
+                                                    <th>Class</th>
+                                                    <th class="text-center">Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <t t-foreach="widget.bookings" t-as="booking">
+                                                    <tr>
+                                                        <td>
+                                                            <t t-esc="booking.class_datetime || ''"/>
+                                                        </td>
+                                                        <td>
+                                                            <t t-esc="booking.class_name || ''"/>
+                                                        </td>
+                                                        <td class="text-center" style="width: 108px;">
+                                                            <button class="btn btn-primary o_fitness_do_checkin" style="width: 108px;" t-att-data-booking-id="booking.id">
+                                                            CHECK-IN
+                                                            </button>
+                                                        </td>
+                                                    </tr>
+                                                </t>
+                                            </tbody>
+                                        </table>
+                                    </t>
+                                    <t t-else="">
+                                        <div class="alert alert-info">
+                                        No class bookings available for check-in.
+                                        </div>
+                                    </t>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center mt-4" t-if="widget.pt_bookings.length > 0" id="pt-table-header">
+                                <h3 style="text-align: left; margin-bottom: 0;">Personal Trainer</h3>
+                                <t>
+                                    <button class="btn btn-danger o_fitness_checkin_all" style="width: 108px;margin-right: 9px;">
+                                    ALL
+                                    </button>
+                                </t>
+                            </div>
+                            <div class="o_fitness_booking_list_row d-flex flex-column pb-3" t-if="widget.pt_bookings.length > 0">
+                                <div class="col-md-12 mt-2">
+                                    <t t-if="widget.pt_bookings and widget.pt_bookings.length > 0">
+                                        <table class="table table-bordered" style="vertical-align: middle;">
+                                            <thead>
+                                                <tr>
+                                                    <th>Trainer Name</th>
+                                                    <th>Start Time</th>
+                                                    <th>End Time</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <t t-foreach="widget.pt_bookings" t-as="booking">
+                                                    <tr>
+                                                        <td>
+                                                            <t t-esc="booking.trainer_name || ''"/>
+                                                        </td>
+                                                        <td>
+                                                            <t t-esc="booking.start_time || ''"/>
+                                                        </td>
+                                                        <td>
+                                                            <t t-esc="booking.end_time || ''"/>
+                                                        </td>
+                                                        <td class="text-center" style="width: 108px;">
+                                                            <button class="btn btn-primary o_pt_do_checkin" style="width: 108px;" t-att-data-booking-id="booking.id">
+                                                            CHECK-IN
+                                                            </button>
+                                                        </td>
+                                                    </tr>
+                                                </t>
+                                            </tbody>
+                                        </table>
+                                    </t>
+                                    <t t-else="">
+                                        <div class="alert alert-info">
+                                        No personal training bookings available for check-in.
+                                        </div>
+                                    </t>
+                                </div>
+                            </div>
+
+
+                            <t t-if="widget.gymPackage.product_id">
+                                <h3 class="mt-4" style="text-align: left;">Gym</h3>
+                                <div class="o_fitness_gym_list_row d-flex flex-column pb-3">
+                                    <div class="col-md-12 mt-2">
+                                        <table class="table table-bordered" style="vertical-align: middle;">
+                                            <tbody>
+                                                <tr>
+                                                    <td colspan="2">
+                                                        <t t-esc="widget.gymPackage.product_id.name"/>
+                                                    </td>
+                                                    <td class="text-center">
+                                                        <button class="btn btn-primary o_fitness_gym_enter mt-3 mb-2" style="width: 108px;">
+                                                        ENTER
+                                                        </button>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </t>
+    </templates>

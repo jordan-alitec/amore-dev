@@ -1,0 +1,62 @@
+<odoo>
+
+    <record id="wiz_edit_booking_view_form" model="ir.ui.view">
+        <field name="name">wiz_edit_booking_view_form</field>
+        <field name="model">wiz.edit.timeslot</field>
+        <field name="arch" type="xml">
+            <form string="Create/Edit Booking">
+                <group>
+
+                    <group>
+                        <field name="trainer_id"/>
+
+                    </group>
+                    <group>
+                                 <label for="start_hour" string="Time"/>
+                        <div class="o_row">
+                            <field name="start_hour" class="o_time_picker" required="1"/>
+                            <span class="mx-1">:</span>
+                            <field name="start_minute" class="o_time_picker" required="1"/>
+                            <i class="fa fa-long-arrow-right mx-2 oe_edit_only" aria-label="Arrow icon" title="Arrow"/>
+                            <field name="end_hour" class="o_time_picker" required="1"/>
+                            <span class="mx-1">:</span>
+                            <field name="end_minute" class="o_time_picker" required="1"/>
+                        </div>
+
+
+                        <label for="timeslot_start_date" string="Date"/>
+                        <div class="o_row">
+                            <field name="timeslot_start_date" widget="daterange" options="{'related_end_date': 'timeslot_end_date'}"/>
+                            <i class="fa fa-long-arrow-right mx-2 oe_edit_only" aria-label="Arrow icon" title="Arrow"/>
+                            <i class="fa fa-long-arrow-right mx-2 oe_read_only" aria-label="Arrow icon" title="Arrow" attrs="{'invisible': [('timeslot_start_date', '=', False), ('timeslot_end_date', '=', False)]}"/>
+                            <field name="timeslot_end_date" widget="daterange" options="{'related_start_date': 'timeslot_start_date'}"/>
+                        </div>
+
+                    </group>
+                </group>
+                <notebook>
+                    <page string="Timeslot Details">
+                         <field name="timeslot_slice_list" >
+                            <tree create="0" edit="0" delete="0">
+                                <field name="date"/>
+<!--                                <field name="timeslot_id"/>-->
+                                <field name="trainer_id"/>
+                                <field name="start_time"/>
+                                <field name="end_time"/>
+                            </tree>
+                         </field>
+                    </page>
+                </notebook>
+
+                <footer>
+                      <button name="action_create_trainer_bookings"
+                        type="object"
+                        string="Create Trainer Bookings"
+                        class="btn-primary"/>
+                    <button name="cancel" string="Discard" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,25 @@
+<odoo>
+
+    <record id="wiz_select_spot_view_form" model="ir.ui.view">
+        <field name="name">wiz_select_spot_view_form</field>
+        <field name="model">wiz.select.spot</field>
+        <field name="arch" type="xml">
+            <form string="Select a Spot">
+
+                <group>
+                    <group>
+                        <field name="class_booking_id" invisible="1"/>
+                        <field name="spot"/>
+                    </group>
+
+                </group>
+                <footer>
+                    <button name="action_select_spot" string="Select Spot" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+
+            </form>
+        </field>
+    </record>
+
+</odoo>

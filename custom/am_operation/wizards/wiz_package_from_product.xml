@@ -1,0 +1,26 @@
+<odoo>
+
+    <record id="wiz_create_package_from_product_view_form" model="ir.ui.view">
+        <field name="name">wiz_create_package_from_product_view_form</field>
+        <field name="model">wiz.package.from.product</field>
+        <field name="arch" type="xml">
+            <form string="New Package">
+
+                <group>
+                    <group>
+                        <field name="product_id" required="1"/>
+                        <field name="partner_id" required="1"/>
+                    </group>
+                </group>
+                <group>
+                    <field name="note" placeholder="Note..." colspan="2"/>
+                </group>
+                <footer>
+                    <button name="action_create" string="New Package" type="object" class="btn-primary"/>
+                    <button name="cancel" string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

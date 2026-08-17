@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <function model="service.package" name="_refresh_missing_expiry_dates"/>
+</odoo>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_company_form_monitor_settings" model="ir.ui.view">
+        <field name="name">res.company.form.monitor.settings</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="am_fitness_kiosk.view_company_form_geo_inherit"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='kiosk_locker_warning_percent']" position="after">
+                <field name="kiosk_monitor_active_hours"/>
+                <field name="kiosk_monitor_sync_page_size"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

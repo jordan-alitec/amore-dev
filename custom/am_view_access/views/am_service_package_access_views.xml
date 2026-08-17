@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="service_package_form_branch_manager_access" model="ir.ui.view">
+        <field name="name">service.package.form.branch.manager.access</field>
+        <field name="model">service.package</field>
+        <field name="inherit_id" ref="am_operation.service_package_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='button_extend_expiry']" position="attributes">
+                <attribute name="groups">am_master.group_branch_manager</attribute>
+            </xpath>
+            <xpath expr="//header/button[@name='action_expire']" position="attributes">
+                <attribute name="groups">am_master.group_branch_manager</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

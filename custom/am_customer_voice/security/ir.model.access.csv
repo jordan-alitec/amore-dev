@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_am_customer_voice,am.customer.voice,model_am_customer_voice,,1,1,1,1
+access_voice_subject_read,voice.subject,model_voice_subject,,1,0,0,0
+access_voice_subject_admin,voice.subject,model_voice_subject,am_master.group_admin,1,1,1,1

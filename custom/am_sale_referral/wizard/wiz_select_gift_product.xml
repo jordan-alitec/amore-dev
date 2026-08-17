@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="wiz_select_gift_product_view_form" model="ir.ui.view">
+        <field name="name">wiz.select.gift.product.view.form</field>
+        <field name="model">wiz.select.gift.product</field>
+        <field name="arch" type="xml">
+            <form string="Select Your Gift">
+                <field name="sale_order_id" invisible="1"/>
+                <field name="voucher_id" invisible="1"/>
+                <field name="member_voucher_id" invisible="1"/>
+
+                <div class="alert alert-info mb-3" role="status">
+                    Please choose <strong><field name="max_qty" readonly="1" nolabel="1"/></strong> gift(s) below.
+                </div>
+
+                <field name="line_ids" nolabel="1">
+                    <kanban create="false" delete="false">
+                        <field name="product_id"/>
+                        <field name="product_image"/>
+                        <field name="product_name"/>
+                        <field name="selected"/>
+                        <templates>
+                            <t t-name="kanban-box">
+                                <div class="oe_kanban_card p-3 text-center"
+                                     t-att-style="record.selected.raw_value
+                                         ? 'border: 2px solid #28a745; background: #f0fff4; cursor:pointer;'
+                                         : 'border: 2px solid #dee2e6; cursor:pointer;'">
+                                    <div class="o_kanban_image mb-2">
+                                        <img t-att-src="kanban_image('product.product', 'image_128', record.product_id.raw_value)"
+                                             alt="Gift"
+                                             style="width: 80px; height: 80px; object-fit: contain;"/>
+                                    </div>
+                                    <div class="fw-bold mb-2" style="font-size:0.85rem;">
+                                        <field name="product_name"/>
+                                    </div>
+                                    <field name="selected" widget="boolean_toggle"/>
+                                </div>
+                            </t>
+                        </templates>
+                    </kanban>
+                </field>
+
+                <footer>
+                    <button name="action_confirm" string="Confirm" type="object" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

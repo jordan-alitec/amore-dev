@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<data>
+
+    <!-- ============================================================
+         Tree View
+    ============================================================ -->
+    <record id="stock_send_view_tree" model="ir.ui.view">
+        <field name="name">stock.send.tree</field>
+        <field name="model">stock.send</field>
+        <field name="arch" type="xml">
+            <tree string="Stock Sends"
+                  decoration-muted="state in ('rejected', 'cancelled')"
+                  decoration-success="state == 'received'"
+                  decoration-info="state == 'sent'"
+                  decoration-warning="state == 'draft'">
+                <field name="name"/>
+                <field name="date_send"/>
+                <field name="sending_company_id"/>
+                <field name="receiving_company_id"/>
+                <field name="state" widget="badge"
+                       decoration-warning="state == 'draft'"
+                       decoration-info="state == 'sent'"
+                       decoration-success="state == 'received'"
+                       decoration-danger="state in ('rejected', 'cancelled')"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- ============================================================
+         Form View
+    ============================================================ -->
+    <record id="stock_send_view_form" model="ir.ui.view">
+        <field name="name">stock.send.form</field>
+        <field name="model">stock.send</field>
+        <field name="arch" type="xml">
+            <form string="Stock Send">
+                <header>
+                    <field name="is_sending_company" invisible="1"/>
+                    <field name="is_receiving_company" invisible="1"/>
+                    <field name="qty_locked" invisible="1"/>
+                    <!-- Sending company dispatches goods -->
+                    <button name="action_send" type="object"
+                            string="SEND" class="btn-primary"
+                            attrs="{'invisible': ['|',
+                                ('state', '!=', 'draft'),
+                                ('is_sending_company', '=', False)]}"
+                            groups="am_stock_request.group_stock_request_user"/>
+                    <!-- Sending company unlocks quantities -->
+                    <button name="action_unlock" type="object"
+                            string="UNLOCK" class="btn-warning"
+                            attrs="{'invisible': ['|', '|',
+                                ('state', '!=', 'sent'),
+                                ('is_sending_company', '=', False),
+                                ('qty_locked', '=', False)]}"
+                            groups="am_stock_request.group_stock_request_user"/>
+                    <!-- Sending company pushes updated quantities -->
+                    <button name="action_update_qty" type="object"
+                            string="UPDATE QTY" class="btn-warning"
+                            attrs="{'invisible': ['|', '|',
+                                ('state', '!=', 'sent'),
+                                ('is_sending_company', '=', False),
+                                ('qty_locked', '=', True)]}"
+                            groups="am_stock_request.group_stock_request_user"/>
+                    <!-- Receiving company accepts -->
+                    <button name="action_accept" type="object"
+                            string="ACCEPT" class="btn-success"
+                            attrs="{'invisible': ['|',
+                                ('state', '!=', 'sent'),
+                                ('is_receiving_company', '=', False)]}"
+                            groups="am_stock_request.group_stock_request_user"/>
+                    <!-- Receiving company rejects -->
+                    <button name="action_reject" type="object"
+                            string="REJECT" class="btn-danger"
+                            attrs="{'invisible': ['|',
+                                ('state', '!=', 'sent'),
+                                ('is_receiving_company', '=', False)]}"
+                            groups="am_stock_request.group_stock_request_user"/>
+                    <!-- Cancel draft -->
+                    <button name="action_cancel" type="object"
+                            string="CANCEL" class="btn-secondary"
+                            attrs="{'invisible': [('state', '!=', 'draft')]}"
+                            groups="am_stock_request.group_stock_request_user"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,sent,received"/>
+                </header>
+                <sheet>
+                    <!-- Smart buttons -->
+                    <div class="oe_button_box" name="button_box">
+                        <field name="picking_out_id" invisible="1"/>
+                        <field name="picking_in_id" invisible="1"/>
+                        <button class="oe_stat_button" type="object"
+                                name="action_view_picking_out"
+                                icon="fa-truck"
+                                attrs="{'invisible': [('picking_out_id', '=', False)]}">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_text">Delivery</span>
+                                <field name="picking_out_state" widget="label_selection"
+                                       options="{'classes': {'done': 'success', 'cancel': 'danger'}}"/>
+                            </div>
+                        </button>
+                        <button class="oe_stat_button" type="object"
+                                name="action_view_picking_in"
+                                icon="fa-inbox"
+                                attrs="{'invisible': [('picking_in_id', '=', False)]}">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_text">Receipt</span>
+                                <field name="picking_in_state" widget="label_selection"
+                                       options="{'classes': {'done': 'success', 'cancel': 'danger'}}"/>
+                            </div>
+                        </button>
+                    </div>
+
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+
+                    <group>
+                        <group string="Sending Branch">
+                            <field name="sending_company_id"
+                                   attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                            <field name="date_send"
+                                   attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                        </group>
+                        <group string="Receiving Branch">
+                            <field name="receiving_company_id"
+                                   attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Products">
+                            <field name="line_ids" widget="one2many">
+                                <tree editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="product_id"
+                                           attrs="{'readonly': [('parent.state', '!=', 'draft')]}"/>
+                                    <field name="product_uom_id"
+                                           groups="uom.group_uom"
+                                           attrs="{'readonly': [('parent.state', '!=', 'draft')]}"/>
+                                    <field name="qty_send"
+                                           attrs="{
+                                               'readonly': ['|',
+                                                   ('parent.state', 'not in', ['draft', 'sent']),
+                                                   '&amp;', ('parent.state', '=', 'sent'), ('parent.qty_locked', '=', True)]
+                                           }"/>
+                                    <field name="notes"
+                                           attrs="{'readonly': [('parent.state', '!=', 'draft')]}"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Notes">
+                            <field name="notes"
+                                   attrs="{'readonly': [('state', '!=', 'draft')]}"
+                                   placeholder="Internal notes..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- ============================================================
+         Search View
+    ============================================================ -->
+    <record id="stock_send_view_search" model="ir.ui.view">
+        <field name="name">stock.send.search</field>
+        <field name="model">stock.send</field>
+        <field name="arch" type="xml">
+            <search string="Stock Sends">
+                <field name="name"/>
+                <field name="sending_company_id"/>
+                <field name="receiving_company_id"/>
+                <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Sent" name="sent" domain="[('state', '=', 'sent')]"/>
+                <filter string="Received" name="received" domain="[('state', '=', 'received')]"/>
+                <filter string="Rejected" name="rejected" domain="[('state', '=', 'rejected')]"/>
+                <filter string="Cancelled" name="cancelled" domain="[('state', '=', 'cancelled')]"/>
+                <separator/>
+                <filter string="My Sends" name="my_sends"
+                        domain="[('sending_company_id', '=', allowed_company_ids[0])]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Sending Branch" name="grp_sending"
+                            context="{'group_by': 'sending_company_id'}"/>
+                    <filter string="Receiving Branch" name="grp_receiving"
+                            context="{'group_by': 'receiving_company_id'}"/>
+                    <filter string="Status" name="grp_state"
+                            context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ============================================================
+         Actions
+    ============================================================ -->
+    <record id="action_stock_send_issued" model="ir.actions.act_window">
+        <field name="name">IBT OUT</field>
+        <field name="res_model">stock.send</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('sending_company_id', '=', allowed_company_ids[0])]</field>
+        <field name="context">{'default_sending_company_id': allowed_company_ids[0]}</field>
+    </record>
+
+    <record id="action_stock_send_received" model="ir.actions.act_window">
+        <field name="name">IBT IN</field>
+        <field name="res_model">stock.send</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('receiving_company_id', 'in', allowed_company_ids)]</field>
+        <field name="context">{'default_sending_company_id': allowed_company_ids[0], 'create':0}</field>
+    </record>
+
+    <!-- ============================================================
+         stock.picking: show send_id on the picking form
+    ============================================================ -->
+    <record id="stock_picking_view_form_inherit_send" model="ir.ui.view">
+        <field name="name">stock.picking.form.inherit.send</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="am_stock_request.stock_picking_view_form_inherit_request"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='request_id']" position="after">
+                <field name="send_id" readonly="1"
+                       attrs="{'invisible': [('send_id', '=', False)]}"/>
+            </xpath>
+        </field>
+    </record>
+
+</data>
+</odoo>

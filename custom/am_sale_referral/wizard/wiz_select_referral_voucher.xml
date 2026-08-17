@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="wiz_select_referral_voucher_view_form" model="ir.ui.view">
+        <field name="name">wiz.select.referral.voucher.view.form</field>
+        <field name="model">wiz.select.referral.voucher</field>
+        <field name="arch" type="xml">
+            <form string="Select Referral Voucher">
+                <field name="sale_order_id" invisible="1"/>
+                <field name="available_voucher_ids" invisible="1"/>
+                <group>
+                    <field name="voucher_id" domain="[('id', 'in', available_voucher_ids)]"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" string="Confirm" type="object" class="btn-primary"/>
+                    <button name="cancel" string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

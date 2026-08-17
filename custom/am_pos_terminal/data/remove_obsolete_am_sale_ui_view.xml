@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <delete model="ir.ui.view" search="[('key', '=', 'am_pos_terminal.view_sale_order_pos_form_terminal_inherit')]"/>
+</odoo>

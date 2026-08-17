@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_daily_closing" model="ir.actions.report">
+        <field name="name">Daily Closing Report</field>
+        <field name="model">am.daily.closing.report.wizard</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">am_business_report.report_daily_closing</field>
+        <field name="report_file">am_business_report.report_daily_closing</field>
+        <field name="print_report_name">'Daily Closing - %s' % (object.date_end)</field>
+        <field name="binding_model_id" ref="model_am_daily_closing_report_wizard"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

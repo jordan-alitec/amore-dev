@@ -1,0 +1,25 @@
+<odoo>
+
+    <record id="additional_fields_server_action_view_form" model="ir.ui.view">
+        <field name="name">additional_fields_server_action_view_form</field>
+        <field name="model">ir.actions.server</field>
+        <field name="inherit_id" ref="base.view_server_action_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//notebook" position="inside">
+                <page string="Description">
+
+                    <group>
+                        <field name="visible_in_master_menu"/>
+                    </group>
+
+                    <label for="comment" string="Description"/>
+                    <field name="comment"/>
+
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

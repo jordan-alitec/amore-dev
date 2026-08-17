@@ -1,0 +1,31 @@
+# -*- coding: utf-8 -*-
+
+{
+    'name': 'Amore Loyalty Program',
+    'version': '16.0.0.0.0.2',
+    'category': 'Amore',
+    'author': 'Alitec Pte Ltd',
+    'website': 'www.alitec.sg',
+    'summary': 'Amore Loyalty Module',
+    'sequence': 0,
+    'description': """Loyalty module for Amore""",
+    'depends' : ["sale", 'account', 'am_master', 'am_operation', 'am_sale_discount'],
+    'data': [
+        'data/config_data.xml',
+        'security/ir.model.access.csv',
+        'views/sale.xml',
+        'views/account_payment.xml',
+        'views/amore_loyalty.xml',
+        'views/partner.xml',
+        'views/product.xml',
+        'views/sale_line_loyalty.xml',
+        'views/res_config_setting.xml',
+        'views/loyalty_transaction.xml',
+        'views/loyalty_expiry_report.xml',
+        'wizards/wiz_use_loyalty.xml',
+        'wizards/wiz_sale_package.xml',
+    ],
+    'installable': True,
+    'auto_install': False,
+    'license': 'LGPL-3',
+}

@@ -1,0 +1,49 @@
+<odoo>
+
+    <record id="product_foc_rule_view_form" model="ir.ui.view">
+        <field name="name">product_foc_rule_view_form</field>
+        <field name="model">product.foc.rule</field>
+        <field name="arch" type="xml">
+            <form string="Product FOC Rule">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="brand_id"/>
+                            <field name="division"/>
+                        </group>
+                    </group>
+                    <field name="product_ids">
+                        <tree string="Products">
+                            <field name="name"/>
+                            <field name="default_code"/>
+                            <field name="division"/>
+                            <field name="brand_id"/>
+                        </tree>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="product_foc_rule_view_tree" model="ir.ui.view">
+        <field name="name">product_foc_rule_view_tree</field>
+        <field name="model">product.foc.rule</field>
+        <field name="arch" type="xml">
+            <tree string="Product FOC Rules">
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="product_foc_rule_action" model="ir.actions.act_window">
+        <field name="name">Product FOC rules</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">product.foc.rule</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_product_foc_rule" parent="menu_discount_rule_root" action="product_foc_rule_action"
+              sequence="80"/>
+
+</odoo>

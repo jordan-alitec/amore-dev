@@ -1,0 +1,53 @@
+<odoo>
+
+    <record id="view_partner_form_inherit_fitness_suspension" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.fitness.suspension</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='internal_notes']" position="after">
+                <page string="Fitness Suspension History" name="suspension_history">
+                    <field name="suspension_history_ids" mode="tree" readonly="1">
+                        <tree string="Suspension History">
+                            <field name="from_date"/>
+                            <field name="to_date"/>
+                            <field name="state"/>
+                            <field name="package_extension_id"/>
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_partner_form_inherit_fitness_extension_button" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.fitness.extension.button</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="action_view_package_extension" type="object" class="oe_stat_button" icon="fa-clock-o" string="Extensions">
+                </button>
+            </div>
+        </field>
+    </record>
+
+    <record id="view_partner_form_inherit_booking_buttons" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.booking.buttons</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="priority" eval="20"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="show_wellness_bookings" type="object" class="oe_stat_button" icon="fa-spa">
+                    <field name="wellness_booking_count" widget="statinfo" string="Wellness Bookings"/>
+                </button>
+                <button name="show_fitness_class_bookings" type="object" class="oe_stat_button" icon="fa-dumbbell">
+                    <field name="fitness_booking_count" widget="statinfo" string="Fitness Class Bookings"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+
+</odoo>

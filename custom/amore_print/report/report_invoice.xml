@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="custom_report_invoice_document" inherit_id="account.report_invoice_document">
+            <xpath expr="//div[@name='due_date']" position="replace">
+            </xpath>
+
+            <xpath expr="//p[@name='payment_communication']" position="replace">
+            </xpath>
+           <xpath expr="//tr/td/i[hasclass('oe_payment_label')]" position="replace">
+                <i class="oe_form_field text-end oe_payment_label">
+                    Paid on <t t-esc="payment_vals['date']" t-options='{"widget": "date"}'/> by <t t-esc="payment_vals['journal_name']"/>
+                </i>
+            </xpath>
+        </template>
+
+        <template id="custom_document_tax_totals" inherit_id="account.document_tax_totals">
+            <xpath expr="//tr[hasclass('o_subtotal')]/td[1]" position="replace">
+                <td>
+                    <strong t-if="subtotal['name'] == 'Untaxed Amount'">Before GST</strong>
+                    <strong t-else="" t-esc="subtotal['name']"/>
+                </td>
+            </xpath>
+        </template>
+    </data>
+</odoo>

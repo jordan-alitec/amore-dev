@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_res_partner_filter" model="ir.ui.view">
+            <field name="name">partner_manual_rank.view_partner_filter</field>
+            <field name="inherit_id" ref="base.view_res_partner_filter" />
+            <field name="model">res.partner</field>
+            <field type="xml" name="arch">
+                <xpath expr="//field[@name='name']" position="before">
+                    <field name="nric_fin" filter_domain="[('nric_fin', 'ilike', self)]"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="partner_custom_data_view_form" model="ir.ui.view">
+            <field name="name">partner_custom_data_view_form</field>
+            <field name="model">res.partner</field>
+            <field name="priority" eval="3"/>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//group/group/field[@name='vat']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+
+                <xpath expr="//sheet/group/group[2]/field[@name='website']" position="before">
+                    <field name="birthdate"/>
+                </xpath>
+
+                <xpath expr="//page[@name='contact_addresses']" position="attributes">
+                    <attribute name="autofocus">False</attribute>
+                </xpath>
+
+                <xpath expr="//page[@name='contact_addresses']" position="before">
+                    <page name="amore" string="Details" autofocus="autofocus">
+                        <group>
+                            <group>
+                                <field name="branch_code"/>
+                                <field name="home_branch_code"/>
+                                <field name="membership"/>
+                                <field name="card_name"/>
+<!--                                <field name="nric_fin"/>-->
+                                <label for="nric_short" string="NRIC"/>
+                                <div>
+                                    <field name="nric_short"/>
+                                    <button name="button_update_nric" string="ENTER FULL NRIC" type="object" class="oe_highlight"/>
+                                </div>
+
+                                <field name="is_singaporean"/>
+                                <field name="citizenship_country_id" attrs="{'invisible': [('is_singaporean', '=', True)]}"/>
+                                <field name="is_member"/>
+                                <field name="has_spa_insurance"/>
+<!--                                <field name="is_air_crew"/>-->
+                            </group>
+
+                            <group>
+                                <field name="office_phone"/>
+                                <field name="alt_email"/>
+                                <field name="signup_date"/>
+                                <field name="introducer_id"/>
+                                <field name="emergency_contact" readonly="1"/>
+                                <field name="emergency_contact_no" readonly="1"/>
+                                <field name="gender" readonly="1"/>
+                                <field name="marital_status"/>
+                            </group>
+                        </group>
+                    </page>
+                </xpath>
+				<xpath expr="//field[@name='is_company']" position="after">
+					<field name="parent_id" invisible="1"/>
+                    <field name="user_id" invisible="1"/>
+                    <field name="team_id" invisible="1"/>
+				</xpath>
+            </field>
+        </record>
+
+        <record id="view_partner_form_inherit_custom_field" model="ir.ui.view">
+            <field name="name">res.partner.form.inherit.custom.field</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+<!--                <xpath expr="//field[@name='function']" position="attributes">-->
+<!--                    <attribute name="attrs">{'required': [('is_company', '=', False)]}</attribute>-->
+<!--                </xpath>-->
+      <xpath expr="//field[@id='individual']" position="after">
+        <field name="create_uid" invisible="1"/>
+      </xpath>
+
+                <xpath expr="//field[@id='individual']" position="attributes">
+                    <attribute name="attrs">{'readonly': [('create_uid','!=', False)]}</attribute>
+                </xpath>
+                <xpath expr="//field[@name='mobile']" position="attributes">
+                  
+                    <attribute name="attrs">{'readonly': [('create_uid','!=', False)]}</attribute>
+                </xpath>
+                <xpath expr="//field[@name='email']" position="attributes">
+                   
+                    <attribute name="attrs">{'readonly': [('create_uid','!=', False)]}</attribute>
+                </xpath>
+                <xpath expr="//field[@name='birthdate']" position="attributes">
+                    
+                    <attribute name="attrs">{'readonly': [('create_uid','!=', False)]}</attribute>
+                </xpath>
+                <xpath expr="//field[@name='website']" position="attributes">
+    
+                    <attribute name="attrs">{'readonly': [('create_uid','!=', False)]}</attribute>
+                </xpath>
+                <xpath expr="//field[@name='title']" position="attributes">
+                    
+                    <attribute name="attrs">{'readonly': [('create_uid','!=', False)]}</attribute>
+                </xpath>
+                <xpath expr="//field[@name='membership']" position="attributes">
+                    
+                    <attribute name="attrs">{'readonly': [('create_uid','!=', False)]}</attribute>
+                </xpath>
+                <xpath expr="//field[@name='category_id']" position="after">
+                    <field name="sms_only"/>
+                </xpath>
+
+                <!-- Update that so that company type and parent id are invisible for all users (Amore is C2C so they dont need this) -->
+                <xpath expr="//field[@name='company_type']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                <xpath expr="//div[hasclass('o_row')]/field[@name='parent_id']" position="attributes">
+			        <attribute name="invisible">1</attribute>
+			    </xpath>
+                <xpath expr="//span[@name='address_name']" position="before">
+                    <field name="membership"/>
+			    </xpath>
+			    
+			    <!-- Hide if individual -->
+                <xpath expr="//page[@name='contact_addresses']" position="attributes">
+			    	<attribute name="attrs">{'invisible': [('is_company', '=', False)]}</attribute>
+			    </xpath>
+			    <xpath expr="//page[@name='sales_purchases']" position="attributes">
+			    	<attribute name="groups">base.group_system</attribute>
+			    </xpath>
+            </field>
+        </record>
+        
+        <record id="view_partner_account_form_inherited_am" model="ir.ui.view">
+            <field name="name">res.partner.account.form.inherited.am</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="account.view_partner_property_form"/>
+            <field name="arch" type="xml">
+            	<xpath expr="//page[@name='accounting']" position="attributes">
+			    	<attribute name="groups">account.group_account_invoice,account.group_account_readonly,base.group_system</attribute>
+			    </xpath>
+            </field>
+        </record>
+
+        <record id="res_partner_kanban_view_inherit" model="ir.ui.view">
+            <field name="name">res.partner.kanban.inherit.ul</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.res_partner_kanban_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//ul" position="replace">
+                    <ul>
+                        <li t-if="record.membership.raw_value"><field name="membership"/></li>
+                        <li t-if="record.nric_short.raw_value"><field name="nric_short"/></li>
+                        <li t-if="record.mobile.raw_value"><field name="mobile"/></li>
+                    </ul>
+                </xpath>
+            </field>
+        </record>
+
+
+        <record id="partner_membership_form_inherit" model="ir.ui.view">
+            <field name="name">partner_membership_form</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="priority" eval="8"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//notebook" position="inside">
+                    <page name="membership" string="Membership">
+                        <group>
+                            <group>
+                                <field name="package_last_purchase_date" readonly="1"/>
+                            </group>
+                        </group>
+                        <field name="membership_ids">
+                            <tree editable="top">
+                                <field name="create_date"/>
+                                <field name="name"/>
+                                <field name="note"/>
+                                <field name="active" widget="boolean_toggle"/>
+                            </tree>
+                        </field>
+                    </page>
+                </xpath>
+
+            </field>
+        </record>
+
+        <record id="partner_member_view_tree" model="ir.ui.view">
+            <field name="name">partner_member_view_tree</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_tree"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//field[@name='display_name']" position="after">
+                    <field name="membership" optional="show"/>
+                </xpath>
+
+            </field>
+        </record>
+
+        <record id="contacts.action_contacts" model="ir.actions.act_window">
+            <field name="context">{'res_partner_search_mode': 'customer', 'default_is_company': False}</field>
+        </record>
+    </data>
+</odoo>

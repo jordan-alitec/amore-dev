@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<!-- Therapy Order receipt template  -->
+	<template id="report_therapy_order_receipt">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+				<t t-set="o" t-value="doc['order']" />
+                <t t-call="am_wellness.report_therapy_order_document" t-lang="o.partner_id.lang"/>
+            </t>
+        </t>
+    </template>
+    
+    <template id="report_therapy_order_document">
+        <t t-call="web.internal_layout">
+            <t t-set="o" t-value="o.with_context(lang=o.partner_id.lang)" />
+            <div class="page">
+                <div class="oe_structure"/>
+                <div>
+                    <div><strong>Therapy Order:</strong> <span t-if="o.therapy_id" t-esc="o.therapy_id.name"/></div>
+                    <div><strong>Member name:</strong> <span t-field="o.partner_id"/></div>
+                    <div><strong>Date:</strong> <span t-if="o.therapy_id" t-field="o.therapy_id.date"/></div>
+                    <div><strong>Branch:</strong> <span t-if="o.therapy_id" t-field="o.therapy_id.company_id.name"/></div>
+                </div>
+
+                <table class="table table-sm o_main_table table-borderless mt-4">
+                    <tbody class="sale_tbody" style="line-height:1.5;">
+       					<!-- CREDIT PACKAGES -->
+       					<t t-if="doc['credit_grouped']">
+       						<tr><td colspan="2" style="border-top: 1px dashed #aaa; height:10px;"></td></tr>
+	       					<tr>
+	       						<td><strong>Credit Package(s)</strong></td>
+	       						<td class="text-end"><strong>Amount</strong></td>
+	       					</tr>
+						    <t t-foreach="doc['credit_grouped']" t-as="cgroup">
+						      <t t-set="cpkg_id" t-value="cgroup['package']"/>
+						      <t t-set="clines" t-value="cgroup['lines']"/>
+						      	<tr>
+					      			<td>Package ID: <t t-esc="cpkg_id.id"/> <t t-if="cpkg_id.product_id" t-esc="cpkg_id.product_id.default_code"/></td>
+	                         	</tr>
+	                         	<tr>
+									<td>Package Owner: <span t-field="cpkg_id.partner_id"/></td>
+	                         	</tr>
+	                         	<t t-set="total_used" t-value="sum([l.amount for l in clines])"/>
+								<t t-set="open_balance" t-value="cpkg_id.amount + total_used"/>
+	                         	<tr>
+									<td>Open Balance:</td>
+									<td><t t-esc="open_balance" t-options="{'widget': 'float','precision': 2, 'separator': ','}"/></td>
+	                         	</tr>
+						      	<t t-foreach="clines" t-as="cline">
+				                  <tr>
+				                    <td>- <t t-esc="cline.product_activity_id.name"/> x <t t-esc="cline.qty"></t>
+										<br/>Therapist: <t t-esc="cline.therapist_id.short_code"/>, <t t-esc="cline.therapist_id.barcode"/>
+										<br/>Before Discount:<t t-esc="-cline.product_activity_id.default_price" t-options="{'widget': 'float','precision': 2, 'separator': ','}"/>
+									</td>
+				                    <td class="text-end"><t t-esc="-cline.amount" t-options="{'widget': 'float','precision': 2, 'separator': ','}"/></td>
+				                  </tr>
+				                </t>
+				                <tr>
+									<td>End Balance:</td>
+									<td><t t-if="cpkg_id" t-esc="cpkg_id.amount" t-options="{'widget': 'float','precision': 2, 'separator': ','}"/></td>
+                           		</tr>
+                           		<tr><td style="height: 10px;"></td></tr>
+						    </t>
+					    </t>
+					    <!-- SERVICE PACKAGES -->
+						<t t-if="doc['service_grouped']">
+							<tr><td colspan="2" style="border-top: 1px dashed #aaa; height:10px;"></td></tr>
+						    <tr>
+						    	<td><strong>Service Package(s)</strong></td>
+						    	<td class="text-end"><strong>Quantity</strong></td>
+						    </tr>
+						    <t t-foreach="doc['service_grouped']" t-as="sgroup">
+							     <t t-set="spkg_id" t-value="sgroup['package']"/>
+							     <t t-set="slines" t-value="sgroup['lines']"/>
+							     <tr>
+					      			<td>Package ID: <t t-esc="spkg_id.id"/> <t t-if="spkg_id.product_id" t-esc="spkg_id.product_id.default_code"/></td>
+		                         </tr>
+		                         <t t-set="total_used" t-value="sum([l.qty for l in slines])"/>
+								<t t-set="open_balance" t-value="spkg_id.qty + total_used"/>
+	                         	<tr>
+					      			<td>Open Balance:</td>
+									<td><t t-esc="int(open_balance)"/></td>
+	                         	</tr>
+							     <t t-foreach="slines" t-as="sline">
+					                <tr>
+					                    <td>- <t t-esc="sline.product_activity_id.name"/>
+											<br/>Therapist: <t t-esc="sline.therapist_id.short_code"/>, <t t-esc="sline.therapist_id.barcode"/>
+										</td>
+					                    <td class="text-end"><t t-esc="-sline.qty"/></td>
+					                </tr>
+					             </t>
+				                <tr>
+									<td>End Balance:</td>
+									<td>
+										<t t-if="spkg_id" t-esc="spkg_id.qty"/>
+									</td>
+	                       		</tr>
+	                       		<tr><td style="height: 10px;"></td></tr>
+						   </t>
+					    </t>
+                    </tbody>
+                </table>
+
+                <div t-if="o.signature" class="mt-4 ml64 mr4" name="signature">
+                    <div class="offset-8">
+                        <img t-att-src="image_data_uri(o.signature)" style="max-height: 4cm; max-width: 8cm;"/>
+                    </div>
+                    <div class="offset-8 text-center">
+                        Member Signature
+                    </div>
+                </div>
+
+            </div>
+        </t>
+    </template>
+   
+</odoo>

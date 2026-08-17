@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>End User</title>
+
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 900px; margin: 40px auto; padding: 0 24px; color: #1a1a1a; line-height: 1.6; }
+  h1 { border-bottom: 2px solid #e5e7eb; padding-bottom: 12px; }
+  h2 { border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; margin-top: 2em; }
+  h3 { margin-top: 1.5em; }
+  code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+  pre { background: #f3f4f6; padding: 16px; border-radius: 6px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+  th, td { border: 1px solid #d1d5db; padding: 8px 12px; text-align: left; }
+  th { background: #f9fafb; font-weight: 600; }
+  blockquote { border-left: 4px solid #6366f1; margin: 1em 0; padding: 8px 16px; background: #f5f3ff; color: #4b5563; }
+  hr { border: none; border-top: 1px solid #e5e7eb; margin: 2em 0; }
+  a { color: #4f46e5; }
+</style>
+
+</head>
+<body>
+<h1>Package Conversion — User Guide</h1>
+<blockquote>
+<p>This guide covers the package conversion process on sale orders. For general sale order processing, see the <a href="../sale_ui/end_user.md">Sale Orders guide</a>.</p>
+</blockquote>
+<h2>Overview</h2>
+<p>Package conversion allows a member to use the remaining value of an existing credit or service package towards a new purchase. Instead of paying the full price, the converted amount is applied as a voucher on the new sale order — reducing the amount the member needs to pay.</p>
+<p>There are two conversion types:
+- <strong>Normal conversion</strong> — transfers the remaining balance of one package into a new package of the same or different type
+- <strong>Top-up conversion</strong> — uses a credit package balance as a discount when buying a single-session service package</p>
+<hr />
+<h2>Roles</h2>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Responsibilities</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sales Staff</strong></td>
+<td>Enable conversion mode, select packages, apply and convert</td>
+</tr>
+<tr>
+<td><strong>Manager / Admin</strong></td>
+<td>Configure conversion products and parameters</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Workflow Summary</h2>
+<pre><code>Draft sale order
+    │
+    ├── Toggle &quot;Use Conversion&quot; ON
+    │
+    ├── Click &quot;Member Package&quot; → select packages and conversion type
+    │
+    ├── Click &quot;Apply&quot; → simulator lines appear in Conversion tab
+    │
+    ├── Click &quot;Convert&quot; → confirm each conversion → packages converted
+    │
+    ├── Click &quot;Apply&quot; → converted amounts applied to order lines
+    │
+    └── Confirm and Pay → conversion amount pre-filled in payment wizard
+</code></pre>
+<hr />
+<h2>Prerequisites</h2>
+<p>For a package to be eligible for conversion, it must:</p>
+<ul>
+<li>Be in <strong>Valid</strong> or <strong>Extended</strong> state (not expired, done, cancelled, or already converted)</li>
+<li>Have a remaining balance greater than zero (credit packages: <code>amount &gt; 0</code>; service packages: <code>qty &gt; 0</code>)</li>
+<li>Not already have a prior conversion on record</li>
+<li>Its product must not have the <strong>No Conversion Allowed</strong> flag set</li>
+<li>If the original sale was part of an <strong>IHP (instalment) plan</strong>, all instalments must be fully paid — packages under an IHP with outstanding amounts are excluded from the selection wizard</li>
+</ul>
+<blockquote>
+<p>A package that has been partially or fully used can still be converted — the conversion is calculated on the <strong>remaining</strong> balance only.</p>
+</blockquote>
+<hr />
+<h2>Enabling Conversion Mode</h2>
+<ol>
+<li>Open the sale order in <strong>Draft</strong> status</li>
+<li>Set the <strong>Division</strong> field — a Division must be selected before Use Conversion can be enabled. If no Division is set, toggling the switch raises a validation error.</li>
+<li>Toggle <strong>Use Conversion</strong> on in the order form. If any existing order lines have a product division that does not match, the toggle will be rejected with an error.</li>
+<li>The <strong>Conversion</strong> tab becomes visible in the left panel</li>
+</ol>
+<blockquote>
+<p>Once conversions have been applied to the order, the <strong>Division</strong> field becomes read-only and cannot be changed.</p>
+</blockquote>
+<hr />
+<h2>Step 1 — Select Packages</h2>
+<ol>
+<li>Click <strong>Member Package</strong> in the Conversion tab</li>
+<li>The package selection wizard opens showing all eligible packages for the member. Only packages whose division matches the sale order's Division are shown.</li>
+<li>For each package, three options are available:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Convert to Service</strong></td>
+<td>Transfer remaining value into a service package</td>
+</tr>
+<tr>
+<td><strong>Convert to Credit</strong></td>
+<td>Transfer remaining value into a credit package</td>
+</tr>
+<tr>
+<td><strong>Top-Up</strong></td>
+<td>Use credit balance as a discount on a single-session service package</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Select the desired option for each package — selections are mutually exclusive per package</li>
+<li>Click <strong>Apply</strong> — simulator lines are added to the <strong>Conversion</strong> tab</li>
+</ol>
+<blockquote>
+<p><strong>Top-Up</strong> is only available for credit packages whose remaining balance is within the configured maximum (default: 80).</p>
+</blockquote>
+<hr />
+<h2>Step 2 — Convert Packages</h2>
+<ol>
+<li>In the <strong>Conversion</strong> tab, click <strong>Convert</strong></li>
+<li>For each simulator line, a conversion wizard opens showing:</li>
+<li>The source package and remaining balance</li>
+<li>The conversion type selected</li>
+<li>The calculated <strong>Converted Amount</strong></li>
+<li>Review the details and click <strong>Confirm</strong></li>
+<li>The system:</li>
+<li>Creates a conversion record (state: <strong>Done</strong>)</li>
+<li>Sets the source package state to <strong>Converted</strong> and zeroes its balance</li>
+
+</ol>
+<p>Repeat for each package in the simulator.</p>
+<hr />
+<h2>Step 3 — Apply to Order</h2>
+<ol>
+<li>Click <strong>Apply</strong> in the Conversion tab</li>
+<li>The conversion amounts are applied to the order:</li>
+<li><strong>Normal conversion</strong> — the converted amount is deducted from the amount payable on the order lines</li>
+<li><strong>Top-up conversion</strong> — a discount line is added to the order based on the credit package's discount percentage</li>
+<li>The <strong>Conversion</strong> tab shows a summary of:</li>
+<li>Total conversion amount</li>
+<li>Net payable after conversions</li>
+</ol>
+<blockquote>
+<p>The minimum purchase amount required for a normal conversion is <strong>500</strong>. The system will raise an error if the order does not meet this threshold.</p>
+</blockquote>
+<hr />
+<h2>Payment</h2>
+<p>When <strong>Confirm and Pay</strong> is clicked, the payment wizard automatically pre-fills the converted amount as a voucher payment line. Staff only need to cover the remaining balance using cash, card, or other payment methods.</p>
+<hr />
+<h2>Conversion Amount Calculation</h2>
+<table>
+<thead>
+<tr>
+<th>Package Type</th>
+<th>Conversion Logic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Credit → Credit (same type)</td>
+<td>Remaining unamortized balance transferred directly</td>
+</tr>
+<tr>
+<td>Credit ↔ Service (cross-type)</td>
+<td>Remaining value after deducting sessions used at catalogue price from the original tendered amount</td>
+</tr>
+<tr>
+<td>Service — non-fitness (standalone or bundled)</td>
+<td>Remaining value after deducting sessions used at the product's conversion base price</td>
+</tr>
+<tr>
+<td>Service — fitness, entry-based</td>
+<td>Prorated by remaining entries capped at 4 per month × remaining months (derived from expiry date)</td>
+</tr>
+<tr>
+<td>Service — fitness, unlimited (not started)</td>
+<td>Full tendered amount — package has not been activated yet</td>
+</tr>
+<tr>
+<td>Service — fitness, unlimited (active)</td>
+<td><code>max(tendered_amount − used_months × conversion_base_price, 0)</code> where <code>used_months</code> is the number of months since the start date, rounded up. Yields 0 if less than 1 full calendar month remains.</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>To see the detailed breakdown of how the converted amount was calculated for a simulator line, click the <strong>Explain</strong> button on that line in the Conversion tab. A popup shows the step-by-step figures used.</p>
+</blockquote>
+<hr />
+<h2>Top-Up Conversion Rules</h2>
+<p>Top-up conversions have additional restrictions:</p>
+<ul>
+<li>Source package must be a <strong>credit package</strong></li>
+<li>Target must be a <strong>single-session service package</strong> (qty = 1)</li>
+<li>Only <strong>one service package line</strong> is allowed in the order</li>
+<li>The discount applied equals the credit package's configured <strong>package discount %</strong></li>
+<li>Maximum top-up amount: <strong>80</strong> (configurable)</li>
+</ul>
+<hr />
+<h2>Reversing a Conversion</h2>
+<p>To undo all conversions on an order before it is confirmed:</p>
+<ol>
+<li>Click <strong>Reverse</strong> in the Conversion tab</li>
+<li>All simulator lines are removed</li>
+<li>All conversion records are cancelled</li>
+<li>Source packages are restored to their previous state and balance</li>
+</ol>
+<blockquote>
+<p>Reversal is only possible while the order is in <strong>Draft</strong>. Once the order is confirmed and paid, conversions cannot be reversed through the sale order.</p>
+</blockquote>
+<hr />
+<h2>Cancelling the Order</h2>
+<p>If a sale order with conversions is cancelled:
+- All linked conversion records are automatically unlinked from the order
+- Source packages remain in <strong>Converted</strong> state — they must be manually restored if needed via the package record directly</p>
+<hr />
+<h2>Viewing Conversions</h2>
+<ul>
+<li>A <strong>Package Conv.</strong> stat button on the sale order shows the number of linked conversion records — click it to view them</li>
+<li>On a service or credit package record, three smart buttons are available:</li>
+<li><strong>Conv. from</strong> — packages this package was converted from</li>
+<li><strong>Converted to</strong> — packages this package was converted into</li>
+<li><strong>Convert</strong> — count of all conversion records linked to this package</li>
+</ul>
+<hr />
+<h2>Status Reference</h2>
+<h3>Package States After Conversion</h3>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Converted</strong></td>
+<td>Package has been fully converted; balance is zero</td>
+</tr>
+<tr>
+<td><strong>Valid</strong></td>
+<td>Package is still active (not yet converted)</td>
+</tr>
+<tr>
+<td><strong>Done</strong></td>
+<td>Package consumed normally or source of a completed conversion</td>
+</tr>
+</tbody>
+</table>
+<h3>Package Conversion Record States</h3>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Draft</strong></td>
+<td>Conversion created but not yet confirmed</td>
+</tr>
+<tr>
+<td><strong>Done</strong></td>
+<td>Conversion confirmed; source package state set to Converted and balance zeroed</td>
+</tr>
+<tr>
+<td><strong>Cancel</strong></td>
+<td>Conversion was reversed</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Configuration</h2>
+<p>The following settings are managed in <strong>Settings &gt; Amore</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Package Conversion Product</strong></td>
+<td>Product used when recording conversions on sale lines</td>
+</tr>
+<tr>
+<td><strong>Upgrade Admin Fee</strong></td>
+<td>Fee product applied for fitness package upgrades</td>
+</tr>
+</tbody>
+</table>
+<p>System parameters (configured by administrators):</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>conversion.top.up.max</code></td>
+<td>80</td>
+<td>Maximum credit balance eligible for top-up</td>
+</tr>
+<tr>
+<td><code>package.conversion.min</code></td>
+<td>500</td>
+<td>Minimum purchase amount required for normal conversion</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Frequently Asked Questions</h2>
+<p><strong>Can a partially used package be converted?</strong>
+Yes. The conversion is calculated on the remaining balance only — sessions or credit already used are excluded.</p>
+<p><strong>Can a package be converted more than once?</strong>
+No. Once a package is in <strong>Converted</strong> state, it cannot be selected for conversion again.</p>
+<p><strong>What happens to the source package after conversion?</strong>
+Its state changes to <strong>Converted</strong> and its balance is set to zero. The original values are recorded on the conversion record for audit purposes.</p>
+<p><strong>Can I convert both a credit package and a service package in the same order?</strong>
+Yes. Each package is converted independently through the simulator. Multiple packages can be selected and converted in the same order.</p>
+<p><strong>Why is the "Top-Up" option not available for my credit package?</strong>
+The remaining balance of the credit package exceeds the maximum top-up amount (default: 80). Top-up is only available for smaller balances. Use a normal conversion instead.</p>
+<p><strong>The "Convert" button is not appearing for a package — why?</strong>
+The package may already be converted, expired, done, or cancelled. Only packages in <strong>Valid</strong> or <strong>Extended</strong> state with a remaining balance are eligible.</p>
+<p><strong>Can I reverse a conversion after the order is confirmed?</strong>
+No. Reversal is only available while the order is in Draft. Once confirmed and paid, the conversion is final and must be handled through accounting adjustments.</p>
+</body>
+</html>

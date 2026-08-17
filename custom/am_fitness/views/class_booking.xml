@@ -1,0 +1,148 @@
+<odoo>
+
+    <record id="class_booking_view_tree" model="ir.ui.view">
+        <field name="name">class_booking_view_tree</field>
+        <field name="model">class.booking</field>
+        <field name="arch" type="xml">
+            <tree string="Class Booking" decoration-danger="expiry_warning or check_in_status == 'no_show'" decoration-warning="check_in_status == 'waiting_list'" decoration-success="check_in_status =='check_in'" expand="1" create="0" js_class="class_booking_tree">
+
+                <field name="partner_image" widget="image" options="{'size': [100, 100]}"/>
+                <field name="partner_id"/>
+                <field name="index_spot" string="Index / Spot"/>
+                <field name="create_date" string="Booking Date Time" optional="show"/>
+                <field name="create_uid" string="Reserved By" optional="show"/>
+                <field name="member_check_in_time" string="Check-in Time" optional="show"/>
+                <field name="check_in_by" string="Checked in by" optional="show"/>
+                <field name="state" optional="hide"/>
+                <field name="class_schedule_id" optional="hide"/>
+                <field name="class_start_datetime" optional="show"/>
+                <field name="company_id" optional="hide"/>
+                <field name="package_expiry_date" invisible="1"/>
+                <field name="expiry_warning" invisible="1"/>
+                <field name="check_in_status" invisible="1"/>
+<!--                <field name="user_id"/>-->
+
+            </tree>
+        </field>
+    </record>
+
+    <record id="class_booking_view_form" model="ir.ui.view">
+        <field name="name">class_booking_view_form</field>
+        <field name="model">class.booking</field>
+        <field name="arch" type="xml">
+            <form string="Class Booking" create="0">
+                <header>
+                    <button name="button_set_show_up" type="object" string="Show Up" states="booked" class="oe_highlight"
+                            groups="am_master.group_customer_service,am_operation.group_sales,am_master.group_supervisor,am_master.group_spa_mship_manager,am_master.group_branch_manager,am_master.group_area_manager,am_master.group_admin,base.group_system"/>
+<!--                    <button name="button_set_attended" type="object" string="Attended" states="show_up" class="oe_highlight"/>-->
+                    <button name="button_set_cancelled" type="object" string="Cancel" states="booked,waiting_list,show_up,attended" class="oe_highlight"/>
+                    <button name="button_set_forfeited" type="object" string="NO SHOW" class="btn-warning" states="booked"
+                            groups="am_master.group_branch_manager,am_master.group_area_manager,am_master.group_admin,base.group_system"/>
+                    <button name="button_remove_booking" type="object" string="Remove" class="btn-warning"
+                            groups="am_master.group_branch_manager"
+                            attrs="{'invisible': [('state', 'not in', ['cancelled', 'trainer_cancelled', 'forfeited', 'attended'])]}"/>
+                    <field name="state" widget="statusbar" options="{'clickable': False}" statusbar_visible="booked,waiting_list,show_up,attended"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="schedule_domain" invisible="1"/>
+                            <field name="class_schedule_id" domain="schedule_domain"/>
+                            <field name="class_start_datetime"/>
+                            <field name="company_id"/>
+                        </group>
+                        <group>
+                            <field name="service_package_id" domain="[('partner_id', '=', partner_id), ('product_id.division', '=', 'fitness'), ('state', 'in', ['new', 'valid'])]"/>
+                            <field name="package_expiry_date"/>
+                            <field name="user_id"/>
+                            <field name="create_date"/>
+                            <field name="spot"/>
+                        </group>
+
+                        <group>
+                            <field name="package_usage_id" readonly="1"/>
+                            <field name="member_check_in_time"/>
+                            <field name="check_in_by"/>
+                            <field name="forfeited_by"/>
+                        </group>
+                    </group>
+                </sheet>
+
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+
+            </form>
+        </field>
+    </record>
+
+    <record id="class_booking_view_kanban" model="ir.ui.view">
+        <field name="name">class.booking.kanban</field>
+        <field name="model">class.booking</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_class_booking" create="0" js_class="class_booking_kanban">
+                <field name="partner_id"/>
+                <field name="partner_image"/>
+                <field name="class_schedule_id"/>
+                <field name="spot"/>
+                <field name="state"/>
+                <field name="check_in_status" invisible="1"/>
+                <field name="company_id"/>
+                <field name="expiry_warning" invisible="1"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div style="width:500px !important;" t-attf-class="oe_kanban_card oe_kanban_global_click #{record.check_in_status.raw_value == 'no_show' ? 'oe_kanban_color_1' : ''} #{record.check_in_status.raw_value == 'check_in' ? 'oe_kanban_color_10' : ''} #{record.check_in_status.raw_value == 'waiting_list' ? 'oe_kanban_color_3' : ''} #{record.expiry_warning.raw_value ? 'bg-light-red' : ''}">
+                                <field name="check_in_status" invisible="1"/>
+                            <div class="o_kanban_image">
+                                <field name="partner_image" widget="image"/>
+                            </div>
+                            <div class="oe_kanban_details">
+                                <strong class="o_kanban_record_title">
+                                    <field name="partner_id" />
+                                </strong>
+                                <div>
+
+                                    <strong>
+                                    <field name="membership" />
+                                </strong>
+                                </div>
+
+                                <div t-if="record.spot.raw_value">
+                                    Spot: <field name="spot"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="class_booking_view_search" model="ir.ui.view">
+        <field name="name">class.booking.search</field>
+        <field name="model">class.booking</field>
+        <field name="arch" type="xml">
+            <search string="Search Class Booking">
+                <field name="partner_id" string="Member"/>
+                <field name="class_schedule_id"/>
+                <filter name="booking_upcoming"
+                        string="Upcoming"
+                        domain="[('class_start_datetime', '&gt;', context.get('booking_upcoming_cutoff') or context_today().strftime('%Y-%m-%d 00:00:00'))]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="class_booking_action" model="ir.actions.act_window">
+        <field name="name">Class Booking</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">class.booking</field>
+        <field name="view_mode">tree,kanban,form</field>
+        <field name="domain">[('company_id', '=', allowed_company_ids[0])]</field>
+        <field name="context">{'default_company_id': allowed_company_ids[0]}</field>
+    </record>
+
+    <menuitem id="menu_class_booking" parent="menu_fitness_root" action="class_booking_action" sequence="20"/>
+
+</odoo>

@@ -1,0 +1,70 @@
+<odoo>
+<data noupdate="0">
+    <!-- 1. Class booking auto-transferred from waiting list -->
+    <record id="noti_class_waitlist_auto_confirmed" model="am.mobile.notification.template">
+        <field name="name">Class Waitlist Auto Confirmed</field>
+        <field name="code">class_waitlist_auto_confirmed</field>
+        <field name="active">True</field>
+        <field name="title_template">Class Booking Confirmed</field>
+        <field name="body_template">The class booking for {class_name} at {branch_name} at {start_time} on {date} is available. We have automatically confirmed your booking. You may check the confirmation under 'My Bookings'.</field>
+    </record>
+
+
+    <!-- 3. Class instructor replaced -->
+    <record id="noti_class_instructor_replaced" model="am.mobile.notification.template">
+        <field name="name">Class Instructor Replaced</field>
+        <field name="code">class_instructor_replaced</field>
+        <field name="active">True</field>
+        <field name="title_template">Class Instructor Replaced</field>
+        <field name="body_template">Your class booking at {branch_name} at {start_time} on {date} has been changed to {class_name} by {replacement_instructor_name}. Sorry for any inconvenience caused.</field>
+    </record>
+
+    <!-- 4. Open class slot offered to mobile user -->
+    <record id="noti_class_slot_available" model="am.mobile.notification.template">
+        <field name="name">Class Slot Available</field>
+        <field name="code">class_slot_available</field>
+        <field name="active">True</field>
+        <field name="title_template">Class Slot Available</field>
+        <field name="body_template">{class_name} by {instructor_name} is now available at {branch_name} at {start_time} on {date}. There are {available_slots} slots available now. Please note that booking is based on first-come-first-served basis. Would you like to confirm booking?</field>
+    </record>
+
+    <!-- 7. Package extension approved -->
+    <record id="noti_package_extension_approved" model="am.mobile.notification.template">
+        <field name="name">Package Extension Approved</field>
+        <field name="code">package_extension_approved</field>
+        <field name="active">True</field>
+        <field name="title_template">Package Extension Approved</field>
+        <field name="body_template">Your extension request for your {package_type} Package from {start_date} to {end_date} has been approved.</field>
+    </record>
+
+    <!-- 8. Package extension rejected -->
+    <record id="noti_package_extension_rejected" model="am.mobile.notification.template">
+        <field name="name">Package Extension Rejected</field>
+        <field name="code">package_extension_rejected</field>
+        <field name="active">True</field>
+        <field name="title_template">Package Extension Rejected</field>
+        <field name="body_template">Your extension request for your {package_type} Package from {start_date} to {end_date} has been rejected. Please refer to your branch representative.</field>
+    </record>
+
+    <!-- 9. Class instance cancelled -->
+    <record id="noti_class_instance_cancelled" model="am.mobile.notification.template">
+        <field name="name">Class Instance Cancelled</field>
+        <field name="code">class_instance_cancelled</field>
+        <field name="active">True</field>
+        <field name="title_template">Class Cancelled</field>
+        <field name="body_template">{class_name} at {branch_name} at {start_time} on {date} has been cancelled. Sorry for any inconvenience caused.</field>
+    </record>
+
+    <!-- 10. Class type changed -->
+    <record id="noti_class_type_changed" model="am.mobile.notification.template">
+        <field name="name">Class Type Changed</field>
+        <field name="code">class_type_changed</field>
+        <field name="active">True</field>
+        <field name="title_template">Class Type Changed</field>
+        <field name="body_template">{old_class_name} at {branch_name} at {start_time} on {date} has been changed to {new_class_name}. Sorry for any inconvenience caused.</field>
+    </record>
+
+
+    </data>
+</odoo>
+

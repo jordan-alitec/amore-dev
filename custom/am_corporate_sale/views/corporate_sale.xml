@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="corporate_sale_view_tree" model="ir.ui.view">
+            <field name="name">corporate_sale_view_tree</field>
+            <field name="model">corporate.sale</field>
+            <field name="arch" type="xml">
+                <tree string="Corporate Sale">
+                    <field name="name"/>
+                    <field name="date_order"/>
+                    <field name="amount"/>
+                    <field name="state"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="corporate_sale_view_form" model="ir.ui.view">
+            <field name="name">corporate_sale_view_form</field>
+            <field name="model">corporate.sale</field>
+            <field name="arch" type="xml">
+                <form string="Corporate Sale">
+                    <header>
+                        <button name="button_new" type="object" string="Draft" states="cancel" class="btn-primary"/>
+                        <button name="button_convert" type="object" string="Convert" states="new" class="btn-primary"/>
+                        <button name="button_confirm" type="object" string="Confirm" states="converted" class="btn-primary" groups="am_corporate_sale.group_corporate_sale"/>
+                        <button name="button_cancel" type="object" string="Cancel" states="converted,confirmed" class="btn-primary" groups="am_corporate_sale.group_corporate_sale"/>
+                        <field name="state" widget="statusbar"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="product_id"/>
+                                <field name="partner_id" attrs="{'invisible':[('partner_id', '=', False)]}"/>
+                                <field name="description"/>
+                            </group>
+                            <group>
+                                <field name="date_order"/>
+                                <field name="amount"/>
+                            </group>
+                        </group>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="corporate_sale_action" model="ir.actions.act_window">
+            <field name="name">Corporate Sale</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">corporate.sale</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <menuitem id="menu_corporate_sale_root" name="Corporate Sale" parent="menu_corporate_sale" sequence="30" action="corporate_sale_action"/>
+
+
+    </data>
+</odoo>

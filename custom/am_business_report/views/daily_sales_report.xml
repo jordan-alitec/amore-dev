@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Parent Menu -->
+    <menuitem id="menu_business_reports"
+              name="Business Reports"
+              parent="am_master.menu_master_reports"
+              groups="am_master.group_spa_mship_manager,am_master.group_branch_manager"
+              sequence="10"/>
+
+    <!-- Search View with Filters -->
+    <record id="daily_sales_report_view_search" model="ir.ui.view">
+        <field name="name">daily.sales.report.search</field>
+        <field name="model">daily.sales.report</field>
+        <field name="arch" type="xml">
+            <search string="Daily Sales Report">
+                <!-- Division Filters -->
+                <filter name="wellness" string="Wellness"
+                        domain="[('division', '=', 'wellness')]"/>
+                <filter name="fitness" string="Fitness"
+                        domain="[('division', '=', 'fitness')]"/>
+                <filter name="pt" string="PT"
+                        domain="[('division', '=', 'pt')]"/>
+                <separator/>
+
+                <!-- Date Range Filters -->
+                <filter name="today" string="Today"
+                        domain="[('date', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter name="last_7_days" string="Last 7 Days"
+                        domain="[('date', '&gt;=', (context_today() - relativedelta(days=6)).strftime('%Y-%m-%d'))]"/>
+                <filter name="last_10_days" string="Last 10 Days"
+                        domain="[('date', '&gt;=', (context_today() - relativedelta(days=9)).strftime('%Y-%m-%d'))]"/>
+                <filter name="this_month" string="This Month"
+                        domain="[('date', '&gt;=', context_today().strftime('%Y-%m-01'))]"/>
+                <separator/>
+
+                <!-- Field Filters -->
+                <field name="company_id"/>
+                <field name="division"/>
+                <field name="product_type"/>
+                <field name="date"/>
+
+                <!-- Group By Options -->
+                <group expand="0" string="Group By">
+                    <filter string="Branch" name="group_by_company"
+                            context="{'group_by': 'company_id'}"/>
+                    <filter string="Division" name="group_by_division"
+                            context="{'group_by': 'division'}"/>
+                    <filter string="Product Type" name="group_by_type"
+                            context="{'group_by': 'product_type'}"/>
+                    <separator/>
+                    <filter string="Date" name="group_by_date"
+                            context="{'group_by': 'date:day'}"/>
+                    <filter string="Week" name="group_by_week"
+                            context="{'group_by': 'date:week'}"/>
+                    <filter string="Month" name="group_by_month"
+                            context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Pivot View -->
+    <record id="daily_sales_report_view_pivot" model="ir.ui.view">
+        <field name="name">daily.sales.report.pivot</field>
+        <field name="model">daily.sales.report</field>
+        <field name="arch" type="xml">
+            <pivot string="Daily Sales Analysis">
+                <field name="date" type="row" interval="day"/>
+                <field name="company_id" type="col"/>
+                <field name="tendered_amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Graph View -->
+    <record id="daily_sales_report_view_graph" model="ir.ui.view">
+        <field name="name">daily.sales.report.graph</field>
+        <field name="model">daily.sales.report</field>
+        <field name="arch" type="xml">
+            <graph string="Daily Sales Trend" type="bar">
+                <field name="date" interval="day"/>
+                <field name="tendered_amount" type="measure"/>
+                <field name="company_id"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Action: All Divisions -->
+    <record id="action_daily_sales_report" model="ir.actions.act_window">
+        <field name="name">Daily Sales Report</field>
+        <field name="res_model">daily.sales.report</field>
+        <field name="groups_id" eval="[(4, ref('am_master.group_spa_mship_manager')), (4, ref('am_master.group_branch_manager'))]"/>
+        <field name="view_mode">pivot,graph</field>
+        <field name="context">{
+            'search_default_last_10_days': 1,
+            'pivot_measures': ['tendered_amount'],
+            'pivot_column_groupby': ['company_id'],
+            'pivot_row_groupby': ['date:day']
+        }</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Daily sales report by division and branch
+            </p>
+            <p>
+                This report shows total sales aggregated by date, branch, and division.
+                Use filters to focus on specific divisions or date ranges.
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_daily_sales_report"
+              name="Daily Sales"
+              parent="menu_business_reports"
+              action="action_daily_sales_report"
+              groups="am_master.group_spa_mship_manager,am_master.group_branch_manager"
+              sequence="10"/>
+
+    <!-- Action: Wellness Only -->
+    <record id="action_daily_sales_wellness" model="ir.actions.act_window">
+        <field name="name">Wellness Daily Sales</field>
+        <field name="res_model">daily.sales.report</field>
+        <field name="groups_id" eval="[(4, ref('am_master.group_spa_mship_manager')), (4, ref('am_master.group_branch_manager'))]"/>
+        <field name="view_mode">pivot,graph</field>
+        <field name="domain">[('division', '=', 'wellness')]</field>
+        <field name="context">{
+            'search_default_last_10_days': 1,
+            'pivot_measures': ['tendered_amount'],
+            'pivot_column_groupby': ['company_id'],
+            'pivot_row_groupby': ['date:day']
+        }</field>
+    </record>
+
+    <menuitem id="menu_daily_sales_wellness"
+              name="Wellness Sales"
+              parent="menu_business_reports"
+              action="action_daily_sales_wellness"
+              groups="am_master.group_spa_mship_manager,am_master.group_branch_manager"
+              sequence="20"/>
+
+    <!-- Action: Fitness Only -->
+    <record id="action_daily_sales_fitness" model="ir.actions.act_window">
+        <field name="name">Fitness Daily Sales</field>
+        <field name="res_model">daily.sales.report</field>
+        <field name="groups_id" eval="[(4, ref('am_master.group_spa_mship_manager')), (4, ref('am_master.group_branch_manager'))]"/>
+        <field name="view_mode">pivot,graph</field>
+        <field name="domain">[('division', '=', 'fitness')]</field>
+        <field name="context">{
+            'search_default_last_10_days': 1,
+            'pivot_measures': ['tendered_amount'],
+            'pivot_column_groupby': ['company_id'],
+            'pivot_row_groupby': ['date:day']
+        }</field>
+    </record>
+
+    <menuitem id="menu_daily_sales_fitness"
+              name="Fitness Sales"
+              parent="menu_business_reports"
+              action="action_daily_sales_fitness"
+              groups="am_master.group_spa_mship_manager,am_master.group_branch_manager"
+              sequence="30"/>
+
+    <!-- Action: PT Only -->
+    <record id="action_daily_sales_pt" model="ir.actions.act_window">
+        <field name="name">PT Daily Sales</field>
+        <field name="res_model">daily.sales.report</field>
+        <field name="groups_id" eval="[(4, ref('am_master.group_spa_mship_manager')), (4, ref('am_master.group_branch_manager'))]"/>
+        <field name="view_mode">pivot,graph</field>
+        <field name="domain">[('division', '=', 'pt')]</field>
+        <field name="context">{
+            'search_default_last_10_days': 1,
+            'pivot_measures': ['tendered_amount'],
+            'pivot_column_groupby': ['company_id'],
+            'pivot_row_groupby': ['date:day']
+        }</field>
+    </record>
+
+    <menuitem id="menu_daily_sales_pt"
+              name="PT Sales"
+              parent="menu_business_reports"
+              action="action_daily_sales_pt"
+              groups="am_master.group_spa_mship_manager,am_master.group_branch_manager"
+              sequence="40"/>
+
+    <!-- Sales Dashboard - Top Level Menu -->
+    <menuitem id="menu_sales_dashboard_root"
+              name="Reporting"
+              groups="am_master.group_spa_mship_manager,am_master.group_branch_manager"
+              sequence="20"
+              web_icon="am_business_report,static/description/amore_reports.png"/>
+
+    <!-- Data Menu -->
+    <menuitem id="menu_business_data_root"
+              name="Data"
+              parent="menu_sales_dashboard_root"
+              groups="am_master.group_spa_mship_manager,am_master.group_branch_manager"
+              sequence="40"/>
+
+    <!-- Revenue Reports Menu -->
+    <menuitem id="menu_business_reports_root"
+              name="Revenue Reports"
+              parent="menu_sales_dashboard_root"
+              groups="am_master.group_spa_mship_manager,am_master.group_branch_manager"
+              sequence="10"/>
+
+    <!-- Attendance Reports Menu -->
+    <menuitem id="menu_attendance_reports_root"
+              name="Attendance Reports"
+              parent="menu_sales_dashboard_root"
+              groups="am_master.group_branch_manager"
+              sequence="30"/>
+
+    <!-- Income by Category Report Action -->
+    <record id="action_income_by_category" model="ir.actions.client">
+        <field name="name">Income by Category</field>
+        <field name="tag">am_business_report.income_by_category</field>
+    </record>
+
+    <!-- Income by Category Menu -->
+    <menuitem id="menu_income_by_category"
+              name="Income by Category"
+              parent="menu_business_reports_root"
+              action="action_income_by_category"
+              groups="am_master.group_spa_mship_manager,am_master.group_branch_manager"
+              sequence="10"/>
+
+    <!-- Tree View -->
+    <record id="daily_sales_report_view_tree" model="ir.ui.view">
+        <field name="name">daily.sales.report.tree</field>
+        <field name="model">daily.sales.report</field>
+        <field name="arch" type="xml">
+            <tree string="Daily Sales">
+                <field name="date"/>
+                <field name="company_id"/>
+                <field name="division"/>
+                <field name="product_type"/>
+                <field name="product_category_id"/>
+                <field name="tendered_amount" sum="Total Sales"/>
+                <field name="order_count" sum="Total Orders"/>
+                <field name="line_count" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Action: Data (Tree View Default) -->
+    <record id="action_sales_dashboard_data" model="ir.actions.act_window">
+        <field name="name">Data</field>
+        <field name="res_model">daily.sales.report</field>
+        <field name="groups_id" eval="[(4, ref('am_master.group_spa_mship_manager')), (4, ref('am_master.group_branch_manager'))]"/>
+        <field name="view_mode">tree,pivot,graph</field>
+        <field name="context">{
+            'search_default_last_10_days': 1
+        }</field>
+    </record>
+
+    <!-- Branch Sales Submenu -->
+    <menuitem id="menu_branch_sales"
+              name="Sales Data"
+              parent="menu_business_data_root"
+              action="action_sales_dashboard_data"
+              groups="am_master.group_spa_mship_manager,am_master.group_branch_manager"
+              sequence="10"/>
+</odoo>

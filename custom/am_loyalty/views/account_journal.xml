@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- do_not_earn_loyalty field is defined in am_loyalty/models/account_journal.py.
+     The view is handled by am_sale_payment/views/account_journal.xml,
+     which owns the Amore Configuration tab and depends on am_loyalty. -->
+<odoo/>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <!-- Wellness Categories -->
+        <record id="category_wellness_service" model="product.category">
+            <field name="name">1- Wellness Package</field>
+        </record>
+        <record id="category_wellness_product" model="product.category">
+            <field name="name">2- Wellness Product</field>
+        </record>
+
+        <!-- Fitness Categories -->
+        <record id="category_fitness_service" model="product.category">
+            <field name="name">3- Fitness Package</field>
+        </record>
+        <record id="category_fitness_product" model="product.category">
+            <field name="name">4- Fitness Product</field>
+        </record>
+
+        <!-- PT Categories -->
+        <record id="category_pt_package" model="product.category">
+            <field name="name">5- PT Package</field>
+        </record>
+
+        <!-- Other -->
+        <record id="category_other" model="product.category">
+            <field name="name">6- Other</field>
+        </record>
+    </data>
+</odoo>

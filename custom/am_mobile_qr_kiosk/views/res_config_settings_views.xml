@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_inherit_mobile_qr_kiosk" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.mobile.qr.kiosk</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('settings')]" position="inside">
+                <div class="app_settings_block" data-string="Redis" string="Redis Configuration" data-key="am_mobile_qr_kiosk" data-img="/am_mobile_qr_kiosk/description/icon.png">
+                    <h2>Redis Configuration</h2>
+                    <div class="row mt16 o_settings_container">
+                        <div class="col-12 col-lg-6 o_setting_box">
+                            <div class="o_setting_left_pane"/>
+                            <div class="o_setting_right_pane">
+                                <label for="kiosk_qr_ttl_seconds" string="QR Token TTL"/>
+                                <div class="text-muted">Token expiry in seconds for Redis-backed kiosk QR.</div>
+                                <div class="content-group">
+                                    <field name="kiosk_qr_ttl_seconds"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-lg-6 o_setting_box">
+                            <div class="o_setting_left_pane"/>
+                            <div class="o_setting_right_pane">
+                                <label for="kiosk_qr_redis_host" string="Redis Host"/>
+                                <div class="content-group">
+                                    <field name="kiosk_qr_redis_host"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-lg-6 o_setting_box">
+                            <div class="o_setting_left_pane"/>
+                            <div class="o_setting_right_pane">
+                                <label for="kiosk_qr_redis_port" string="Redis Port"/>
+                                <div class="content-group">
+                                    <field name="kiosk_qr_redis_port"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-lg-6 o_setting_box">
+                            <div class="o_setting_left_pane"/>
+                            <div class="o_setting_right_pane">
+                                <label for="kiosk_qr_redis_db" string="Redis DB"/>
+                                <div class="content-group">
+                                    <field name="kiosk_qr_redis_db"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-lg-6 o_setting_box">
+                            <div class="o_setting_left_pane"/>
+                            <div class="o_setting_right_pane">
+                                <label for="kiosk_qr_redis_password" string="Redis Password"/>
+                                <div class="content-group">
+                                    <field name="kiosk_qr_redis_password" password="True"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-lg-6 o_setting_box">
+                            <div class="o_setting_left_pane">
+                                <field name="kiosk_qr_redis_ssl"/>
+                            </div>
+                            <div class="o_setting_right_pane">
+                                <label for="kiosk_qr_redis_ssl" string="Use Redis SSL/TLS"/>
+                                <div class="text-muted">Enable for TLS-only Redis or Valkey endpoints.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

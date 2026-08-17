@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<!-- No need to control this menu -->
+    <!-- <record id="am_sale_ui.menu_sale_order_pos_ui" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [ref('am_operation.group_sales')])]"/>
+    </record> -->
+</odoo>

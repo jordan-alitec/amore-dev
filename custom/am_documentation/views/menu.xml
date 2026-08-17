@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ── DOCUMENTATION ─────────────────────────────────────── -->
+    <menuitem id="menu_documentation" name="Documentation"
+              parent="am_master.menu_master_config" sequence="99"/>
+
+    <record id="action_documentation_index" model="ir.actions.act_url">
+        <field name="name">Documentation</field>
+        <field name="url">/am_documentation/static/main.html</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_documentation_index" name="Documentation"
+              parent="am_documentation.menu_documentation"
+              action="action_documentation_index"
+              sequence="10"/>
+
+    <!-- Configuration Submenu -->
+    <menuitem id="menu_documentation_configuration" name="Configuration"
+              parent="am_documentation.menu_documentation" sequence="20"/>
+
+    <!-- Configuration Note -->
+    <record id="action_configuration_note" model="ir.actions.act_url">
+        <field name="name">Configuration Note</field>
+        <field name="url">/am_documentation/static/documentation/configuration/configuration_note.html</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_documentation_configuration_note" name="Configuration Note"
+              parent="am_documentation.menu_documentation_configuration"
+              action="action_configuration_note"
+              sequence="10"/>
+
+    <!-- System Configuration Example -->
+    <record id="action_configuration_example" model="ir.actions.act_url">
+        <field name="name">System Configuration Example</field>
+        <field name="url">/am_documentation/static/documentation/configuration/configuration_example.html</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_documentation_configuration_example" name="System Configuration Example"
+              parent="am_documentation.menu_documentation_configuration"
+              action="action_configuration_example"
+              sequence="20"/>
+</odoo>

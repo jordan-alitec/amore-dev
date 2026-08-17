@@ -1,0 +1,9 @@
+<odoo>
+
+    <menuitem id="menu_locker_branch_config"
+              name="Lockers"
+              parent="menu_fitness_root"
+              action="am_locker.locker_branch_config_action"
+              sequence="70"/>
+
+</odoo>

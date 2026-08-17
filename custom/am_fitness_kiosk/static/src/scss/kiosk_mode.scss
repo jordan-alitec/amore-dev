@@ -1,0 +1,2118 @@
+
+/* Declaration reminder modal styling */
+.o_declaration_modal .declaration-modal-content {
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.o_declaration_modal .modal-title {
+    font-size: 2.5rem;
+}
+
+.o_declaration_modal .declaration-msg {
+    font-size: 1.5rem;
+    color: #333;
+}
+
+.o_declaration_modal .btn.btn-success {
+    background-color: #98a867; /* green from mock */
+    border-color: #98a867;
+    border-radius: 12px;
+    min-width: 140px;
+}
+
+.o_fitness_kiosk_mode_container {
+    background: white !important;
+    position: relative;
+    height: 100svh;
+    overflow: hidden;
+}
+
+/* Override Bootstrap h-100 class if present */
+.o_fitness_kiosk_mode_container.h-100 {
+    height: 100svh !important;
+    min-height: 100svh !important;
+    overflow: hidden;
+}
+
+/* Ensure backdrop only covers content, not extra space */
+.o_fitness_kiosk_mode_backdrop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: auto;
+    height: 100%;
+}
+
+.o_fitness_kiosk_mode {
+    border-radius: 1rem;
+    box-shadow: none;
+    backdrop-filter: none;
+    position: relative;
+}
+
+.o_kiosk_keypad .btn {
+    height: 4.5rem;
+    font-size: 1.75rem;
+    border-radius: 0.75rem;
+}
+
+@media (min-width: 768px) {
+    .o_kiosk_keypad .btn {
+        height: 5rem;
+        font-size: 2rem;
+    }
+}
+
+.o_fitness_kiosk_mode {
+    @include media-breakpoint-up(md) {
+        min-width: map-get($grid-breakpoints, 'md') * .6;
+
+        .o_fitness_kiosk_mode_user_badge {
+            @include o-position-absolute(auto, $border-width * -1, 100%, $border-width * -1); // Compensate card's border
+        }
+    }
+
+    .o_fitness_kiosk_mode_back_button_md {
+        aspect-ratio: 1;
+        transform: translate(-50%, -50%); // Once migrate to BS5, can be replaced by 'translate-middle' class.
+    }
+
+    .o_fitness_kiosk_mode_PINbox_button {
+        aspect-ratio: 1.8;
+    }
+}
+
+.o_kiosk_video_wrapper {
+	width: 100%;
+	max-width: 28rem;
+	aspect-ratio: 1;
+	border-radius: 1rem;
+	overflow: hidden;
+	position: relative;
+	border: 2px solid rgba(255,255,255,0.25);
+	box-shadow: 0 1rem 2rem rgba(0,0,0,0.25);
+	background: #000;
+}
+
+.o_kiosk_video {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+// Main menu landing screen, tuned for iPad 10 landscape kiosk use.
+.o_amore_public_kiosk_body {
+    margin: 0;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+#o_amore_public_kiosk_root,
+.o_amore_public_kiosk_mount {
+    width: 100vw;
+    min-height: 100vh;
+}
+
+.o_amore_public_kiosk_notifications {
+    position: fixed;
+    z-index: 5000;
+    top: 1rem;
+    left: 50%;
+    width: calc(100vw - 2rem);
+    max-width: 34rem;
+    transform: translateX(-50%);
+}
+
+.o_amore_public_kiosk_notification {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 0.9rem 1.1rem;
+    border-radius: 1rem;
+    background: #111111;
+    color: #ffffff;
+    box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.18);
+}
+
+.o_amore_public_kiosk_notification_danger {
+    background: #9c1c1c;
+}
+
+.o_amore_public_kiosk_notification_success {
+    background: #157347;
+}
+
+.o_amore_verifying_overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 4200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: inherit;
+    background:
+        radial-gradient(circle at 50% 42%, rgba(224, 225, 0, 0.16), transparent 18rem),
+        linear-gradient(145deg, rgba(4, 4, 4, 0.95), rgba(18, 18, 13, 0.94));
+    color: #ffffff;
+}
+
+.o_amore_verifying_panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(2rem, 4vh, 3rem);
+    min-width: Min(24rem, 76vw);
+    min-height: Min(24rem, 68vh);
+}
+
+.o_amore_verifying_bars {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(0.7rem, 1.8vw, 1rem);
+    height: clamp(8rem, 22vh, 12rem);
+}
+
+.o_amore_verifying_bar {
+    display: block;
+    width: clamp(0.55rem, 1.4vw, 0.9rem);
+    height: clamp(4.3rem, 12vh, 7.8rem);
+    border-radius: 999px;
+    background: #e0e100;
+    box-shadow:
+        0 0 0.7rem rgba(224, 225, 0, 0.86),
+        0 0 2rem rgba(224, 225, 0, 0.38);
+    animation: amore-verifying-bars 0.95s ease-in-out infinite;
+}
+
+.o_amore_verifying_bar:nth-child(1) {
+    animation-delay: -0.36s;
+}
+
+.o_amore_verifying_bar:nth-child(2) {
+    animation-delay: -0.18s;
+}
+
+.o_amore_verifying_bar:nth-child(3) {
+    animation-delay: 0s;
+}
+
+.o_amore_verifying_bar:nth-child(4) {
+    animation-delay: 0.18s;
+}
+
+.o_amore_verifying_bar:nth-child(5) {
+    animation-delay: 0.36s;
+}
+
+.o_amore_verifying_text {
+    font-size: clamp(1.35rem, 3vw, 2.15rem);
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1.2;
+    color: rgba(255, 255, 255, 0.86);
+}
+
+@keyframes amore-verifying-bars {
+    0%,
+    100% {
+        transform: scaleY(0.58);
+        opacity: 0.62;
+    }
+
+    45% {
+        transform: scaleY(1.08);
+        opacity: 1;
+    }
+}
+
+.o_amore_main_menu_screen {
+    --amore-lime: #d7df23;
+    --amore-red: #ff3f19;
+    --amore-blue: #1a49ff;
+    --amore-display-font: "ITC Avant Garde Gothic", "Avant Garde", "Century Gothic", sans-serif;
+    --amore-support-font: "Avenir", "Avenir Next", "Montserrat", sans-serif;
+    position: relative;
+    width: 100vw;
+    max-width: none;
+    height: 100svh;
+    min-height: 100svh;
+    margin: 0 auto;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 0;
+    background: #ffffff;
+}
+
+.o_amore_main_menu_background {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-color: #ffffff;
+    background-image: url("/am_fitness_kiosk/static/src/img/kiosk-main-menu-reference.png");
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: contain;
+}
+
+.o_amore_main_menu_datetime {
+    position: absolute;
+    top: 4.6%;
+    right: 8.8%;
+    z-index: 2;
+    width: 20vw;
+    max-width: 16rem;
+    text-align: right;
+}
+
+.o_amore_main_menu_time_box,
+.o_amore_main_menu_date_box {
+    background: transparent;
+    border: 0;
+    box-sizing: border-box;
+}
+
+.o_amore_main_menu_time_box {
+    padding: 0;
+}
+
+.o_amore_main_menu_date_box {
+    margin-top: 0.45rem;
+    min-height: auto;
+    padding: 0;
+}
+
+.o_amore_main_menu_corner {
+    display: none;
+}
+
+.o_amore_main_menu_corner_left {
+    display: none;
+}
+
+.o_amore_main_menu_corner_right {
+    display: none;
+}
+
+.o_amore_main_menu_top {
+    display: none;
+}
+
+.o_amore_main_menu_logo_wrap {
+    display: none;
+}
+
+.o_amore_main_menu_logo {
+    display: none;
+}
+
+.o_amore_main_menu_logo_fallback {
+    display: none;
+}
+
+.o_amore_main_menu_datetime {
+    display: block;
+}
+
+.o_amore_main_menu_time {
+    display: block;
+    font-family: var(--amore-display-font);
+    font-size: clamp(2rem, 3vw, 3rem);
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    color: #000000;
+    text-align: right;
+}
+
+.o_amore_main_menu_date {
+    display: block;
+    font-family: var(--amore-support-font);
+    font-size: clamp(0.92rem, 1.15vw, 1.15rem);
+    line-height: 1.15;
+    font-weight: 500;
+    color: #000000;
+    text-align: right;
+}
+
+.o_amore_main_menu_hero {
+    display: block;
+    position: absolute;
+    top: 34%;
+    left: 50%;
+    z-index: 2;
+    width: 76vw;
+    max-width: 78rem;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.o_amore_main_menu_welcome {
+    display: none;
+}
+
+.o_amore_main_menu_title {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    justify-content: center;
+    gap: 0.45rem;
+    margin: 1rem 0 0;
+}
+
+.o_amore_main_menu_brand {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: clamp(3.9rem, 6.8vw, 5.4rem);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font-family: var(--amore-display-font);
+    font-size: clamp(2.2rem, 4vw, 4.05rem);
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: -0.055em;
+    color: #000000;
+    text-transform: uppercase;
+}
+
+.o_amore_main_menu_branch {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: clamp(3.9rem, 6.8vw, 5.4rem);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font-family: var(--amore-display-font);
+    font-size: clamp(2.2rem, 4vw, 4.05rem);
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: -0.055em;
+    color: var(--amore-lime);
+    text-transform: uppercase;
+}
+
+.o_amore_main_menu_accent {
+    display: none;
+}
+
+.o_amore_main_menu_instruction_card {
+    display: none;
+}
+
+.o_amore_main_menu_illustration {
+    display: none;
+}
+
+.o_amore_main_menu_copy {
+    display: none;
+}
+
+.o_amore_main_menu_copy_main {
+    display: none;
+}
+
+.o_amore_main_menu_copy p {
+    display: none;
+}
+
+@media (min-aspect-ratio: 1194/834) {
+    .o_amore_main_menu_background {
+        background-size: 100% auto;
+    }
+}
+
+@media (max-aspect-ratio: 1194/834) {
+    .o_amore_main_menu_background {
+        background-size: auto 100%;
+    }
+}
+
+@media (orientation: portrait), (max-width: 680px) {
+    .o_amore_main_menu_screen {
+        min-height: 100svh;
+    }
+
+    .o_amore_main_menu_background {
+        background-size: contain;
+    }
+
+    .o_amore_main_menu_datetime {
+        top: 3.5%;
+        right: 4%;
+        width: 34vw;
+        max-width: 12rem;
+    }
+
+    .o_amore_main_menu_time_box,
+    .o_amore_main_menu_date_box {
+        border-width: 0;
+    }
+
+    .o_amore_main_menu_hero {
+        top: 38%;
+        width: calc(100vw - 2rem);
+    }
+
+    .o_amore_main_menu_title {
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    .o_amore_main_menu_brand,
+    .o_amore_main_menu_branch {
+        font-size: clamp(1.55rem, 5.2vw, 2.5rem);
+        border-width: 0;
+    }
+}
+
+// Activity result screen, tuned for the post-scan iPad kiosk flow.
+.o_amore_results_screen {
+    --amore-olive: #a8ae00;
+    --amore-lime: #dbe400;
+    --amore-orange: #ffa41b;
+    --amore-ink: #070707;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 1140px;
+    height: calc(100svh - 1rem);
+    min-height: 680px;
+    max-height: 790px;
+    margin: 0 auto;
+    padding: clamp(1rem, 2vh, 1.45rem) clamp(2.2rem, 4.5vw, 4rem);
+    overflow: hidden;
+    border-radius: clamp(1.4rem, 2.8vw, 2.2rem);
+    background:
+        radial-gradient(circle at 6% 3%, rgba(196, 207, 0, 0.12), transparent 15rem),
+        radial-gradient(circle at 95% 35%, rgba(196, 207, 0, 0.2), transparent 17rem),
+        linear-gradient(135deg, #ffffff 0%, #fbfbf7 56%, #ffffff 100%);
+    color: var(--amore-ink);
+}
+
+.o_amore_results_corner {
+    position: absolute;
+    width: clamp(12rem, 22vw, 19rem);
+    height: clamp(12rem, 22vw, 19rem);
+    pointer-events: none;
+    opacity: 0.22;
+
+    &::before,
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border: 1px solid rgba(180, 184, 0, 0.45);
+        border-radius: 50%;
+    }
+
+    &::after {
+        inset: 1.15rem;
+    }
+}
+
+.o_amore_results_corner_left {
+    top: -8.5rem;
+    left: -7rem;
+}
+
+.o_amore_results_corner_right {
+    right: -7rem;
+    bottom: -7rem;
+}
+
+.o_amore_results_top {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: start;
+    min-height: clamp(3.3rem, 6.4vh, 4.4rem);
+}
+
+.o_amore_results_logo_wrap {
+    grid-column: 2;
+    display: flex;
+    justify-content: center;
+    min-height: clamp(4.1rem, 8vh, 5.4rem);
+}
+
+.o_amore_results_logo {
+    max-width: clamp(11rem, 20vw, 15.5rem);
+    max-height: clamp(3.6rem, 7vh, 4.8rem);
+    object-fit: contain;
+}
+
+.o_amore_results_logo_fallback {
+    font-size: clamp(3.2rem, 7vw, 5.4rem);
+    line-height: 1;
+    letter-spacing: -0.08em;
+    color: #159355;
+    font-weight: 500;
+}
+
+.o_amore_results_datetime {
+    grid-column: 3;
+    justify-self: end;
+    text-align: right;
+    padding-top: 0.2rem;
+}
+
+.o_amore_results_time_row {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.o_amore_results_time_row .fa {
+    font-size: clamp(1.1rem, 2vw, 1.55rem);
+}
+
+.o_amore_results_time {
+    font-size: clamp(1.45rem, 2.8vw, 2.15rem);
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
+.o_amore_results_date {
+    margin-top: 0.35rem;
+    font-size: clamp(0.8rem, 1.25vw, 1rem);
+    font-weight: 500;
+    color: #1f1f1f;
+}
+
+.o_amore_results_member {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: clamp(1.4rem, 3vw, 2.6rem);
+    margin: clamp(0.25rem, 0.8vh, 0.55rem) 0 clamp(1rem, 2.2vh, 1.55rem);
+    padding-left: clamp(1.8rem, 5vw, 4.2rem);
+}
+
+.o_amore_results_avatar {
+    width: clamp(5.2rem, 9vw, 7rem);
+    height: clamp(5.2rem, 9vw, 7rem);
+    border-radius: 50%;
+    object-fit: cover;
+    background: #f3f3f0;
+    box-shadow: 0 0.85rem 1.8rem rgba(0, 0, 0, 0.08);
+}
+
+.o_amore_results_avatar_fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    color: #888;
+}
+
+.o_amore_results_member_copy h1 {
+    margin: 0;
+    font-size: clamp(1.7rem, 3.2vw, 2.75rem);
+    line-height: 1.05;
+    font-weight: 850;
+    letter-spacing: -0.045em;
+}
+
+.o_amore_results_member_copy p {
+    margin: 0.55rem 0 0;
+    font-size: clamp(0.95rem, 1.45vw, 1.2rem);
+    font-weight: 500;
+}
+
+.o_amore_results_member_accent {
+    width: clamp(2.3rem, 4vw, 3.4rem);
+    height: 0.14rem;
+    margin-top: 0.65rem;
+    border-radius: 999px;
+    background: var(--amore-olive);
+}
+
+.o_amore_results_activities_title {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+    font-size: 2rem;
+    margin-top: 2rem;
+    font-weight: 800;
+
+}
+
+.o_amore_results_activities_title .fa {
+    color: var(--amore-olive);
+    font-size: clamp(1.1rem, 1.8vw, 1.45rem);
+}
+
+.o_amore_results_activities {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.55rem, 1.15vh, 0.8rem) clamp(0.85rem, 1.8vw, 1.25rem);
+    height:50vh;
+}
+
+.o_amore_results_activity_card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(1rem, 1.9vw, 1.45rem);
+    min-height: 0;
+    padding: clamp(0.85rem, 1.5vh, 1.05rem) clamp(1.2rem, 2.5vw, 1.7rem);
+    border-radius: clamp(0.65rem, 1.2vw, 0.95rem);
+    background: var(--amore-lime);
+    box-shadow: 0 0.8rem 1.5rem rgba(89, 96, 0, 0.12);
+}
+
+.o_amore_results_activity_pt {
+    background: var(--amore-orange);
+}
+
+.o_amore_results_activity_main {
+    min-width: 0;
+    text-align: left;
+}
+
+.o_amore_results_activity_name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+    line-height: 1.05;
+    font-weight: 900;
+    letter-spacing: -0.04em;
+}
+
+.o_amore_results_activity_instructor {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    margin-top: 0.28rem;
+    font-size: clamp(0.9rem, 1.35vw, 1.1rem);
+    line-height: 1.2;
+    font-weight: 500;
+}
+
+.o_amore_results_activity_rule {
+    width: 100%;
+    max-width: 20rem;
+    height: 1px;
+    margin: clamp(0.42rem, 0.9vh, 0.6rem) 0 clamp(0.42rem, 0.9vh, 0.6rem);
+    background: rgba(102, 107, 0, 0.24);
+}
+
+.o_amore_results_activity_time {
+    font-size: clamp(1rem, 1.65vw, 1.35rem);
+    line-height: 1.1;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.o_amore_results_activity_spot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: clamp(4.4rem, 10vw, 7rem);
+    height: clamp(4.4rem, 10vw, 7rem);
+    border: 3px solid #000000;
+    border-radius: 50%;
+    color: #0b0b0b;
+    line-height: 1;
+    text-align: center;
+}
+
+.o_amore_results_activity_spot span {
+    margin-bottom: 0.15rem;
+    font-size: clamp(0.85rem, 1.35vw, 1.1rem);
+    font-weight: 800;
+    color: #676767;
+}
+
+.o_amore_results_activity_spot strong {
+    font-size: clamp(1.8rem, 3.35vw, 2.7rem);
+    font-weight: 600;
+    letter-spacing: -0.08em;
+}
+
+.o_amore_results_empty {
+    position: relative;
+    z-index: 1;
+    padding: 2rem;
+    border-radius: 1.25rem;
+    background: rgba(255, 255, 255, 0.85);
+    text-align: center;
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.o_amore_results_footer {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    margin-top: auto;
+    padding: clamp(0.55rem, 1.1vh, 0.8rem);
+
+}
+
+.o_amore_results_done {
+    border: 0;
+    border-radius: 999px;
+    padding: 0.55rem 1.65rem;
+    background: #111;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+@media (max-width: 900px) {
+    .o_amore_results_screen {
+        padding: 1.35rem;
+    }
+
+    .o_amore_results_top {
+        grid-template-columns: 1fr;
+        gap: 0.8rem;
+    }
+
+    .o_amore_results_logo_wrap,
+    .o_amore_results_datetime {
+        grid-column: 1;
+        justify-self: center;
+        text-align: center;
+    }
+
+    .o_amore_results_time_row {
+        justify-content: center;
+    }
+
+    .o_amore_results_member {
+        padding-left: 0;
+        justify-content: center;
+        text-align: left;
+    }
+
+    .o_amore_results_activities {
+        grid-template-columns: 1fr;
+    }
+}
+
+.o_kiosk_overlay {
+	position: absolute;
+	top: 0; left: 0; right: 0; bottom: 0;
+	pointer-events: none;
+	background:
+		linear-gradient(90deg, transparent 49%, rgba(255,255,255,0.35) 50%, transparent 51%)
+		,linear-gradient(0deg, transparent 49%, rgba(255,255,255,0.35) 50%, transparent 51%);
+	background-size: 100% 100%, 100% 100%;
+	mix-blend-mode: screen;
+}
+
+// Amore Kiosk Design Styles - Specific to FitnessKioskMode
+.o_amore_kiosk_mode_wrapper {
+    .o_fitness_kiosk_mode_container {
+        background: #f5f5f0 !important; // Light off-white/beige background
+    }
+    
+    .o_fitness_kiosk_mode {
+        background: #f5f5f0 !important;
+        border: none;
+        box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.1);
+    }
+}
+
+// Amore Logo Styles
+.o_amore_kiosk_header {
+    margin-top: 2rem;
+    border-bottom: 2px solid #80808029;
+
+}
+
+.o_amore_logo {
+    margin-bottom: 0.5rem;
+}
+
+.o_amore_logo_text {
+    font-size: 3rem;
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    color: #4a4a4a;
+}
+
+.o_amore_logo_a, .o_amore_logo_m, .o_amore_logo_r, .o_amore_logo_e {
+    color: #4a4a4a;
+}
+
+.o_amore_logo_o {
+    color: #BABD97; // Muted olive green
+}
+
+.o_amore_slogan {
+    font-size: 1.1rem;
+    color: #4a4a4a;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+}
+
+// Welcome Section Styles
+.o_amore_welcome_section {
+    margin-top: 2rem;
+}
+
+.o_amore_welcome_text {
+    font-size: 58px;
+    font-weight: Bold;
+    color: black;
+    margin-bottom: 0.5rem;
+}
+
+.o_amore_user_name {
+    font-size: 3rem;
+    font-weight: 600;
+    color: #9ea360 !important; // Muted olive green
+    margin: 0;
+}
+
+// Instruction Styles
+.o_amore_instruction_text {
+    font-size: 21px;
+    color: Black;
+    font-weight: 200;
+    margin: 0;
+}
+
+// QR Scanner Styles
+.o_amore_qr_scanner_container {
+    margin: 0.5rem 0 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.o_amore_qr_scanner {
+    background: #b8bd96 !important; // Muted olive green background
+    border-radius: 1.5rem;
+    padding: 1.25rem;
+    position: relative;
+    // height:455px;
+    // max-width: 400px;
+    border: 1px solid black;
+
+}
+
+.o_amore_qr_frame {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 1rem;
+    z-index: 3; // keep above backdrop blur
+}
+
+.o_qr_blur_overlay {
+    // IMPORTANT: do NOT cover the scan window with a single blur layer.
+    // We blur only the surrounding areas using 4 shaded pieces (top/bottom/left/right).
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 4;
+
+    // Tweak these to match the desired look
+    --qr-window-size: Min(76%, 18rem);
+    --qr-window-radius: clamp(0.25rem, 1vw, 0.75rem);
+    --qr-corner-size: clamp(1.8rem, 7vw, 2.8rem);
+    --qr-corner-thickness: clamp(4px, 0.8vw, 7px);
+    --qr-corner-offset: clamp(0.35rem, 1.6vw, 0.8rem);
+    --qr-shade-brightness: 0.75;
+    --qr-shade-blur: 10px;
+    --qr-shade-bg: rgba(0, 0, 0, 0.18);
+}
+
+// The blurred/dimmed surrounding area pieces
+.o_qr_blur_overlay__shade {
+    position: absolute;
+    background: var(--qr-shade-bg);
+    backdrop-filter: blur(var(--qr-shade-blur)) brightness(var(--qr-shade-brightness));
+    -webkit-backdrop-filter: blur(var(--qr-shade-blur)) brightness(var(--qr-shade-brightness));
+}
+
+.o_qr_blur_overlay__shade--top,
+.o_qr_blur_overlay__shade--bottom {
+    left: 0;
+    right: 0;
+    height: calc((100% - var(--qr-window-size)) / 2);
+}
+
+.o_qr_blur_overlay__shade--top { top: 0; }
+.o_qr_blur_overlay__shade--bottom { bottom: 0; }
+
+.o_qr_blur_overlay__shade--left,
+.o_qr_blur_overlay__shade--right {
+    top: calc((100% - var(--qr-window-size)) / 2);
+    bottom: calc((100% - var(--qr-window-size)) / 2);
+    width: calc((100% - var(--qr-window-size)) / 2);
+}
+
+.o_qr_blur_overlay__shade--left { left: 0; }
+.o_qr_blur_overlay__shade--right { right: 0; }
+
+// The clear scan window + corner markers (no blur here)
+.o_qr_scan_window {
+    position: absolute;
+    width: var(--qr-window-size);
+    height: var(--qr-window-size);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: var(--qr-window-radius);
+    // Optional subtle outline for the window (keeps it visually “boxed”)
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.o_qr_scan_corner {
+    position: absolute;
+    width: var(--qr-corner-size);
+    height: var(--qr-corner-size);
+    border: var(--qr-corner-thickness) solid #ffffff;
+}
+
+.o_qr_scan_corner--tl {
+    top: calc(-1 * var(--qr-corner-offset));
+    left: calc(-1 * var(--qr-corner-offset));
+    border-right: none;
+    border-bottom: none;
+}
+.o_qr_scan_corner--tr {
+    top: calc(-1 * var(--qr-corner-offset));
+    right: calc(-1 * var(--qr-corner-offset));
+    border-left: none;
+    border-bottom: none;
+}
+.o_qr_scan_corner--bl {
+    bottom: calc(-1 * var(--qr-corner-offset));
+    left: calc(-1 * var(--qr-corner-offset));
+    border-right: none;
+    border-top: none;
+}
+.o_qr_scan_corner--br {
+    bottom: calc(-1 * var(--qr-corner-offset));
+    right: calc(-1 * var(--qr-corner-offset));
+    border-left: none;
+    border-top: none;
+}
+
+// Full-card backdrop blur (keeps QR sharp)
+.o_qr_backdrop_blur {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    backdrop-filter: blur(6px) brightness(0.9);
+    z-index: 2; // below QR frame, above background
+}
+
+.o_member_grid .o_member_card {
+    text-align: center;
+    cursor: pointer;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(0,0,0,0.1);
+}
+.o_member_card img {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto 8px;
+}
+.o_member_card .o_member_name { font-weight: 600; }
+.o_member_card .o_member_code { color: #777; font-size: 12px; }
+
+.o_amore_qr_code_area {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    margin: 20px auto;
+    border: 2px dashed #ccc;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.1);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    
+    &:hover {
+        border-color: #007bff;
+        background: rgba(255, 255, 255, 0.2);
+    }
+    
+    .o_amore_qr_overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 123, 255, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        
+        &:hover {
+            opacity: 1;
+        }
+        
+        .o_amore_qr_text {
+            color: #007bff;
+            font-weight: bold;
+            text-align: center;
+        }
+    }
+}
+
+.o_amore_qr_overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 3;
+    
+    .o_amore_qr_overlay_text {
+        margin-top: 0.5rem;
+        font-size: 0.9rem;
+        font-weight: 500;
+    }
+}
+
+.o_test_qr_area:hover .o_amore_qr_overlay {
+    opacity: 1;
+}
+
+.o_amore_qr_code_image {
+    width: 200px;
+    height: 200px;
+    border-radius: 0.5rem;
+}
+
+// L-shaped brackets
+.o_amore_qr_bracket {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border: 3px solid #4a4a4a;
+    z-index: 1;
+}
+
+.o_amore_qr_bracket_tl {
+    top: -15px;
+    left: -15px;
+    border-right: none;
+    border-bottom: none;
+}
+
+.o_amore_qr_bracket_tr {
+    top: -15px;
+    right: -15px;
+    border-left: none;
+    border-bottom: none;
+}
+
+.o_amore_qr_bracket_bl {
+    bottom: -15px;
+    left: -15px;
+    border-right: none;
+    border-top: none;
+}
+
+.o_amore_qr_bracket_br {
+    bottom: -15px;
+    right: -15px;
+    border-left: none;
+    border-top: none;
+}
+
+.o_amore_qr_instruction {
+    color: #4a4a4a;
+    font-size: 20px;
+    font-weight: 400;
+    text-align: center;
+    margin-top: 30px;
+}
+#html5-qrcode-wrapper video {
+    width: 100%;
+    height: 100%;
+    max-width: 34rem;
+    // height: 370px;
+    border-radius:18px;
+}
+
+
+// Test QR Scan Button Styles
+.o_amore_test_scan {
+    text-align: center;
+    display: none;
+    .o_test_qr_scan,
+    .o_test_event_listener,
+    .o_test_data_cleaning,
+    .o_test_decryption,
+    .o_test_your_qr {
+        margin: 5px;
+        font-size: 12px;
+        padding: 8px 16px;
+    }
+    
+    .o_test_your_qr {
+        background-color: #28a745;
+        border-color: #28a745;
+        color: #ffffff;
+        
+        &:hover {
+            background-color: #218838;
+            border-color: #1e7e34;
+        }
+    }
+    
+    .o_test_data_cleaning {
+        background-color: #ffc107;
+        border-color: #ffc107;
+        color: #212529;
+        
+        &:hover {
+            background-color: #e0a800;
+            border-color: #d39e00;
+        }
+    }
+
+  
+    .o_test_decryption {
+        background-color: #dc3545;
+        border-color: #dc3545;
+        color: #ffffff;
+        
+        &:hover {
+            background-color: #c82333;
+            border-color: #bd2130;
+        }
+    }
+    
+    small {
+        color: rgba(74, 74, 74, 0.8);
+        font-size: 0.8rem;
+    }
+}
+
+.o_kiosk_status {
+    display: block;
+    text-align: center;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #4a4a4a;
+}
+
+// QR Scanner Status Indicator Styles
+.o_amore_scanner_status {
+    text-align: center;
+    
+    .o_amore_scanner_indicator {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        
+        .o_scanner_status_icon {
+            color: #28a745; // Green for active
+            animation: pulse 2s infinite;
+        }
+        
+        .o_scanner_status_text {
+            color: #4a4a4a;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+    }
+    
+    small {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.8rem;
+    }
+}
+
+// Pulse animation for scanner status
+@keyframes pulse {
+    0% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+// Invalid QR Modal Styles
+.o_invalid_qr_modal {
+    .modal-content {
+        border: none;
+        border-radius: 1rem;
+        box-shadow: 0 1rem 3rem rgba(0,0,0,0.3);
+    }
+    
+    .modal-header {
+        border-radius: 1rem 1rem 0 0;
+        border-bottom: none;
+        
+        .modal-title {
+            font-weight: 600;
+        }
+    }
+    
+    .modal-body {
+        padding: 2rem;
+        
+        .fa-qrcode {
+            color: #dc3545;
+            opacity: 0.7;
+        }
+        
+        .alert-info {
+            background-color: #f8f9fa;
+            border-color: #dee2e6;
+            color: #495057;
+        }
+    }
+    
+    .modal-footer {
+        border-top: none;
+        padding: 1rem 2rem 2rem;
+        
+        .btn {
+            border-radius: 0.5rem;
+            padding: 0.5rem 1.5rem;
+        }
+    }
+}
+
+#qr-shaded-region {
+    display: none !important;
+}
+// Responsive adjustments
+@media (max-width: 768px) {
+    .o_amore_logo_text {
+        font-size: 2.5rem;
+    }
+    
+    .o_amore_user_name {
+        font-size: 2.5rem;
+    }
+    
+    .o_amore_qr_scanner {
+        padding: 1.5rem;
+        margin: 1rem 0;
+    }
+
+    #fitness-qr-reader,
+    .o_qr_blur_overlay,
+    #html5-qrcode-wrapper video {
+        width: 96vw !important;
+        max-width: 30rem !important;
+        aspect-ratio: 1 / 1;
+        height: auto !important;
+    }
+
+
+    
+    .o_amore_qr_code_image {
+        width: 150px;
+        height: 150px;
+    }
+    
+    .o_amore_qr_bracket {
+        width: 25px;
+        height: 25px;
+    }
+    
+    .o_amore_qr_bracket_tl {
+        top: -12px;
+        left: -12px;
+    }
+    
+    .o_amore_qr_bracket_tr {
+        top: -12px;
+        right: -12px;
+    }
+    
+    .o_amore_qr_bracket_bl {
+        bottom: -12px;
+        left: -12px;
+    }
+    
+    .o_amore_qr_bracket_br {
+        bottom: -12px;
+        right: -12px;
+    }
+}
+
+.o_amore_results_wrapper {
+    background: white; /* warm off-white */
+    border-radius: 24px;
+    padding: 0px 28px 40px;
+    text-align: center;
+}
+
+.o_amore_brand {
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 48px;
+    letter-spacing: 2px;
+    color: #30343f;
+    margin-bottom: 8px;
+}
+
+.o_amore_greeting {
+    font-size: 44px;
+    font-weight: 700;
+    color: #30343f;
+    margin-bottom: 24px;
+}
+.o_amore_wave { margin-left: 6px; }
+
+.o_amore_avatar_wrap { display: flex; justify-content: center; margin-bottom: 24px; }
+.o_amore_avatar {
+    width: 100px; height: 100px; border-radius: 50%; object-fit: cover;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+
+.o_amore_declaration_card {
+    display: flex; align-items: center; gap: 16px; margin: 18px 0 24px; padding: 16px 18px;
+    background: #cbd6b5; /* muted olive */
+    border-radius: 16px; color: #1f2a1f;
+}
+.o_amore_decl_icon { font-size: 24px; }
+.o_amore_decl_title { font-weight: 700; font-size: 24px; margin-bottom: 4px; }
+.o_amore_decl_desc { font-size: 16px; }
+.o_amore_decl_button { background: #3d4a36; color: #fff; border-radius: 10px; padding: 10px 16px; }
+
+.o_amore_upcoming_card {
+    background: #939777 !important; /* teal */
+    color: #fff; border-radius: 18px; padding: 18px 18px 20px; text-align: left; margin-bottom: 16px;
+}
+.o_amore_upcoming_header { opacity: .9; font-weight: 600; }
+.o_amore_upcoming_name { font-size: 32px; font-weight: 700; margin: 6px 0 10px; }
+.o_amore_upcoming_meta { display: flex; gap: 18px; flex-wrap: wrap; font-size: 16px; opacity: .95; }
+.o_amore_meta_item { min-width: 140px; }
+
+.o_amore_checkin_row { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 10px 0 22px; font-size: 20px; font-weight: 600; color: #1f3a2e; }
+.o_amore_checkin_row .fa { color: #2fb36a; }
+
+.o_amore_done_button { background: #3d4a36; color: #fff; border-radius: 14px; padding: 14px 24px; font-size: 20px; font-weight: 700; }
+
+.o_amore_results_wrapper .o_amore_greeting { font-size: 28px; font-weight: 700; margin-bottom: 12px; }
+.o_amore_results_wrapper .o_amore_avatar { width: 120px; height: 120px; }
+
+/* Compact colorful tiles */
+.o_amore_tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 14px 0 18px; }
+.o_amore_tile { border-radius: 16px; padding: 14px; color: #fff; position: relative; overflow: hidden; min-height: 110px; }
+.o_amore_tile.class { background: linear-gradient(138deg, #053548, #0b5d7d); }
+.o_amore_tile.trainer { background: linear-gradient(135deg, #ef6c97, #eb5d78); }
+.o_amore_tile.gym { background: linear-gradient(135deg, #0c033f, #443889); }
+.o_amore_tile_header { display: flex; align-items: center; gap: 8px; font-weight: 600; opacity: .95; }
+.o_amore_tile_header .fa { font-size: 16px; }
+.o_amore_tile_title { font-size: 24px; font-weight: 500; margin-top: 6px; line-height: 1.2; text-align:left}
+.o_amore_tile_meta { font-size: 12px; opacity: .95; margin-top: 6px; text-align:left}
+
+@media (min-width: 992px) { .o_amore_tiles { gap: 16px; } .o_amore_tile { min-height: 120px; } }
+
+// Check-in Results Page Styles
+.o_checkin_results_header {
+    padding-top: 1rem;
+}
+
+// User Info Card
+.o_user_info_card {
+    background-color: #f5f5f5;
+    border-radius: 12px;
+    min-width: 300px;
+    max-width: 400px;
+}
+
+.o_user_avatars {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border: 2px solid #e0e0e0;
+}
+
+.o_user_name {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #000;
+    margin-bottom: 0.25rem;
+}
+
+.o_membership_id {
+    font-size: 0.875rem;
+    color: #666;
+}
+
+// Check-in Status Card
+.o_checkin_status_card {
+    background-color: #f5f5f5;
+    border-radius: 12px;
+    min-width: 250px;
+    max-width: 350px;
+}
+
+.o_checkin_status_text {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #000;
+    margin-bottom: 0.25rem;
+}
+
+.o_checkin_timestamp {
+    font-size: 0.875rem;
+    color: #666;
+}
+
+// Activities Section
+.o_timeblock_header {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #000;
+}
+
+.o_activities_grid {
+    margin-bottom: 2rem;
+}
+
+// Activity Cards
+.o_activity_card {
+    min-height: 140px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1.25rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+}
+
+// Class activities - Yellow background
+.o_activity_class {
+    background: linear-gradient(135deg, #ffd700, #ffed4e);
+    color: #000;
+}
+
+// Personal Trainer activities - Orange background
+.o_activity_pt {
+    background: linear-gradient(135deg, #ff8c42, #ffa366);
+    color: #000;
+}
+
+// Gym activities - Different color (you can adjust)
+.o_activity_gym {
+    background: linear-gradient(135deg, #4a90e2, #6ba3e8);
+    color: #fff;
+}
+
+.o_activity_name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: inherit;
+}
+
+.o_activity_instructor {
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+    color: inherit;
+    opacity: 0.9;
+}
+
+.o_activity_time {
+    font-size: 0.875rem;
+    color: inherit;
+    opacity: 0.8;
+}
+
+// Spot Circle
+.o_activity_spot {
+    flex-shrink: 0;
+    margin-left: 1rem;
+}
+
+.o_spot_circle {
+    width: 80px;
+    height: 80px;
+    border: 2px solid rgba(0, 0, 0, 0.2);
+    background-color: rgba(255, 255, 255, 0.3);
+    flex-direction: column;
+    padding: 0.5rem;
+}
+
+.o_spot_label {
+    font-size: 1.6rem;
+    font-weight: 600;
+    opacity: 0.8;
+}
+
+.o_spot_number {
+    font-size: 1.8rem;
+    color: inherit;
+}
+
+// Done Button
+.o_checkin_results_footer {
+    padding: 1rem 0;
+}
+
+.o_fitness_button_dismiss {
+    min-width: 200px;
+    background-color: #000;
+    border: none !important;
+    outline: none !important;
+    color: #fff;
+    font-weight: 700;
+    padding: 1rem 3rem;
+    border-radius: 12px;
+    box-shadow: none !important;
+    filter: none !important;
+    backdrop-filter: none !important;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+
+    &::before,
+    &::after {
+        display: none !important;
+        content: none !important;
+    }
+
+    &:hover {
+        background-color: #333;
+        transform: translateY(-2px);
+        color: #fff;
+        box-shadow: none !important;
+        filter: none !important;
+        backdrop-filter: none !important;
+        border: none !important;
+        outline: none !important;
+    }
+
+    &:active,
+    &:focus {
+        transform: translateY(0);
+        box-shadow: none !important;
+        filter: none !important;
+        backdrop-filter: none !important;
+        border: none !important;
+        outline: none !important;
+    }
+}
+
+/* Remove shadows and filters from button container */
+.text-center.mt-4.mb-1,
+.fitness-checkin-container .text-center.mt-4 {
+    box-shadow: none !important;
+    filter: none !important;
+    backdrop-filter: none !important;
+    border: none !important;
+    border-top: none !important;
+    border-bottom: none !important;
+    border-left: none !important;
+    border-right: none !important;
+    outline: none !important;
+
+    &::before,
+    &::after {
+        display: none !important;
+        content: none !important;
+    }
+}
+
+/* Override Bootstrap btn-dark shadows */
+.btn-dark,
+.o_fitness_button_dismiss.btn-dark {
+    box-shadow: none !important;
+    filter: none !important;
+    text-shadow: none !important;
+    border: none !important;
+    outline: none !important;
+    border-bottom: none !important;
+
+    &::before,
+    &::after {
+        display: none !important;
+        content: none !important;
+    }
+}
+
+/* Remove backdrop filter from container near button area */
+.fitness-checkin-container {
+    backdrop-filter: none !important;
+}
+
+.fitness-checkin-container .fitness-results-page {
+    backdrop-filter: none !important;
+}
+
+// Responsive adjustments
+@media (max-width: 768px) {
+    .o_user_info_card,
+    .o_checkin_status_card {
+        min-width: auto;
+        width: 100%;
+        margin-bottom: 1rem;
+    }
+
+    .o_checkin_results_header > div:last-child {
+        flex-direction: column;
+    }
+
+    .o_timeblock_header {
+        font-size: 1.5rem;
+    }
+
+    .o_activity_card {
+        min-height: 120px;
+    }
+
+    .o_spot_circle {
+        width: 60px;
+        height: 60px;
+    }
+}
+
+/* Card styles */
+.activity-card {
+    border-radius: 18px;
+    padding: 18px;
+    min-height: 189px;
+}
+
+/* Yellow class background */
+.class-class {
+    background: #E1E000;
+}
+
+/* Orange PT background */
+.class-pt {
+    background: #ffb81c;
+}
+
+/* Neutral for gym etc */
+.class-gym,
+.activity-card:not(.class-class):not(.class-pt) {
+    background: #E1E000;
+}
+
+/* Spot bubble */
+.spot-circle {
+    width: 7rem;
+    height: 7rem;
+    border: 2px solid #000;
+    text-align:justify;
+}
+
+/* User card background */
+.bg-light {
+    background: #e9ecef !important;
+}
+
+.bg-light-orange {
+    background: #fee1c3 !important;
+}
+
+/* Centered narrow layout like an iPad */
+.fitness-results-page {
+    max-width: 1024px;
+    margin: 0 auto;
+}
+
+/* Header row */
+.results-header {
+    background: #f5f5f5;
+    border-radius: 16px;
+    padding: 0px 16px;
+    width: 83vw;
+}
+
+/* New pill style – no background */
+.amore-checkin-pill {
+    background: transparent;           // no green
+    background-color: transparent;
+    border-radius: 999px;
+    padding: 10px 28px;
+    font-size: 2rem;
+    display: flex;
+    text-align: left;
+    gap: 10px;
+    min-width: 260px;
+    justify-content: center;
+    align-items: center;
+}
+
+.amore-checkin-pill .fa-check-circle {
+    color: #22a54b;
+    font-size: 1.8rem;
+}
+
+.amore-checkin-pill .text-muted {
+    color: #6c757d !important;
+}
+
+
+/* Title: "Activities for 1:00PM – 6:00PM" */
+.activities-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #000;
+    text-align: center;
+}
+
+/* Activity cards: rounded, no strong shadow */
+.activity-card {
+    border-radius: 18px;
+    padding-right: 15px !important;
+    padding: 32px;
+    min-height: 189px;
+
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: none;
+}
+
+/* Reuse your existing backgrounds */
+.class-class { background: #e1e000; }
+.class-pt    { background: #ffb81c; }
+.class-gym,
+.activity-card:not(.class-class):not(.class-pt) {
+    background: #e1e000;
+}
+
+/* Text in card – match customer UI */
+.activity-name {
+    font-size: 2.4rem;  // larger title
+    font-weight: 900;   // very bold
+    color: #000;        // pure black like mock
+    text-align: left;
+    line-height: 28px;
+}
+
+.activity-sub {
+    font-size: 1.5rem;
+    color: black !important ;
+    text-align: left;
+    margin-top: 0.5rem;
+}
+
+.activity-time {
+    font-size: 1.6rem;
+    color: #000;
+    font-weight: 700;       // make time bold
+    margin-top: 1rem;
+    text-align: left;       // left-align time too
+}
+
+
+
+.spot-label {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 0.1rem;
+}
+
+.spot-number {
+    font-size: 2.6rem;
+    font-weight: 700;
+    line-height: 1;
+    color: #000;
+}
+
+.fitness-results-page .col-12.col-md-6 {
+    margin-bottom: 1.8rem;  /* vertical spacing */
+}
+
+.fitness-results-page .activity-card {
+    margin-right: -0.2rem;   /* optional horizontal tweak */
+}
+
+/* Remove green background behind "Checked In" */
+.checkin-pill {
+    background: transparent;   // or #f5f5f5 to match the outer card
+    background-color: transparent;
+}
+
+/* Bigger name + membership ID in results header */
+.amore-member-name {
+    font-size: 2rem;      /* ~24px */
+    font-weight: 700;
+    color: #4a4a4a;         /* dark grey like your mock */
+    text-align: left;
+}
+
+.amore-membership-id {
+    font-size: 1.1rem;        /* bigger than .small */
+    font-weight: 700;
+    letter-spacing: 0.04em; /* slight tracking for that "ID" feel */
+    text-transform: uppercase;
+    color: #8a8a8a;
+    text-align: center;
+}
+
+/* Bigger gap between activity cards (copied from DevTools) */
+.fitness-results-page .g-3,
+.fitness-results-page .gy-3 {
+    --gutter-y: 0.5rem;   /* vertical spacing */
+}
+
+.fitness-results-page .g-3,
+.fitness-results-page .gx-3 {
+    --gutter-x: 4rem;   /* horizontal spacing */
+}
+
+/* Force margin spacing for the Fitness Results title area */
+.fitness-results-page .mt-4 {
+    margin-top: -1rem !important; /* restore proper spacing */
+}
+
+.fitness-results-page .mb-3 {
+    margin-bottom: 1rem !important;
+}
+
+/* Reduce gap below Done button and remove blank space */
+.fitness-checkin-container {
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+.fitness-checkin-container .fitness-results-page {
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+.fitness-checkin-container .text-center.mt-4 {
+    margin-bottom: 0.3rem !important;
+    padding-bottom: 0 !important;
+}
+
+.fitness-checkin-container .o_fitness_button_dismiss {
+    margin-bottom: 0 !important;
+    border: none !important;
+    border-bottom: none !important;
+    outline: none !important;
+}
+
+/* Remove any borders or lines from containers below the button */
+.fitness-checkin-container,
+.fitness-results-page,
+.o_checkin_results_footer {
+    border: none !important;
+    border-bottom: none !important;
+    outline: none !important;
+
+    &::after {
+        display: none !important;
+        content: none !important;
+    }
+}
+
+/* Remove card border that might create a line */
+.o_fitness_kiosk_mode.card {
+    border: none !important;
+    border-bottom: none !important;
+    border-top: none !important;
+    border-left: none !important;
+    border-right: none !important;
+}
+
+/* Remove extra space at bottom of page and extend height to hide shadows */
+.o_fitness_kiosk_mode {
+    padding-bottom: 4rem !important;
+    min-height: auto !important;
+    height: auto !important;
+    backdrop-filter: none !important;
+}
+
+/* Remove backdrop filter from the main container to prevent layers */
+.o_fitness_kiosk_mode_container {
+    backdrop-filter: none !important;
+}
+
+.o_fitness_kiosk_mode > .d-flex {
+    padding-bottom: 4rem !important;
+    padding: 0 !important;
+}
+
+/* Override p-md-4 padding on larger screens */
+@media (min-width: 768px) {
+    .o_fitness_kiosk_mode > .d-flex.p-md-4 {
+        padding: 0 !important;
+        padding-bottom: 4rem !important;
+    }
+}
+
+/* Ensure no blank space after content */
+.fitness-checkin-container {
+    min-height: auto !important;
+}
+
+.fitness-checkin-container .fitness-results-page {
+    min-height: auto !important;
+}
+
+.o_amore_kiosk_error_dialog {
+    position: fixed;
+    inset: 0;
+    z-index: 6000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    pointer-events: none;
+}
+
+.o_amore_kiosk_error_dialog_show {
+    display: flex;
+}
+
+.o_amore_kiosk_error_scrim {
+    position: absolute;
+    inset: 0;
+    background: rgba(245, 245, 241, 0.58);
+    backdrop-filter: blur(5px);
+    pointer-events: none;
+}
+
+.o_amore_kiosk_error_card {
+    position: relative;
+    z-index: 1;
+    width: calc(100vw - 4rem);
+    max-width: 28rem;
+    padding: clamp(2rem, 4vw, 2.7rem) clamp(1.9rem, 4vw, 2.6rem) clamp(1.6rem, 3vw, 2.2rem);
+    border-radius: clamp(1.15rem, 2vw, 1.55rem);
+    background: #ffffff;
+    box-shadow:
+        0 1.7rem 4.5rem rgba(0, 0, 0, 0.18),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.9);
+    text-align: center;
+    color: #050505;
+    pointer-events: auto;
+}
+
+.o_amore_kiosk_error_icon_wrap {
+    position: relative;
+    width: 7.1rem;
+    height: 7.1rem;
+    margin: 0 auto 1.25rem;
+}
+
+.o_amore_kiosk_error_icon {
+    position: absolute;
+    inset: 0.7rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #ff6560;
+    font-size: 5rem;
+    font-weight: 300;
+    line-height: 1;
+    box-shadow: 0 0.85rem 2.1rem rgba(255, 100, 95, 0.33);
+}
+
+.o_amore_kiosk_error_burst {
+    position: absolute;
+    display: block;
+    border-radius: 999px;
+    background: #ff6f68;
+}
+
+.o_amore_kiosk_error_burst_one {
+    top: 0.15rem;
+    left: 1rem;
+    width: 0.25rem;
+    height: 0.95rem;
+    transform: rotate(-35deg);
+}
+
+.o_amore_kiosk_error_burst_two {
+    top: 1.15rem;
+    left: 0.2rem;
+    width: 0.95rem;
+    height: 0.25rem;
+}
+
+.o_amore_kiosk_error_title {
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+    line-height: 1.1;
+    font-weight: 850;
+    letter-spacing: -0.035em;
+}
+
+.o_amore_kiosk_error_message {
+    max-width: 23rem;
+    margin: 0 auto 1.85rem;
+    font-size: clamp(1rem, 1.55vw, 1.22rem);
+    line-height: 1.45;
+    font-weight: 500;
+}
+
+.o_amore_kiosk_error_close {
+    width: 100%;
+    min-height: 3.35rem;
+    border: 2px solid #c0c800;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #aab300;
+    font-size: clamp(1rem, 1.8vw, 1.35rem);
+    font-weight: 800;
+}
+
+.o_amore_kiosk_error_close:focus,
+.o_amore_kiosk_error_close:hover {
+    background: #f9fbdf;
+    outline: none;
+}

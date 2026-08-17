@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="class_schedule.ClassScheduleCommonPopover.footer" owl="1">
+        <t t-if="isEventEditable">
+            <a href="#" class="btn btn-primary o_cw_popover_edit" t-on-click="onEditBookings">Edit</a>
+        </t>
+<!--        <t t-if="isEventDeletable">-->
+<!--            <a href="#" class="btn btn-secondary o_cw_popover_delete ms-2" t-on-click="onDeleteEvent">Delete</a>-->
+<!--        </t>-->
+        <a href="#" class="btn btn-primary ms-2" t-on-click="onViewBookings">View Bookings</a>
+    </t>
+</templates>

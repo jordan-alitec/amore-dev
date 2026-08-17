@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_wiz_reassign_deduction_form" model="ir.ui.view">
+        <field name="name">wiz.reassign.deduction.form</field>
+        <field name="model">wiz.reassign.deduction</field>
+        <field name="arch" type="xml">
+            <form string="Reassign Deductions">
+                <group>
+                    <group>
+                        <field name="source_package_id"/>
+                        <field name="partner_id"/>
+                        <field name="destination_package_id"
+                               options="{'no_create': True, 'no_open': True}"/>
+                    </group>
+                    <group>
+                        <field name="from_date"/>
+                        <field name="to_date"/>
+                        <field name="preview_count" string="Deductions Found" readonly="1"/>
+                        <field name="preview_qty_total" readonly="1"/>
+                        <field name="preview_penalty_total" readonly="1"/>
+                    </group>
+                </group>
+                <separator string="Deductions to be reassigned"/>
+                <field name="preview_usage_ids" readonly="1">
+                    <tree create="false" delete="false" edit="false">
+                        <field name="deduction_date"/>
+                        <field name="qty"/>
+                        <field name="penalty_day"/>
+                        <field name="amount"/>
+                        <field name="state"/>
+                        <field name="company_code"/>
+                    </tree>
+                </field>
+                <footer>
+                    <button name="action_confirm" string="Reassign" type="object" class="btn-primary"
+                            confirm="This will move all listed deductions to the destination package and update related class bookings, gym usages, and gym entry logs. Continue?"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_wiz_reassign_deduction" model="ir.actions.act_window">
+        <field name="name">Reassign Deductions</field>
+        <field name="res_model">wiz.reassign.deduction</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

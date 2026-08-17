@@ -1,0 +1,33 @@
+<odoo>
+
+    <record id="wiz_sale_summary_view_tree" model="ir.ui.view">
+        <field name="name">wiz_sale_summary_view_tree</field>
+        <field name="model">wiz.sale.summary</field>
+        <field name="arch" type="xml">
+            <tree create="false" string="List of Receipts">
+                <field name="sale_date"/>
+                <field name="sale_name"/>
+                <button name="action_preview_sale_order" type="object" string="Show" class="btn-primary"
+                        attrs="{'invisible': [('sale_name', '=', False)]}" />
+                <field name="division"/>
+                <field name="untaxed_amount"/>
+                <field name="tax_amount"/>
+                <field name="taxed_amount"/>
+                <field name="tendered_amount"/>
+                <field name="outstanding_amount"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'" decoration-success="state == 'sale'"        decoration-danger="state == 'cancel'"/>
+                <button name="button_unpaid_invoice" type="object" string="Unpaid Invoices"
+                        attrs="{'invisible': ['|',('outstanding_amount', '=', 0.0),('state', '=', 'cancel')]}" class="btn-primary"/>
+                <field name="company_name" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_sale_order_pos_form_custom" model="ir.actions.act_window">
+        <field name="name">Sale Order (POS View)</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="am_sale_ui.view_sale_order_pos_form"/>
+    </record>
+
+</odoo>

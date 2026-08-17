@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_wiz_member_update_form_access" model="ir.ui.view">
+        <field name="name">wiz.member.update.form.access</field>
+        <field name="model">wiz.member.update</field>
+        <field name="inherit_id" ref="am_partner_ui.view_wiz_member_update_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="attributes">
+                <attribute name="groups">am_view_access.cap_member_update_sensitive</attribute>
+            </xpath>
+            <xpath expr="//field[@name='birthdate']" position="attributes">
+                <attribute name="groups">am_view_access.cap_member_update_sensitive</attribute>
+            </xpath>
+            <xpath expr="//field[@name='home_branch_code']" position="attributes">
+                <attribute name="groups">am_view_access.cap_member_update_sensitive</attribute>
+            </xpath>
+            <xpath expr="//field[@name='introducer_id']" position="attributes">
+                <attribute name="groups">am_view_access.cap_member_update_sensitive</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

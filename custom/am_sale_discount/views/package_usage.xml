@@ -1,0 +1,19 @@
+<odoo>
+
+    <record id="package_usage_birthday_view_form" model="ir.ui.view">
+        <field name="name">package_usage_birthday_view_form</field>
+        <field name="model">package.usage</field>
+        <field name="inherit_id" ref="am_operation.package_usage_view_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='amount']" position="after">
+<!--                <field name="show_promo_claim" invisible="1"/>-->
+<!--                <field name="birthday_promo_claim" attrs="{'readonly': [('state', '!=', 'draft')],-->
+<!--                                                           'invisible': [('show_promo_claim', '=', False)]}"/>-->
+                    <field name="birthday_promo_claim" readonly="1"/>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,3 @@
+access_wiz_booking_line_assign_all,access_wiz_booking_line_assign,model_wiz_booking_line_assign,base.group_user,1,1,1,1
+access_wiz_select_service_package_all,access_wiz_select_service_package_all,model_wiz_select_service_package,base.group_user,1,1,1,1
+access_wiz_select_credit_package_all,access_wiz_select_credit_package_all,model_wiz_select_credit_package,base.group_user,1,1,1,1

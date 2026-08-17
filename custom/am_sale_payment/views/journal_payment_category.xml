@@ -1,0 +1,23 @@
+<odoo>
+
+    <record id="journal_payment_category_view_tree" model="ir.ui.view">
+        <field name="name">journal_payment_category_view_tree</field>
+        <field name="model">journal.payment.category</field>
+        <field name="arch" type="xml">
+            <tree string="Payment Category" editable="bottom">
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="journal_payment_category_action" model="ir.actions.act_window">
+        <field name="name">Payment Category</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">journal.payment.category</field>
+        <field name="view_mode">tree</field>
+    </record>
+
+    <menuitem id="menu_journal_payment_category" parent="account.menu_finance_configuration"
+              action="journal_payment_category_action" sequence="60"/>
+
+</odoo>

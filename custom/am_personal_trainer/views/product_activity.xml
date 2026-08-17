@@ -1,0 +1,5 @@
+<odoo>
+
+    <!-- No extra fields on product.activity; PT fitness-package requirement
+         is now configured on product.template.required_fitness_package only. -->
+</odoo>

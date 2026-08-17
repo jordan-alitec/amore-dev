@@ -1,0 +1,147 @@
+<odoo>
+
+    <record id="wiz_invoice_payment_view_form_payment_ux" model="ir.ui.view">
+        <field name="name">wiz.invoice.payment.view.form.payment.ux</field>
+        <field name="model">wiz.invoice.payment</field>
+        <field name="inherit_id" ref="am_sale_payment.wiz_invoice_payment_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form/group[1]" position="attributes">
+                <attribute name="class">o_payment_ux_summary_group</attribute>
+            </xpath>
+
+            <xpath expr="//form/group/group/field[@name='amount']" position="attributes">
+                <attribute name="class">o_payment_ux_amount_to_pay</attribute>
+            </xpath>
+
+            <xpath expr="//form/group/group/field[@name='remaining_amount']" position="attributes">
+                <attribute name="class">o_payment_ux_remaining_amount</attribute>
+            </xpath>
+
+            <xpath expr="//form/group/group/field[@name='amount_paid']" position="attributes">
+                <attribute name="class">o_payment_ux_amount_tendered</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='line_ids']" position="before">
+                <field name="selected_journal_category_id" invisible="1"/>
+                <field name="selected_journal_id" invisible="1"/>
+                <field name="payment_entry_last_digit_enabled" invisible="1"/>
+                <field name="selected_journal_is_voucher" invisible="1"/>
+                <div class="o_payment_ux_sheet o_payment_ux_selector">
+                    <h4>Payment Entry</h4>
+                    <div class="row o_payment_ux_entry_row">
+                        <div class="col">
+                            <h5>Payment Category</h5>
+                            <field name="payment_category_option_ids" nolabel="1" mode="kanban">
+                                <kanban create="false" edit="false" delete="false" class="o_payment_ux_options">
+                                    <field name="name"/>
+                                    <field name="is_selected"/>
+                                    <templates>
+                                        <t t-name="kanban-box">
+                                            <button name="action_select_category" type="object"
+                                                    t-attf-class="btn #{record.is_selected.raw_value ? 'btn-primary' : 'btn-secondary'} o_payment_ux_option">
+                                                <field name="name"/>
+                                            </button>
+                                        </t>
+                                    </templates>
+                                </kanban>
+                            </field>
+                        </div>
+                        <div class="col">
+                            <h5>Payment Method</h5>
+                            <field name="payment_method_option_ids" nolabel="1" mode="kanban">
+                                <kanban create="false" edit="false" delete="false" class="o_payment_ux_options">
+                                    <field name="name"/>
+                                    <field name="is_selected"/>
+                                    <templates>
+                                        <t t-name="kanban-box">
+                                            <button name="action_select_method" type="object"
+                                                    t-attf-class="btn #{record.is_selected.raw_value ? 'btn-primary' : 'btn-outline-primary'} o_payment_ux_option">
+                                                <field name="name"/>
+                                            </button>
+                                        </t>
+                                    </templates>
+                                </kanban>
+                            </field>
+                        </div>
+                        <div class="col">
+                            <div attrs="{'invisible': [('selected_journal_is_voucher', '=', True)]}"><h5>Approval Code</h5></div>
+                            <div attrs="{'invisible': [('selected_journal_is_voucher', '=', False)]}"><h5>Voucher Number</h5></div>
+                            <field name="payment_entry_ref" nolabel="1" placeholder="Approval Code"
+                                   attrs="{'invisible': [('selected_journal_is_voucher', '=', True)]}"/>
+                            <field name="payment_entry_ref" nolabel="1" placeholder="Voucher Number"
+                                   attrs="{'invisible': [('selected_journal_is_voucher', '=', False)]}"/>
+                        </div>
+                        <div class="col">
+                            <h5>Card 4 Digits</h5>
+                            <field name="payment_entry_last_digit" nolabel="1" placeholder="Last 4 Digits" maxlength="4"
+                                   attrs="{'readonly': [('payment_entry_last_digit_enabled', '=', False)]}"/>
+                        </div>
+                        <div class="col">
+                            <h5>Amount</h5>
+                            <field name="payment_entry_amount" nolabel="1"/>
+                        </div>
+                    </div>
+                </div>
+                <div class="o_payment_ux_actions">
+                    <button name="action_clear_payments" string="Clear Payments" type="object"
+                            class="btn-secondary"/>
+                    <button name="action_enter_payment" string="Enter Payment" type="object"
+                            class="btn-primary"/>
+                </div>
+                <div class="o_payment_ux_sheet">
+                    <h4>Selected Payments</h4>
+                    <field name="selected_payment_line_ids" nolabel="1" mode="kanban">
+                        <kanban create="false" edit="false" delete="false" class="o_payment_ux_selected_kanban">
+                            <field name="journal_category_id"/>
+                            <field name="journal_id"/>
+                            <field name="ref"/>
+                            <field name="last_digit"/>
+                            <field name="amount"/>
+                            <field name="currency_id"/>
+                            <templates>
+                                <t t-name="kanban-box">
+                                    <div class="o_payment_ux_selected_row">
+                                        <div><span>Category</span><strong><field name="journal_category_id"/></strong></div>
+                                        <div><span>Method</span><strong><field name="journal_id"/></strong></div>
+                                        <div><span>Approval</span><strong><field name="ref"/></strong></div>
+                                        <div><span>Card 4 Digits</span><strong><field name="last_digit"/></strong></div>
+                                        <div><span>Amount</span><strong><field name="amount"/></strong></div>
+                                        <button name="action_delete_payment_line_ui" type="object"
+                                                class="btn btn-danger o_payment_ux_delete_line"
+                                                title="Delete payment">
+                                            <i class="fa fa-trash" title="Delete payment"/>
+                                        </button>
+                                    </div>
+                                </t>
+                            </templates>
+                        </kanban>
+                    </field>
+                </div>
+            </xpath>
+
+            <xpath expr="//field[@name='line_ids']/tree/field[@name='journal_category_id']" position="after">
+                <field name="available_journal_ids" invisible="1"/>
+            </xpath>
+
+            <xpath expr="//field[@name='line_ids']/tree" position="attributes">
+                <attribute name="create">false</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='line_ids']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='line_ids']/tree/field[@name='journal_category_id']" position="attributes">
+                <attribute name="readonly">1</attribute>
+                <attribute name="options">{'no_create': True, 'no_open': True}</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='line_ids']/tree/field[@name='journal_id']" position="attributes">
+                <attribute name="readonly">1</attribute>
+                <attribute name="domain">[('id', 'in', available_journal_ids)]</attribute>
+                <attribute name="options">{'no_create': True, 'no_open': True}</attribute>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

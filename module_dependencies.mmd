@@ -1,0 +1,218 @@
+graph TD
+    %% External Odoo Core Modules
+    base[base]:::external
+    sale[sale]:::external
+    sale_management[sale_management]:::external
+    account[account]:::external
+    account_accountant[account_accountant]:::external
+    contacts[contacts]:::external
+    hr[hr]:::external
+    mail[mail]:::external
+    crm[crm]:::external
+    web[web]:::external
+    bus[bus]:::external
+    base_automation[base_automation]:::external
+    payroll[payroll]:::external
+
+    %% External Third-Party Modules
+    web_ir_actions[web_ir_actions_act_window_message]:::thirdparty
+    web_view_calendar[web_view_calendar_column]:::thirdparty
+    web_calendar_slot[web_calendar_slot_duration]:::thirdparty
+
+    %% Core Foundation Modules
+    am_master[am_master]:::core
+    am_operation[am_operation]:::core
+
+    %% Sale & Discount Modules
+    am_sale_discount[am_sale_discount]:::module
+    am_sale_payment[am_sale_payment]:::module
+    am_sale_cancel[am_sale_cancel]:::module
+    am_sale_commission[am_sale_commission]:::module
+    am_sale_commission_payment[am_sale_commission_payment]:::glue
+    am_sale_commission_payroll[am_sale_commission_payroll]:::module
+    am_sale_ui[am_sale_ui]:::module
+
+    %% Package & Conversion Modules
+    am_package_conversion[am_package_conversion]:::module
+    am_package_conversion_payment[am_package_conversion_payment]:::glue
+    am_package_migration[am_package_migration]:::module
+    am_sale_discount_package_conversion[am_sale_discount_package_conversion]:::glue
+
+    %% Business Domain Modules
+    am_fitness[am_fitness]:::domain
+    am_fitness_kiosk[am_fitness_kiosk]:::domain
+    am_fitness_monitor[am_fitness_monitor]:::domain
+    am_wellness[am_wellness]:::domain
+    am_wellness_discount[am_wellness_discount]:::module
+    am_personal_trainer[am_personal_trainer]:::domain
+    am_locker[am_locker]:::module
+    am_loyalty[am_loyalty]:::module
+    am_corporate_sale[am_corporate_sale]:::module
+    am_gift_voucher[am_gift_voucher]:::module
+
+    %% UI & Integration Modules
+    am_combined_booking_view[am_combined_booking_view]:::ui
+    am_partner_ui[am_partner_ui]:::ui
+    am_partner_summary[am_partner_summary]:::module
+    am_mobile_api[am_mobile_api]:::integration
+
+    %% Reporting & Accounting Modules
+    am_business_report[am_business_report]:::module
+    am_account_webservice[am_account_webservice]:::integration
+    am_odoo_accounting_integration[am_odoo_accounting_integration]:::integration
+    amore_print[amore_print]:::module
+
+    %% Utility Modules
+    am_demo_data[am_demo_data]:::utility
+    ac_action_server_extended[ac_action_server_extended]:::utility
+    chatter_logs_exact_datetime[chatter_logs_exact_datetime]:::utility
+
+    %% Core Dependencies
+    am_master --> sale_management
+    am_master --> contacts
+    am_master --> hr
+    am_master --> web_ir_actions
+    am_master --> account
+
+    am_operation --> am_master
+
+    %% Sale & Discount Dependencies
+    am_sale_discount --> am_operation
+    am_sale_payment --> am_operation
+    am_sale_cancel --> am_package_conversion
+    am_sale_cancel --> am_sale_payment
+    am_sale_ui --> am_sale_cancel
+
+    am_sale_commission --> base_automation
+    am_sale_commission --> am_master
+    am_sale_commission --> am_operation
+    am_sale_commission --> am_sale_discount
+    am_sale_commission --> hr
+
+    am_sale_commission_payment --> am_sale_commission
+    am_sale_commission_payment --> am_sale_payment
+    am_sale_commission_payment --> am_package_conversion
+    am_sale_commission_payment --> am_package_conversion_payment
+
+    am_sale_commission_payroll --> am_sale_commission
+    am_sale_commission_payroll --> payroll
+
+    %% Package & Conversion Dependencies
+    am_package_conversion --> am_sale_discount
+    am_package_conversion_payment --> am_package_conversion
+    am_package_conversion_payment --> am_sale_payment
+    am_package_migration --> am_operation
+    am_sale_discount_package_conversion --> am_operation
+    am_sale_discount_package_conversion --> am_sale_discount
+    am_sale_discount_package_conversion --> am_package_conversion
+
+    %% Business Domain Dependencies
+    am_fitness --> web
+    am_fitness --> am_master
+    am_fitness --> am_operation
+    am_fitness --> am_sale_discount
+    am_fitness --> am_package_conversion
+    am_fitness --> am_package_conversion_payment
+    am_fitness --> am_locker
+
+    am_fitness_kiosk --> am_fitness
+    am_fitness_kiosk --> am_master
+
+    am_fitness_monitor --> base
+    am_fitness_monitor --> web
+    am_fitness_monitor --> bus
+    am_fitness_monitor --> am_fitness
+    am_fitness_monitor --> am_fitness_kiosk
+
+    am_wellness --> am_package_conversion
+    am_wellness --> web_view_calendar
+    am_wellness --> mail
+
+    am_wellness_discount --> am_wellness
+    am_wellness_discount --> am_sale_discount
+
+    am_personal_trainer --> web
+    am_personal_trainer --> am_master
+    am_personal_trainer --> am_operation
+    am_personal_trainer --> web_calendar_slot
+
+    am_locker --> am_master
+    am_locker --> am_operation
+
+    am_loyalty --> sale
+    am_loyalty --> account
+    am_loyalty --> am_master
+    am_loyalty --> am_operation
+    am_loyalty --> am_sale_discount
+
+    am_corporate_sale --> am_master
+    am_corporate_sale --> am_operation
+
+    am_gift_voucher --> am_master
+    am_gift_voucher --> am_operation
+    am_gift_voucher --> am_wellness
+
+    %% UI & Integration Dependencies
+    am_combined_booking_view --> am_operation
+    am_combined_booking_view --> am_wellness
+    am_combined_booking_view --> am_fitness
+    am_combined_booking_view --> am_personal_trainer
+
+    am_partner_ui --> base
+    am_partner_ui --> am_operation
+    am_partner_ui --> am_wellness
+    am_partner_ui --> am_fitness
+    am_partner_ui --> am_master
+    am_partner_ui --> am_loyalty
+    am_partner_ui --> am_sale_payment
+
+    am_partner_summary --> am_operation
+    am_partner_summary --> am_sale_payment
+    am_partner_summary --> am_wellness
+
+    am_mobile_api --> base
+    am_mobile_api --> crm
+    am_mobile_api --> am_master
+    am_mobile_api --> am_operation
+    am_mobile_api --> am_fitness
+    am_mobile_api --> am_wellness
+    am_mobile_api --> am_personal_trainer
+    am_mobile_api --> am_loyalty
+
+    %% Reporting & Accounting Dependencies
+    am_business_report --> base
+    am_business_report --> sale
+    am_business_report --> am_master
+    am_business_report --> am_operation
+    am_business_report --> am_sale_commission
+    am_business_report --> am_fitness
+
+    am_account_webservice --> account_accountant
+
+    am_odoo_accounting_integration --> am_master
+    am_odoo_accounting_integration --> am_operation
+    am_odoo_accounting_integration --> am_loyalty
+    am_odoo_accounting_integration --> am_sale_discount
+    am_odoo_accounting_integration --> am_sale_payment
+
+    amore_print --> am_master
+    amore_print --> am_operation
+    amore_print --> am_sale_payment
+
+    %% Utility Dependencies
+    am_demo_data --> am_master
+    am_demo_data --> am_operation
+    am_demo_data --> am_wellness
+
+    ac_action_server_extended --> base
+
+    %% Styling
+    classDef external fill:#e1f5ff,stroke:#01579b,stroke-width:2px
+    classDef thirdparty fill:#fff3e0,stroke:#e65100,stroke-width:2px
+    classDef core fill:#c8e6c9,stroke:#2e7d32,stroke-width:3px
+    classDef module fill:#f0f4c3,stroke:#827717,stroke-width:2px
+    classDef domain fill:#ffccbc,stroke:#bf360c,stroke-width:2px
+    classDef glue fill:#d1c4e9,stroke:#4a148c,stroke-width:2px,stroke-dasharray: 5 5
+    classDef ui fill:#b2ebf2,stroke:#006064,stroke-width:2px
+    classDef integration fill:#f8bbd0,stroke:#880e4f,stroke-width:2px
+    classDef utility fill:#e0e0e0,stroke:#424242,stroke-width:2px

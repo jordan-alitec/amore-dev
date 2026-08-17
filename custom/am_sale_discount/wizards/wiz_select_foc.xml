@@ -1,0 +1,32 @@
+<odoo>
+
+    <record id="wiz_select_foc_view_form" model="ir.ui.view">
+        <field name="name">wiz_select_foc_view_form</field>
+        <field name="model">wiz.select.foc</field>
+        <field name="arch" type="xml">
+            <form string="wiz_select_foc_form">
+                <group>
+                    <group>
+                        <field name="sale_id" readonly="1"/>
+                        <field name="discount_product_id" invisible="1"/>
+                    </group>
+                </group>
+
+                <field name="line_ids">
+                    <tree create="false">
+                        <field name="sale_line_id" invisible="1"/>
+                        <field name="product_id" readonly="1"/>
+                        <field name="qty" readonly="1"/>
+                        <field name="price_unit" readonly="1"/>
+                        <field name="total" readonly="1"/>
+                        <button name="button_apply" string="Apply FOC" type="object" class="btn-primary"/>
+                    </tree>
+                </field>
+                <footer>
+                    <button name="cancel" string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

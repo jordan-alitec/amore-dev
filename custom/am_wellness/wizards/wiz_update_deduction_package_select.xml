@@ -1,0 +1,32 @@
+<odoo>
+
+    <record id="wiz_update_deduction_package_select_view_form" model="ir.ui.view">
+        <field name="name">wiz_update_deduction_package_select_view_form</field>
+        <field name="model">wiz.update.deduction.package.select</field>
+        <field name="arch" type="xml">
+            <form string="Select Replacement Package">
+                <field name="therapy_line_id" invisible="1"/>
+                <field name="wiz_update_line_id" invisible="1"/>
+                <field name="line_ids">
+                    <tree string="Available Packages" create="false" delete="false">
+                        <field name="type" readonly="1"/>
+                        <field name="combo_package_id" string="Combo" readonly="1"/>
+                        <field name="package_ref" readonly="1"/>
+                        <field name="member_id" readonly="1"/>
+                        <field name="purchase_date" readonly="1"/>
+                        <field name="product_code" readonly="1"/>
+                        <field name="product_name" readonly="1"/>
+                        <field name="remaining" readonly="1"/>
+                        <field name="credit_package_id" readonly="1" optional="hide"/>
+                        <field name="service_package_id" readonly="1" optional="hide"/>
+                        <button name="action_select" string="Select" type="object" class="btn-primary"/>
+                    </tree>
+                </field>
+                <footer>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

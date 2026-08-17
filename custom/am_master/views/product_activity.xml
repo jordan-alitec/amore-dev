@@ -1,0 +1,142 @@
+<odoo>
+
+    <menuitem id="menu_service_root" name="Services" parent="menu_master_config"
+              sequence="20"/>
+
+    <record id="product_activity_view_tree" model="ir.ui.view">
+        <field name="name">product_activity_view_tree</field>
+        <field name="model">product.activity</field>
+        <field name="arch" type="xml">
+            <tree string="Services">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="default_price"/>
+                <field name="value"/>
+                <field name="birthday_discount_disallowed" string="No Birthday Discount" />
+                <field name="credit_package_discount_disabled" string="No Package Discount"/>
+                <field name="service_type_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="product_activity_view_form" model="ir.ui.view">
+        <field name="name">product_activity_view_form</field>
+        <field name="model">product.activity</field>
+        <field name="arch" type="xml">
+            <form string="Services">
+                <header>
+                    <button name="create_session_product" string="Create Session Product"
+                            type="object" class="btn-primary" attrs="{'invisible': [('session_product_id', '!=', False)]}"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" name="show_all_product" string="Catalog Items" icon="fa-list-ul" type="object"/>
+                    </div>
+
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Name"/>
+                        </h1>
+                    </div>
+                    <notebook>
+                        <page name="config" string="Configuration">
+                            <group>
+                                <group>
+                                    <field name="code"/>
+                                    <field name="service_type_id"/>
+                                    <field name="default_price"/>
+                                    <field name="value"/>
+                                    <field name="session_product_id" attrs="{'invisible': [('session_product_id' ,'=', False)]}"/>
+                                </group>
+
+                                <group>
+                                    <field name="service_commission_1"/>
+                                    <field name="service_commission_2"/>
+                                    <field name="service_commission_3"/>
+                                </group>
+
+                                <group>
+                                    <field name="birthday_discount_disallowed"/>
+                                    <field name="credit_package_discount_disabled"/>
+                                </group>
+
+                            </group>
+                        </page>
+
+                        <page name="documentation" string="Help">
+                            <span>A "service" is the actual service performed, such as facial massage etc..
+                                <ul>
+                                    <li>Services are grouped by service type (e.g. Facial Massage)</li>
+                                    <li>Services can be sold under several "products" or catalog items. Example, a facial massage
+                                        can be sold as a standalone session, or as part of a package.</li>
+                                    <li>Each Service must be linked to a single active "Session" product, which represents the current price of the service</li>
+                                    <li>To update the service price, you should archive the current catalog item, and then create a new catalog item. Then update the price of the newly created catalog item</li>
+                                    <li>The smart button on the top-right gives access to all session products (catalog items), current and past</li>
+                                    <li>The field birthday discount allowed, is used when doing a credit package deduction. In such case, a 50% discount is applied on the related price. No additional discount (discount from credit package) is used</li>
+                                </ul>
+                                 </span>
+                        </page>
+                    </notebook>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="product_activity_action" model="ir.actions.act_window">
+        <field name="name">Services</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">product.activity</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_product_activity" name="Services"
+              parent="menu_master_package"
+              action="product_activity_action" sequence="10"/>
+
+    <record id="product_activity_type_view_tree" model="ir.ui.view">
+        <field name="name">product_activity_type_view_tree</field>
+        <field name="model">product.activity.type</field>
+        <field name="arch" type="xml">
+            <tree string="Service Type" editable="bottom">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="is_mobile_bookable"/>
+                <field name="duration" widget="float_time"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="product_activity_type_action" model="ir.actions.act_window">
+        <field name="name">Service Type (for booking)</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">product.activity.type</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_product_activity_type" name="Service Type"
+              parent="menu_config_general"
+              action="product_activity_type_action" sequence="20"/>
+
+    <record id="package_pos_categ_view_tree" model="ir.ui.view">
+        <field name="name">package_pos_categ_view_tree</field>
+        <field name="model">package.pos.category</field>
+        <field name="arch" type="xml">
+            <tree string="Package POS Category" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="package_pos_categ_action" model="ir.actions.act_window">
+        <field name="name">Package POS Category</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">package.pos.category</field>
+        <field name="view_mode">tree</field>
+    </record>
+
+    <menuitem id="menu_package_pos_categ" parent="menu_config_general"
+              action="package_pos_categ_action" sequence="30"/>
+
+</odoo>

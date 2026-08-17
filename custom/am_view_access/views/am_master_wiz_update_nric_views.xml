@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="wiz_update_nric_view_form_access" model="ir.ui.view">
+        <field name="name">wiz.update.nric.form.access</field>
+        <field name="model">wiz.update.nric</field>
+        <field name="inherit_id" ref="am_master.wiz_update_nric_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='nric_fin']" position="attributes">
+                <attribute name="groups">am_view_access.cap_nric_update</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_update_nric']" position="attributes">
+                <attribute name="groups">am_view_access.cap_nric_update</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

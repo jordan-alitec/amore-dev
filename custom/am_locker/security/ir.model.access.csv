@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_locker_branch_config_all,access_locker_branch_config_all,model_locker_branch_config,base.group_user,1,0,0,0
+access_locker_branch_config_admin,access_locker_branch_config_admin,model_locker_branch_config,am_master.group_admin,1,1,1,1
+access_wiz_update_member_locker_user,access_wiz_update_member_locker_user,model_wiz_update_member_locker,base.group_user,1,1,1,1
+access_wiz_renew_rental_user,access_wiz_renew_rental_user,model_wiz_renew_rental,base.group_user,1,1,1,1
+access_wiz_transfer_locker_user,access_wiz_transfer_locker_user,model_wiz_transfer_locker,base.group_user,1,1,1,1

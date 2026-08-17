@@ -1,0 +1,96 @@
+<odoo>
+
+    <data noupdate="1">
+        <record id="am_sale_commission_rule_calculation_server_action" model="ir.actions.server" forcecreate="1">
+            <field name="name">Calculate Sale Commission</field>
+            <field name="model_id" ref="sale.model_sale_order"/>
+            <field name="state">code</field>
+            <field name="code">
+                raise UserError('This action is not available. Please use the "Calculate Commission" button on the Sale Order form.')
+            </field>
+<!--            <field name="binding_model_id" ref="sale.model_sale_order"/>-->
+<!--            <field name="binding_type">action</field>-->
+        </record>
+    </data>
+
+    <data>
+        <record id="am_sale_commission_rule_calculation_server_action_dev" model="ir.actions.server" forcecreate="1">
+            <field name="name">Calculate Sale Commission (dev)</field>
+            <field name="model_id" ref="am_sale_commission.model_commission_report"/>
+            <field name="state">code</field>
+            <field name="code">
+
+# Table list
+employee_obj = env['hr.employee']
+employee_target = env['employee.target']
+assigned_sale = env['staff.commission.line']
+
+
+# Initialisation
+achieved = float(env['ir.config_parameter'].sudo().get_param('am_sale_commission.achieved', default='0')) /100
+base = float(env['ir.config_parameter'].sudo().get_param('am_sale_commission.base', default='0')) / 100
+commission_percent = {'achieved': achieved, 'base': base}
+
+def employee_commission(employee, date_from, date_to):
+  # fetch the target
+  domain = [('employee_id', '=', employee), ('target_type', '=', 'package')]
+  employee_target_id = employee_target.search(domain)[:1]
+  employee_target_amount = employee_target_id and employee_target_id.target or 999999999
+
+  # Fetch the sales allocated amount
+  sale_domain = [('employee_id', '=', employee), ('date', "&lt;=", date_to), ('date', "&gt;=", date_from)]
+  sale_allocated_ids = assigned_sale.search(sale_domain)
+  sale_amount = sale_allocated_ids and sum(sale_allocated_ids.mapped('allocated_amount')) or 0
+
+  # compute the commission
+  percent = sale_amount >= employee_target_amount and commission_percent.get('achieved', 0) or commission_percent.get('base', 0)
+  res = percent * sale_amount
+  note = "Amount: " + str(round(sale_amount, 2)) + " - Percent: " + str(percent * 100)
+  return res, note
+
+month = env.context.get('month', 1)
+year = env.context.get('year', 2025)
+company = env.context.get('company_id', 0)
+company_name = company and env['res.company'].browse(company).name or 'Company Error'
+name = '%s - Year: %s / Month: %s ' % (company_name, year, month)
+date_from = '%s-%s-01' % (year, month)
+date_from_date = datetime.datetime.strptime(date_from, '%Y-%m-%d')
+next_month = date_from_date + dateutil.relativedelta.relativedelta(months=1)
+date_to = next_month - datetime.timedelta(days=1)
+
+vals = {'name': name,
+        'company_id': company,
+        'date_from': date_from ,
+        'date_to': date_to,
+        }
+employee_list = model.get_employee(company)
+
+commission_employee_vals = []
+for emp in employee_list:
+  commission_amount, note = employee_commission(emp[0], date_from, date_to)
+  line_vals = {
+    'employee_id': emp[0],
+    'commission_amount': commission_amount,
+    'note': note,
+    }
+  commission_employee_vals.append((0, 0, line_vals))
+
+vals['commission_ids'] = commission_employee_vals
+
+new_id = env['commission.report'].create(vals)
+action = {
+    'type': 'ir.actions.act_window',
+    'name': 'Commission report',
+    'view_mode': 'form',
+    'res_model': 'commission.report',
+    'views': [(False, 'form')],
+    'target': 'current',
+    'res_id': new_id.id,
+}
+            </field>
+<!--            <field name="binding_model_id" ref="sale.model_sale_order"/>-->
+<!--            <field name="binding_type">action</field>-->
+        </record>
+    </data>
+
+</odoo>

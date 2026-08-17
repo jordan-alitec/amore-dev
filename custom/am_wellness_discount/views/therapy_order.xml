@@ -1,0 +1,23 @@
+<odoo>
+
+    <record id="birthday_therapy_order_view_form" model="ir.ui.view">
+        <field name="name">birthday_therapy_order_view_form</field>
+        <field name="model">therapy.order</field>
+        <field name="inherit_id" ref="am_wellness.therapy_order_view_form"/>
+        <field name="arch" type="xml">
+
+            <field name="partner_id" position="before">
+                <field name="is_birthday_month" invisible="0"/>
+            </field>
+
+            <xpath expr="//field[@name='deduction_line_ids']/tree/field[@name='amount']" position="after">
+                <field name="use_birthday_discount"
+                       attrs="{'column_invisible': [('parent.is_birthday_month', '=', False)],
+                                'invisible': [('allow_claim_birthday_discount', '=', False)]}"/>
+                <field name="allow_claim_birthday_discount" invisible="1"/>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

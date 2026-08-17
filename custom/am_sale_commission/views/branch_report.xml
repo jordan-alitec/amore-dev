@@ -1,0 +1,85 @@
+<odoo>
+
+    <menuitem id="menu_branch_performance" name="Branch Reports" parent="menu_commission_master" sequence="100"/>
+
+
+    <record id="branch_report_view_filter" model="ir.ui.view">
+        <field name="name">branch_report_view_filter</field>
+        <field name="model">branch.report</field>
+        <field name="arch" type="xml">
+            <search string="Search Branch Report">
+                <filter name="package" string="Packages" domain="[('detailed_type', '=', 'service')]"/>
+                <filter name="product" string="Product" domain="[('detailed_type', '=', 'product')]"/>
+                <filter string="Today" name="today" domain="[('date', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter string="Last 10 days" name="last_10_days"
+                        domain="[('date', '&gt;=', (context_today() - relativedelta(days=10)).strftime('%Y-%m-%d'))]"
+                        context="{'pivot_row_groupby': ['date:day']}"/>
+                <separator/>
+                <filter name="wellness" string="Wellness" domain="[('division', '=', 'wellness')]"/>
+                <filter name="fitness" string="Fitness" domain="[('division', '=', 'fitness')]"/>
+                <filter name="pt" string="PT" domain="[('division', '=', 'pt')]"/>
+                <filter name="all_divisions" string="All Divisions" domain="[('division', '!=', False)]"/>
+                <separator/>
+                <group expand="0" string="Group By">
+                    <filter string="Category" name="group_by_type" domain="[]"
+                            context="{'pivot_measures': ['tendered_amount'], 'pivot_column_groupby': ['company_id', 'detailed_type'], 'pivot_row_groupby': ['date:month']}"/>
+                    <filter string="Division" name="group_by_division" domain="[]"
+                            context="{'pivot_measures': ['tendered_amount'], 'pivot_column_groupby': ['company_id', 'division'], 'pivot_row_groupby': ['date:month']}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+
+    <record id="action_branch_report" model="ir.actions.act_window">
+        <field name="name">Branch Analysis (All)</field>
+        <field name="res_model">branch.report</field>
+        <field name="view_mode">pivot,graph</field>
+        <field name="view_id"></field>  <!-- force empty -->
+<!--        <field name="search_view_id" ref="view_order_product_search"/>-->
+        <field name="context">{'search_default_group_by_type':1}</field>
+<!--        <field name="help">This report performs analysis on your quotations and sales orders. Analysis check your sales revenues and sort it by different group criteria (salesman, partner, product, etc.) Use this report to perform analysis on sales not having invoiced yet. If you want to analyse your turnover, you should use the Invoice Analysis report in the Accounting application.</field>-->
+    </record>
+
+    <menuitem id="menu_branch_report" parent="menu_branch_performance" action="action_branch_report" sequence="10"/>
+
+
+    <record id="action_branch_wellness_report" model="ir.actions.act_window">
+        <field name="name">Wellness Report</field>
+        <field name="res_model">branch.report</field>
+        <field name="view_mode">pivot,graph</field>
+        <field name="view_id"></field>  <!-- force empty -->
+        <field name="domain">[('division', '=', 'wellness')]</field>
+        <field name="context">{'search_default_group_by_type':1}</field>
+<!--        <field name="help">This report performs analysis on your quotations and sales orders. Analysis check your sales revenues and sort it by different group criteria (salesman, partner, product, etc.) Use this report to perform analysis on sales not having invoiced yet. If you want to analyse your turnover, you should use the Invoice Analysis report in the Accounting application.</field>-->
+    </record>
+
+    <menuitem id="menu_branch_wellness_report" parent="menu_branch_performance" action="action_branch_wellness_report"
+              sequence="20"/>
+
+    <record id="action_branch_fitness_report" model="ir.actions.act_window">
+        <field name="name">Fitness Report</field>
+        <field name="res_model">branch.report</field>
+        <field name="view_mode">pivot,graph</field>
+        <field name="view_id"></field>  <!-- force empty -->
+        <field name="domain">[('division', '=', 'fitness')]</field>
+        <field name="context">{'search_default_group_by_type':1}</field>
+<!--        <field name="help">This report performs analysis on your quotations and sales orders. Analysis check your sales revenues and sort it by different group criteria (salesman, partner, product, etc.) Use this report to perform analysis on sales not having invoiced yet. If you want to analyse your turnover, you should use the Invoice Analysis report in the Accounting application.</field>-->
+    </record>
+
+    <menuitem id="menu_branch_fitness_report" parent="menu_branch_performance" action="action_branch_fitness_report"
+              sequence="30"/>
+
+    <record id="action_branch_pt_report" model="ir.actions.act_window">
+        <field name="name">PT Report</field>
+        <field name="res_model">branch.report</field>
+        <field name="view_mode">pivot,graph</field>
+        <field name="view_id"></field>  <!-- force empty -->
+        <field name="domain">[('division', '=', 'pt')]</field>
+        <field name="context">{'search_default_group_by_type':1}</field>
+<!--        <field name="help">This report performs analysis on your quotations and sales orders. Analysis check your sales revenues and sort it by different group criteria (salesman, partner, product, etc.) Use this report to perform analysis on sales not having invoiced yet. If you want to analyse your turnover, you should use the Invoice Analysis report in the Accounting application.</field>-->
+    </record>
+
+    <menuitem id="menu_branch_pt_report" parent="menu_branch_performance" action="action_branch_pt_report"
+              sequence="40"/>
+</odoo>

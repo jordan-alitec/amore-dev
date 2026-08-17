@@ -1,0 +1,32 @@
+# -*- coding: utf-8 -*-
+
+{
+    'name': 'Amore Sale Referral',
+    'version': '16.0.0.0.0.3',
+    'category': 'Amore',
+    'author': 'Alitec Pte Ltd',
+    'website': 'www.alitec.sg',
+    'summary': 'Amore Sale Referral',
+    'sequence': 0,
+    'description': """Sale Referral""",
+    'depends': ['am_sale_payment'],
+    'data': [
+        'security/ir.model.access.csv',
+        'data/ir_cron.xml',
+        'data/mail_template_referral_voucher.xml',
+        'wizard/wiz_generate_referral.xml',
+        'wizard/wiz_message_before_payment.xml',
+        'wizard/wiz_select_referral_voucher.xml',
+        'wizard/wiz_redeem_member_gift.xml',
+        'wizard/wiz_select_gift_product.xml',
+        'views/package.xml',
+        'views/referral_rule.xml',
+        'views/referral_voucher.xml',
+        'views/referral_member_voucher.xml',
+        'views/partner.xml',
+        'views/sale.xml',
+    ],
+    'installable': True,
+    'auto_install': False,
+    'license': 'LGPL-3',
+}

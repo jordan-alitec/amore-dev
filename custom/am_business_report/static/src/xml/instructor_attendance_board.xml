@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="am_business_report.instructor_attendance_board" owl="1">
+        <div class="o_action_manager o_content" style="padding: 8px; height: 100%; overflow: auto;">
+            <div class="container-fluid">
+                <!-- Header: Branch + Instructor + Navigation -->
+                <div class="d-flex justify-content-between align-items-center mb-2" style="height: 34px; font-size: 13px !important;">
+                    <div class="d-flex align-items-center">
+                        <label class="fw-bold me-2" style="font-size: 12.5px;">Branch</label>
+                        <select class="form-select form-select-sm me-3" style="min-width: 180px; font-size: 12.5px;" t-on-change="onBranchChange">
+                            <option value="" t-att-selected="!state.selectedBranchId">All Branches</option>
+                            <t t-foreach="state.branches" t-as="branch" t-key="branch.id">
+                                <option t-att-value="branch.id" t-att-selected="state.selectedBranchId === branch.id">
+                                    <t t-esc="branch.name"/>
+                                </option>
+                            </t>
+                        </select>
+                        <label class="fw-bold me-2" style="font-size: 12.5px;">Instructor</label>
+                        <select class="form-select form-select-sm" style="min-width: 180px; font-size: 12.5px;" t-on-change="onInstructorChange">
+                            <option value="">All Instructors</option>
+                            <t t-foreach="state.instructors" t-as="instructor" t-key="instructor.id">
+                                <option t-att-value="instructor.id" t-att-selected="state.selectedInstructorId === instructor.id">
+                                    <t t-esc="instructor.name"/>
+                                </option>
+                            </t>
+                        </select>
+                    </div>
+                    <div class="d-flex align-items-center position-relative calendar-picker-container">
+                        <button type="button" class="btn btn-sm btn-secondary me-2" style="font-size: 12.5px;" t-on-click="goPreviousWeek">&lt;&lt; Previous</button>
+                        <div class="d-flex align-items-center position-relative" style="min-width: 190px; justify-content: center;">
+                            <div class="fw-bold calendar-label"
+                                 style="text-align: center; font-size: 12.5px; cursor: pointer; padding: 3px 6px; border-radius: 4px; user-select: none;"
+                                 t-on-click="toggleCalendar"
+                                 t-att-style="'background-color: ' + (state.showCalendar ? '#e9ecef' : 'transparent') + ';'">
+                                <t t-esc="weekLabel"/>
+                            </div>
+                            <button type="button" 
+                                    class="btn btn-sm btn-link p-0 ms-1 calendar-icon-btn" 
+                                    style="font-size: 16px; line-height: 1; padding: 2px 4px !important;"
+                                    t-on-click="toggleCalendar"
+                                    title="Select Date">
+                                <span>📅</span>
+                            </button>
+                            
+                            <t t-if="state.showCalendar">
+                                <div class="position-absolute calendar-dropdown" style="top: calc(100% + 8px); left: 50%; transform: translateX(-50%); z-index: 9999; background: white; border: 2px solid #007bff; border-radius: 4px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); padding: 12px; min-width: 280px; max-width: 320px;">
+                                <!-- Calendar Header -->
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <button type="button" class="btn btn-sm btn-link p-0" style="font-size: 14px;" t-on-click="goPreviousMonth">&lt;</button>
+                                    <div class="fw-bold" style="font-size: 14px;">
+                                        <t t-esc="getCalendarMonthLabel()"/>
+                                    </div>
+                                    <button type="button" class="btn btn-sm btn-link p-0" style="font-size: 14px;" t-on-click="goNextMonth">&gt;</button>
+                                </div>
+                                
+                                <!-- Calendar Weekday Headers -->
+                                <div class="d-flex mb-1">
+                                    <div class="flex-fill text-center fw-bold" style="font-size: 11px; padding: 4px;">S</div>
+                                    <div class="flex-fill text-center fw-bold" style="font-size: 11px; padding: 4px;">M</div>
+                                    <div class="flex-fill text-center fw-bold" style="font-size: 11px; padding: 4px;">T</div>
+                                    <div class="flex-fill text-center fw-bold" style="font-size: 11px; padding: 4px;">W</div>
+                                    <div class="flex-fill text-center fw-bold" style="font-size: 11px; padding: 4px;">T</div>
+                                    <div class="flex-fill text-center fw-bold" style="font-size: 11px; padding: 4px;">F</div>
+                                    <div class="flex-fill text-center fw-bold" style="font-size: 11px; padding: 4px;">S</div>
+                                </div>
+                                
+                                <!-- Calendar Days Grid -->
+                                <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px;">
+                                    <t t-foreach="getCalendarDays()" t-as="calDay" t-key="calDay.date">
+                                        <div t-att-class="'text-center' + (calDay.isCurrentMonth ? '' : ' text-muted') + (calDay.isSelectedWeek ? ' bg-primary text-white' : '') + (calDay.isToday ? ' border border-dark' : '')"
+                                             t-att-style="'padding: 6px; cursor: pointer; border-radius: 2px; font-size: 12px; background-color: ' + (calDay.isSelectedWeek ? '#007bff' : 'transparent')"
+                                             t-att-data-date="calDay.date"
+                                             t-on-click="onDateSelected">
+                                            <t t-esc="calDay.day"/>
+                                        </div>
+                                    </t>
+                                </div>
+                                
+                                <!-- Close button -->
+                                <div class="text-center mt-2">
+                                    <button type="button" class="btn btn-sm btn-secondary" style="font-size: 12px;" t-on-click="toggleCalendar">Close</button>
+                                </div>
+                            </div>
+                            </t>
+                        </div>
+                        <button type="button" class="btn btn-sm btn-secondary ms-2" style="font-size: 12.5px;" t-on-click="goNextWeek">Next &gt;&gt;</button>
+                    </div>
+                </div>
+
+                <div class="row mb-2">
+                    <div class="col-12">
+                        <div class="d-flex align-items-left gap-3" style="font-size: 12px;">
+                            <div class="d-flex align-items-center gap-2">
+                                <div style="width: 16px; height: 16px; background-color: #98fb98; border: 1px solid #6aaa6a; border-radius: 2px;"></div>
+                                <span class="fw-bold">Show Up</span>
+                            </div>
+                            <div class="d-flex align-items-center gap-2">
+                                <div style="width: 16px; height: 16px; background-color: #ffeb3b; border: 1px solid #f9a825; border-radius: 2px;"></div>
+                                <span class="fw-bold">Replacement Instructor</span>
+                            </div>
+                            <div class="d-flex align-items-center gap-2">
+                                <div style="width: 16px; height: 16px; background-color: #ffa8a1; border: 1px solid #d32f2f; border-radius: 2px;"></div>
+                                <span class="fw-bold">No Show</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Week Grid -->
+                <div class="row g-0" style="min-height: 78vh;">
+                    <t t-foreach="weeks" t-as="week" t-key="week_index">
+                        <t t-foreach="week" t-as="day" t-key="day.date">
+                            <div class="col border" style="min-height: 78vh; padding: 2px; background-color: white;">
+                                <!-- Day header -->
+                                <div t-attf-class=" text-center justify-content-between align-items-center px-1 py-1 small {{ day.isCurrentMonth ? 'fw-bold' : 'text-muted' }}" style="border-bottom: 1px solid #ddd; background-color: #f7f7f7; font-size: 12px; padding: 4px 4px;">
+                                    <div class="fw-bold mb-1" style="font-size: 11px;">
+                                        <t t-esc="getWeekdayLabel(day.weekday)"/>
+                                    </div>
+                                    <span>
+                                        <t t-esc="formatDayDate(day.date)"/>
+                                    </span>
+                                </div>
+                                <!-- Sessions -->
+                                <div style="padding: 2px; font-size: 12px;">
+                                    <t t-set="sessions" t-value="getSessionsFor(day)"/>
+                                    <t t-if="sessions.length">
+                                        <t t-foreach="sessions" t-as="s" t-key="s.id">
+                                            <div class="mb-1 class-schedule-card" 
+                                                 t-attf-style="{{ getCardStyle(s) }}"
+                                                 style="cursor: pointer;"
+                                                 t-att-data-schedule-id="s.class_schedule_id ? s.class_schedule_id[0] : ''"
+                                                 t-on-click="openClassScheduleForm"
+                                                 title="Click to view class schedule details">
+                                                <div class="d-flex justify-content-end">
+                                                    <span class="badge bg-light text-dark border border-dark" style="font-size: 13px; padding: 2px 5px;">
+                                                        <t t-esc="s.attendance_count || 0"/>
+                                                    </span>
+                                                </div>
+                                                <div class="text-center fw-bold" style="font-size: 12px; margin: 2px 0;">
+                                                    <t t-esc="getSessionTime(s)"/>
+                                                </div>
+                                                <div class="text-center fw-bold" style="font-size: 12px; margin: 2px 0;">
+                                                    <t t-esc="s.class_id ? s.class_id[1] : ''"/>
+                                                </div>
+                                                <div class="text-center" style="font-size: 12px; color: #555; margin: 2px 0;">
+                                                    <t t-esc="s.instructor_name || ''"/>
+                                                </div>
+                                                <div class="text-center" style="font-size: 11px; color: #555; margin: 2px 0;">
+                                                    <t t-esc="s.company_id ? s.company_id[1] : ''"/>
+                                                </div>
+                                            </div>
+                                        </t>
+                                    </t>
+                                </div>
+                            </div>
+                        </t>
+                    </t>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

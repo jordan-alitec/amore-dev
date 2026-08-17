@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="expired_member_report_view_form" model="ir.ui.view">
+        <field name="name">expired.member.report.form</field>
+        <field name="model">expired.member.report</field>
+        <field name="arch" type="xml">
+            <form string="Expired Member Report">
+                <header>
+                    <button name="action_refresh" string="Refresh" type="object"
+                            class="btn-primary" icon="fa-sync"/>
+                    <button name="action_export_excel" string="Export to Excel" type="object"
+                            class="btn-secondary" icon="fa-floppy-o"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-info" role="alert">
+                        Fitness members whose package expired 1, 2, or 3 months ago and who have no active fitness package today, grouped by branch.
+                    </div>
+                    <field name="line_ids">
+                        <tree string="Expired Members by Branch" create="false" delete="false">
+                            <field name="company_id" string="Branch"/>
+                            <field name="expired_1m_count" string="Expired 1 Month Ago"/>
+                            <field name="expired_2m_count" string="Expired 2 Months Ago"/>
+                            <field name="expired_3m_count" string="Expired 3 Months Ago"/>
+                        </tree>
+                    </field>
+                </sheet>
+                <footer>
+                    <button string="Close" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_expired_member_report" model="ir.actions.act_window">
+        <field name="name">Expired Member Report</field>
+        <field name="res_model">expired.member.report</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="expired_member_report_view_form"/>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_expired_member_report"
+              name="Expired Member List"
+              parent="menu_fitness_member_report"
+              action="action_expired_member_report"
+              sequence="30"
+              groups="am_master.group_branch_manager"/>
+
+</odoo>

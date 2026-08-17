@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conversion Commission</title>
+
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 900px; margin: 40px auto; padding: 0 24px; color: #1a1a1a; line-height: 1.6; }
+  h1 { border-bottom: 2px solid #e5e7eb; padding-bottom: 12px; }
+  h2 { border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; margin-top: 2em; }
+  h3 { margin-top: 1.5em; }
+  code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+  pre { background: #f3f4f6; padding: 16px; border-radius: 6px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+  th, td { border: 1px solid #d1d5db; padding: 8px 12px; text-align: left; }
+  th { background: #f9fafb; font-weight: 600; }
+  blockquote { border-left: 4px solid #6366f1; margin: 1em 0; padding: 8px 16px; background: #f5f3ff; color: #4b5563; }
+  hr { border: none; border-top: 1px solid #e5e7eb; margin: 2em 0; }
+  a { color: #4f46e5; }
+</style>
+
+</head>
+<body>
+<h1>Package Conversion &amp; Sales Commission</h1>
+<h2>Overview</h2>
+<p>Package conversions are <strong>non-commissionable</strong>. When a customer converts an existing package and applies the resulting credit toward a new sale, that converted amount is deducted from the commission base. Staff earns commission only on the fresh cash paid by the customer.</p>
+<hr />
+<h2>How It Works</h2>
+<h3>Commission Base Calculation</h3>
+<p>After the payment wizard is confirmed, <code>calculate_line_commissionable_amount()</code> runs on the sale order (<code>am_sale_commission_payment/models/sale.py</code>):</p>
+<pre><code>commissionable_amount (per line) = tendered_amount
+                                 - non_commissionable_voucher_total × (tendered_amount / total_tendered)
+</code></pre>
+<p>The deduction is spread proportionally across all tendered lines.</p>
+<p><code>_get_commission_base_amount()</code> then returns <code>commissionable_amount</code> (falling back to <code>tendered_amount</code> if no conversion was applied).</p>
+<h3>What Counts as Non-Commissionable</h3>
+<p><code>_non_commissionable_voucher_total()</code> (overridden in <code>am_package_conversion_payment/models/sale.py</code>) first calls <code>check_for_normal_conversion()</code> to refresh the applied amounts on the order, then sums:</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Field / Query</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Normal service conversions</td>
+<td><code>sale_order.applied_service_converted_amount</code></td>
+</tr>
+<tr>
+<td>Normal credit conversions</td>
+<td><code>sale_order.applied_credit_converted_amount</code></td>
+</tr>
+<tr>
+<td>Top-up conversions</td>
+<td><code>package.conversion</code> records with <code>top_up=True</code> and <code>state='done'</code> linked to the order</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Normal Conversion vs Top-Up Conversion</h2>
+<h3>Normal Conversion (<code>top_up = False</code>)</h3>
+<p>The customer converts the remaining value of an old package into credit toward a new package on a new sale order. Two sub-types exist:</p>
+<ul>
+<li><strong>Same-type</strong> (<code>conversion_type = 'same'</code>): credit → credit, or service → service</li>
+<li><strong>Cross-type</strong> (<code>conversion_type = 'other'</code>): credit → service, or service → credit</li>
+</ul>
+<p><strong>Amount calculation</strong> (<code>package_conversion.py → _calculate_conversion()</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Credit → same</td>
+<td><code>credit_package.unamortized_amount</code></td>
+</tr>
+<tr>
+<td>Credit → other</td>
+<td><code>tendered_amount − (used sessions × default_price)</code></td>
+</tr>
+<tr>
+<td>Service (non-fitness) → same or other</td>
+<td><code>tendered_amount − (used_qty × conversion_base_price)</code> where <code>used_qty = purchased_qty − remaining_qty</code>. No distinction between same and cross-type.</td>
+</tr>
+<tr>
+<td>Service (fitness, entry-based) → any</td>
+<td><code>effective_entries × (tendered_amount ÷ purchased_qty)</code> — see <a href="conversion_amount.html">Conversion Amount</a> for entry/month logic.</td>
+</tr>
+<tr>
+<td>Service (fitness, unlimited) → any</td>
+<td>Full value if not started; <code>0</code> if &lt; 1 month left; otherwise <code>tendered_amount ÷ duration × remaining_months</code>.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Minimum fresh-cash rule</strong>: the customer must pay at least <code>package.conversion.min</code> (default: 500) in new money on top of the converted amount. Enforced by <code>check_for_normal_conversion()</code> (<code>sale_simulator.py</code>).</p>
+<p>Multiple normal conversions can be combined on a single order.</p>
+<p>The converted amounts land in <code>applied_service_converted_amount</code> or <code>applied_credit_converted_amount</code> on the sale order, which are read directly by <code>_non_commissionable_voucher_total()</code>.</p>
+<h3>Top-Up Conversion (<code>top_up = True</code>)</h3>
+<p>A shortcut for customers with a small residual credit package (remaining value ≤ the configured top-up maximum, default: 80). The eligibility check in the selection wizard uses the system parameter <code>am_package_conversion.top_up_allowed</code>; the minimum cash rule in the sale simulator uses <code>conversion.top.up.max</code> — both default to 80. The credit is used as a discount on buying a <strong>single-session service package</strong> in the same transaction.</p>
+<p><strong>Hard constraints</strong> (enforced by <code>check_for_top_up_conversion()</code>):</p>
+<ul>
+<li>Source must be a credit package (service packages cannot be top-upped)</li>
+<li>Exactly one order line with <code>price_unit &gt; 0</code></li>
+<li>That line must be a single-session package (<code>package_qty == 1</code>, <code>product_uom_qty == 1</code>)</li>
+<li>Cannot be combined with any other conversion on the same order</li>
+</ul>
+<p><strong>What happens at confirmation</strong>:</p>
+<ol>
+<li>A discount line is added to the order for the package discount percentage</li>
+<li>A <code>package.conversion</code> record is created with <code>top_up = True</code></li>
+<li>The converted amount is stored in <code>applied_credit_converted_amount</code> on the order</li>
+</ol>
+<p>In <code>_non_commissionable_voucher_total()</code>, top-up conversions are picked up by a separate domain query on <code>package.conversion</code> (filtering <code>top_up=True</code>) rather than from <code>applied_*_converted_amount</code> fields — this is because the normal conversion flow writes those fields via <code>check_for_normal_conversion()</code>, while <code>check_for_top_up_conversion()</code> writes <code>applied_credit_converted_amount</code> directly.</p>
+<hr />
+<h2>Side-by-Side Comparison</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Normal Conversion</th>
+<th>Top-Up Conversion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Source package</td>
+<td>Credit or Service</td>
+<td>Credit only</td>
+</tr>
+<tr>
+<td>Target</td>
+<td>New credit or service package</td>
+<td>Single-session service package, same order</td>
+</tr>
+<tr>
+<td>Min fresh cash required</td>
+<td>Yes (default 500)</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Discount line added to order</td>
+<td>No</td>
+<td>Yes (package discount %)</td>
+</tr>
+<tr>
+<td><code>top_up</code> flag on <code>package.conversion</code></td>
+<td><code>False</code></td>
+<td><code>True</code></td>
+</tr>
+<tr>
+<td>How deduction is captured</td>
+<td><code>applied_*_converted_amount</code> fields</td>
+<td><code>top_up=True</code> domain query</td>
+</tr>
+<tr>
+<td>Can mix with other conversions</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Commission impact</td>
+<td>Deducted from <code>commissionable_amount</code></td>
+<td>Deducted from <code>commissionable_amount</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Package State After Conversion</h2>
+<p>Both conversion types call <code>update_package_confirm()</code> on the <code>package.conversion</code> record, which zeros out and marks the source package as <code>state = 'converted'</code>. This is reversible via <code>update_package_cancel()</code> (sets the package back to <code>state = 'valid'</code> and restores its amount).</p>
+<hr />
+<h2>Key Files</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>am_package_conversion/models/package_conversion.py</code></td>
+<td><code>package.conversion</code> model, amount calculation, package state updates (JE creation exists but is currently disabled)</td>
+</tr>
+<tr>
+<td><code>am_package_conversion/models/sale_simulator.py</code></td>
+<td>Conversion simulator on the sale order; <code>check_for_normal_conversion()</code>, <code>check_for_top_up_conversion()</code>, <code>action_convert_package()</code></td>
+</tr>
+<tr>
+<td><code>am_package_conversion/wizards/wiz_package_conversion_type.py</code></td>
+<td><code>_normal_conversion()</code> and <code>_top_up_conversion()</code> record creation</td>
+</tr>
+<tr>
+<td><code>am_package_conversion_payment/models/sale.py</code></td>
+<td><code>_non_commissionable_voucher_total()</code> override — aggregates all conversion deductions</td>
+</tr>
+<tr>
+<td><code>am_sale_commission_payment/models/sale.py</code></td>
+<td><code>calculate_line_commissionable_amount()</code> — applies the deduction proportionally per line</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>
